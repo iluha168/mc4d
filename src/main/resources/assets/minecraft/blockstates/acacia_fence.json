@@ -1,0 +1,92 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/acacia_fence_post",
+        "w": {
+          "6;10": "minecraft:block/acacia_fence_post",
+          "0;16": "mc4d:block/fence/acacia_fence_empty"
+        }
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/acacia_fence_side",
+        "w": {
+          "7;9": "minecraft:block/acacia_fence_side",
+          "0;16": "mc4d:block/fence/acacia_fence_empty"
+        },
+        "uvlock": true
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/acacia_fence_side",
+        "w": {
+          "7;9": "minecraft:block/acacia_fence_side",
+          "0;16": "mc4d:block/fence/acacia_fence_empty"
+        },
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/acacia_fence_side",
+        "w": {
+          "7;9": "minecraft:block/acacia_fence_side",
+          "0;16": "mc4d:block/fence/acacia_fence_empty"
+        },
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/acacia_fence_side",
+        "w": {
+          "7;9": "minecraft:block/acacia_fence_side",
+          "0;16": "mc4d:block/fence/acacia_fence_empty"
+        },
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/fence/acacia_fence_side_along_w",
+        "w": {
+          "7;16": "mc4d:block/fence/acacia_fence_side_along_w",
+          "0;16": "mc4d:block/fence/acacia_fence_empty"
+        }
+      },
+      "when": {
+        "ana": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/fence/acacia_fence_side_along_w",
+        "w": {
+          "0;9": "mc4d:block/fence/acacia_fence_side_along_w",
+          "0;16": "mc4d:block/fence/acacia_fence_empty"
+        }
+      },
+      "when": {
+        "kata": "true"
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/bamboo_fence_post",
+        "w": {
+          "6;10": "minecraft:block/bamboo_fence_post",
+          "0;16": "mc4d:block/fence/bamboo_fence_empty"
+        }
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/bamboo_fence_side_north",
+        "w": {
+          "7;9": "minecraft:block/bamboo_fence_side_north",
+          "0;16": "mc4d:block/fence/bamboo_fence_empty"
+        }
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/bamboo_fence_side_east",
+        "w": {
+          "7;9": "minecraft:block/bamboo_fence_side_east",
+          "0;16": "mc4d:block/fence/bamboo_fence_empty"
+        }
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/bamboo_fence_side_south",
+        "w": {
+          "7;9": "minecraft:block/bamboo_fence_side_south",
+          "0;16": "mc4d:block/fence/bamboo_fence_empty"
+        }
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/bamboo_fence_side_west",
+        "w": {
+          "7;9": "minecraft:block/bamboo_fence_side_west",
+          "0;16": "mc4d:block/fence/bamboo_fence_empty"
+        }
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/fence/bamboo_fence_side_along_w",
+        "w": {
+          "7;16": "mc4d:block/fence/bamboo_fence_side_along_w",
+          "0;16": "mc4d:block/fence/bamboo_fence_empty"
+        }
+      },
+      "when": {
+        "ana": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/fence/bamboo_fence_side_along_w",
+        "w": {
+          "0;9": "mc4d:block/fence/bamboo_fence_side_along_w",
+          "0;16": "mc4d:block/fence/bamboo_fence_empty"
+        }
+      },
+      "when": {
+        "kata": "true"
+      }
+    }
+  ]
+}

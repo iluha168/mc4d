@@ -13,7 +13,6 @@ public interface BlockStateProperties4 {
 	BooleanProperty ANA = BooleanProperty.create("ana");
 	BooleanProperty KATA = BooleanProperty.create("kata");
 
-	// TODO use these
 	EnumProperty<WallSide> ANA_WALL = EnumProperty.create("ana", WallSide.class);
 	EnumProperty<WallSide> KATA_WALL = EnumProperty.create("kata", WallSide.class);
 
