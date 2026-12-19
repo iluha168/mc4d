@@ -13,7 +13,14 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(BlockStateProperties.class)
 class BlockStatePropertiesMixin implements BlockStateProperties4 {
-	// TODO everything else
+	// TODO? HAS_BOTTLE_3 for tetrahedral brewing stand
+
+	@Definition(id = "HORIZONTAL_AXIS", field = "Lnet/minecraft/world/level/block/state/properties/BlockStateProperties;HORIZONTAL_AXIS:Lnet/minecraft/world/level/block/state/properties/EnumProperty;")
+	@Expression("HORIZONTAL_AXIS = @(?)")
+	@ModifyArg(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"), index = 2)
+	private static Enum<Direction.Axis>[] HORIZONTAL_AXIS(Enum<Direction.Axis>[] enums) {
+		return ArrayUtils.addAll(enums, Direction4.Axis.W);
+	}
 
 	@Definition(id = "FACING", field = "Lnet/minecraft/world/level/block/state/properties/BlockStateProperties;FACING:Lnet/minecraft/world/level/block/state/properties/EnumProperty;")
 	@Expression("FACING = @(?)")
@@ -27,7 +34,7 @@ class BlockStatePropertiesMixin implements BlockStateProperties4 {
 	@Expression("FLOWER_AMOUNT = @(create(?, ?, ?))")
 	@ModifyArg(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"), index = 2)
 	private static int flowerAmount(int constant) {
-		return 8; // 3^2, double the petals per each horizontal dimension
+		return 8; // 2^3, double the petals per each horizontal dimension
 	}
 
 	@Definition(id = "create", method = "Lnet/minecraft/world/level/block/state/properties/IntegerProperty;create(Ljava/lang/String;II)Lnet/minecraft/world/level/block/state/properties/IntegerProperty;")
@@ -35,6 +42,15 @@ class BlockStatePropertiesMixin implements BlockStateProperties4 {
 	@Expression("SEGMENT_AMOUNT = @(create(?, ?, ?))")
 	@ModifyArg(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"), index = 2)
 	private static int segmentAmount(int constant) {
-		return 8; // 3^2, double the segments per each horizontal dimension
+		return 8; // 2^3, double the segments per each horizontal dimension
 	}
+
+	// TODO ORIENTATION
+	// TODO RAIL_SHAPE
+	// TODO RAIL_SHAPE_STRAIGHT
+	// TODO CANDLES
+	// TODO EGGS
+	// TODO PICKLES
+	// TODO another ROTATION_16?
+	// TODO? up to SLOT_17_OCCUPIED for chiseled bookshelves
 }
