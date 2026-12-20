@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "minecraft:block/hopper",
+      "w": {
+        "6;10": "minecraft:block/hopper",
+        "4;12": "mc4d:block/hopper/hopper_dw_2",
+        "2;14": "mc4d:block/hopper/hopper_dw_4",
+        "0;16": "mc4d:block/hopper/hopper_dw_6"
+      }
+    },
+    "facing=east": {
+      "model": "minecraft:block/hopper_side",
+      "w": {
+        "6;10": "minecraft:block/hopper_side",
+        "4;12": "mc4d:block/hopper/hopper_dw_2",
+        "2;14": "mc4d:block/hopper/hopper_dw_4",
+        "0;16": "mc4d:block/hopper/hopper_dw_6"
+      },
+      "y": 90
+    },
+    "facing=north": {
+      "model": "minecraft:block/hopper_side",
+      "w": {
+        "6;10": "minecraft:block/hopper_side",
+        "4;12": "mc4d:block/hopper/hopper_dw_2",
+        "2;14": "mc4d:block/hopper/hopper_dw_4",
+        "0;16": "mc4d:block/hopper/hopper_dw_6"
+      }
+    },
+    "facing=south": {
+      "model": "minecraft:block/hopper_side",
+      "w": {
+        "6;10": "minecraft:block/hopper_side",
+        "4;12": "mc4d:block/hopper/hopper_dw_2",
+        "2;14": "mc4d:block/hopper/hopper_dw_4",
+        "0;16": "mc4d:block/hopper/hopper_dw_6"
+      },
+      "y": 180
+    },
+    "facing=west": {
+      "model": "minecraft:block/hopper_side",
+      "w": {
+        "6;10": "minecraft:block/hopper_side",
+        "4;12": "mc4d:block/hopper/hopper_dw_2",
+        "2;14": "mc4d:block/hopper/hopper_dw_4",
+        "0;16": "mc4d:block/hopper/hopper_dw_6"
+      },
+      "y": 270
+    },
+    "facing=ana": {
+      "model": "mc4d:block/hopper/hopper_dw_2",
+      "w": {
+        "0;2": "mc4d:block/hopper/hopper_dw_6",
+        "2;4": "mc4d:block/hopper/hopper_dw_4",
+        "4;12": "mc4d:block/hopper/hopper_dw_2",
+        "12;14": "mc4d:block/hopper/hopper_spout_along_w_dw_4",
+        "14;16": "mc4d:block/hopper/hopper_spout_along_w_dw_6"
+      }
+    },
+    "facing=kata": {
+      "model": "mc4d:block/hopper/hopper_dw_2",
+      "w": {
+        "0;2": "mc4d:block/hopper/hopper_spout_along_w_dw_6",
+        "2;4": "mc4d:block/hopper/hopper_spout_along_w_dw_4",
+        "4;12": "mc4d:block/hopper/hopper_dw_2",
+        "12;14": "mc4d:block/hopper/hopper_dw_4",
+        "14;16": "mc4d:block/hopper/hopper_dw_6"
+      }
+    }
+  }
+}

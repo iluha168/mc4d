@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/hopper",
+  "textures": {
+    "top": "mc4d:block/hopper/hopper_top_dw_6"
+  },
+  "elements": [
+    {
+      "from": [ 0, 10, 0 ],
+      "to": [ 16, 16, 16 ],
+      "faces": {
+        "down":  { "texture": "#inside" },
+        "up":    { "texture": "#top", "cullface": "up" },
+        "north": { "texture": "#side", "cullface": "north" },
+        "south": { "texture": "#side", "cullface": "south" },
+        "west":  { "texture": "#side", "cullface": "west" },
+        "east":  { "texture": "#side", "cullface": "east" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "parent": "minecraft:block/hopper",
+  "elements": [
+    {
+      "from": [ 0, 10, 0 ],
+      "to": [ 16, 11, 16 ],
+      "faces": {
+        "down":  { "texture": "#inside" },
+        "up":    { "texture": "#inside", "cullface": "up" },
+        "north": { "texture": "#side", "cullface": "north" },
+        "south": { "texture": "#side", "cullface": "south" },
+        "west":  { "texture": "#side", "cullface": "west" },
+        "east":  { "texture": "#side", "cullface": "east" }
+      }
+    },
+    {
+      "from": [ 0, 11, 0 ],
+      "to": [ 2, 16, 16 ],
+      "faces": {
+        "up":    { "texture": "#top", "cullface": "up" },
+        "north": { "texture": "#side", "cullface": "north" },
+        "south": { "texture": "#side", "cullface": "south" },
+        "west":  { "texture": "#side", "cullface": "west" },
+        "east":  { "texture": "#side", "cullface": "up" }
+      }
+    },
+    {
+      "from": [ 14, 11, 0 ],
+      "to": [ 16, 16, 16 ],
+      "faces": {
+        "up":    { "texture": "#top", "cullface": "up" },
+        "north": { "texture": "#side", "cullface": "north" },
+        "south": { "texture": "#side", "cullface": "south" },
+        "west":  { "texture": "#side", "cullface": "up" },
+        "east":  { "texture": "#side", "cullface": "east" }
+      }
+    },
+    {
+      "from": [ 2, 11, 0 ],
+      "to": [ 14, 16, 2 ],
+      "faces": {
+        "up":    { "texture": "#top", "cullface": "up" },
+        "north": { "texture": "#side", "cullface": "north" },
+        "south": { "texture": "#side", "cullface": "up" }
+      }
+    },
+    {
+      "from": [ 2, 11, 14 ],
+      "to": [ 14, 16, 16 ],
+      "faces": {
+        "up":    { "texture": "#top", "cullface": "up" },
+        "north": { "texture": "#side", "cullface": "up" },
+        "south": { "texture": "#side", "cullface": "south" }
+      }
+    },
+    {
+      "from": [ 6, 4, 6 ],
+      "to": [ 10, 8, 10 ],
+      "faces": {
+        "down":  { "texture": "#inside" },
+        "up":    { "texture": "#side" },
+        "north": { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "west":  { "texture": "#side" },
+        "east":  { "texture": "#side" }
+      }
+    }
+  ]
+}
