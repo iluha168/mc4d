@@ -1,0 +1,13 @@
+{
+  "parent": "mc4d:block/glass_pane/template_glass_pane_side_along_w_0",
+  "textures": {
+    "edge": {
+      "force_translucent": true,
+      "sprite": "minecraft:block/purple_stained_glass_pane_top"
+    },
+    "pane": {
+      "force_translucent": true,
+      "sprite": "minecraft:block/purple_stained_glass"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "mc4d:block/bars/template_bars_side_along_w_14",
+  "textures": {
+    "bars": "minecraft:block/copper_bars",
+    "edge": "minecraft:block/copper_bars"
+  }
+}

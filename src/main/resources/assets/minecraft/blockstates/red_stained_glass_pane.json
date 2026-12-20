@@ -1,0 +1,139 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/red_stained_glass_pane_post",
+        "w": {
+          "7;9": "minecraft:block/red_stained_glass_pane_post",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        }
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/red_stained_glass_pane_side",
+        "w": {
+          "7;9": "minecraft:block/red_stained_glass_pane_side",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        }
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/red_stained_glass_pane_side",
+        "w": {
+          "7;9": "minecraft:block/red_stained_glass_pane_side",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/red_stained_glass_pane_side_alt",
+        "w": {
+          "7;9": "minecraft:block/red_stained_glass_pane_side_alt",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        }
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/red_stained_glass_pane_side_alt",
+        "w": {
+          "7;9": "minecraft:block/red_stained_glass_pane_side_alt",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/red_stained_glass_pane_noside",
+        "w": {
+          "7;9": "minecraft:block/red_stained_glass_pane_noside",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        }
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/red_stained_glass_pane_noside_alt",
+        "w": {
+          "7;9": "minecraft:block/red_stained_glass_pane_noside_alt",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        }
+      },
+      "when": {
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/red_stained_glass_pane_noside_alt",
+        "w": {
+          "7;9": "minecraft:block/red_stained_glass_pane_noside_alt",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/red_stained_glass_pane_noside",
+        "w": {
+          "7;9": "minecraft:block/red_stained_glass_pane_noside",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        },
+        "y": 270
+      },
+      "when": {
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/glass_pane/red_stained_glass_pane_side_along_w",
+        "w": {
+          "9;15": "mc4d:block/glass_pane/red_stained_glass_pane_side_along_w",
+          "15;16": "mc4d:block/glass_pane/red_stained_glass_pane_side_along_w_15",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        }
+      },
+      "when": {
+        "ana": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/glass_pane/red_stained_glass_pane_side_along_w",
+        "w": {
+          "0;1": "mc4d:block/glass_pane/red_stained_glass_pane_side_along_w_0",
+          "1;7": "mc4d:block/glass_pane/red_stained_glass_pane_side_along_w",
+          "0;16": "mc4d:block/glass_pane/red_stained_glass_pane_empty"
+        }
+      },
+      "when": {
+        "kata": "true"
+      }
+    }
+  ]
+}

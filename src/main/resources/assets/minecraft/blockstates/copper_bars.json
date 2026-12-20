@@ -1,0 +1,214 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_post_ends",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_post_ends",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_post",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_post",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      },
+      "when": {
+        "ana": "false",
+        "east": "false",
+        "kata": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_cap",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_cap",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      },
+      "when": {
+        "ana": "false",
+        "east": "false",
+        "kata": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_cap",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_cap",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "ana": "false",
+        "east": "true",
+        "kata": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_cap_alt",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_cap_alt",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      },
+      "when": {
+        "ana": "false",
+        "east": "false",
+        "kata": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_cap_alt",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_cap_alt",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "ana": "false",
+        "east": "false",
+        "kata": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_side",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_side",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_side",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_side",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_side_alt",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_side_alt",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_side_alt",
+        "w": {
+          "7;9": "minecraft:block/copper_bars_side_alt",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_post",
+        "w": {
+          "7;8": "minecraft:block/copper_bars_post",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      },
+      "when": {
+        "ana": "true",
+        "east": "false",
+        "kata": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/copper_bars_post",
+        "w": {
+          "8;9": "minecraft:block/copper_bars_post",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      },
+      "when": {
+        "ana": "false",
+        "east": "false",
+        "kata": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/bars/copper_bars_side_along_w_12",
+        "w": {
+          "8;9": "minecraft:block/copper_bars_post",
+          "9;12": "mc4d:block/bars/copper_bars_side_along_w_9",
+          "12;14": "mc4d:block/bars/copper_bars_side_along_w_12",
+          "14;16": "mc4d:block/bars/copper_bars_side_along_w_14",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      },
+      "when": {
+        "ana": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/bars/copper_bars_side_along_w_2",
+        "w": {
+          "0;2": "mc4d:block/bars/copper_bars_side_along_w_0",
+          "2;4": "mc4d:block/bars/copper_bars_side_along_w_2",
+          "4;7": "mc4d:block/bars/copper_bars_side_along_w_4",
+          "7;8": "minecraft:block/copper_bars_post",
+          "0;16": "mc4d:block/bars/copper_bars_empty"
+        }
+      },
+      "when": {
+        "kata": "true"
+      }
+    }
+  ]
+}
