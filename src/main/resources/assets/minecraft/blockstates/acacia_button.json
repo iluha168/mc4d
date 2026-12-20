@@ -4,7 +4,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180,
       "y": 270
@@ -13,7 +13,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180,
       "y": 270
@@ -22,7 +22,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180,
       "y": 180
@@ -31,7 +31,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180,
       "y": 180
@@ -40,7 +40,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180
     },
@@ -48,7 +48,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180
     },
@@ -56,7 +56,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180,
       "y": 90
@@ -65,7 +65,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180,
       "y": 90
@@ -74,7 +74,7 @@
       "model": "mc4d:block/button/acacia_button_along_w_vertical",
       "w": {
         "6;10": "mc4d:block/button/acacia_button_along_w_vertical",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180
     },
@@ -82,7 +82,7 @@
       "model": "mc4d:block/button/acacia_button_pressed_along_w_vertical",
       "w": {
         "6;10": "mc4d:block/button/acacia_button_pressed_along_w_vertical",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180
     },
@@ -90,7 +90,7 @@
       "model": "mc4d:block/button/acacia_button_along_w_vertical",
       "w": {
         "6;10": "mc4d:block/button/acacia_button_along_w_vertical",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180,
       "y": 180
@@ -99,7 +99,7 @@
       "model": "mc4d:block/button/acacia_button_pressed_along_w_vertical",
       "w": {
         "6;10": "mc4d:block/button/acacia_button_pressed_along_w_vertical",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "x": 180,
       "y": 180
@@ -108,7 +108,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 90
     },
@@ -116,7 +116,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 90
     },
@@ -124,21 +124,21 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       }
     },
     "face=floor,facing=north,powered=true": {
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       }
     },
     "face=floor,facing=south,powered=false": {
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 180
     },
@@ -146,7 +146,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 180
     },
@@ -154,7 +154,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 270
     },
@@ -162,7 +162,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 270
     },
@@ -170,21 +170,21 @@
       "model": "mc4d:block/button/acacia_button_along_w_vertical",
       "w": {
         "6;10": "mc4d:block/button/acacia_button_along_w_vertical",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       }
     },
     "face=floor,facing=ana,powered=true": {
       "model": "mc4d:block/button/acacia_button_pressed_along_w_vertical",
       "w": {
         "6;10": "mc4d:block/button/acacia_button_pressed_along_w_vertical",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       }
     },
     "face=floor,facing=kata,powered=false": {
       "model": "mc4d:block/button/acacia_button_along_w_vertical",
       "w": {
         "6;10": "mc4d:block/button/acacia_button_along_w_vertical",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 180
     },
@@ -192,7 +192,7 @@
       "model": "mc4d:block/button/acacia_button_pressed_along_w_vertical",
       "w": {
         "6;10": "mc4d:block/button/acacia_button_pressed_along_w_vertical",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 180
     },
@@ -200,7 +200,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "uvlock": true,
       "x": 90,
@@ -210,7 +210,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "uvlock": true,
       "x": 90,
@@ -220,7 +220,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "uvlock": true,
       "x": 90
@@ -229,7 +229,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "uvlock": true,
       "x": 90
@@ -238,7 +238,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "uvlock": true,
       "x": 90,
@@ -248,7 +248,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "uvlock": true,
       "x": 90,
@@ -258,7 +258,7 @@
       "model": "minecraft:block/acacia_button",
       "w": {
         "5;11": "minecraft:block/acacia_button",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "uvlock": true,
       "x": 90,
@@ -268,7 +268,7 @@
       "model": "minecraft:block/acacia_button_pressed",
       "w": {
         "5;11": "minecraft:block/acacia_button_pressed",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "uvlock": true,
       "x": 90,
@@ -278,21 +278,21 @@
       "model": "mc4d:block/button/acacia_button_along_w_horizontal",
       "w": {
         "0;2": "mc4d:block/button/acacia_button_along_w_horizontal",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       }
     },
     "face=wall,facing=ana,powered=true": {
       "model": "mc4d:block/button/acacia_button_along_w_horizontal",
       "w": {
         "0;1.02": "mc4d:block/button/acacia_button_along_w_horizontal",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       }
     },
     "face=wall,facing=kata,powered=false": {
       "model": "mc4d:block/button/acacia_button_along_w_horizontal",
       "w": {
         "14;16": "mc4d:block/button/acacia_button_along_w_horizontal",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 180
     },
@@ -300,7 +300,7 @@
       "model": "mc4d:block/button/acacia_button_along_w_horizontal",
       "w": {
         "14.98;16": "mc4d:block/button/acacia_button_along_w_horizontal",
-        "0;16": "mc4d:block/button/button_empty"
+        "0;16": "mc4d:block/button/acacia_button_empty"
       },
       "y": 180
     }

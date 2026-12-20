@@ -148,9 +148,9 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/iron_bars_post",
+        "model": "mc4d:block/bars/iron_bars_side_along_w_7",
         "w": {
-          "7;8": "minecraft:block/iron_bars_post",
+          "7;8": "mc4d:block/bars/iron_bars_side_along_w_7",
           "0;16": "mc4d:block/bars/iron_bars_empty"
         }
       },
@@ -165,9 +165,9 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/iron_bars_post",
+        "model": "mc4d:block/bars/iron_bars_side_along_w_7",
         "w": {
-          "8;9": "minecraft:block/iron_bars_post",
+          "8;9": "mc4d:block/bars/iron_bars_side_along_w_7",
           "0;16": "mc4d:block/bars/iron_bars_empty"
         }
       },
@@ -184,7 +184,7 @@
       "apply": {
         "model": "mc4d:block/bars/iron_bars_side_along_w_12",
         "w": {
-          "8;9": "minecraft:block/iron_bars_post",
+          "8;9": "mc4d:block/bars/iron_bars_side_along_w_7",
           "9;12": "mc4d:block/bars/iron_bars_side_along_w_9",
           "12;14": "mc4d:block/bars/iron_bars_side_along_w_12",
           "14;16": "mc4d:block/bars/iron_bars_side_along_w_14",
@@ -202,7 +202,7 @@
           "0;2": "mc4d:block/bars/iron_bars_side_along_w_0",
           "2;4": "mc4d:block/bars/iron_bars_side_along_w_2",
           "4;7": "mc4d:block/bars/iron_bars_side_along_w_4",
-          "7;8": "minecraft:block/iron_bars_post",
+          "7;8": "mc4d:block/bars/iron_bars_side_along_w_7",
           "0;16": "mc4d:block/bars/iron_bars_empty"
         }
       },

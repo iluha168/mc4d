@@ -9,10 +9,10 @@
       "faces": {
         "down":  { "uv": [ 5,  5, 11, 11 ], "texture": "#texture", "cullface": "down" },
         "up":    { "uv": [ 5,  5, 11, 11 ], "texture": "#texture" },
-        "north": { "uv": [ 5, 15, 11, 15 ], "texture": "#texture" },
-        "south": { "uv": [ 5, 15, 11, 15 ], "texture": "#texture" },
-        "west":  { "uv": [ 5, 15, 11, 15 ], "texture": "#texture" },
-        "east":  { "uv": [ 5, 15, 11, 15 ], "texture": "#texture" }
+        "north": { "uv": [ 5, 14, 11, 16 ], "texture": "#texture" },
+        "south": { "uv": [ 5, 14, 11, 16 ], "texture": "#texture" },
+        "west":  { "uv": [ 5, 14, 11, 16 ], "texture": "#texture" },
+        "east":  { "uv": [ 5, 14, 11, 16 ], "texture": "#texture" }
       }
     }
   ]
