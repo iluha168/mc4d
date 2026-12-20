@@ -1,0 +1,174 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/polished_blackstone_wall_post",
+        "w": {
+          "4;12": "minecraft:block/polished_blackstone_wall_post",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        }
+      },
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/polished_blackstone_wall_side",
+        "w": {
+          "5;11": "minecraft:block/polished_blackstone_wall_side",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        },
+        "uvlock": true
+      },
+      "when": {
+        "north": "low"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/polished_blackstone_wall_side",
+        "w": {
+          "5;11": "minecraft:block/polished_blackstone_wall_side",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        },
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "low"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/polished_blackstone_wall_side",
+        "w": {
+          "5;11": "minecraft:block/polished_blackstone_wall_side",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        },
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "south": "low"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/polished_blackstone_wall_side",
+        "w": {
+          "5;11": "minecraft:block/polished_blackstone_wall_side",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        },
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "west": "low"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/polished_blackstone_wall_side_tall",
+        "w": {
+          "5;11": "minecraft:block/polished_blackstone_wall_side_tall",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        },
+        "uvlock": true
+      },
+      "when": {
+        "north": "tall"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/polished_blackstone_wall_side_tall",
+        "w": {
+          "5;11": "minecraft:block/polished_blackstone_wall_side_tall",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        },
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "tall"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/polished_blackstone_wall_side_tall",
+        "w": {
+          "5;11": "minecraft:block/polished_blackstone_wall_side_tall",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        },
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "south": "tall"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/polished_blackstone_wall_side_tall",
+        "w": {
+          "5;11": "minecraft:block/polished_blackstone_wall_side_tall",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        },
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "west": "tall"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/wall/polished_blackstone_wall_side_along_w",
+        "w": {
+          "8;16": "mc4d:block/wall/polished_blackstone_wall_side_along_w",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        }
+      },
+      "when": {
+        "ana": "low"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/wall/polished_blackstone_wall_side_along_w",
+        "w": {
+          "0;8": "mc4d:block/wall/polished_blackstone_wall_side_along_w",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        }
+      },
+      "when": {
+        "kata": "low"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/wall/polished_blackstone_wall_side_tall_along_w",
+        "w": {
+          "8;16": "mc4d:block/wall/polished_blackstone_wall_side_tall_along_w",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        }
+      },
+      "when": {
+        "ana": "tall"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/wall/polished_blackstone_wall_side_tall_along_w",
+        "w": {
+          "0;8": "mc4d:block/wall/polished_blackstone_wall_side_tall_along_w",
+          "0;16": "mc4d:block/wall/polished_blackstone_wall_empty"
+        }
+      },
+      "when": {
+        "kata": "tall"
+      }
+    }
+  ]
+}

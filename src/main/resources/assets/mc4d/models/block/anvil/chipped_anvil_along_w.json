@@ -1,0 +1,6 @@
+{
+  "parent": "mc4d:block/anvil/template_anvil_along_w",
+  "textures": {
+    "top": "minecraft:block/chipped_anvil_top"
+  }
+}

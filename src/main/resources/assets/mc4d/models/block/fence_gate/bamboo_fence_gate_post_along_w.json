@@ -1,0 +1,7 @@
+{
+  "parent": "mc4d:block/fence_gate/template_custom_fence_gate_post_along_w",
+  "textures": {
+    "particle": "minecraft:block/bamboo_fence_gate_particle",
+    "texture": "minecraft:block/bamboo_fence_gate"
+  }
+}

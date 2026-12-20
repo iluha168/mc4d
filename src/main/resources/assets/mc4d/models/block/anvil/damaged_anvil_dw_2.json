@@ -1,0 +1,6 @@
+{
+  "parent": "mc4d:block/anvil/template_anvil_dw_2",
+  "textures": {
+    "top": "minecraft:block/damaged_anvil_top"
+  }
+}

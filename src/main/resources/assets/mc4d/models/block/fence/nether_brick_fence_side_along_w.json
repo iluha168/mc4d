@@ -1,0 +1,6 @@
+{
+  "parent": "mc4d:block/fence/template_fence_side_along_w",
+  "textures": {
+    "texture": "minecraft:block/nether_bricks"
+  }
+}

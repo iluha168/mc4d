@@ -1,0 +1,222 @@
+{
+  "variants": {
+    "facing=east,in_wall=false,open=false": {
+      "model": "minecraft:block/crimson_fence_gate",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,in_wall=false,open=true": {
+      "model": "minecraft:block/crimson_fence_gate_open",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_open",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,in_wall=true,open=false": {
+      "model": "minecraft:block/crimson_fence_gate_wall",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_wall",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,in_wall=true,open=true": {
+      "model": "minecraft:block/crimson_fence_gate_wall_open",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_wall_open",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,in_wall=false,open=false": {
+      "model": "minecraft:block/crimson_fence_gate",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,in_wall=false,open=true": {
+      "model": "minecraft:block/crimson_fence_gate_open",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_open",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,in_wall=true,open=false": {
+      "model": "minecraft:block/crimson_fence_gate_wall",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_wall",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,in_wall=true,open=true": {
+      "model": "minecraft:block/crimson_fence_gate_wall_open",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_wall_open",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=south,in_wall=false,open=false": {
+      "model": "minecraft:block/crimson_fence_gate",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true
+    },
+    "facing=south,in_wall=false,open=true": {
+      "model": "minecraft:block/crimson_fence_gate_open",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_open",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true
+    },
+    "facing=south,in_wall=true,open=false": {
+      "model": "minecraft:block/crimson_fence_gate_wall",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_wall",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true
+    },
+    "facing=south,in_wall=true,open=true": {
+      "model": "minecraft:block/crimson_fence_gate_wall_open",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_wall_open",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true
+    },
+    "facing=west,in_wall=false,open=false": {
+      "model": "minecraft:block/crimson_fence_gate",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,in_wall=false,open=true": {
+      "model": "minecraft:block/crimson_fence_gate_open",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_open",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,in_wall=true,open=false": {
+      "model": "minecraft:block/crimson_fence_gate_wall",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_wall",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,in_wall=true,open=true": {
+      "model": "minecraft:block/crimson_fence_gate_wall_open",
+      "w": {
+        "7;9": "minecraft:block/crimson_fence_gate_wall_open",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=ana,in_wall=false,open=false": {
+      "model": "mc4d:block/fence_gate/crimson_fence_gate_post_along_w",
+      "w": {
+        "0;2": "mc4d:block/fence_gate/crimson_fence_gate_post_along_w",
+        "2;6": "mc4d:block/fence_gate/crimson_fence_gate_bars_along_w",
+        "6;10": "mc4d:block/fence_gate/crimson_fence_gate_inner_post_along_w",
+        "10;14": "mc4d:block/fence_gate/crimson_fence_gate_bars_along_w",
+        "14;16": "mc4d:block/fence_gate/crimson_fence_gate_post_along_w"
+      }
+    },
+    "facing=ana,in_wall=false,open=true": {
+      "model": "mc4d:block/fence_gate/crimson_fence_gate_open_along_w",
+      "w": {
+        "0;2": "mc4d:block/fence_gate/crimson_fence_gate_open_along_w",
+        "14;16": "mc4d:block/fence_gate/crimson_fence_gate_open_along_w",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true
+    },
+    "facing=ana,in_wall=true,open=false": {
+      "model": "mc4d:block/fence_gate/crimson_fence_gate_wall_post_along_w",
+      "w": {
+        "0;2": "mc4d:block/fence_gate/crimson_fence_gate_wall_post_along_w",
+        "2;6": "mc4d:block/fence_gate/crimson_fence_gate_wall_bars_along_w",
+        "6;10": "mc4d:block/fence_gate/crimson_fence_gate_wall_inner_post_along_w",
+        "10;14": "mc4d:block/fence_gate/crimson_fence_gate_wall_bars_along_w",
+        "14;16": "mc4d:block/fence_gate/crimson_fence_gate_wall_post_along_w"
+      }
+    },
+    "facing=ana,in_wall=true,open=true": {
+      "model": "mc4d:block/fence_gate/crimson_fence_gate_wall_open_along_w",
+      "w": {
+        "0;2": "mc4d:block/fence_gate/crimson_fence_gate_wall_open_along_w",
+        "14;16": "mc4d:block/fence_gate/crimson_fence_gate_wall_open_along_w",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true
+    },
+    "facing=kata,in_wall=false,open=false": {
+      "model": "mc4d:block/fence_gate/crimson_fence_gate_post_along_w",
+      "w": {
+        "0;2": "mc4d:block/fence_gate/crimson_fence_gate_post_along_w",
+        "2;6": "mc4d:block/fence_gate/crimson_fence_gate_bars_along_w",
+        "6;10": "mc4d:block/fence_gate/crimson_fence_gate_inner_post_along_w",
+        "10;14": "mc4d:block/fence_gate/crimson_fence_gate_bars_along_w",
+        "14;16": "mc4d:block/fence_gate/crimson_fence_gate_post_along_w"
+      }
+    },
+    "facing=kata,in_wall=false,open=true": {
+      "model": "mc4d:block/fence_gate/crimson_fence_gate_open_along_w",
+      "w": {
+        "0;2": "mc4d:block/fence_gate/crimson_fence_gate_open_along_w",
+        "14;16": "mc4d:block/fence_gate/crimson_fence_gate_open_along_w",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=kata,in_wall=true,open=false": {
+      "model": "mc4d:block/fence_gate/crimson_fence_gate_wall_post_along_w",
+      "w": {
+        "0;2": "mc4d:block/fence_gate/crimson_fence_gate_wall_post_along_w",
+        "2;6": "mc4d:block/fence_gate/crimson_fence_gate_wall_bars_along_w",
+        "6;10": "mc4d:block/fence_gate/crimson_fence_gate_wall_inner_post_along_w",
+        "10;14": "mc4d:block/fence_gate/crimson_fence_gate_wall_bars_along_w",
+        "14;16": "mc4d:block/fence_gate/crimson_fence_gate_wall_post_along_w"
+      }
+    },
+    "facing=kata,in_wall=true,open=true": {
+      "model": "mc4d:block/fence_gate/crimson_fence_gate_wall_open_along_w",
+      "w": {
+        "0;2": "mc4d:block/fence_gate/crimson_fence_gate_wall_open_along_w",
+        "14;16": "mc4d:block/fence_gate/crimson_fence_gate_wall_open_along_w",
+        "0;16": "mc4d:block/fence/crimson_fence_empty"
+      },
+      "uvlock": true,
+      "y": 180
+    }
+  }
+}

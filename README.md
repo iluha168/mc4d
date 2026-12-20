@@ -1,22 +1,34 @@
-# The 4th Dimension
+<h1 align="center">
+  <img src="src/main/resources/assets/mc4d/logo.png" alt="grass block tesseract" width="64" align="center"/>
+  The 4th Dimension
+  <img src="src/main/resources/assets/mc4d/logo.png" alt="grass block tesseract" width="64" align="center"/>
+</h1>
+
 A Vanilla+ Minecraft mod that Adds a 4th spatial dimension.
 The goal of this mod is to make that dimension act identical to the existing 3.
 <details>
+<summary>What is a spatial dimension?</summary>
 
 > [!NOTE]
 > **Not** to be confused with dimensions like **the End and the Nether** (_Levels_).
 > We are talking about a [mathematical dimension](https://en.wikipedia.org/wiki/Dimension) here, as a degree of freedom.
 
 > [!NOTE]
-> **Not** to be confused with **time** from [General Relativity](https://en.wikipedia.org/wiki/General_relativity).
-> "Spatial" means a dimension of space. I hate that I have to say this.
+> **Not** to be confused with **time** from [spacetime](https://en.wikipedia.org/wiki/Spacetime) in theories of relativity. This mod does not add time or model relativity in Minecraft.
+> "Spatial" means a dimension of space. The real world as far as we know has 3. **This mod is not based on the real world** and has 4. 
 
 </details>
 
-### "How do you move in the 4th dimension??"
-Set keybinds to "Strafe Ana" and "Strafe Kata". They behave exactly as "Strafe Left" and "Strafe Right" except the direction.
+> [!CAUTION]
+> **PRE ALPHA.** Nothing that you would expect works yet. **Only flat worlds without mob spawning and without structures can be loaded.**
 
-I got asked this so often, which is why this text is at the top.
+> [!CAUTION]
+> 3D saves are not compatible with 4D saves, in both directions. Create a new world after installing the mod.
+
+### "How do you move in the 4th dimension??"
+Set keybinds for "Strafe Ana" and "Strafe Kata". They behave exactly as "Strafe Left" and "Strafe Right" except the direction.
+
+I got asked this very often, which is why this text is at the top.
 The entire mod's philosophy is that there is nothing special about the 4th dimension - you move along W exactly the same way as X or Z.
 
 ## 4D Features
@@ -35,9 +47,6 @@ The entire mod's philosophy is that there is nothing special about the 4th dimen
 - A **4D sound engine**. Sounds outside your 3D slice do not have a definite "left" or "right", they are played as always-centered stereo audio with a variable angle (spatial spread) instead.
 - **4D block models**. Kind of. Chooses different 3D models based on camera's current location inside the slice.
 
-> [!CAUTION]  
-> 3D saves are not compatible with 4D saves, in both directions. Create a new world after installing the mod.
-
 ## Alternative mouse look keybind
 
 Entities have a full **4D orientation** described by 4 angles (2 in addition to vanilla's yaw and pitch):
@@ -48,6 +57,7 @@ Entities have a full **4D orientation** described by 4 angles (2 in addition to 
 - A 4th angle, a "second yaw", which does **not** change where you look. It spins your **local coordinate frame**: it continuously trades your "left/right" for "ana/kata".
   It wraps around just like vanilla yaw - full circle `[-180; 180]`.
   <details>
+  <summary>Why 4th angle?</summary>
 
   Imagine yourself as a **3D** entity, whose "up" and "forward" are fixed in place. Those 2 directions are enough to immobilize you.
   Cross product of "up" and "forward" is always an unambiguous "right" to you. 
