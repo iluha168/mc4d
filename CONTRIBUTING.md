@@ -1,10 +1,14 @@
 TODO: write other types of contributing :P
 
 ## Assets
+
+> [!TIP]
+> Run `./gradlew processResources --continuous`, and while it is running, you can hotswap (i.e. without restarting the game) edits to the assets with F3+T.
+
 ### 4D Block models
 
 The renderer is 3D as of now, and so are models.
-The JSON files under `assets/minecraft/blockstate/` choose the right 3D _model_ for a blockstate, and now for a block-relative camera coordinate too.
+The JSON files under `assets/minecraft/blockstates/` choose the right 3D _model_ for a blockstate, and now for a block-relative camera coordinate too.
 
 The block-relative camera position is scaled by 16 in blockstate files:
 ```
@@ -12,10 +16,10 @@ The block-relative camera position is scaled by 16 in blockstate files:
   "model": "minecraft:block/anvil",
   "w": {
     "6;10": "minecraft:block/anvil",
-    "4;12": "mc4d:block/anvil_dw_2",
-    "3;13": "mc4d:block/anvil_dw_3",
-    "2;14": "mc4d:block/anvil_dw_4",
-    "0;16": "mc4d:block/anvil_empty"
+    "4;12": "mc4d:block/anvil/anvil_dw_2",
+    "3;13": "mc4d:block/anvil/anvil_dw_3",
+    "2;14": "mc4d:block/anvil/anvil_dw_4",
+    "0;16": "mc4d:block/anvil/anvil_empty"
   }
 },
 ```
@@ -26,7 +30,7 @@ The order matters. In overlapping ranges, the topmost line wins.
 
 The `"model"` field from vanilla is used by MC4D for the debug renderer, for blocks outside the camera slice. Put the most "full-looking" model variant there.
 
-Look for "3D-only model" or "Missing model for variant" in client logs to find models to work on.
+Look for "3D-only model", "Missing model for variant" or "Missing model for W ranges" in client logs to find models to work on.
 - The models must match the hitbox exactly, if the vanilla model does so too.
 - Texture density must stay the same as vanilla, no squishing, crop texture if needed.
 > [!TIP]

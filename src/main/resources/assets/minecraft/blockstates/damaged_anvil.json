@@ -1,0 +1,65 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "minecraft:block/damaged_anvil",
+      "w": {
+        "6;10": "minecraft:block/damaged_anvil",
+        "4;12": "mc4d:block/anvil/damaged_anvil_dw_2",
+        "3;13": "mc4d:block/anvil/damaged_anvil_dw_3",
+        "2;14": "mc4d:block/anvil/anvil_dw_4",
+        "0;16": "mc4d:block/anvil/anvil_empty"
+      },
+      "y": 270
+    },
+    "facing=north": {
+      "model": "minecraft:block/damaged_anvil",
+      "w": {
+        "6;10": "minecraft:block/damaged_anvil",
+        "4;12": "mc4d:block/anvil/damaged_anvil_dw_2",
+        "3;13": "mc4d:block/anvil/damaged_anvil_dw_3",
+        "2;14": "mc4d:block/anvil/anvil_dw_4",
+        "0;16": "mc4d:block/anvil/anvil_empty"
+      },
+      "y": 180
+    },
+    "facing=south": {
+      "model": "minecraft:block/damaged_anvil",
+      "w": {
+        "6;10": "minecraft:block/damaged_anvil",
+        "4;12": "mc4d:block/anvil/damaged_anvil_dw_2",
+        "3;13": "mc4d:block/anvil/damaged_anvil_dw_3",
+        "2;14": "mc4d:block/anvil/anvil_dw_4",
+        "0;16": "mc4d:block/anvil/anvil_empty"
+      }
+    },
+    "facing=west": {
+      "model": "minecraft:block/damaged_anvil",
+      "w": {
+        "6;10": "minecraft:block/damaged_anvil",
+        "4;12": "mc4d:block/anvil/damaged_anvil_dw_2",
+        "3;13": "mc4d:block/anvil/damaged_anvil_dw_3",
+        "2;14": "mc4d:block/anvil/anvil_dw_4",
+        "0;16": "mc4d:block/anvil/anvil_empty"
+      },
+      "y": 90
+    },
+    "facing=ana": {
+      "model": "mc4d:block/anvil/damaged_anvil_along_w",
+      "w": {
+        "4;12": "mc4d:block/anvil/damaged_anvil_along_w",
+        "3;13": "mc4d:block/anvil/damaged_anvil_along_w_dw_4",
+        "2;14": "mc4d:block/anvil/damaged_anvil_along_w_dw_5",
+        "0;16": "mc4d:block/anvil/damaged_anvil_along_w_dw_6"
+      }
+    },
+    "facing=kata": {
+      "model": "mc4d:block/anvil/damaged_anvil_along_w",
+      "w": {
+        "4;12": "mc4d:block/anvil/damaged_anvil_along_w",
+        "3;13": "mc4d:block/anvil/damaged_anvil_along_w_dw_4",
+        "2;14": "mc4d:block/anvil/damaged_anvil_along_w_dw_5",
+        "0;16": "mc4d:block/anvil/damaged_anvil_along_w_dw_6"
+      }
+    }
+  }
+}
