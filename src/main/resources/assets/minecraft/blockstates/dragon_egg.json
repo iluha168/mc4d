@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/dragon_egg",
+      "w": {
+        "6;10": "minecraft:block/dragon_egg",
+        "5;11": "mc4d:block/dragon_egg/dragon_egg_dw_1",
+        "4;12": "mc4d:block/dragon_egg/dragon_egg_dw_2",
+        "3;13": "mc4d:block/dragon_egg/dragon_egg_dw_3",
+        "2;14": "mc4d:block/dragon_egg/dragon_egg_dw_4",
+        "1;15": "mc4d:block/dragon_egg/dragon_egg_dw_5",
+        "0;16": "mc4d:block/dragon_egg/dragon_egg_empty"
+      }
+    }
+  }
+}

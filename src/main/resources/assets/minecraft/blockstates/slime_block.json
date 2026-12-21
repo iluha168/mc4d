@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/slime_block",
+      "w": {
+        "3;13": "minecraft:block/slime_block",
+        "0;16": "mc4d:block/slime_block/slime_block_dw_3"
+      }
+    }
+  }
+}

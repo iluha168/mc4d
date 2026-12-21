@@ -211,6 +211,7 @@
     "net.minecraft.world.level.block.DispenserBlockMixin",
     "net.minecraft.world.level.block.DoorBlockMixin",
     "net.minecraft.world.level.block.DoublePlantBlockMixin",
+    "net.minecraft.world.level.block.DragonEggBlockMixin",
     "net.minecraft.world.level.block.DriedGhastBlockMixin",
     "net.minecraft.world.level.block.EnchantingTableBlockMixin",
     "net.minecraft.world.level.block.EnderChestBlockMixin",

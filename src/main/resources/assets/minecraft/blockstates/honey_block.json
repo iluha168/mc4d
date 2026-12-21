@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/honey_block",
+      "w": {
+        "1;15": "minecraft:block/honey_block",
+        "0;16": "mc4d:block/honey_block/honey_block_dw_1"
+      }
+    }
+  }
+}

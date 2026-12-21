@@ -1,0 +1,7 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "minecraft:block/dragon_egg"
+  },
+  "elements": []
+}
