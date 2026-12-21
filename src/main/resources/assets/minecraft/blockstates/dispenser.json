@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "minecraft:block/dispenser_vertical",
+      "w": {
+        "0;16": "minecraft:block/dispenser_vertical"
+      },
+      "x": 180
+    },
+    "facing=east": {
+      "model": "minecraft:block/dispenser",
+      "w": {
+        "0;16": "minecraft:block/dispenser"
+      },
+      "y": 90
+    },
+    "facing=north": {
+      "model": "minecraft:block/dispenser",
+      "w": {
+        "0;16": "minecraft:block/dispenser"
+      }
+    },
+    "facing=south": {
+      "model": "minecraft:block/dispenser",
+      "w": {
+        "0;16": "minecraft:block/dispenser"
+      },
+      "y": 180
+    },
+    "facing=up": {
+      "model": "minecraft:block/dispenser_vertical",
+      "w": {
+        "0;16": "minecraft:block/dispenser_vertical"
+      }
+    },
+    "facing=west": {
+      "model": "minecraft:block/dispenser",
+      "w": {
+        "0;16": "minecraft:block/dispenser"
+      },
+      "y": 270
+    },
+    "facing=ana": {
+      "model": "mc4d:block/dispenser/dispenser_along_w_front",
+      "w": {
+        "0;14": "mc4d:block/dispenser/dispenser_along_w_side",
+        "14;16": "mc4d:block/dispenser/dispenser_along_w_front"
+      }
+    },
+    "facing=kata": {
+      "model": "mc4d:block/dispenser/dispenser_along_w_front",
+      "w": {
+        "0;2": "mc4d:block/dispenser/dispenser_along_w_front",
+        "2;16": "mc4d:block/dispenser/dispenser_along_w_side"
+      }
+    }
+  }
+}
