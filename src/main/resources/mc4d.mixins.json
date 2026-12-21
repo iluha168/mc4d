@@ -150,6 +150,7 @@
     "net.minecraft.world.entity.player.InputMixin",
     "net.minecraft.world.entity.player.InputMixin$StreamCodecMixin",
     "net.minecraft.world.entity.player.PlayerMixin",
+    "net.minecraft.world.entity.vehicle.minecart.MinecartFurnaceMixin",
     "net.minecraft.world.entity.vehicle.minecart.MinecartHopperMixin",
     "net.minecraft.world.entity.vehicle.minecart.NewMinecartBehaviorMixin",
     "net.minecraft.world.entity.vehicle.minecart.NewMinecartBehaviorMixin$MinecartStepMixin",

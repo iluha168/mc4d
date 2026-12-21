@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "particle": "minecraft:block/smoker_front",
+    "bottom": "minecraft:block/smoker_bottom",
+    "top": "minecraft:block/smoker_top",
+    "side": "minecraft:block/smoker_side"
+  }
+}

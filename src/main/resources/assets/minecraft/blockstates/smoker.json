@@ -1,0 +1,86 @@
+{
+  "variants": {
+    "facing=east,lit=false": {
+      "model": "minecraft:block/smoker",
+      "w": {
+        "0;16": "minecraft:block/smoker"
+      },
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "minecraft:block/smoker_on",
+      "w": {
+        "0;16": "minecraft:block/smoker_on"
+      },
+      "y": 90
+    },
+    "facing=north,lit=false": {
+      "model": "minecraft:block/smoker",
+      "w": {
+        "0;16": "minecraft:block/smoker"
+      }
+    },
+    "facing=north,lit=true": {
+      "model": "minecraft:block/smoker_on",
+      "w": {
+        "0;16": "minecraft:block/smoker_on"
+      }
+    },
+    "facing=south,lit=false": {
+      "model": "minecraft:block/smoker",
+      "w": {
+        "0;16": "minecraft:block/smoker"
+      },
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "minecraft:block/smoker_on",
+      "w": {
+        "0;16": "minecraft:block/smoker_on"
+      },
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "minecraft:block/smoker",
+      "w": {
+        "0;16": "minecraft:block/smoker"
+      },
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "minecraft:block/smoker_on",
+      "w": {
+        "0;16": "minecraft:block/smoker_on"
+      },
+      "y": 270
+    },
+    "facing=ana,lit=false": {
+      "model": "mc4d:block/smoker/smoker_along_w_front",
+      "w": {
+        "0;14": "mc4d:block/smoker/smoker_along_w_side",
+        "14;16": "mc4d:block/smoker/smoker_along_w_front"
+      }
+    },
+    "facing=kata,lit=false": {
+      "model": "mc4d:block/smoker/smoker_along_w_front",
+      "w": {
+        "0;2": "mc4d:block/smoker/smoker_along_w_front",
+        "2;16": "mc4d:block/smoker/smoker_along_w_side"
+      }
+    },
+    "facing=ana,lit=true": {
+      "model": "mc4d:block/smoker/smoker_along_w_front_on",
+      "w": {
+        "0;14": "mc4d:block/smoker/smoker_along_w_side",
+        "14;16": "mc4d:block/smoker/smoker_along_w_front_on"
+      }
+    },
+    "facing=kata,lit=true": {
+      "model": "mc4d:block/smoker/smoker_along_w_front_on",
+      "w": {
+        "0;2": "mc4d:block/smoker/smoker_along_w_front_on",
+        "2;16": "mc4d:block/smoker/smoker_along_w_side"
+      }
+    }
+  }
+}

@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -50,10 +51,18 @@ class FurnaceBlockMixin {
 		@Share("dw") LocalDoubleRef dw,
 		@Local(name = "r") double r,
 		@Local(name = "direction") Direction direction,
-		@Local(name = "axis") Direction.Axis axis,
-		@Local(name = "ss") double ss
+		@Local(name = "axis") Direction.Axis axis
 	) {
-		dw.set(axis == Direction4.Axis.W ? Direction4.as(direction).getStepW() * r : ss);
+		dw.set(axis == Direction4.Axis.W ? Direction4.as(direction).getStepW() * r : random.nextDouble() * 0.6 - 0.3);
+	}
+	@ModifyVariable(method = "animateTick", at = @At("STORE"), name = "dz")
+	double animateTick_dz(
+		double dz,
+		@Local(argsOnly = true, name = "random") RandomSource random,
+		@Local(name = "axis") Direction.Axis axis
+	) {
+		// Each axis gets its own "ss".
+		return axis == Direction4.Axis.W ? random.nextDouble() * 0.6 - 0.3 : dz;
 	}
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",

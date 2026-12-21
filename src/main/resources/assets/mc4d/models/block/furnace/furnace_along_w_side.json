@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "particle": "minecraft:block/furnace_front",
+    "bottom": "minecraft:block/furnace_top",
+    "top": "minecraft:block/furnace_top",
+    "side": "minecraft:block/furnace_side"
+  }
+}
