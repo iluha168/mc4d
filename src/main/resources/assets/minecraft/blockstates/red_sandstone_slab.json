@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/red_sandstone_slab",
+      "w": {
+        "0;16": "minecraft:block/red_sandstone_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/red_sandstone",
+      "w": {
+        "0;16": "minecraft:block/red_sandstone"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/red_sandstone_slab_top",
+      "w": {
+        "0;16": "minecraft:block/red_sandstone_slab_top"
+      }
+    }
+  }
+}

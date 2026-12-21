@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "minecraft:block/cherry_wood",
+      "w": {
+        "0;16": "minecraft:block/cherry_wood"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "minecraft:block/cherry_wood",
+      "w": {
+        "0;16": "minecraft:block/cherry_wood"
+      }
+    },
+    "axis=z": {
+      "model": "minecraft:block/cherry_wood",
+      "w": {
+        "0;16": "minecraft:block/cherry_wood"
+      },
+      "x": 90
+    },
+    "axis=w": {
+      "model": "minecraft:block/cherry_wood",
+      "w": {
+        "0;16": "minecraft:block/cherry_wood"
+      }
+    }
+  }
+}

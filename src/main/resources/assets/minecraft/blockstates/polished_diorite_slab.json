@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/polished_diorite_slab",
+      "w": {
+        "0;16": "minecraft:block/polished_diorite_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/polished_diorite",
+      "w": {
+        "0;16": "minecraft:block/polished_diorite"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/polished_diorite_slab_top",
+      "w": {
+        "0;16": "minecraft:block/polished_diorite_slab_top"
+      }
+    }
+  }
+}

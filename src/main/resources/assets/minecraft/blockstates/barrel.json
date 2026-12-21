@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=down,open=false": {
+      "model": "minecraft:block/barrel",
+      "w": {
+        "0;16": "minecraft:block/barrel"
+      },
+      "x": 180
+    },
+    "facing=down,open=true": {
+      "model": "minecraft:block/barrel_open",
+      "w": {
+        "0;16": "minecraft:block/barrel_open"
+      },
+      "x": 180
+    },
+    "facing=east,open=false": {
+      "model": "minecraft:block/barrel",
+      "w": {
+        "0;16": "minecraft:block/barrel"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "minecraft:block/barrel_open",
+      "w": {
+        "0;16": "minecraft:block/barrel_open"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,open=false": {
+      "model": "minecraft:block/barrel",
+      "w": {
+        "0;16": "minecraft:block/barrel"
+      },
+      "x": 90
+    },
+    "facing=north,open=true": {
+      "model": "minecraft:block/barrel_open",
+      "w": {
+        "0;16": "minecraft:block/barrel_open"
+      },
+      "x": 90
+    },
+    "facing=south,open=false": {
+      "model": "minecraft:block/barrel",
+      "w": {
+        "0;16": "minecraft:block/barrel"
+      },
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "minecraft:block/barrel_open",
+      "w": {
+        "0;16": "minecraft:block/barrel_open"
+      },
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,open=false": {
+      "model": "minecraft:block/barrel",
+      "w": {
+        "0;16": "minecraft:block/barrel"
+      }
+    },
+    "facing=up,open=true": {
+      "model": "minecraft:block/barrel_open",
+      "w": {
+        "0;16": "minecraft:block/barrel_open"
+      }
+    },
+    "facing=west,open=false": {
+      "model": "minecraft:block/barrel",
+      "w": {
+        "0;16": "minecraft:block/barrel"
+      },
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "minecraft:block/barrel_open",
+      "w": {
+        "0;16": "minecraft:block/barrel_open"
+      },
+      "x": 90,
+      "y": 270
+    },
+    "facing=ana,open=false": {
+      "model": "mc4d:block/barrel/barrel_along_w_top",
+      "w": {
+        "0;2": "mc4d:block/barrel/barrel_along_w_bottom",
+        "2;14": "mc4d:block/barrel/barrel_along_w_side",
+        "14;16": "mc4d:block/barrel/barrel_along_w_top"
+      }
+    },
+    "facing=ana,open=true": {
+      "model": "mc4d:block/barrel/barrel_along_w_top_open",
+      "w": {
+        "0;2": "mc4d:block/barrel/barrel_along_w_bottom",
+        "2;14": "mc4d:block/barrel/barrel_along_w_side",
+        "14;16": "mc4d:block/barrel/barrel_along_w_top_open"
+      }
+    },
+    "facing=kata,open=false": {
+      "model": "mc4d:block/barrel/barrel_along_w_top",
+      "w": {
+        "0;2": "mc4d:block/barrel/barrel_along_w_top",
+        "2;14": "mc4d:block/barrel/barrel_along_w_side",
+        "14;16": "mc4d:block/barrel/barrel_along_w_bottom"
+      }
+    },
+    "facing=kata,open=true": {
+      "model": "mc4d:block/barrel/barrel_along_w_top_open",
+      "w": {
+        "0;2": "mc4d:block/barrel/barrel_along_w_top_open",
+        "2;14": "mc4d:block/barrel/barrel_along_w_side",
+        "14;16": "mc4d:block/barrel/barrel_along_w_bottom"
+      }
+    }
+  }
+}

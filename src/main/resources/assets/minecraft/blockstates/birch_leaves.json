@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/birch_leaves",
+      "w": {
+        "0;16": "minecraft:block/birch_leaves"
+      }
+    }
+  }
+}

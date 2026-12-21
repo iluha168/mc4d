@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "minecraft:block/cherry_log",
+    "all": "minecraft:block/cherry_log_top"
+  }
+}

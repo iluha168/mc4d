@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/powder_snow",
+      "w": {
+        "0;16": "minecraft:block/powder_snow"
+      }
+    }
+  }
+}

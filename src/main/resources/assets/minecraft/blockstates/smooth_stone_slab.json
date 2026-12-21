@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/smooth_stone_slab",
+      "w": {
+        "0;16": "minecraft:block/smooth_stone_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/smooth_stone_slab_double",
+      "w": {
+        "0;16": "minecraft:block/smooth_stone_slab_double"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/smooth_stone_slab_top",
+      "w": {
+        "0;16": "minecraft:block/smooth_stone_slab_top"
+      }
+    }
+  }
+}

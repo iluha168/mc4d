@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "minecraft:block/polished_basalt_side",
+    "all": "minecraft:block/polished_basalt_top"
+  }
+}

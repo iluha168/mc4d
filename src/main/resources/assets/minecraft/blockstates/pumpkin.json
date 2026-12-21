@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/pumpkin",
+      "w": {
+        "0;16": "minecraft:block/pumpkin"
+      }
+    }
+  }
+}

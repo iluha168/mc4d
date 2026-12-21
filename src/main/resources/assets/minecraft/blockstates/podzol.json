@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "minecraft:block/podzol",
+        "w": {
+          "0;16": "minecraft:block/podzol"
+        }
+      },
+      {
+        "model": "minecraft:block/podzol",
+        "w": {
+          "0;16": "minecraft:block/podzol"
+        },
+        "y": 90
+      },
+      {
+        "model": "minecraft:block/podzol",
+        "w": {
+          "0;16": "minecraft:block/podzol"
+        },
+        "y": 180
+      },
+      {
+        "model": "minecraft:block/podzol",
+        "w": {
+          "0;16": "minecraft:block/podzol"
+        },
+        "y": 270
+      }
+    ],
+    "snowy=true": {
+      "model": "minecraft:block/grass_block_snow",
+      "w": {
+        "0;16": "minecraft:block/grass_block_snow"
+      }
+    }
+  }
+}

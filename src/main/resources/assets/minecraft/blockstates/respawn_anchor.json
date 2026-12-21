@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "charges=0": {
+      "model": "minecraft:block/respawn_anchor_0",
+      "w": {
+        "0;16": "minecraft:block/respawn_anchor_0"
+      }
+    },
+    "charges=1": {
+      "model": "minecraft:block/respawn_anchor_1",
+      "w": {
+        "0;16": "minecraft:block/respawn_anchor_1"
+      }
+    },
+    "charges=2": {
+      "model": "minecraft:block/respawn_anchor_2",
+      "w": {
+        "0;16": "minecraft:block/respawn_anchor_2"
+      }
+    },
+    "charges=3": {
+      "model": "minecraft:block/respawn_anchor_3",
+      "w": {
+        "0;16": "minecraft:block/respawn_anchor_3"
+      }
+    },
+    "charges=4": {
+      "model": "minecraft:block/respawn_anchor_4",
+      "w": {
+        "0;16": "minecraft:block/respawn_anchor_4"
+      }
+    }
+  }
+}

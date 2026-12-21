@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/spruce_leaves",
+      "w": {
+        "0;16": "minecraft:block/spruce_leaves"
+      }
+    }
+  }
+}

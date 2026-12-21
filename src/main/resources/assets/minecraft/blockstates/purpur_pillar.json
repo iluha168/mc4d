@@ -1,0 +1,33 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "minecraft:block/purpur_pillar_horizontal",
+      "w": {
+        "0;16": "minecraft:block/purpur_pillar_horizontal"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "minecraft:block/purpur_pillar",
+      "w": {
+        "0;16": "minecraft:block/purpur_pillar"
+      }
+    },
+    "axis=z": {
+      "model": "minecraft:block/purpur_pillar_horizontal",
+      "w": {
+        "0;16": "minecraft:block/purpur_pillar_horizontal"
+      },
+      "x": 90
+    },
+    "axis=w": {
+      "model": "mc4d:block/purpur_pillar/purpur_pillar_along_w_end",
+      "w": {
+        "0;2": "mc4d:block/purpur_pillar/purpur_pillar_along_w_end",
+        "2;14": "mc4d:block/purpur_pillar/purpur_pillar_along_w_side",
+        "14;16": "mc4d:block/purpur_pillar/purpur_pillar_along_w_end"
+      }
+    }
+  }
+}

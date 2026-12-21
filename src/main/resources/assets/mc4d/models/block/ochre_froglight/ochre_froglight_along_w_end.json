@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "minecraft:block/ochre_froglight_side",
+    "all": "minecraft:block/ochre_froglight_top"
+  }
+}

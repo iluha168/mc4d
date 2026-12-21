@@ -1,0 +1,45 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "minecraft:block/carved_pumpkin",
+      "w": {
+        "0;16": "minecraft:block/carved_pumpkin"
+      },
+      "y": 90
+    },
+    "facing=north": {
+      "model": "minecraft:block/carved_pumpkin",
+      "w": {
+        "0;16": "minecraft:block/carved_pumpkin"
+      }
+    },
+    "facing=south": {
+      "model": "minecraft:block/carved_pumpkin",
+      "w": {
+        "0;16": "minecraft:block/carved_pumpkin"
+      },
+      "y": 180
+    },
+    "facing=west": {
+      "model": "minecraft:block/carved_pumpkin",
+      "w": {
+        "0;16": "minecraft:block/carved_pumpkin"
+      },
+      "y": 270
+    },
+    "facing=ana": {
+      "model": "mc4d:block/carved_pumpkin/carved_pumpkin_along_w_front",
+      "w": {
+        "0;14": "mc4d:block/carved_pumpkin/carved_pumpkin_along_w_side",
+        "14;16": "mc4d:block/carved_pumpkin/carved_pumpkin_along_w_front"
+      }
+    },
+    "facing=kata": {
+      "model": "mc4d:block/carved_pumpkin/carved_pumpkin_along_w_front",
+      "w": {
+        "0;2": "mc4d:block/carved_pumpkin/carved_pumpkin_along_w_front",
+        "2;16": "mc4d:block/carved_pumpkin/carved_pumpkin_along_w_side"
+      }
+    }
+  }
+}

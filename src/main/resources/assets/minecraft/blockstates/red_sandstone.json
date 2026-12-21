@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/red_sandstone",
+      "w": {
+        "0;16": "minecraft:block/red_sandstone"
+      }
+    }
+  }
+}

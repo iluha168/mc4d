@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/cherry_slab",
+      "w": {
+        "0;16": "minecraft:block/cherry_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/cherry_planks",
+      "w": {
+        "0;16": "minecraft:block/cherry_planks"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/cherry_slab_top",
+      "w": {
+        "0;16": "minecraft:block/cherry_slab_top"
+      }
+    }
+  }
+}

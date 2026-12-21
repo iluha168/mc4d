@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/beehive_end",
+    "top": "minecraft:block/beehive_end",
+    "side": "minecraft:block/beehive_side"
+  }
+}

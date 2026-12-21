@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "particle": "minecraft:block/jack_o_lantern",
+    "bottom": "minecraft:block/pumpkin_top",
+    "top": "minecraft:block/pumpkin_top",
+    "side": "minecraft:block/pumpkin_side"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/brick_slab",
+      "w": {
+        "0;16": "minecraft:block/brick_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/bricks",
+      "w": {
+        "0;16": "minecraft:block/bricks"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/brick_slab_top",
+      "w": {
+        "0;16": "minecraft:block/brick_slab_top"
+      }
+    }
+  }
+}

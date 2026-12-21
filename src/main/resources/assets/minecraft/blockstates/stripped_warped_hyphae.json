@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "minecraft:block/stripped_warped_hyphae",
+      "w": {
+        "0;16": "minecraft:block/stripped_warped_hyphae"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "minecraft:block/stripped_warped_hyphae",
+      "w": {
+        "0;16": "minecraft:block/stripped_warped_hyphae"
+      }
+    },
+    "axis=z": {
+      "model": "minecraft:block/stripped_warped_hyphae",
+      "w": {
+        "0;16": "minecraft:block/stripped_warped_hyphae"
+      },
+      "x": 90
+    },
+    "axis=w": {
+      "model": "minecraft:block/stripped_warped_hyphae",
+      "w": {
+        "0;16": "minecraft:block/stripped_warped_hyphae"
+      }
+    }
+  }
+}

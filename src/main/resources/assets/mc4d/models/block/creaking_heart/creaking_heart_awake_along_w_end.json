@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "minecraft:block/creaking_heart_awake",
+    "all": "minecraft:block/creaking_heart_top_awake"
+  }
+}

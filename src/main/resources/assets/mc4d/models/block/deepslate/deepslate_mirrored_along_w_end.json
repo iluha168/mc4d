@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_mirrored_all",
+  "textures": {
+    "particle": "minecraft:block/deepslate",
+    "all": "minecraft:block/deepslate_top"
+  }
+}

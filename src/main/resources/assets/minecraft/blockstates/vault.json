@@ -1,0 +1,332 @@
+{
+  "variants": {
+    "facing=east,ominous=false,vault_state=active": {
+      "model": "minecraft:block/vault_active",
+      "w": {
+        "0;16": "minecraft:block/vault_active"
+      },
+      "y": 90
+    },
+    "facing=east,ominous=false,vault_state=ejecting": {
+      "model": "minecraft:block/vault_ejecting_reward",
+      "w": {
+        "0;16": "minecraft:block/vault_ejecting_reward"
+      },
+      "y": 90
+    },
+    "facing=east,ominous=false,vault_state=inactive": {
+      "model": "minecraft:block/vault",
+      "w": {
+        "0;16": "minecraft:block/vault"
+      },
+      "y": 90
+    },
+    "facing=east,ominous=false,vault_state=unlocking": {
+      "model": "minecraft:block/vault_unlocking",
+      "w": {
+        "0;16": "minecraft:block/vault_unlocking"
+      },
+      "y": 90
+    },
+    "facing=east,ominous=true,vault_state=active": {
+      "model": "minecraft:block/vault_active_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_active_ominous"
+      },
+      "y": 90
+    },
+    "facing=east,ominous=true,vault_state=ejecting": {
+      "model": "minecraft:block/vault_ejecting_reward_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_ejecting_reward_ominous"
+      },
+      "y": 90
+    },
+    "facing=east,ominous=true,vault_state=inactive": {
+      "model": "minecraft:block/vault_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_ominous"
+      },
+      "y": 90
+    },
+    "facing=east,ominous=true,vault_state=unlocking": {
+      "model": "minecraft:block/vault_unlocking_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_unlocking_ominous"
+      },
+      "y": 90
+    },
+    "facing=north,ominous=false,vault_state=active": {
+      "model": "minecraft:block/vault_active",
+      "w": {
+        "0;16": "minecraft:block/vault_active"
+      }
+    },
+    "facing=north,ominous=false,vault_state=ejecting": {
+      "model": "minecraft:block/vault_ejecting_reward",
+      "w": {
+        "0;16": "minecraft:block/vault_ejecting_reward"
+      }
+    },
+    "facing=north,ominous=false,vault_state=inactive": {
+      "model": "minecraft:block/vault",
+      "w": {
+        "0;16": "minecraft:block/vault"
+      }
+    },
+    "facing=north,ominous=false,vault_state=unlocking": {
+      "model": "minecraft:block/vault_unlocking",
+      "w": {
+        "0;16": "minecraft:block/vault_unlocking"
+      }
+    },
+    "facing=north,ominous=true,vault_state=active": {
+      "model": "minecraft:block/vault_active_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_active_ominous"
+      }
+    },
+    "facing=north,ominous=true,vault_state=ejecting": {
+      "model": "minecraft:block/vault_ejecting_reward_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_ejecting_reward_ominous"
+      }
+    },
+    "facing=north,ominous=true,vault_state=inactive": {
+      "model": "minecraft:block/vault_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_ominous"
+      }
+    },
+    "facing=north,ominous=true,vault_state=unlocking": {
+      "model": "minecraft:block/vault_unlocking_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_unlocking_ominous"
+      }
+    },
+    "facing=south,ominous=false,vault_state=active": {
+      "model": "minecraft:block/vault_active",
+      "w": {
+        "0;16": "minecraft:block/vault_active"
+      },
+      "y": 180
+    },
+    "facing=south,ominous=false,vault_state=ejecting": {
+      "model": "minecraft:block/vault_ejecting_reward",
+      "w": {
+        "0;16": "minecraft:block/vault_ejecting_reward"
+      },
+      "y": 180
+    },
+    "facing=south,ominous=false,vault_state=inactive": {
+      "model": "minecraft:block/vault",
+      "w": {
+        "0;16": "minecraft:block/vault"
+      },
+      "y": 180
+    },
+    "facing=south,ominous=false,vault_state=unlocking": {
+      "model": "minecraft:block/vault_unlocking",
+      "w": {
+        "0;16": "minecraft:block/vault_unlocking"
+      },
+      "y": 180
+    },
+    "facing=south,ominous=true,vault_state=active": {
+      "model": "minecraft:block/vault_active_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_active_ominous"
+      },
+      "y": 180
+    },
+    "facing=south,ominous=true,vault_state=ejecting": {
+      "model": "minecraft:block/vault_ejecting_reward_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_ejecting_reward_ominous"
+      },
+      "y": 180
+    },
+    "facing=south,ominous=true,vault_state=inactive": {
+      "model": "minecraft:block/vault_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_ominous"
+      },
+      "y": 180
+    },
+    "facing=south,ominous=true,vault_state=unlocking": {
+      "model": "minecraft:block/vault_unlocking_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_unlocking_ominous"
+      },
+      "y": 180
+    },
+    "facing=west,ominous=false,vault_state=active": {
+      "model": "minecraft:block/vault_active",
+      "w": {
+        "0;16": "minecraft:block/vault_active"
+      },
+      "y": 270
+    },
+    "facing=west,ominous=false,vault_state=ejecting": {
+      "model": "minecraft:block/vault_ejecting_reward",
+      "w": {
+        "0;16": "minecraft:block/vault_ejecting_reward"
+      },
+      "y": 270
+    },
+    "facing=west,ominous=false,vault_state=inactive": {
+      "model": "minecraft:block/vault",
+      "w": {
+        "0;16": "minecraft:block/vault"
+      },
+      "y": 270
+    },
+    "facing=west,ominous=false,vault_state=unlocking": {
+      "model": "minecraft:block/vault_unlocking",
+      "w": {
+        "0;16": "minecraft:block/vault_unlocking"
+      },
+      "y": 270
+    },
+    "facing=west,ominous=true,vault_state=active": {
+      "model": "minecraft:block/vault_active_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_active_ominous"
+      },
+      "y": 270
+    },
+    "facing=west,ominous=true,vault_state=ejecting": {
+      "model": "minecraft:block/vault_ejecting_reward_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_ejecting_reward_ominous"
+      },
+      "y": 270
+    },
+    "facing=west,ominous=true,vault_state=inactive": {
+      "model": "minecraft:block/vault_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_ominous"
+      },
+      "y": 270
+    },
+    "facing=west,ominous=true,vault_state=unlocking": {
+      "model": "minecraft:block/vault_unlocking_ominous",
+      "w": {
+        "0;16": "minecraft:block/vault_unlocking_ominous"
+      },
+      "y": 270
+    },
+    "facing=ana,ominous=false,vault_state=active": {
+      "model": "mc4d:block/vault/vault_along_w_front_active",
+      "w": {
+        "0;14": "mc4d:block/vault/vault_along_w_side_active",
+        "14;16": "mc4d:block/vault/vault_along_w_front_active"
+      }
+    },
+    "facing=ana,ominous=false,vault_state=ejecting": {
+      "model": "mc4d:block/vault/vault_along_w_front_ejecting_reward",
+      "w": {
+        "0;14": "mc4d:block/vault/vault_along_w_side_ejecting_reward",
+        "14;16": "mc4d:block/vault/vault_along_w_front_ejecting_reward"
+      }
+    },
+    "facing=ana,ominous=false,vault_state=inactive": {
+      "model": "mc4d:block/vault/vault_along_w_front",
+      "w": {
+        "0;14": "mc4d:block/vault/vault_along_w_side",
+        "14;16": "mc4d:block/vault/vault_along_w_front"
+      }
+    },
+    "facing=ana,ominous=false,vault_state=unlocking": {
+      "model": "mc4d:block/vault/vault_along_w_front_unlocking",
+      "w": {
+        "0;14": "mc4d:block/vault/vault_along_w_side_active",
+        "14;16": "mc4d:block/vault/vault_along_w_front_unlocking"
+      }
+    },
+    "facing=ana,ominous=true,vault_state=active": {
+      "model": "mc4d:block/vault/vault_along_w_front_active_ominous",
+      "w": {
+        "0;14": "mc4d:block/vault/vault_along_w_side_active_ominous",
+        "14;16": "mc4d:block/vault/vault_along_w_front_active_ominous"
+      }
+    },
+    "facing=ana,ominous=true,vault_state=ejecting": {
+      "model": "mc4d:block/vault/vault_along_w_front_ejecting_reward_ominous",
+      "w": {
+        "0;14": "mc4d:block/vault/vault_along_w_side_ejecting_reward_ominous",
+        "14;16": "mc4d:block/vault/vault_along_w_front_ejecting_reward_ominous"
+      }
+    },
+    "facing=ana,ominous=true,vault_state=inactive": {
+      "model": "mc4d:block/vault/vault_along_w_front_ominous",
+      "w": {
+        "0;14": "mc4d:block/vault/vault_along_w_side_ominous",
+        "14;16": "mc4d:block/vault/vault_along_w_front_ominous"
+      }
+    },
+    "facing=ana,ominous=true,vault_state=unlocking": {
+      "model": "mc4d:block/vault/vault_along_w_front_unlocking_ominous",
+      "w": {
+        "0;14": "mc4d:block/vault/vault_along_w_side_active_ominous",
+        "14;16": "mc4d:block/vault/vault_along_w_front_unlocking_ominous"
+      }
+    },
+    "facing=kata,ominous=false,vault_state=active": {
+      "model": "mc4d:block/vault/vault_along_w_front_active",
+      "w": {
+        "0;2": "mc4d:block/vault/vault_along_w_front_active",
+        "2;16": "mc4d:block/vault/vault_along_w_side_active"
+      }
+    },
+    "facing=kata,ominous=false,vault_state=ejecting": {
+      "model": "mc4d:block/vault/vault_along_w_front_ejecting_reward",
+      "w": {
+        "0;2": "mc4d:block/vault/vault_along_w_front_ejecting_reward",
+        "2;16": "mc4d:block/vault/vault_along_w_side_ejecting_reward"
+      }
+    },
+    "facing=kata,ominous=false,vault_state=inactive": {
+      "model": "mc4d:block/vault/vault_along_w_front",
+      "w": {
+        "0;2": "mc4d:block/vault/vault_along_w_front",
+        "2;16": "mc4d:block/vault/vault_along_w_side"
+      }
+    },
+    "facing=kata,ominous=false,vault_state=unlocking": {
+      "model": "mc4d:block/vault/vault_along_w_front_unlocking",
+      "w": {
+        "0;2": "mc4d:block/vault/vault_along_w_front_unlocking",
+        "2;16": "mc4d:block/vault/vault_along_w_side_active"
+      }
+    },
+    "facing=kata,ominous=true,vault_state=active": {
+      "model": "mc4d:block/vault/vault_along_w_front_active_ominous",
+      "w": {
+        "0;2": "mc4d:block/vault/vault_along_w_front_active_ominous",
+        "2;16": "mc4d:block/vault/vault_along_w_side_active_ominous"
+      }
+    },
+    "facing=kata,ominous=true,vault_state=ejecting": {
+      "model": "mc4d:block/vault/vault_along_w_front_ejecting_reward_ominous",
+      "w": {
+        "0;2": "mc4d:block/vault/vault_along_w_front_ejecting_reward_ominous",
+        "2;16": "mc4d:block/vault/vault_along_w_side_ejecting_reward_ominous"
+      }
+    },
+    "facing=kata,ominous=true,vault_state=inactive": {
+      "model": "mc4d:block/vault/vault_along_w_front_ominous",
+      "w": {
+        "0;2": "mc4d:block/vault/vault_along_w_front_ominous",
+        "2;16": "mc4d:block/vault/vault_along_w_side_ominous"
+      }
+    },
+    "facing=kata,ominous=true,vault_state=unlocking": {
+      "model": "mc4d:block/vault/vault_along_w_front_unlocking_ominous",
+      "w": {
+        "0;2": "mc4d:block/vault/vault_along_w_front_unlocking_ominous",
+        "2;16": "mc4d:block/vault/vault_along_w_side_active_ominous"
+      }
+    }
+  }
+}

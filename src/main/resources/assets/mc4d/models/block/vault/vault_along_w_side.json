@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/template_vault",
+  "textures": {
+    "particle": "minecraft:block/vault_side_off",
+    "bottom": "minecraft:block/vault_bottom",
+    "top": "minecraft:block/vault_top",
+    "side": "minecraft:block/vault_side_off",
+    "front": "minecraft:block/vault_side_off"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "minecraft:block/verdant_froglight_horizontal",
+      "w": {
+        "0;16": "minecraft:block/verdant_froglight_horizontal"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "minecraft:block/verdant_froglight",
+      "w": {
+        "0;16": "minecraft:block/verdant_froglight"
+      }
+    },
+    "axis=z": {
+      "model": "minecraft:block/verdant_froglight_horizontal",
+      "w": {
+        "0;16": "minecraft:block/verdant_froglight_horizontal"
+      },
+      "x": 90
+    },
+    "axis=w": {
+      "model": "mc4d:block/verdant_froglight/verdant_froglight_along_w_end",
+      "w": {
+        "0;2": "mc4d:block/verdant_froglight/verdant_froglight_along_w_end",
+        "2;14": "mc4d:block/verdant_froglight/verdant_froglight_along_w_side",
+        "14;16": "mc4d:block/verdant_froglight/verdant_froglight_along_w_end"
+      }
+    }
+  }
+}

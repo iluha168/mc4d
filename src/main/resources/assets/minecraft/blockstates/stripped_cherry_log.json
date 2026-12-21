@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "minecraft:block/stripped_cherry_log_x",
+      "w": {
+        "0;16": "minecraft:block/stripped_cherry_log_x"
+      }
+    },
+    "axis=y": {
+      "model": "minecraft:block/stripped_cherry_log_y",
+      "w": {
+        "0;16": "minecraft:block/stripped_cherry_log_y"
+      }
+    },
+    "axis=z": {
+      "model": "minecraft:block/stripped_cherry_log_z",
+      "w": {
+        "0;16": "minecraft:block/stripped_cherry_log_z"
+      }
+    },
+    "axis=w": {
+      "model": "mc4d:block/stripped_cherry_log/stripped_cherry_log_along_w_end",
+      "w": {
+        "0;2": "mc4d:block/stripped_cherry_log/stripped_cherry_log_along_w_end",
+        "2;14": "mc4d:block/stripped_cherry_log/stripped_cherry_log_along_w_side",
+        "14;16": "mc4d:block/stripped_cherry_log/stripped_cherry_log_along_w_end"
+      }
+    }
+  }
+}

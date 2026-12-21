@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/dried_kelp_block",
+      "w": {
+        "0;16": "minecraft:block/dried_kelp_block"
+      }
+    }
+  }
+}

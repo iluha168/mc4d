@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/cartography_table",
+      "w": {
+        "0;16": "minecraft:block/cartography_table"
+      }
+    }
+  }
+}

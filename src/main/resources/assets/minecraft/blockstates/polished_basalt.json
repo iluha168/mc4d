@@ -1,0 +1,33 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "minecraft:block/polished_basalt",
+      "w": {
+        "0;16": "minecraft:block/polished_basalt"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "minecraft:block/polished_basalt",
+      "w": {
+        "0;16": "minecraft:block/polished_basalt"
+      }
+    },
+    "axis=z": {
+      "model": "minecraft:block/polished_basalt",
+      "w": {
+        "0;16": "minecraft:block/polished_basalt"
+      },
+      "x": 90
+    },
+    "axis=w": {
+      "model": "mc4d:block/polished_basalt/polished_basalt_along_w_end",
+      "w": {
+        "0;2": "mc4d:block/polished_basalt/polished_basalt_along_w_end",
+        "2;14": "mc4d:block/polished_basalt/polished_basalt_along_w_side",
+        "14;16": "mc4d:block/polished_basalt/polished_basalt_along_w_end"
+      }
+    }
+  }
+}

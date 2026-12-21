@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "minecraft:block/stripped_spruce_log",
+    "all": "minecraft:block/stripped_spruce_log_top"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "minecraft:block/stripped_crimson_stem",
+    "all": "minecraft:block/stripped_crimson_stem_top"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/andesite_slab",
+      "w": {
+        "0;16": "minecraft:block/andesite_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/andesite",
+      "w": {
+        "0;16": "minecraft:block/andesite"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/andesite_slab_top",
+      "w": {
+        "0;16": "minecraft:block/andesite_slab_top"
+      }
+    }
+  }
+}

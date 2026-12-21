@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/granite_slab",
+      "w": {
+        "0;16": "minecraft:block/granite_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/granite",
+      "w": {
+        "0;16": "minecraft:block/granite"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/granite_slab_top",
+      "w": {
+        "0;16": "minecraft:block/granite_slab_top"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/jukebox",
+      "w": {
+        "0;16": "minecraft:block/jukebox"
+      }
+    }
+  }
+}

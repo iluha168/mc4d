@@ -1,0 +1,91 @@
+{
+  "variants": {
+    "axis=x,creaking_heart_state=awake": {
+      "model": "minecraft:block/creaking_heart_awake_horizontal",
+      "w": {
+        "0;16": "minecraft:block/creaking_heart_awake_horizontal"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,creaking_heart_state=dormant": {
+      "model": "minecraft:block/creaking_heart_dormant_horizontal",
+      "w": {
+        "0;16": "minecraft:block/creaking_heart_dormant_horizontal"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,creaking_heart_state=uprooted": {
+      "model": "minecraft:block/creaking_heart_horizontal",
+      "w": {
+        "0;16": "minecraft:block/creaking_heart_horizontal"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,creaking_heart_state=awake": {
+      "model": "minecraft:block/creaking_heart_awake",
+      "w": {
+        "0;16": "minecraft:block/creaking_heart_awake"
+      }
+    },
+    "axis=y,creaking_heart_state=dormant": {
+      "model": "minecraft:block/creaking_heart_dormant",
+      "w": {
+        "0;16": "minecraft:block/creaking_heart_dormant"
+      }
+    },
+    "axis=y,creaking_heart_state=uprooted": {
+      "model": "minecraft:block/creaking_heart",
+      "w": {
+        "0;16": "minecraft:block/creaking_heart"
+      }
+    },
+    "axis=z,creaking_heart_state=awake": {
+      "model": "minecraft:block/creaking_heart_awake_horizontal",
+      "w": {
+        "0;16": "minecraft:block/creaking_heart_awake_horizontal"
+      },
+      "x": 90
+    },
+    "axis=z,creaking_heart_state=dormant": {
+      "model": "minecraft:block/creaking_heart_dormant_horizontal",
+      "w": {
+        "0;16": "minecraft:block/creaking_heart_dormant_horizontal"
+      },
+      "x": 90
+    },
+    "axis=z,creaking_heart_state=uprooted": {
+      "model": "minecraft:block/creaking_heart_horizontal",
+      "w": {
+        "0;16": "minecraft:block/creaking_heart_horizontal"
+      },
+      "x": 90
+    },
+    "axis=w,creaking_heart_state=awake": {
+      "model": "mc4d:block/creaking_heart/creaking_heart_awake_along_w_end",
+      "w": {
+        "0;2": "mc4d:block/creaking_heart/creaking_heart_awake_along_w_end",
+        "2;14": "mc4d:block/creaking_heart/creaking_heart_awake_along_w_side",
+        "14;16": "mc4d:block/creaking_heart/creaking_heart_awake_along_w_end"
+      }
+    },
+    "axis=w,creaking_heart_state=dormant": {
+      "model": "mc4d:block/creaking_heart/creaking_heart_dormant_along_w_end",
+      "w": {
+        "0;2": "mc4d:block/creaking_heart/creaking_heart_dormant_along_w_end",
+        "2;14": "mc4d:block/creaking_heart/creaking_heart_dormant_along_w_side",
+        "14;16": "mc4d:block/creaking_heart/creaking_heart_dormant_along_w_end"
+      }
+    },
+    "axis=w,creaking_heart_state=uprooted": {
+      "model": "mc4d:block/creaking_heart/creaking_heart_along_w_end",
+      "w": {
+        "0;2": "mc4d:block/creaking_heart/creaking_heart_along_w_end",
+        "2;14": "mc4d:block/creaking_heart/creaking_heart_along_w_side",
+        "14;16": "mc4d:block/creaking_heart/creaking_heart_along_w_end"
+      }
+    }
+  }
+}

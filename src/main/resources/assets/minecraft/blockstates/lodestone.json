@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/lodestone",
+      "w": {
+        "0;16": "minecraft:block/lodestone"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/bookshelf",
+      "w": {
+        "0;16": "minecraft:block/bookshelf"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/mangrove_slab",
+      "w": {
+        "0;16": "minecraft:block/mangrove_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/mangrove_planks",
+      "w": {
+        "0;16": "minecraft:block/mangrove_planks"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/mangrove_slab_top",
+      "w": {
+        "0;16": "minecraft:block/mangrove_slab_top"
+      }
+    }
+  }
+}

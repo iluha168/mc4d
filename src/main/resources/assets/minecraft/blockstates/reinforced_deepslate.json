@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/reinforced_deepslate",
+      "w": {
+        "0;16": "minecraft:block/reinforced_deepslate"
+      }
+    }
+  }
+}

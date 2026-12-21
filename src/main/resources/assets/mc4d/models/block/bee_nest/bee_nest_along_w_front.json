@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "particle": "minecraft:block/bee_nest_side",
+    "bottom": "minecraft:block/bee_nest_bottom",
+    "top": "minecraft:block/bee_nest_top",
+    "side": "minecraft:block/bee_nest_front"
+  }
+}

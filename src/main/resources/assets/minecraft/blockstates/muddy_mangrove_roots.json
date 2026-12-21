@@ -1,0 +1,33 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "minecraft:block/muddy_mangrove_roots",
+      "w": {
+        "0;16": "minecraft:block/muddy_mangrove_roots"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "minecraft:block/muddy_mangrove_roots",
+      "w": {
+        "0;16": "minecraft:block/muddy_mangrove_roots"
+      }
+    },
+    "axis=z": {
+      "model": "minecraft:block/muddy_mangrove_roots",
+      "w": {
+        "0;16": "minecraft:block/muddy_mangrove_roots"
+      },
+      "x": 90
+    },
+    "axis=w": {
+      "model": "mc4d:block/muddy_mangrove_roots/muddy_mangrove_roots_along_w_end",
+      "w": {
+        "0;2": "mc4d:block/muddy_mangrove_roots/muddy_mangrove_roots_along_w_end",
+        "2;14": "mc4d:block/muddy_mangrove_roots/muddy_mangrove_roots_along_w_side",
+        "14;16": "mc4d:block/muddy_mangrove_roots/muddy_mangrove_roots_along_w_end"
+      }
+    }
+  }
+}

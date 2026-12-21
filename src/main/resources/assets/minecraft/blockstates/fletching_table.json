@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/fletching_table",
+      "w": {
+        "0;16": "minecraft:block/fletching_table"
+      }
+    }
+  }
+}

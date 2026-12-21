@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/crafting_table",
+      "w": {
+        "0;16": "minecraft:block/crafting_table"
+      }
+    }
+  }
+}

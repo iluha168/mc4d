@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "bloom=false": {
+      "model": "minecraft:block/sculk_catalyst",
+      "w": {
+        "0;16": "minecraft:block/sculk_catalyst"
+      }
+    },
+    "bloom=true": {
+      "model": "minecraft:block/sculk_catalyst_bloom",
+      "w": {
+        "0;16": "minecraft:block/sculk_catalyst_bloom"
+      }
+    }
+  }
+}
