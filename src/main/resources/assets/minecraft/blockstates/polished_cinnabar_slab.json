@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/polished_cinnabar_slab",
+      "w": {
+        "0;16": "minecraft:block/polished_cinnabar_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/polished_cinnabar",
+      "w": {
+        "0;16": "minecraft:block/polished_cinnabar"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/polished_cinnabar_slab_top",
+      "w": {
+        "0;16": "minecraft:block/polished_cinnabar_slab_top"
+      }
+    }
+  }
+}

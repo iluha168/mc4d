@@ -18,7 +18,6 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(PortalParticle.class)
@@ -56,13 +55,13 @@ abstract class PortalParticleMixin extends SingleQuadParticleMixin {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/PortalParticle;setPos(DDD)V"
+	@Inject(method = "tick", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/PortalParticle;z:D",
+		opcode = Opcodes.PUTFIELD
 	))
-	void tick_setPos(PortalParticle instance, double x, double y, double z, @Local(name = "var4") float var4) {
-		this.w = this.wStart + this.wd * var4;
-		((Particle4) instance).setPos(x, y, z, this.w);
+	void tick_w(CallbackInfo ci, @Local(name = "pos") float pos) {
+		this.w = this.wStart + this.wd * pos;
 	}
 
 	@Mixin(PortalParticle.Provider.class)

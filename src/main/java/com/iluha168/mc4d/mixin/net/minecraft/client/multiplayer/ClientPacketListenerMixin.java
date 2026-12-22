@@ -270,7 +270,6 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 			LevelChunk chunk = ((ChunkSource4) this.level.getChunkSource()).getChunk(x, z, w, false);
 			if (chunk != null) {
 				this.enableChunkLight(chunk, x, z, w);
-				this.minecraft.levelRenderer.onChunkReadyToRender(chunk.getPos());
 			}
 		};
 	}

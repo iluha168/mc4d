@@ -110,7 +110,7 @@ public abstract class ChunkAccessMixin implements ChunkAccess4 {
 	@ModifyExpressionValue(method = "findBlocks(Ljava/util/function/Predicate;Ljava/util/function/BiPredicate;Ljava/util/function/BiConsumer;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
 	int findBlocks_incrementW(int one, @Share("w") LocalIntRef w) {
 		w.set(w.get() + 1);
-		if (w.get() < LevelChunkSection.SECTION_WIDTH) return 0;
+		if (w.get() < SectionPos.SECTION_SIZE) return 0;
 		w.set(0);
 		return 1;
 	}

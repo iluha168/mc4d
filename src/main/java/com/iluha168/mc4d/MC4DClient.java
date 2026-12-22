@@ -32,7 +32,7 @@ public class MC4DClient {
 
     /** @return camera's absolute position along the W axis. */
     public static double cameraW() {
-        return ((Vec4) Minecraft.getInstance().gameRenderer.getMainCamera().position()).w;
+        return ((Vec4) Minecraft.getInstance().gameRenderer.mainCamera().position()).w;
     }
 
     public static final Identifier NEIGHBOURING_SLICE_BLOCK_RENDERER = Identifier.fromNamespaceAndPath(MC4D.MODID, "neighbouring_slice_block_renderer");

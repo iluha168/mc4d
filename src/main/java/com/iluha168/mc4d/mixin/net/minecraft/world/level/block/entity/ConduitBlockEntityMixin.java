@@ -49,12 +49,12 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		return MIN_KILL_SIZE;
 	}
 
-	@Definition(id = "offset", method = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;")
-	@Definition(id = "oz", local = @Local(type = int.class, name = "oz"))
-	@Expression("?.offset(?, ?, oz)")
-	@Redirect(method = "updateShape", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static BlockPos updateShape_testPos0(BlockPos worldPosition, int x, int y, int z) {
-		return ((BlockPos4) worldPosition).offset(x, y, z, 0);
+	@Redirect(method = "updateShape", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
+	))
+	private static BlockPos updateShape_testPos(BlockPos instance, int x, int y, int z, @Share("ow") LocalIntRef ow) {
+		return ((BlockPos4) instance).offset(x, y, z, ow.get());
 	}
 	@WrapOperation(method = "updateShape", at = @At(
 		value = "INVOKE",
@@ -69,8 +69,8 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		}
 		return true;
 	}
-	@Definition(id = "ozx", local = @Local(type = int.class, name = "ozx"))
-	@Expression("ozx = @(-2)")
+	@Definition(id = "oz", local = @Local(type = int.class, name = "oz"))
+	@Expression("oz = @(-2)")
 	@Inject(method = "updateShape", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static void updateShape_ow(
 		Level level, BlockPos worldPosition, List<BlockPos> effectBlocks, CallbackInfoReturnable<Boolean> cir,
@@ -79,9 +79,9 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		ow.set(-2);
 	}
 	// This does apply properly, IDE is lying.
-	@Definition(id = "ozx", local = @Local(type = int.class, name = "ozx"))
-	@Expression("ozx = ozx + @(1)")
-	@ModifyExpressionValue(method = "updateShape", at = @At("MIXINEXTRAS:EXPRESSION"))
+	@Definition(id = "oz", local = @Local(type = int.class, name = "oz"))
+	@Expression("oz = oz + @(1)")
+	@ModifyExpressionValue(method = "updateShape", at = @At("MIXINEXTRAS:EXPRESSION"), slice = @Slice(from = @At(value = "CONSTANT", args = "intValue=-2")))
 	private static int updateShape_incrementOW(int one, @Share("ow") LocalIntRef ow) {
 		ow.set(ow.get() + 1);
 		if (ow.get() <= 2) return 0;
@@ -101,8 +101,8 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	private static boolean updateShape_ring0(boolean original, @Share("aw") LocalIntRef aw) {
 		return original || aw.get() == 2;
 	}
-	@Definition(id = "ozx", local = @Local(type = int.class, name = "ozx"))
-	@Expression("ozx == 0")
+	@Definition(id = "oz", local = @Local(type = int.class, name = "oz"))
+	@Expression("oz == 0")
 	@ModifyExpressionValue(method = "updateShape", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static boolean updateShape_ring2(boolean original, @Share("ow") LocalIntRef ow) {
 		return original || ow.get() == 0;
@@ -118,13 +118,6 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	@ModifyExpressionValue(method = "updateShape", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 1))
 	private static boolean updateShape_ring1(boolean original, @Share("aw") LocalIntRef aw) {
 		return original || aw.get() == 2;
-	}
-	@Definition(id = "offset", method = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;")
-	@Definition(id = "ozx", local = @Local(type = int.class, name = "ozx"))
-	@Expression("?.offset(?, ?, ozx)")
-	@Redirect(method = "updateShape", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static BlockPos updateShape_testPos1(BlockPos instance, int x, int y, int z, @Share("ow") LocalIntRef ow) {
-		return ((BlockPos4) instance).offset(x, y, z, ow.get());
 	}
 
 	@Redirect(method = "applyEffects", at = @At(

@@ -20,7 +20,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.DataLayer;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.LightChunk;
 import net.minecraft.world.level.lighting.ChunkSkyLightSources;
 import net.minecraft.world.level.lighting.LightEngine;
@@ -340,7 +339,7 @@ class SkyLightEngineMixin {
 	@ModifyExpressionValue(method = "propagateLightSources", at = @At("MIXINEXTRAS:EXPRESSION"))
 	int propagateLightSources_incrementW(int original, @Share("w") LocalIntRef w) {
 		w.set(w.get() + 1);
-		if (w.get() < LevelChunkSection.SECTION_WIDTH) return 0;
+		if (w.get() < SectionPos.SECTION_SIZE) return 0;
 		w.set(0);
 		return 1;
 	}
@@ -366,10 +365,10 @@ class SkyLightEngineMixin {
 		@Share("anaLowestSourceY") LocalIntRef anaLowestSourceY
 	) {
 		kataLowestSourceY.set(w.get() == 0
-			? kataSources.get().getLowestSourceY(x, z, LevelChunkSection.SECTION_WIDTH - 1)
+			? kataSources.get().getLowestSourceY(x, z, SectionPos.SECTION_SIZE - 1)
 			: ((ChunkSkyLightSources4) sources).getLowestSourceY(x, z, w.get() - 1)
 		);
-		anaLowestSourceY.set(w.get() == LevelChunkSection.SECTION_WIDTH - 1
+		anaLowestSourceY.set(w.get() == SectionPos.SECTION_SIZE - 1
 			? anaSources.get().getLowestSourceY(x, z, 0)
 			: ((ChunkSkyLightSources4) sources).getLowestSourceY(x, z, w.get() + 1)
 		);

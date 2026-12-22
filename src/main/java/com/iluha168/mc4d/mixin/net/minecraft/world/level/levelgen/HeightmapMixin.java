@@ -10,10 +10,10 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.util.BitStorage;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
@@ -40,9 +40,9 @@ class HeightmapMixin implements Heightmap4 {
 	@Shadow
 	protected abstract int getFirstAvailable(int index);
 
-	@ModifyConstant(method = "<init>", constant = @Constant(intValue = LevelChunkSection.SECTION_WIDTH * LevelChunkSection.SECTION_WIDTH))
+	@ModifyConstant(method = "<init>", constant = @Constant(intValue = SectionPos.SECTION_SIZE * SectionPos.SECTION_SIZE))
 	private int dataSize3D(int value) {
-		return value * LevelChunkSection.SECTION_WIDTH;
+		return value * SectionPos.SECTION_SIZE;
 	}
 
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
@@ -57,7 +57,7 @@ class HeightmapMixin implements Heightmap4 {
 	@ModifyExpressionValue(method = "primeHeightmaps", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static int primeHeightmaps_incrementW(int one, @Share("w") LocalIntRef w) {
 		w.set(w.get() + 1);
-		if (w.get() < LevelChunkSection.SECTION_WIDTH) return 0;
+		if (w.get() < SectionPos.SECTION_SIZE) return 0;
 		w.set(0);
 		return 1;
 	}
@@ -142,6 +142,6 @@ class HeightmapMixin implements Heightmap4 {
 
 	@Unique
 	private static int getIndex(int x, int z, int w) {
-		return x + (z + w * LevelChunkSection.SECTION_WIDTH) * LevelChunkSection.SECTION_WIDTH;
+		return x + (z + w * SectionPos.SECTION_SIZE) * SectionPos.SECTION_SIZE;
 	}
 }

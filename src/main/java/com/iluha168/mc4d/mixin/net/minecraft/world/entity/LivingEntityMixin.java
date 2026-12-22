@@ -28,6 +28,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -127,19 +128,12 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		return ((ServerLevel4) level).sendParticles(particle, x, y, z, w.get(), count, xDist, yDist, zDist, zDist, speed);
 	}
 
-	@Redirect(method = "baseTick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos baseTick_containing(double x, double y, double z) {
-		return BlockPos4.containing(x, y, z, this.getW());
-	}
 	@Inject(method = "baseTick", at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/entity/LivingEntity;yRotO:F",
 		opcode = Opcodes.PUTFIELD
 	))
-	void baseTick_old(CallbackInfo ci) {
+	void baseTick(CallbackInfo ci) {
 		this.wHeadRotO = this.wHeadRot;
 		this.wBodyRotO = this.wBodyRot;
 		this.wRotO = this.getWRot();
@@ -165,7 +159,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		((LevelAccessor4) level).addParticle(particle, x, y, z, this.getRandomW(0.5), xd, yd, zd, zd);
 	}
 
-	// TODO hurtServer
+	// TODO dealDefaultKnockback
 
 	@Redirect(method = "applyItemBlocking", at = @At(
 		value = "INVOKE",
@@ -210,11 +204,11 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 
 	@Overwrite
 	@Deprecated
-	public void knockback(double power, double xd, double zd) {
+	public void knockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
 		throw Err4.arguments2("LivingEntity4#knockback");
 	}
 	@Override
-	public void knockback(double power, double xd, double zd, double wd) {
+	public void knockback(double power, double xd, double zd, double wd, DamageSource source, float damage, boolean comesFromEffect) {
 		// TODO neo forge onLivingKnockBack
 		power *= 1.0 - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
 		if (power <= 0.0) {
@@ -234,6 +228,15 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 			deltaMovement.z / 2.0 - deltaVector.z,
 			deltaMovement.w / 2.0 - deltaVector.w
 		));
+	}
+	@Overwrite
+	@Deprecated
+	public void knockback(double power, double xd, double zd, DamageSource source, float damage) {
+		throw Err4.arguments2("LivingEntity4#knockback");
+	}
+	@Override
+	public void knockback(double power, double xd, double zd, double wd, DamageSource source, float damage) {
+		this.knockback(power, xd, zd, wd, source, damage, false);
 	}
 
 	// TODO indicateDamage when 4D renderer
@@ -327,8 +330,8 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 travelInWater_ladderMovement(double x, double y, double z, @Local(name = "ladderMovement") Vec3 ladderMovement) {
-		return new Vec4(x, y, z, ((Vec4) ladderMovement).w);
+	Vec3 travelInWater_climb(double x, double y, double z, @Local(name = "movement") Vec3 movement) {
+		return new Vec4(x, y, z, ((Vec4) movement).w);
 	}
 	@Redirect(method = "travelInWater", at = @At(
 		value = "INVOKE",
@@ -412,12 +415,12 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 
 	@Redirect(method = "causeExtraKnockback", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDD)V"
+		target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V"
 	))
-	void causeExtraKnockback_knockback(LivingEntity target, double power, double xd, double zd) {
+	void causeExtraKnockback_knockback(LivingEntity target, double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
 		float wr = this.getWRot() * Mth.DEG_TO_RAD;
 		float wCos = Mth.cos(wr);
-		((LivingEntity4) target).knockback(power, xd * wCos, zd * wCos, -Mth.sin(wr));
+		((LivingEntity4) target).knockback(power, xd * wCos, zd * wCos, -Mth.sin(wr), source, damage, comesFromEffect);
 	}
 	@Redirect(method = "causeExtraKnockback", at = @At(
 		value = "INVOKE",

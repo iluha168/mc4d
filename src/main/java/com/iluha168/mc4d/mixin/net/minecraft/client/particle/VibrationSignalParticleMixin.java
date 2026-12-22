@@ -61,16 +61,13 @@ abstract class VibrationSignalParticleMixin extends SingleQuadParticleMixin {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/VibrationSignalParticle;setPos(DDD)V"
+	@Inject(method = "tick", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/VibrationSignalParticle;z:D",
+		opcode = Opcodes.PUTFIELD
 	))
-	void tick_setPos(
-		VibrationSignalParticle instance, double x, double y, double z,
-		@Local(name = "alpha") double alpha,
-		@Local(name = "destination") Vec3 destination
-	) {
-		((Particle4) instance).setPos(x, y, z, Mth.lerp(alpha, this.w, ((Vec4) destination).w));
+	void tick_w(CallbackInfo ci, @Local(name = "alpha") double alpha, @Local(name = "destination") Vec3 destination) {
+		this.w = Mth.lerp(alpha, this.w, ((Vec4) destination).w);
 	}
 	@ModifyArg(method = "tick", at = @At(
 		value = "INVOKE",

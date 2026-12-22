@@ -6,8 +6,8 @@ import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.chunk.DataLayer;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -77,7 +77,7 @@ class DataLayerMixin implements DataLayer4 {
 		return DataLayer4.NIBBLES_PER_BYTE * DataLayer4.SIZE;
 	}
 
-	@ModifyConstant(method = "layerToString", constant = @Constant(intValue = LevelChunkSection.SECTION_WIDTH * LevelChunkSection.SECTION_WIDTH))
+	@ModifyConstant(method = "layerToString", constant = @Constant(intValue = SectionPos.SECTION_SIZE * SectionPos.SECTION_SIZE))
 	int layerToString(int constant) {
 		return DataLayer4.NIBBLES_PER_BYTE * DataLayer4.LAYER_SIZE;
 	}

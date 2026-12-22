@@ -97,17 +97,17 @@ abstract class ProtoChunkMixin extends ChunkAccessMixin implements ChunkAccess4 
 
 	@Expression("return (short) @(?)")
 	@ModifyExpressionValue(method = "packOffsetCoordinates", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static int packOffsetCoordinates(int packedXYZ, @Local(argsOnly = true, name = "blockPos") BlockPos blockPos) {
-		final int dw = SectionPos.sectionRelative(Vec4i.getW(blockPos));
+	private static int packOffsetCoordinates(int packedXYZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
+		final int dw = SectionPos.sectionRelative(Vec4i.getW(pos));
 		return packedXYZ | dw << 12;
 	}
 
 	@WrapMethod(method = "unpackOffsetCoordinates")
-	private static BlockPos unpackOffsetCoordinates(short packedCoord, int sectionY, ChunkPos chunkPos, Operation<BlockPos> original) {
-		BlockPos pos = original.call(packedCoord, sectionY, chunkPos);
+	private static BlockPos unpackOffsetCoordinates(short packedData, int sectionY, ChunkPos chunkPos, Operation<BlockPos> original) {
+		BlockPos pos = original.call(packedData, sectionY, chunkPos);
 		Vec4i.setW(pos, SectionPos.sectionToBlockCoord(
 			ChunkPos4.as(chunkPos).w(),
-			SectionPos.sectionRelative(packedCoord >>> 12)
+			SectionPos.sectionRelative(packedData >>> 12)
 		));
 		return pos;
 	}

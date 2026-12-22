@@ -8,22 +8,17 @@ import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(EntityType.class)
@@ -39,35 +34,14 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 	@Shadow
 	public abstract float getHeight();
 
-	@Definition(id = "passengerAttachments", method = "Lnet/minecraft/world/entity/EntityType$Builder;passengerAttachments([Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/entity/EntityType$Builder;")
-	@Expression("?.passengerAttachments(?)")
-	@ModifyArg(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static Vec3[] passengerAttachments(Vec3[] vec3s) {
-		if (vec3s.length == 1) {
-			vec3s[0] = new Vec4(vec3s[0].x, vec3s[0].y, vec3s[0].z, 0);
-			return vec3s;
-		}
-		// HAPPY_GHAST: 6 seats.
-		final Vec3[] result = new Vec3[vec3s.length + 2];
-		for (int i = 0; i < vec3s.length; i++) {
-			final Vec3 point = vec3s[i];
-			result[i] = new Vec4(point.x, point.y, point.z, 0);
-		}
-		final double y = vec3s[0].y;
-		final double horizontalRadius = Mth.absMax(vec3s[0].x, vec3s[0].z);
-		result[vec3s.length] = new Vec4(0, y, 0, -horizontalRadius);
-		result[vec3s.length + 1] = new Vec4(0, y, 0, horizontalRadius);
-		return result;
-	}
-
-	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Ljava/util/function/Consumer;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
+	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/PostSpawnProcessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;setPos(DDD)V"
 	))
 	void create_setPos(Entity entity, double x, double y, double z, @Local(argsOnly = true, name = "spawnPos") BlockPos spawnPos) {
 		entity.setPos(new Vec4(x, y, z, Vec4i.getW(spawnPos) + 0.5));
 	}
-	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Ljava/util/function/Consumer;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
+	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/PostSpawnProcessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"
 	))
@@ -78,7 +52,7 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 	) {
 		((Entity4) entity).snapTo(x, y, z, Vec4i.getW(spawnPos) + 0.5, yRot, xRot, RotationVec.randomWRotDeg(level.getRandom()), xRot);
 	}
-	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Ljava/util/function/Consumer;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
+	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/PostSpawnProcessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/entity/Mob;yHeadRot:F",
 		opcode = Opcodes.PUTFIELD
@@ -87,7 +61,7 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 		final Entity4 mob4 = (Entity4) mob;
 		mob4.setYHeadRot(yHeadRot, mob4.getWRot());
 	}
-	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Ljava/util/function/Consumer;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
+	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/PostSpawnProcessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/entity/Mob;yBodyRot:F",
 		opcode = Opcodes.PUTFIELD

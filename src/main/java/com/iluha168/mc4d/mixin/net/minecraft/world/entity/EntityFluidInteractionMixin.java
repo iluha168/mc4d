@@ -23,6 +23,7 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Unique;
@@ -31,9 +32,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.function.Predicate;
+
 @Mixin(EntityFluidInteraction.class)
 class EntityFluidInteractionMixin {
-	@Redirect(method = "update", at = @At(
+	@Redirect(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)V", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/EntityFluidInteraction;hasFluidAndLoaded(Lnet/minecraft/world/level/Level;IIIIII)Z"
 	))
@@ -50,21 +53,21 @@ class EntityFluidInteractionMixin {
 	}
 	@Definition(id = "eyeBlockZ", local = @Local(type = int.class, name = "eyeBlockZ"))
 	@Expression("eyeBlockZ = @(?)")
-	@Inject(method = "update", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void update_eyeBlockW(Entity entity, boolean ignoreCurrent, CallbackInfo ci, @Share("eyeBlockW") LocalIntRef eyeBlockW) {
+	@Inject(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void update_eyeBlockW(Entity entity, Predicate<FluidType> typePushPredicate, CallbackInfo ci, @Share("eyeBlockW") LocalIntRef eyeBlockW) {
 		eyeBlockW.set(((Entity4) entity).getBlockW());
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "z0", local = @Local(type = int.class, name = "z0"))
 	@Expression("z = @(z0)")
-	@Inject(method = "update", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void update_w0(Entity entity, boolean ignoreCurrent, CallbackInfo ci, @Share("w") LocalIntRef w, @Share("w0") LocalIntRef w0) {
+	@Inject(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void update_w0(Entity entity, Predicate<FluidType> typePushPredicate, CallbackInfo ci, @Share("w") LocalIntRef w, @Share("w0") LocalIntRef w0) {
 		w.set(w0.get());
 	}
 	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
-	@ModifyExpressionValue(method = "update", at = @At("MIXINEXTRAS:EXPRESSION"))
+	@ModifyExpressionValue(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private int update_incrementW(
 		int one,
 		@Share("w") LocalIntRef w,
@@ -75,7 +78,7 @@ class EntityFluidInteractionMixin {
 		w.set(w0.get());
 		return 1;
 	}
-	@Redirect(method = "update", at = @At(
+	@Redirect(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)V", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
@@ -85,7 +88,7 @@ class EntityFluidInteractionMixin {
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "eyeBlockZ", local = @Local(type = int.class, name = "eyeBlockZ"))
 	@Expression("z == eyeBlockZ")
-	@ModifyExpressionValue(method = "update", at = @At("MIXINEXTRAS:EXPRESSION"))
+	@ModifyExpressionValue(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean update_eyeBlockW(boolean original, @Share("w") LocalIntRef w, @Share("eyeBlockW") LocalIntRef eyeBlockW) {
 		return original && w.get() == eyeBlockW.get();
 	}

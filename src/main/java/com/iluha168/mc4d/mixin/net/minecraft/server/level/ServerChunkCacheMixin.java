@@ -97,8 +97,7 @@ class ServerChunkCacheMixin extends ChunkSourceMixin implements ServerChunkCache
 
 		for (int i = 0; i < CACHE_SIZE; i++) {
 			if (pos == this.lastChunkPos[i] && this.lastChunkStatus[i] == ChunkStatus.FULL) {
-				ChunkAccess chunkAccess = this.lastChunk[i];
-				return chunkAccess instanceof LevelChunk ? (LevelChunk)chunkAccess : null;
+				return this.lastChunk[i] instanceof LevelChunk levelChunk ? levelChunk : null;
 			}
 		}
 
@@ -110,8 +109,8 @@ class ServerChunkCacheMixin extends ChunkSourceMixin implements ServerChunkCache
 		ChunkAccess chunk = chunkHolder.getChunkIfPresent(ChunkStatus.FULL);
 		if (chunk != null) {
 			this.storeInCache(pos, chunk, ChunkStatus.FULL);
-			if (chunk instanceof LevelChunk) {
-				return (LevelChunk) chunk;
+			if (chunk instanceof LevelChunk levelChunk) {
+				return levelChunk;
 			}
 		}
 

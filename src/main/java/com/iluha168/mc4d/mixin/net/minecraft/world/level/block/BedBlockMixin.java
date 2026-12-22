@@ -22,7 +22,6 @@ class BedBlockMixin {
 	}
 
 	// TODO kickVillagerOutOfBed
-	// TODO bounceUp
 	// TODO findStandUpPositionAtOffset
 
 	@Redirect(method = "getSeed", at = @At(

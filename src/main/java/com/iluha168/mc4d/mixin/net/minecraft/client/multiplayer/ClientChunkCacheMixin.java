@@ -1,7 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.multiplayer;
 
 import com.iluha168.mc4d.api.net.minecraft.client.multiplayer.ClientChunkCache4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.LevelRenderer4;
+import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
@@ -13,7 +13,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
@@ -201,10 +201,10 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 
 	@Redirect(method = "onLightUpdate", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/LevelRenderer;setSectionDirty(III)V"
+		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;setSectionDirty(III)V"
 	))
-	void onLightUpdate(LevelRenderer instance, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") SectionPos pos) {
-		((LevelRenderer4) instance).setSectionDirty(sectionX, sectionY, sectionZ, ((SectionPos4) pos).w());
+	void onLightUpdate(LevelExtractor instance, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") SectionPos pos) {
+		((LevelExtractor4) instance).setSectionDirty(sectionX, sectionY, sectionZ, ((SectionPos4) pos).w());
 	}
 
 	@Overwrite
@@ -219,10 +219,11 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 
 	@Mixin(ClientChunkCache.Storage.class)
 	private static final class StorageMixin implements ClientChunkCache4.Storage {
-		@Shadow @Final ClientChunkCache this$0;
 		@Shadow @Final private int viewRange;
 		@Shadow @Final private int chunkRadius;
-		@Shadow @Final private LongOpenHashSet loadedEmptySections;
+		@Shadow @Final private LongOpenHashSet[] addedEmptySections;
+		@Shadow @Final private LongOpenHashSet[] removedEmptySections;
+		@Shadow private int updatingSetsIndex;
 		@Shadow public volatile int viewCenterX;
 		@Shadow public volatile int viewCenterZ;
 		@Unique private volatile int viewCenterW;
@@ -265,26 +266,26 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 			if (this.inRange(sectionX, sectionZ, sectionW)) {
 				long sectionNode = SectionPos4.asLong(sectionX, sectionY, sectionZ, sectionW);
 				if (empty) {
-					this.loadedEmptySections.add(sectionNode);
-				} else if (this.loadedEmptySections.remove(sectionNode)) {
-					this$0.level.onSectionBecomingNonEmpty(sectionNode);
+					this.addedEmptySections[this.updatingSetsIndex].add(sectionNode);
+				} else {
+					this.removedEmptySections[this.updatingSetsIndex].add(sectionNode);
 				}
 			}
 		}
 
-		@Redirect(method = "dropEmptySections", at = @At(
+		@Redirect(method = "onChunkRemoved", at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
 		))
-		long dropEmptySections(int x, int y, int z, @Local(name = "chunkPos") ChunkPos chunkPos) {
+		long onChunkRemoved(int x, int y, int z, @Local(name = "chunkPos") ChunkPos chunkPos) {
 			return SectionPos4.asLong(x, y, z, ChunkPos4.as(chunkPos).w());
 		}
 
-		@Redirect(method = "addEmptySections", at = @At(
+		@Redirect(method = "onChunkAdded", at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
 		))
-		long addEmptySections(int x, int y, int z, @Local(name = "chunkPos") ChunkPos chunkPos) {
+		long onChunkAdded(int x, int y, int z, @Local(name = "chunkPos") ChunkPos chunkPos) {
 			return SectionPos4.asLong(x, y, z, ChunkPos4.as(chunkPos).w());
 		}
 

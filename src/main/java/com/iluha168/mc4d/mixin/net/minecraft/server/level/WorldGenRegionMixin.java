@@ -7,7 +7,12 @@ import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
 import com.iluha168.mc4d.util.Err4;
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
@@ -20,6 +25,7 @@ import net.minecraft.server.level.GenerationChunkHolder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.StaticCache2D;
+import net.minecraft.util.Util;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -27,15 +33,15 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.chunk.status.ChunkStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.jspecify.annotations.Nullable;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Locale;
+import java.util.function.Supplier;
 
 @Mixin(WorldGenRegion.class)
 abstract class WorldGenRegionMixin implements LevelAccessor4 {
@@ -54,6 +60,28 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	@Shadow
 	@Final
 	private ServerLevel level;
+
+	@Shadow
+	private @Nullable Supplier<String> currentlyGenerating;
+
+	@Shadow	@Final
+	private int centerChunkX;
+
+	@Shadow
+	@Final
+	private int centerChunkZ;
+
+	@Unique
+	private int centerChunkW;
+
+	@Shadow
+	@Final
+	private int writeRadius;
+
+	@Inject(method = "<init>", at = @At("TAIL"))
+	void init(ServerLevel level, StaticCache2D<GenerationChunkHolder> cache, ChunkStep generatingStep, ChunkAccess center, CallbackInfo ci) {
+		this.centerChunkW = ChunkPos4.as(center.getPos()).w();
+	}
 
 	@Overwrite
 	public @Nullable ChunkAccess getChunk(int chunkX, int chunkZ, ChunkStatus targetStatus, boolean loadOrGenerate) {
@@ -110,7 +138,46 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		return distance < this.generatingStep.directDependencies().size();
 	}
 
-	// TODO getBlockState
+	@Redirect(method = "getBlockState", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/server/level/WorldGenRegion;warnIfReadOutsideWriteZone(II)V"
+	))
+	void getBlockState_warnIfReadOutsideWriteZone(
+		WorldGenRegion instance, int chunkX, int chunkZ,
+		@Local(argsOnly = true, name = "pos") BlockPos pos,
+		@Share("chunkW") LocalIntRef chunkW
+	) {
+		chunkW.set(SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW.get());
+	}
+	@Redirect(method = "getBlockState", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/server/level/WorldGenRegion;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
+	))
+	ChunkAccess getBlockState_getChunk(WorldGenRegion instance, int chunkX, int chunkZ, @Share("chunkW") LocalIntRef chunkW) {
+		return this.getChunk(chunkX, chunkZ, chunkW.get());
+	}
+
+	@Redirect(method = "getFluidState", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/server/level/WorldGenRegion;warnIfReadOutsideWriteZone(II)V"
+	))
+	void getFluidState_warnIfReadOutsideWriteZone(
+		WorldGenRegion instance, int chunkX, int chunkZ,
+		@Local(argsOnly = true, name = "pos") BlockPos pos,
+		@Share("chunkW") LocalIntRef chunkW
+	) {
+		chunkW.set(SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW.get());
+	}
+	@Redirect(method = "getFluidState", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/server/level/WorldGenRegion;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
+	))
+	ChunkAccess getFluidState_getChunk(WorldGenRegion instance, int chunkX, int chunkZ, @Share("chunkW") LocalIntRef chunkW) {
+		return this.getChunk(chunkX, chunkZ, chunkW.get());
+	}
+
 	// TODO getNearestPlayer
 
 	@Override
@@ -118,7 +185,54 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		return ((LevelReader4) this.level).getUncachedNoiseBiome(quartX, quartY, quartZ, quartW);
 	}
 
-	// TODO ensureCanWrite
+	@Overwrite
+	@Deprecated
+	private void warnIfReadOutsideWriteZone(int chunkX, int chunkZ) {
+		throw Err4.arguments2(null);
+	}
+	@Unique
+	private void warnIfReadOutsideWriteZone(int chunkX, int chunkZ, int chunkW) {
+		if (this.centerChunkX != chunkX || this.centerChunkZ != chunkZ || this.centerChunkW != chunkW) {
+			if (!this.isWithinWriteZone(chunkX, chunkZ, chunkW)) {
+				final int readDistance = ChunkPos4.as(this.center.getPos()).getChessboardDistance(chunkX, chunkZ, chunkW);
+				String warning = "Detected unsafe terrain read during worldgen: reading from chunk ["
+					+ chunkX + ", " + chunkZ + ", " + chunkW
+					+ "] while generating chunk [" + this.centerChunkX + ", " + this.centerChunkZ + ", " + this.centerChunkW
+					+ "] (distance: " + readDistance
+					+ ", write radius: " + this.writeRadius
+					+ "), step: " + this.generatingStep.targetStatus().getName()
+					+ (this.currentlyGenerating == null ? "" : ", currently generating: " + this.currentlyGenerating.get());
+				Util.logAndPauseIfInIde(warning);
+			}
+		}
+	}
+
+	@Redirect(method = "isWithinWriteZone(Lnet/minecraft/core/BlockPos;)Z", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/server/level/WorldGenRegion;isWithinWriteZone(II)Z"
+	))
+	boolean isWithinWriteZone_BlockPos(WorldGenRegion instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
+		return this.isWithinWriteZone(chunkX, chunkZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+	}
+
+	@Overwrite
+	@Deprecated
+	private boolean isWithinWriteZone(int chunkX, int chunkZ) {
+		throw Err4.arguments2(null);
+	}
+	@Unique
+	private boolean isWithinWriteZone(int chunkX, int chunkZ, int chunkW) {
+		return Math.abs(this.centerChunkX - chunkX) <= this.writeRadius
+			&& Math.abs(this.centerChunkZ - chunkZ) <= this.writeRadius
+			&& Math.abs(this.centerChunkW - chunkW) <= this.writeRadius;
+	}
+
+	@Definition(id = "chunkZ", local = @Local(type = int.class, name = "chunkZ"))
+	@Expression("? + chunkZ")
+	@ModifyExpressionValue(method = "ensureCanWrite", at = @At("MIXINEXTRAS:EXPRESSION"))
+	String ensureCanWrite(String message, @Local(argsOnly = true, name = "pos") BlockPos pos) {
+		return message + ", " + SectionPos.blockToSectionCoord(Vec4i.getW(pos));
+	}
 
 	@Inject(method = "setBlock", at = @At(
 		value = "INVOKE",
@@ -138,11 +252,11 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	}
 	@Override
 	public int getHeight(Heightmap.Types type, int x, int z, int w) {
-		return ((ChunkAccess4) this.getChunk(
-			SectionPos.blockToSectionCoord(x),
-			SectionPos.blockToSectionCoord(z),
-			SectionPos.blockToSectionCoord(w)
-		)).getHeight(
+		final int chunkX = SectionPos.blockToSectionCoord(x);
+		final int chunkZ = SectionPos.blockToSectionCoord(z);
+		final int chunkW = SectionPos.blockToSectionCoord(w);
+		this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW);
+		return ((ChunkAccess4) this.getChunk(chunkX, chunkZ, chunkW)).getHeight(
 			type,
 			SectionPos.sectionRelative(x),
 			SectionPos.sectionRelative(z),

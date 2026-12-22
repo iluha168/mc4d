@@ -33,10 +33,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
 import com.mojang.serialization.Codec;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.SectionPos;
-import net.minecraft.core.Vec3i;
+import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.protocol.game.VecDeltaCodec;
@@ -44,6 +41,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
@@ -54,12 +52,14 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityInLevelCallback;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.waypoints.WaypointTransmitter;
+import net.neoforged.neoforge.common.extensions.IEntityExtension;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.*;
@@ -74,7 +74,7 @@ import java.util.Optional;
 import java.util.Set;
 
 @Mixin(Entity.class)
-public class EntityMixin implements Entity4 {
+public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Shadow
 	private Vec3 position;
 
@@ -98,37 +98,25 @@ public class EntityMixin implements Entity4 {
 
 	@SuppressWarnings("BooleanMethodIsAlwaysInverted")
 	@Shadow
-	public boolean isRemoved() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract boolean isRemoved();
 
 	@Shadow
-	public boolean isAddedToLevel() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract boolean isAddedToLevel();
 
 	@Shadow
-	public void setBoundingBox(AABB bb) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract void setBoundingBox(AABB bb);
 
 	@Shadow
-	protected AABB makeBoundingBox() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	protected abstract AABB makeBoundingBox();
 
 	@Shadow
 	private @Nullable Entity vehicle;
 
 	@Shadow
-	protected void reapplyPosition() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	protected abstract void reapplyPosition();
 
 	@Shadow
-	public @Nullable InterpolationHandler getInterpolation() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract @Nullable InterpolationHandler getInterpolation();
 
 	@Shadow	public double xo, yo, zo;
 	@Unique	public double wo;
@@ -142,106 +130,77 @@ public class EntityMixin implements Entity4 {
 	public double wOld;
 
 	@Shadow
-	public void setDeltaMovement(Vec3 deltaMovement) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract void setDeltaMovement(Vec3 deltaMovement);
 
 	@Shadow
-	public boolean touchingUnloadedChunk() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract boolean touchingUnloadedChunk();
 
 	@Shadow
-	protected void checkSupportingBlock(boolean onGround, @Nullable Vec3 movement) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	protected abstract void checkSupportingBlock(boolean onGround, @Nullable Vec3 movement);
 
 	@Shadow
-	public BlockPos getOnPosLegacy() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract BlockPos getOnPosLegacy();
 
 	@Shadow
-	protected void checkFallDamage(double ya, boolean onGround, BlockState onState, BlockPos pos) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	protected abstract void checkFallDamage(double ya, boolean onGround, BlockState onState, BlockPos pos);
 
 	@Shadow
 	public boolean horizontalCollision;
 
 	@Shadow
-	public float getYRot() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	protected abstract double getEntityBounciness();
 
 	@Shadow
-	public float getXRot() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	protected abstract double getEffectiveGravity();
 
 	@Shadow
-	public void setYRot(float yRot) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	protected abstract float getAirDrag();
 
 	@Shadow
-	public void setXRot(float xRot) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract float getYRot();
 
 	@Shadow
-	public void setOldRot() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract float getXRot();
 
 	@Shadow
-	public void setOldPosAndRot() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract void setYRot(float yRot);
+
+	@Shadow
+	public abstract void setXRot(float xRot);
+
+	@Shadow
+	public abstract void setOldRot();
+
+	@Shadow
+	public abstract void setOldPosAndRot();
 
 	@Shadow
 	private void setOldPos(Vec3 position) {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
-	@Shadow public Vec3 position() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	@Shadow public abstract Vec3 position();
 
 	@Shadow
-	public double getX() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract double getX();
 
 	@Shadow
-	public AABB getBoundingBox() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract AABB getBoundingBox();
 
 	@Shadow
-	public double getZ() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract double getZ();
 
 	@Shadow
-	public Level level() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract Level level();
 
 	@Shadow
-	public float getBbWidth() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract float getBbWidth();
 
 	@Shadow
-	public float getBbHeight() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract float getBbHeight();
 
 	@Shadow
-	public double getY() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract double getY();
 
 	@Shadow
 	@Final
@@ -251,9 +210,7 @@ public class EntityMixin implements Entity4 {
 	private EntityDimensions dimensions;
 
 	@Shadow
-	public Vec3 getDeltaMovement() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract Vec3 getDeltaMovement();
 
 	@Shadow
 	@Final
@@ -268,9 +225,7 @@ public class EntityMixin implements Entity4 {
 	}
 
 	@Shadow
-	public boolean shouldRenderAtSqrDistance(double distance) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract boolean shouldRenderAtSqrDistance(double distance);
 
 	@Shadow
 	private void teleportPassengers() {
@@ -278,40 +233,42 @@ public class EntityMixin implements Entity4 {
 	}
 
 	@Shadow
-	public BlockPos blockPosition() {
+	public abstract BlockPos blockPosition();
+
+	@Shadow
+	private double applyPistonMovementRestriction(Direction.Axis axis, double amount)  {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
 	@Shadow
-	private double applyPistonMovementRestriction(Direction.Axis axis, double amount) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract @Nullable Entity teleport(TeleportTransition transition);
 
 	@Shadow
-	public @Nullable Entity teleport(TeleportTransition transition) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract @Nullable Entity getVehicle();
 
 	@Shadow
-	public @Nullable Entity getVehicle() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract boolean isPassenger();
 
 	@Shadow
-	public boolean isPassenger() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract boolean onGround();
 
 	@Shadow
-	public boolean onGround() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract void moveRelative(float speed, Vec3 input);
 
-	@SuppressWarnings("unused") // Actually used for overriding
 	@Shadow
-	public void moveRelative(float speed, Vec3 input) {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
+	public abstract boolean isSuppressingBounce();
+
+	@Shadow
+	public boolean verticalCollision;
+
+	@Shadow
+	public boolean verticalCollisionBelow;
+
+	@Shadow
+	public abstract void gameEvent(Holder<GameEvent> event);
+
+	@Shadow
+	public boolean syncPosition;
 
 	@Override
 	public void setWO(double wo) {
@@ -539,17 +496,14 @@ public class EntityMixin implements Entity4 {
 	void move_horizontalCollision(MoverType moverType, Vec3 delta, CallbackInfo ci, @Share("wCollision") LocalBooleanRef wCollision) {
 		this.horizontalCollision = this.horizontalCollision || wCollision.get();
 	}
-	@Redirect(method = "move", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(DDD)V"
-	))
-	void move_setDeltaMovement(
-		Entity instance, double xd, double yd, double zd,
-		@Share("wCollision") LocalBooleanRef wCollision,
-		@Local(name = "vec3") Vec3 vec3
+	@Definition(id = "restituteMovementAfterCollisions", method = "Lnet/minecraft/world/entity/Entity;restituteMovementAfterCollisions(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;ZZLnet/minecraft/world/phys/Vec3;)V")
+	@Expression("this.restituteMovementAfterCollisions(?, ?, ?, ?, ?)")
+	@Redirect(method = "move", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void move_restituteMovementAfterCollisions(
+		Entity This, BlockPos effectPos, BlockState effectState, boolean xCollision, boolean zCollision, Vec3 movement,
+		@Share("wCollision") LocalBooleanRef wCollision
 	) {
-		double wd = wCollision.get() ? 0 : ((Vec4) vec3).w;
-		instance.setDeltaMovement(new Vec4(xd, yd, zd, wd));
+		this.restituteMovementAfterCollisions(effectPos, effectState, xCollision, zCollision, wCollision.get(), movement);
 	}
 	@Redirect(method = "move", at = @At(
 		value = "INVOKE",
@@ -557,6 +511,55 @@ public class EntityMixin implements Entity4 {
 	))
 	Vec3 moveBlockSpeedFactor(Vec3 instance, double xScale, double yScale, double zScale) {
 		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
+	}
+
+	@Overwrite
+	@Deprecated
+	private void restituteMovementAfterCollisions(BlockState effectState, boolean xCollision, boolean zCollision, Vec3 movement) {
+		throw Err4.arguments2(null);
+	}
+	@Overwrite
+	@Deprecated
+	private void restituteMovementAfterCollisions(BlockPos effectPos, BlockState effectState, boolean xCollision, boolean zCollision, Vec3 movement) {
+		throw Err4.arguments2(null);
+	}
+	@Unique
+	private void restituteMovementAfterCollisions(BlockPos effectPos, BlockState effectState, boolean xCollision, boolean zCollision, boolean wCollision, Vec3 movement) {
+		double restitution = this.isSuppressingBounce() ? 0.0 : this.getEntityBounciness();
+		final Vec4 currentMovement = (Vec4) this.getDeltaMovement();
+		Vec4 movementAfterBounce = currentMovement;
+		if (xCollision) movementAfterBounce = movementAfterBounce.with(Direction.Axis.X, -currentMovement.x * restitution);
+		if (zCollision) movementAfterBounce = movementAfterBounce.with(Direction.Axis.Z, -currentMovement.z * restitution);
+		if (wCollision) movementAfterBounce = movementAfterBounce.with(Direction4.Axis.W, -currentMovement.w * restitution);
+		boolean bounced = restitution > 0.0 && (xCollision || zCollision || wCollision);
+		if (this.verticalCollision) {
+			if (this.verticalCollisionBelow) {
+				restitution = !(-currentMovement.y < this.getEffectiveGravity()) && !this.isSuppressingBounce() && !effectState.is(BlockTags.SUPPRESSES_BOUNCE)
+					? Math.max(restitution, this.getBlockBounciness(effectPos, effectState)) // NeoForge: Allow bounciness to be state and position specific
+					: 0.0;
+			}
+
+			double gravityCompensation;
+			double effectiveDrag;
+			if (restitution > 0.0) {
+				double portionWithMovement = movement.y / currentMovement.y;
+				gravityCompensation = portionWithMovement * this.getEffectiveGravity();
+				effectiveDrag = Mth.lerp(portionWithMovement, 1.0, this.getAirDrag());
+				bounced = true;
+			} else {
+				gravityCompensation = 0.0;
+				effectiveDrag = 1.0;
+			}
+
+			movementAfterBounce = movementAfterBounce.with(Direction.Axis.Y, (gravityCompensation - currentMovement.y) * effectiveDrag * restitution);
+		}
+
+		if (bounced) {
+			this.gameEvent(GameEvent.BOUNCE);
+			this.syncPosition = true;
+		}
+
+		this.setDeltaMovement(movementAfterBounce);
 	}
 
 	@Redirect(method = "playEntityOnFireExtinguishedSound", at = @At(
@@ -840,7 +843,7 @@ public class EntityMixin implements Entity4 {
 	}
 	@Override
 	public void snapTo(BlockPos spawnPos, float yRot, float xRot, float wRot, float vRot) {
-		this.snapTo(spawnPos.getBottomCenter(), yRot, xRot, wRot, vRot);
+		this.snapTo(Vec3.atBottomCenterOf(spawnPos), yRot, xRot, wRot, vRot);
 	}
 
 	@Overwrite

@@ -37,7 +37,7 @@ public class ShapesMixin {
 	}
 
 	@Shadow
-	protected static IndexMerger createIndexMerger(int cost, DoubleList first, DoubleList second, boolean firstOnlyMatters, boolean secondOnlyMatters) {
+	static IndexMerger createIndexMerger(int cost, DoubleList first, DoubleList second, boolean firstOnlyMatters, boolean secondOnlyMatters) {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 

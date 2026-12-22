@@ -17,6 +17,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -307,7 +308,7 @@ abstract class ParticleMixin implements Particle4 {
 				&& (xa != 0.0 || ya != 0.0 || za != 0.0 || wa != 0.0)
 				&& xa * xa + ya * ya + za * za + wa * wa < MAXIMUM_COLLISION_VELOCITY_SQUARED
 			) {
-				Vec4 movement = (Vec4) Entity.collideBoundingBox(null, new Vec4(xa, ya, za, wa), this.getBoundingBox(), this.level, List.of());
+				Vec4 movement = (Vec4) Entity.collideBoundingBox(CollisionContext.positionContext(this.y), new Vec4(xa, ya, za, wa), this.getBoundingBox(), this.level, List.of());
 				xa = movement.x;
 				ya = movement.y;
 				za = movement.z;

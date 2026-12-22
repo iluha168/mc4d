@@ -91,18 +91,6 @@ class TreeFeatureMixin {
 	private static DiscreteVoxelShape updateLeaves_return(DiscreteVoxelShape original, @Share("shape") LocalRef<DiscreteVoxelShape4> shape) {
 		return shape.get();
 	}
-	@Definition(id = "fill", method = "Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;fill(III)V")
-	@Definition(id = "posx", local = @Local(type = BlockPos.class, name = "posx"))
-	@Expression("?.fill(?, posx.?() - ?, ?)")
-	@Redirect(method = "updateLeaves", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static void updateLeaves_fillx(
-		DiscreteVoxelShape instance, int x, int y, int z,
-		@Share("shape") LocalRef<DiscreteVoxelShape4> shape,
-		@Local(name = "posx") BlockPos posx,
-		@Local(argsOnly = true, name = "bounds") BoundingBox bounds
-	) {
-		shape.get().fill(x, y, z, Vec4i.getW(posx) - ((BoundingBox4) bounds).minW());
-	}
 	@Redirect(method = "updateLeaves", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;isFull(III)Z"

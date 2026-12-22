@@ -4,7 +4,6 @@ import com.iluha168.mc4d.MC4DClient;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.state.level.QuadParticleRenderState4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.SingleQuadParticle;
@@ -32,8 +31,6 @@ abstract class QuadParticleRenderStateMixin implements QuadParticleRenderState4 
 	protected abstract void renderVertex(VertexConsumer builder, Quaternionf rotation, float x, float y, float z, float nx, float ny, float scale, float u, float v, int color, int lightCoords);
 
 	@Unique private boolean enableNeighbouringSliceRenderer;
-	/** How many quads were actually written to the renderer. */
-	@Unique private int renderedParticleCount;
 
 	@Overwrite
 	@Deprecated
@@ -47,25 +44,17 @@ abstract class QuadParticleRenderStateMixin implements QuadParticleRenderState4 
 		this.particleCount++;
 	}
 
-	@Redirect(method = "prepare", at = @At(
+	@Redirect(method = "buildLayer", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState$Storage;forEachParticle(Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState$ParticleConsumer;)V"
 	))
-	void prepare_forEachParticle(QuadParticleRenderState.Storage storage, QuadParticleRenderState.ParticleConsumer consumer, @Local(name = "bufferBuilder") BufferBuilder bufferBuilder) {
+	void buildLayer(QuadParticleRenderState.Storage storage, QuadParticleRenderState.ParticleConsumer consumer, @Local(argsOnly = true, name = "bufferBuilder") VertexConsumer bufferBuilder) {
 		this.enableNeighbouringSliceRenderer = Minecraft.getInstance().debugEntries.isCurrentlyEnabled(MC4DClient.NEIGHBOURING_SLICE_PARTICLE_RENDERER);
-		this.renderedParticleCount = 0;
 		((QuadParticleRenderState4.Storage) storage).forEachParticle(
 			(x, y, z, w, xRot, yRot, zRot, wRot, scale, u0, u1, v0, v1, color, lightCoords) -> this.renderRotatedQuad(
 				bufferBuilder, x, y, z, w, xRot, yRot, zRot, wRot, scale, u0, u1, v0, v1, color, lightCoords
 			)
 		);
-	}
-	@Redirect(method = "prepare", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState$Storage;count()I"
-	))
-	int prepare_count(QuadParticleRenderState.Storage storage) {
-		return this.renderedParticleCount;
 	}
 
 	@Overwrite
@@ -89,7 +78,6 @@ abstract class QuadParticleRenderStateMixin implements QuadParticleRenderState4 
 		this.renderVertex(builder, rotation, x, y, z, 1.0F, 1.0F, scale, u1, v0, color, lightCoords);
 		this.renderVertex(builder, rotation, x, y, z, -1.0F, 1.0F, scale, u0, v0, color, lightCoords);
 		this.renderVertex(builder, rotation, x, y, z, -1.0F, -1.0F, scale, u0, v1, color, lightCoords);
-		this.renderedParticleCount++;
 	}
 
 	@Mixin(QuadParticleRenderState.Storage.class)

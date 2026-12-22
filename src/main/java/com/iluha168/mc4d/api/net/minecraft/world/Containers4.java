@@ -4,7 +4,7 @@ import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
  */
 public interface Containers4 {
 	static void dropItemStack(Level level, double x, double y, double z, double w, ItemStack itemStack) {
-		double size = EntityType.ITEM.getWidth();
+		double size = EntityTypes.ITEM.getWidth();
 		double centerRange = 1.0 - size;
 		double halfSize = size / 2.0;
 		RandomSource random = level.getRandom();

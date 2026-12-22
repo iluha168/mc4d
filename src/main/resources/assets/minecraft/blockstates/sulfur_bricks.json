@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/sulfur_bricks",
+      "w": {
+        "0;16": "minecraft:block/sulfur_bricks"
+      }
+    }
+  }
+}

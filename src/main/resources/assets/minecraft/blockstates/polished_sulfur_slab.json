@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/polished_sulfur_slab",
+      "w": {
+        "0;16": "minecraft:block/polished_sulfur_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/polished_sulfur",
+      "w": {
+        "0;16": "minecraft:block/polished_sulfur"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/polished_sulfur_slab_top",
+      "w": {
+        "0;16": "minecraft:block/polished_sulfur_slab_top"
+      }
+    }
+  }
+}

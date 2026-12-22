@@ -9,10 +9,10 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -42,7 +42,7 @@ class FlatLevelSourceMixin {
 	@ModifyExpressionValue(method = "fillFromNoise", at = @At("MIXINEXTRAS:EXPRESSION"))
 	int fillFromNoise_incrementW(int one, @Share("w") LocalIntRef w) {
 		w.set(w.get() + 1);
-		if (w.get() < LevelChunkSection.SECTION_WIDTH) return 0;
+		if (w.get() < SectionPos.SECTION_SIZE) return 0;
 		w.set(0);
 		return 1;
 	}

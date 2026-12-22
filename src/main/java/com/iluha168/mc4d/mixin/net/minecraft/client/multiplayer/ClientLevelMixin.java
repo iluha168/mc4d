@@ -1,11 +1,12 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.multiplayer;
 
+import com.iluha168.mc4d.MC4DClient;
 import com.iluha168.mc4d.api.net.minecraft.client.color.block.BlockTintCache4;
 import com.iluha168.mc4d.api.net.minecraft.client.multiplayer.ClientLevel4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleEngine4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.TerrainParticle4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.LevelRenderer4;
+import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
 import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SimpleSoundInstance4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Cursor4D;
@@ -35,7 +36,7 @@ import net.minecraft.client.particle.FireworkParticles;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.TerrainParticle;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Cursor3D;
@@ -48,6 +49,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.BlockDestructionProgress;
 import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -84,7 +86,7 @@ abstract
 class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	@Shadow
 	@Final
-	private LevelRenderer levelRenderer;
+	private LevelExtractor levelExtractor;
 
 	@Shadow
 	protected abstract void trySpawnDripParticles(BlockPos pos, BlockState state, ParticleOptions dripParticle, boolean isTopSolid);
@@ -99,6 +101,11 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 
 	@Shadow
 	protected abstract ParticleStatus calculateParticleLevel(boolean alwaysShowParticles);
+
+	@Override
+	public double cameraW() {
+		return MC4DClient.cameraW();
+	}
 
 	@Redirect(method = "syncBlockState", at = @At(
 		value = "INVOKE",
@@ -131,6 +138,9 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	private static void onChunkLoaded(BlockTintCache instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		((BlockTintCache4) instance).invalidateForChunk(chunkX, chunkZ, ChunkPos4.as(pos).w());
 	}
+
+	// TODO tickWeatherEffects
+	// TODO getPrecipitationAt
 
 	@Overwrite
 	@Deprecated
@@ -284,7 +294,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	}
 	@Unique
 	private void playSound(double x, double y, double z, double w, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay, long seed) {
-		double distanceToSqr = ((Vec4) this.minecraft.gameRenderer.getMainCamera().position()).distanceToSqr(x, y, z, w);
+		double distanceToSqr = ((Vec4) this.minecraft.gameRenderer.mainCamera().position()).distanceToSqr(x, y, z, w);
 		SimpleSoundInstance instance = SimpleSoundInstance4.from(sound, source, volume, pitch, RandomSource.create(seed), x, y, z, w);
 		if (distanceDelay && distanceToSqr > 100.0) {
 			double delayInSeconds = Math.sqrt(distanceToSqr) / 40.0;
@@ -322,7 +332,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	}
 	@Override
 	public void setSectionDirtyWithNeighbors(int chunkX, int chunkY, int chunkZ, int chunkW) {
-		((LevelRenderer4) this.levelRenderer).setSectionDirtyWithNeighbors(chunkX, chunkY, chunkZ, chunkW);
+		((LevelExtractor4) this.levelExtractor).setSectionDirtyWithNeighbors(chunkX, chunkY, chunkZ, chunkW);
 	}
 
 	@Overwrite
@@ -332,7 +342,14 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	}
 	@Override
 	public void setSectionRangeDirty(int minSectionX, int minSectionY, int minSectionZ, int minSectionW, int maxSectionX, int maxSectionY, int maxSectionZ, int maxSectionW) {
-		((LevelRenderer4) this.levelRenderer).setSectionRangeDirty(minSectionX, minSectionY, minSectionZ, minSectionW, maxSectionX, maxSectionY, maxSectionZ, maxSectionW);
+		((LevelExtractor4) this.levelExtractor).setSectionRangeDirty(minSectionX, minSectionY, minSectionZ, minSectionW, maxSectionX, maxSectionY, maxSectionZ, maxSectionW);
+	}
+
+	@Definition(id = "getZ", method = "Lnet/minecraft/core/BlockPos;getZ()I")
+	@Expression("?.getZ() != ?.getZ()")
+	@ModifyExpressionValue(method = "destroyBlockProgress", at = @At("MIXINEXTRAS:EXPRESSION"))
+	boolean destroyBlockProgress(boolean original, @Local(name = "entry") BlockDestructionProgress entry, @Local(argsOnly = true, name = "pos") BlockPos pos) {
+		return original || Vec4i.getW(entry.getPos()) != Vec4i.getW(pos);
 	}
 
 	@SuppressWarnings({"deprecation", "RedundantMethodOverride"})
@@ -393,7 +410,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		double xd, double yd, double zd, double wd
 	) {
 		try {
-			Camera camera = this.minecraft.gameRenderer.getMainCamera();
+			Camera camera = this.minecraft.gameRenderer.mainCamera();
 			ParticleStatus particleLevel = this.calculateParticleLevel(alwaysShowParticles);
 			if (overrideLimiter) {
 				((ParticleEngine4) this.minecraft.particleEngine).createParticle(particle, x, y, z, w, xd, yd, zd, wd);
@@ -405,7 +422,6 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		} catch (Throwable var19) {
 			CrashReport report = CrashReport.forThrowable(var19, "Exception while adding particle");
 			CrashReportCategory category = report.addCategory("Particle being added");
-			//noinspection DataFlowIssue
 			category.setDetail("ID", BuiltInRegistries.PARTICLE_TYPE.getKey(particle.getType()));
 			category.setDetail(
 				"Parameters", () -> ParticleTypes.CODEC.encodeStart(this.registryAccess().createSerializationContext(NbtOps.INSTANCE), particle).toString()

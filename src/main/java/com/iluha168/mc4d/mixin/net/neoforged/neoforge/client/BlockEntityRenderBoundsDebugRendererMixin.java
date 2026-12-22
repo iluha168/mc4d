@@ -1,10 +1,13 @@
 package com.iluha168.mc4d.mixin.net.neoforged.neoforge.client;
 
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.ShapeRenderer4;
+import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
+import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
+import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.client.BlockEntityRenderBoundsDebugRenderer;
@@ -14,11 +17,19 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BlockEntityRenderBoundsDebugRenderer.class)
 class BlockEntityRenderBoundsDebugRendererMixin {
-	@Redirect(method = "onRenderLevelStage", at = @At(
+	@Redirect(method = "lambda$onExtractLevelRenderState$0", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/ShapeRenderer;renderShape(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/phys/shapes/VoxelShape;DDDIF)V"
+		target = "Lnet/minecraft/world/phys/AABB;move(DDD)Lnet/minecraft/world/phys/AABB;"
 	))
-	private static void onRenderLevelStage(PoseStack poseStack, VertexConsumer builder, VoxelShape shape, double x, double y, double z, int color, float width, @Local(name = "camera") Vec3 camera) {
-		ShapeRenderer4.renderShape(poseStack, builder, shape, x, y, z, -((Vec4) camera).w, color, width);
+	private static AABB onExtractLevelRenderState(AABB instance, double xa, double ya, double za, @Local(name = "pos") BlockPos pos) {
+		return ((AABB4) instance).move(xa, ya, za, -Vec4i.getW(pos));
+	}
+
+	@ModifyExpressionValue(method = "onSubmitCustomGeometry", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/phys/shapes/Shapes;create(Lnet/minecraft/world/phys/AABB;)Lnet/minecraft/world/phys/shapes/VoxelShape;"
+	))
+	private static VoxelShape onSubmitCustomGeometry(VoxelShape shape, @Local(name = "offset") Vec3 offset) {
+		return ((VoxelShape4) shape).sliceW(-((Vec4) offset).w);
 	}
 }

@@ -39,7 +39,6 @@ public interface TerrainParticle4 {
 		double xAux, double yAux, double zAux, double wAux
 	) {
 		BlockState state = options.getState();
-		//noinspection DataFlowIssue
 		return !state.isAir() && !state.is(Blocks.MOVING_PISTON) && state.shouldSpawnTerrainParticles()
 			? TerrainParticle4.from(level, x, y, z, w, xAux, yAux, zAux, wAux, state).updateSprite(state, options.getPos())
 			: null;

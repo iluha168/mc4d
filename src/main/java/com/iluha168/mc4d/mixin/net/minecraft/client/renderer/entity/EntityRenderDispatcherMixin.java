@@ -1,14 +1,15 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.entity;
 
 import com.iluha168.mc4d.MC4DClient;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.SubmitNodeStorage4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderer4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
+import com.iluha168.mc4d.util.client.TintedSubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -49,17 +50,12 @@ class EntityRenderDispatcherMixin implements EntityRenderDispatcher4 {
 		// TODO replace when 4D renderer
 
 		if (Minecraft.getInstance().debugEntries.isCurrentlyEnabled(MC4DClient.NEIGHBOURING_SLICE_ENTITY_RENDERER)) {
-			final SubmitNodeStorage4 storage = (SubmitNodeStorage4) submitNodeCollector;
 			final Vec4 pos = (Vec4) renderer.getRenderOffset(renderState);
 			final double relativeW = w + pos.w;
 			final double sizeW = renderState.boundingBoxWidth * 0.5;
-			final int previousTintColor = storage.entityTintColor();
-			try {
-				storage.setEntityTintColor(MC4DClient.getTintColor(relativeW / sizeW));
-				this.submit(renderState, camera, x, y, z, poseStack, submitNodeCollector);
-			} finally {
-				storage.setEntityTintColor(previousTintColor);
-			}
+			final TintedSubmitNodeCollector tintedCollector = new TintedSubmitNodeCollector(MC4DClient.getTintColor(relativeW / sizeW));
+			this.submit(renderState, camera, x, y, z, poseStack, tintedCollector);
+			tintedCollector.flushInto((SubmitNodeStorage) submitNodeCollector);
 			return;
 		}
 

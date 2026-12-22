@@ -41,6 +41,7 @@ abstract class BreakingItemParticleMixin extends SingleQuadParticleMixin {
 		BreakingItemParticle.CobwebProvider.class,
 		BreakingItemParticle.SlimeProvider.class,
 		BreakingItemParticle.SnowballProvider.class,
+		BreakingItemParticle.SulfurCubeProvider.class,
 	})
 	static abstract class ProviderZeroInitialVelocityMixin implements ParticleProvider<SimpleParticleType>, ParticleProvider4<SimpleParticleType> {
 		@Override

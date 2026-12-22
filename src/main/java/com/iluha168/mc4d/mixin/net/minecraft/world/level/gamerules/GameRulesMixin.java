@@ -2,7 +2,7 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.gamerules;
 
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
-import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,6 +17,6 @@ class GameRulesMixin {
 	private static int RANDOM_TICK_SPEED(int defaultValue) {
 		// It is necessary to increase tick speed, because the chunks are 16 times larger.
 		// This mixin actually retains vanilla crop speed.
-		return defaultValue * LevelChunkSection.SECTION_WIDTH;
+		return defaultValue * SectionPos.SECTION_SIZE;
 	}
 }

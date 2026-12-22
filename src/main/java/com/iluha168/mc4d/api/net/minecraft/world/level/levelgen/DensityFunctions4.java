@@ -42,8 +42,8 @@ public interface DensityFunctions4 {
 		}
 
 		@Override
-		public @NonNull DensityFunction mapAll(DensityFunction.Visitor visitor) {
-			return visitor.apply(new DensityFunctions4.ShiftC(visitor.visitNoise(this.offsetNoise)));
+		public @NonNull DensityFunction mapChildren(DensityFunction.Visitor visitor) {
+			return new DensityFunctions4.ShiftC(visitor.visitNoise(this.offsetNoise));
 		}
 
 		@Override

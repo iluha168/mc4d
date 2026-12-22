@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/chiseled_cinnabar",
+      "w": {
+        "0;16": "minecraft:block/chiseled_cinnabar"
+      }
+    }
+  }
+}

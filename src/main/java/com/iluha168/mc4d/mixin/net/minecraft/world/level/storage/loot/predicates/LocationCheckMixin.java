@@ -1,6 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.storage.loot.predicates;
 
-import com.iluha168.mc4d.api.net.minecraft.advancements.criterion.LocationPredicate4;
+import com.iluha168.mc4d.api.net.minecraft.advancements.predicates.LocationPredicate4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -11,7 +11,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.criterion.LocationPredicate;
+import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
@@ -46,7 +46,7 @@ class LocationCheckMixin {
 
 	@Redirect(method = "test(Lnet/minecraft/world/level/storage/loot/LootContext;)Z", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/advancements/criterion/LocationPredicate;matches(Lnet/minecraft/server/level/ServerLevel;DDD)Z"
+		target = "Lnet/minecraft/advancements/predicates/LocationPredicate;matches(Lnet/minecraft/server/level/ServerLevel;DDD)Z"
 	))
 	boolean test(LocationPredicate predicate, ServerLevel level, double x, double y, double z, @Local(name = "pos") Vec3 pos) {
 		return LocationPredicate4.as(predicate).matches(level, x, y, z, ((Vec4) pos).w + Vec4i.getW(this.offset));

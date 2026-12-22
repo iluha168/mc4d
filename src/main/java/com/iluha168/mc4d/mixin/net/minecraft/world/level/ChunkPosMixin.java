@@ -1,6 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
+import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
@@ -156,6 +157,14 @@ class ChunkPosMixin implements ChunkPos4 {
 	@Overwrite
 	public static long pack(int x, int z) {
 		throw Err4.arguments2("ChunkPos4#pack");
+	}
+
+	@Redirect(method = "fromSectionNode", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
+	))
+	private static long fromSectionNode(int x, int z, @Local(argsOnly = true, name = "sectionNode") long sectionNode) {
+		return ChunkPos4.pack(x, z, SectionPos4.w(sectionNode));
 	}
 
 	@Redirect(method = "pack(Lnet/minecraft/core/BlockPos;)J", at = @At(

@@ -52,9 +52,9 @@ class ChunkSkyLightSourcesMixin implements ChunkSkyLightSources4 {
 	@Shadow
 	protected abstract int extendSourcesBelowWorld(int value);
 
-	@ModifyConstant(method = "<init>", constant = @Constant(intValue = LevelChunkSection.SECTION_WIDTH * LevelChunkSection.SECTION_WIDTH))
+	@ModifyConstant(method = "<init>", constant = @Constant(intValue = SectionPos.SECTION_SIZE * SectionPos.SECTION_SIZE))
 	private int dataSize3D(int value) {
-		return value * LevelChunkSection.SECTION_WIDTH;
+		return value * SectionPos.SECTION_SIZE;
 	}
 
 	@Definition(id = "x", local = @Local(type = int.class, name = "x"))
@@ -69,7 +69,7 @@ class ChunkSkyLightSourcesMixin implements ChunkSkyLightSources4 {
 	@ModifyExpressionValue(method = "fillFrom", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private int fillFrom_incrementW(int original, @Share("w") LocalIntRef w) {
 		w.set(w.get() + 1);
-		if (w.get() < LevelChunkSection.SECTION_WIDTH) return 0;
+		if (w.get() < SectionPos.SECTION_SIZE) return 0;
 		w.set(0);
 		return 1;
 	}
@@ -166,6 +166,6 @@ class ChunkSkyLightSourcesMixin implements ChunkSkyLightSources4 {
 	}
 	@Unique
 	private static int index(int x, int z, int w) {
-		return x + (z + w * LevelChunkSection.SECTION_WIDTH) * LevelChunkSection.SECTION_WIDTH;
+		return x + (z + w * SectionPos.SECTION_SIZE) * SectionPos.SECTION_SIZE;
 	}
 }

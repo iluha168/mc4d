@@ -1,0 +1,6 @@
+{
+  "parent": "mc4d:block/wall/template_wall_side_along_w",
+  "textures": {
+    "wall": "minecraft:block/polished_sulfur"
+  }
+}

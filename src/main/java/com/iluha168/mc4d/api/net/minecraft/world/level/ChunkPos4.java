@@ -4,6 +4,7 @@ import com.iluha168.mc4d.math.MathHelpers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.status.ChunkPyramid;
 import org.jetbrains.annotations.ApiStatus;
 
 /**
@@ -47,7 +48,7 @@ public interface ChunkPos4 {
 	}
 
 	static boolean isValid(int x, int z, int w) {
-		return MathHelpers.absMax(x, z, w) <= ChunkPos.MAX_COORDINATE_VALUE;
+		return MathHelpers.absMax(x, z, w) <= ChunkPyramid.MAX_CHUNK_COORDINATE_VALUE;
 	}
 
 	static long pack(int x, int z, int w) {

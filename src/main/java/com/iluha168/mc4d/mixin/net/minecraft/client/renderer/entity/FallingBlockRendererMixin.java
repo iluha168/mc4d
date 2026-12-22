@@ -1,5 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.entity;
 
+import com.iluha168.mc4d.MC4DClient;
+import com.iluha168.mc4d.api.net.minecraft.client.renderer.block.MovingBlockRenderState4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.util.Err4;
@@ -12,7 +14,9 @@ import net.minecraft.world.entity.item.FallingBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FallingBlockRenderer.class)
 abstract class FallingBlockRendererMixin extends EntityRendererMixin<FallingBlockEntity, FallingBlockRenderState> {
@@ -31,7 +35,11 @@ abstract class FallingBlockRendererMixin extends EntityRendererMixin<FallingBloc
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
 	))
-	BlockPos extractRenderState(double x, double y, double z, @Local(argsOnly = true, name = "entity") FallingBlockEntity entity) {
+	BlockPos extractRenderState_pos(double x, double y, double z, @Local(argsOnly = true, name = "entity") FallingBlockEntity entity) {
 		return BlockPos4.containing(x, y, z, ((Entity4) entity).getW());
+	}
+	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/item/FallingBlockEntity;Lnet/minecraft/client/renderer/entity/state/FallingBlockRenderState;F)V", at = @At("TAIL"))
+	void extractRenderState_cameraW(FallingBlockEntity entity, FallingBlockRenderState state, float partialTicks, CallbackInfo ci) {
+		((MovingBlockRenderState4) state.movingBlockRenderState).setCameraW(MC4DClient.cameraW());
 	}
 }

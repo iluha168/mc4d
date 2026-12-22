@@ -14,7 +14,6 @@ import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ReversePortalParticle.class)
@@ -27,13 +26,13 @@ abstract class ReversePortalParticleMixin extends PortalParticleMixin {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/ReversePortalParticle;setPos(DDD)V"
+	@Inject(method = "tick", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/ReversePortalParticle;z:D",
+		opcode = Opcodes.PUTFIELD
 	))
-	void tick_setPos(ReversePortalParticle instance, double x, double y, double z, @Local(name = "speedMultiplier") float speedMultiplier) {
+	void tick_w(CallbackInfo ci, @Local(name = "speedMultiplier") float speedMultiplier) {
 		this.w = this.w + this.wd * speedMultiplier;
-		((Particle4) instance).setPos(x, y, z, this.w); // 4D Neo lmao: update the particle's bounding box
 	}
 
 	@Mixin(ReversePortalParticle.ReversePortalProvider.class)

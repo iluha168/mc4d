@@ -5,13 +5,11 @@ import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ChunkTrackingView4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.SectionOcclusionGraph;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
-import net.minecraft.world.level.ChunkPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -26,15 +24,6 @@ class SectionOcclusionGraphMixin {
 		// TODO remove when 4D renderer
 		return new Direction[]{Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
 	}
-
-	@Redirect(method = "addNeighbors", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
-	))
-	long addNeighbors(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ChunkPos4.pack(x, z, ChunkPos4.as(pos).w());
-	}
-	// TODO addNeighbors neighbouring in W when 4D renderer
 
 	// TODO initializeQueueForFullUpdate
 

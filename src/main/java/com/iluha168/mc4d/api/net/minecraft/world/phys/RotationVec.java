@@ -8,6 +8,7 @@ import net.minecraft.world.phys.Vec2;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Vanilla uses {@link Vec2} for representing rotation and horizontal dimensions.
@@ -66,9 +67,16 @@ public class RotationVec extends Vec2 {
 	}
 
 	@Override
-	public boolean equals(@NonNull Vec2 rhs) {
+	public boolean equals(@NonNull Object rhs) {
+		if (this == rhs) return true;
+		if (!(rhs instanceof Vec2)) return false;
 		if (!(rhs instanceof RotationVec o)) throw Err4.container3();
 		return this.x == o.x && this.y == o.y && this.w == o.w && this.v == o.v;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(this.x, this.y, this.w, this.v);
 	}
 
 	@Override
@@ -98,6 +106,12 @@ public class RotationVec extends Vec2 {
 	@Override
 	public @NonNull RotationVec negated() {
 		return new RotationVec(-this.x, -this.y, -this.w, -this.v);
+	}
+
+	@Override
+	@Deprecated
+	public @NonNull RotationVec rotate(double angleRadians) {
+		return this.throw4();
 	}
 
 	/**

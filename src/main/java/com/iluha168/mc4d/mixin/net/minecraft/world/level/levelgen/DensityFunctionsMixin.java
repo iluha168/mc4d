@@ -203,10 +203,10 @@ class DensityFunctionsMixin implements DensityFunctions4 {
 		private static MapCodec<DensityFunctions.ShiftedNoise> DATA_CODEC(MapCodec<DensityFunctions.ShiftedNoise> original) {
 			return RecordCodecBuilder.mapCodec(
 				i -> i.group(
-						DensityFunction.HOLDER_HELPER_CODEC.fieldOf("shift_x").forGetter(DensityFunctions.ShiftedNoise::shiftX),
-						DensityFunction.HOLDER_HELPER_CODEC.fieldOf("shift_y").forGetter(DensityFunctions.ShiftedNoise::shiftY),
-						DensityFunction.HOLDER_HELPER_CODEC.fieldOf("shift_z").forGetter(DensityFunctions.ShiftedNoise::shiftZ),
-						DensityFunction.HOLDER_HELPER_CODEC.fieldOf("shift_w").forGetter(sn -> DensityFunctions4.ShiftedNoise.as(sn).shiftW()),
+						DensityFunction.CODEC.fieldOf("shift_x").forGetter(DensityFunctions.ShiftedNoise::shiftX),
+						DensityFunction.CODEC.fieldOf("shift_y").forGetter(DensityFunctions.ShiftedNoise::shiftY),
+						DensityFunction.CODEC.fieldOf("shift_z").forGetter(DensityFunctions.ShiftedNoise::shiftZ),
+						DensityFunction.CODEC.fieldOf("shift_w").forGetter(sn -> DensityFunctions4.ShiftedNoise.as(sn).shiftW()),
 						Codec.DOUBLE.fieldOf("xz_scale").forGetter(DensityFunctions.ShiftedNoise::xzScale),
 						Codec.DOUBLE.fieldOf("y_scale").forGetter(DensityFunctions.ShiftedNoise::yScale),
 						DensityFunction.NoiseHolder.CODEC.fieldOf("noise").forGetter(DensityFunctions.ShiftedNoise::noise)
@@ -224,28 +224,13 @@ class DensityFunctionsMixin implements DensityFunctions4 {
 			return DensityFunction4.NoiseHolder.as(instance).getValue(x, y, z, w);
 		}
 
-		@ModifyExpressionValue(method = "mapAll", at = @At(
+		@ModifyExpressionValue(method = "mapChildren", at = @At(
 			value = "NEW",
 			target = "(Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;DDLnet/minecraft/world/level/levelgen/DensityFunction$NoiseHolder;)Lnet/minecraft/world/level/levelgen/DensityFunctions$ShiftedNoise;"
 		))
-		DensityFunctions.ShiftedNoise mapAll(DensityFunctions.ShiftedNoise original, @Local(argsOnly = true, name = "visitor") DensityFunction.Visitor visitor) {
-			DensityFunctions4.ShiftedNoise.as(original).setShiftW(this.shiftW.mapAll(visitor));
+		DensityFunctions.ShiftedNoise mapChildren(DensityFunctions.ShiftedNoise original, @Local(argsOnly = true, name = "visitor") DensityFunction.Visitor visitor) {
+			DensityFunctions4.ShiftedNoise.as(original).setShiftW(visitor.apply(this.shiftW));
 			return original;
-		}
-	}
-
-	@Mixin(DensityFunctions.WeirdScaledSampler.class)
-	static class WeirdScaledSamplerMixin implements DensityFunctionMixin {
-		@Redirect(method = "transform", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/levelgen/DensityFunction$NoiseHolder;getValue(DDD)D"
-		))
-		double transform(
-			DensityFunction.NoiseHolder instance, double x, double y, double z,
-			@Local(name = "rarity") double rarity,
-			@Local(argsOnly = true, name = "context") DensityFunction.FunctionContext context
-		) {
-			return DensityFunction4.NoiseHolder.as(instance).getValue(x, y, z, DensityFunction4.FunctionContext.as(context).blockW() / rarity);
 		}
 	}
 }

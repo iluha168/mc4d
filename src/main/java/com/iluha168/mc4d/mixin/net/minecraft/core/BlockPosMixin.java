@@ -151,9 +151,6 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		throw Err4.arguments3("BlockPos4#offset");
 	}
 
-	// `getCenter` handled by Vec4
-	// `getBottomCenter` handled by Vec4
-
 	@Redirect(method = "offset(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/core/BlockPos;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
@@ -371,6 +368,11 @@ public abstract class BlockPosMixin implements BlockPos4 {
 	@Overwrite
 	public static Iterable<BlockPos> betweenClosed(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
 		throw Err4.arguments3("BlockPos4#betweenClosed");
+	}
+
+	@Overwrite
+	public static Iterable<BlockPos> neighborColumn(int startX, int startY, int startZ, int endY) {
+		throw Err4.arguments3("BlockPos4#neighborColumn");
 	}
 
 	@Overwrite

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/cinnabar_bricks",
+      "w": {
+        "0;16": "minecraft:block/cinnabar_bricks"
+      }
+    }
+  }
+}

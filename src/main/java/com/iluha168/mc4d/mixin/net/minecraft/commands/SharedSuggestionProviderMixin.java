@@ -31,39 +31,13 @@ interface SharedSuggestionProviderMixin extends SharedSuggestionProvider4 {
 	@Definition(id = "coordinate", local = @Local(type = net.minecraft.commands.SharedSuggestionProvider.TextCoordinates.class, name = "coordinate"))
 	@Expression("fullValue = @(? + coordinate.?)")
 	@ModifyExpressionValue(method = "suggestCoordinates", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static String suggestCoordinates_0_setFullValue(
+	private static String suggestCoordinates_setFullValue(
 		String original,
 		@Local(name = "coordinate") SharedSuggestionProvider.TextCoordinates coordinate,
 		@Share("fullValue3") LocalRef<String> fullValue3
 	) {
 		fullValue3.set(original);
 		return original + " " + ((SharedSuggestionProvider4.TextCoordinates) coordinate).w();
-	}
-
-	@Definition(id = "fullValue", local = @Local(type = String.class, name = "fullValue"))
-	@Definition(id = "coordinatex", local = @Local(type = net.minecraft.commands.SharedSuggestionProvider.TextCoordinates.class, name = "coordinatex"))
-	@Expression("fullValue = @(? + coordinatex.?)")
-	@ModifyExpressionValue(method = "suggestCoordinates", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static String suggestCoordinates_1_setFullValue(
-		String original,
-		@Local(name = "coordinatex") SharedSuggestionProvider.TextCoordinates coordinatex,
-		@Share("fullValue3") LocalRef<String> fullValue3
-	) {
-		fullValue3.set(original);
-		return original + " " + ((SharedSuggestionProvider4.TextCoordinates) coordinatex).w();
-	}
-
-	@Definition(id = "fullValue", local = @Local(type = String.class, name = "fullValue"))
-	@Definition(id = "coordinatexx", local = @Local(type = net.minecraft.commands.SharedSuggestionProvider.TextCoordinates.class, name = "coordinatexx"))
-	@Expression("fullValue = @(? + coordinatexx.?)")
-	@ModifyExpressionValue(method = "suggestCoordinates", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static String suggestCoordinates_2_setFullValue(
-		String original,
-		@Local(name = "coordinatexx") SharedSuggestionProvider.TextCoordinates coordinatexx,
-		@Share("fullValue3") LocalRef<String> fullValue3
-	) {
-		fullValue3.set(original);
-		return original + " " + ((SharedSuggestionProvider4.TextCoordinates) coordinatexx).w();
 	}
 
 	@Definition(id = "add", method = "Ljava/util/List;add(Ljava/lang/Object;)Z")

@@ -32,8 +32,6 @@ class BlenderMixin implements Blender4 {
 		}
 	}
 
-	// TODO of
-
 	@Shadow
 	@Final
 	private Long2ObjectOpenHashMap<BlendingData> heightAndBiomeBlendingData;

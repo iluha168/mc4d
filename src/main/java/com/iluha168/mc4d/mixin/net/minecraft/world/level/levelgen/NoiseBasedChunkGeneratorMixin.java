@@ -12,6 +12,7 @@ class NoiseBasedChunkGeneratorMixin implements NoiseBasedChunkGenerator4 {
 	// TODO getInterpolatedNoiseValue
 	// TODO addDebugScreenInfo
 	// TODO iterateNoiseColumn
+	// TODO collectPossibleBiomes
 	// TODO applyCarvers
 	// TODO doFill
 	// TODO debugPreliminarySurfaceLevel

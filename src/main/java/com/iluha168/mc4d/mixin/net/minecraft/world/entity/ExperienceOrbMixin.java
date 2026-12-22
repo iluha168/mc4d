@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.Optional;
 
 @Mixin(ExperienceOrb.class)
-class ExperienceOrbMixin extends EntityMixin {
+abstract class ExperienceOrbMixin extends EntityMixin {
 	@Shadow
 	private @Nullable Player followingPlayer;
 

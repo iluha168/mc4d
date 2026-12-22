@@ -6,7 +6,6 @@ import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.Block4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -20,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -152,13 +150,5 @@ public class BlockMixin implements Block4 {
 		final double w = Vec4i.getW(pos) + 0.5 + (stepW == 0 ? Mth.nextDouble(random, -0.25, 0.25) : stepW * (0.5 + halfWidth));
 		final double deltaW = stepW == 0 ? Mth.nextDouble(random, -0.1, 0.1) : stepW * 0.1;
 		return () -> ItemEntity4.from(level, x, y, z, w, itemStack, deltaX, deltaY, deltaZ, deltaW);
-	}
-
-	@Redirect(method = "updateEntityMovementAfterFallOn", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 updateEntityMovementAfterFallOn(Vec3 movement, double xScale, double yScale, double zScale) {
-		return ((Vec4) movement).multiply(xScale, yScale, zScale, zScale);
 	}
 }

@@ -114,7 +114,7 @@ class PlayerSpawnFinderMixin {
 	) {
 		final int targetW = Vec4i.getW(this.spawnSuggestion) + deltaW.get() - this.radius;
 		this.scheduleCandidate(candidateX, candidateZ, targetW, candidateIndex, () -> {
-			BlockPos spawnPos = getOverworldRespawnPos(this.level, candidateX, candidateZ, targetW);
+			BlockPos spawnPos = getLevelRespawnPos(this.level, candidateX, candidateZ, targetW);
 			//noinspection ConstantValue
 			return spawnPos != null && noCollisionNoLiquid(this.level, spawnPos)
 				? Optional.of(Vec3.atBottomCenterOf(spawnPos))
@@ -177,11 +177,11 @@ class PlayerSpawnFinderMixin {
 
 
 	@Overwrite
-	protected static @Nullable BlockPos getOverworldRespawnPos(ServerLevel level, int x, int z) {
+	protected static @Nullable BlockPos getLevelRespawnPos(ServerLevel level, int x, int z) {
 		throw Err4.arguments2(null);
 	}
 	@Unique
-	private static @Nullable BlockPos getOverworldRespawnPos(ServerLevel level, int x, int z, int w) {
+	private static @Nullable BlockPos getLevelRespawnPos(ServerLevel level, int x, int z, int w) {
 		boolean caveWorld = level.dimensionType().hasCeiling();
 		LevelChunk chunk = ((Level4) level).getChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z), SectionPos.blockToSectionCoord(w));
 		if (!(chunk instanceof ChunkAccess4 chunk4)) {
@@ -215,12 +215,12 @@ class PlayerSpawnFinderMixin {
 
 	@Redirect(method = "getSpawnPosInChunk", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/PlayerSpawnFinder;getOverworldRespawnPos(Lnet/minecraft/server/level/ServerLevel;II)Lnet/minecraft/core/BlockPos;"
+		target = "Lnet/minecraft/server/level/PlayerSpawnFinder;getLevelRespawnPos(Lnet/minecraft/server/level/ServerLevel;II)Lnet/minecraft/core/BlockPos;"
 	))
 	private static @Nullable BlockPos getSpawnPosInChunk(ServerLevel level, int x, int z, @Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos) {
 		ChunkPos4 chunkPos4 = ChunkPos4.as(chunkPos);
 		for (int w = chunkPos4.getMinBlockW(); w <= chunkPos4.getMaxBlockW(); w++) {
-			BlockPos validSpawnPosition = getOverworldRespawnPos(level, x, z, w);
+			BlockPos validSpawnPosition = getLevelRespawnPos(level, x, z, w);
 			if (validSpawnPosition != null) {
 				return validSpawnPosition;
 			}

@@ -196,6 +196,38 @@ public interface BlockPos4 {
 		};
 	}
 
+	static Iterable<BlockPos> neighborColumn(int startX, int startY, int startZ, int startW, int endY) {
+		final int yDirection = endY > startY ? 1 : -1;
+		final int height = Math.abs(endY - startY) + 1;
+		final Vec3i[] steps = new Vec3i[]{
+			Vec3i.ZERO,
+			Direction.NORTH.getUnitVec3i(), Direction.EAST.getUnitVec3i(),
+			Direction.SOUTH.getUnitVec3i(), Direction.WEST.getUnitVec3i(),
+			Direction4.ANA.getUnitVec3i(), Direction4.KATA.getUnitVec3i()
+		};
+		final int stepCount = steps.length * height;
+		return () -> new AbstractIterator<>() {
+			private final BlockPos4.MutableBlockPos cursor = (BlockPos4.MutableBlockPos) new BlockPos.MutableBlockPos();
+			private int index;
+
+			protected BlockPos computeNext() {
+				if (this.index == stepCount) {
+					return this.endOfData();
+				}
+
+				final int y = this.index % height;
+				final Vec3i step = steps[this.index / height];
+				this.index++;
+				return this.cursor.set(
+					startX + step.getX(),
+					startY + y * yDirection,
+					startZ + step.getZ(),
+					startW + Vec4i.getW(step)
+				);
+			}
+		};
+	}
+
 	static Iterable<BlockPos.MutableBlockPos> spiralAround(BlockPos center, int radius, Direction firstDirection, Direction secondDirection, Direction thirdDirection) {
 		Validate.validState(
 			firstDirection.getAxis() != secondDirection.getAxis() &&

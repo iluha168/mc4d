@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MinecartFurnace.class)
-class MinecartFurnaceMixin extends EntityMixin {
+abstract class MinecartFurnaceMixin extends EntityMixin {
 	@Shadow
 	@Final
 	private static Vec3 DEFAULT_PUSH;
