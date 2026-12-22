@@ -9,6 +9,7 @@ import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
+import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
 import com.iluha168.mc4d.util.Err4;
 import com.iluha168.mc4d.util.client.RenderRangeW;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -32,6 +33,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -146,8 +148,21 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;distToCenterSqr(DDD)D"
 	))
-	double extractBlockDestroyAnimation(BlockPos instance, double x, double y, double z, @Local(name = "cameraPos") Vec3 cameraPos) {
+	double extractBlockDestroyAnimation_distance(BlockPos instance, double x, double y, double z, @Local(name = "cameraPos") Vec3 cameraPos) {
 		return instance.distToCenterSqr(cameraPos);
+	}
+	@Expression("? > 1024.0")
+	@ModifyExpressionValue(method = "extractBlockDestroyAnimation", at = @At("MIXINEXTRAS:EXPRESSION"))
+	boolean extractBlockDestroyAnimation_outsideSlice(
+		boolean tooFar,
+		@Local(name = "pos") BlockPos pos,
+		@Local(name = "cameraPos") Vec3 cameraPos
+	) {
+		if (tooFar || this.level == null) return true;
+		// TODO when 4D renderer distance to actual camera
+		// Right now we just check for intersections with the camera slice.
+		final VoxelShape shape = this.level.getBlockState(pos).getShape(this.level, pos);
+		return ((VoxelShape4) shape).sliceW(((Vec4) cameraPos).w - Vec4i.getW(pos)).isEmpty();
 	}
 
 	@Redirect(method = "setBlockDirty(Lnet/minecraft/core/BlockPos;Z)V", at = @At(

@@ -2,6 +2,7 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.chunk;
 
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRegion4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
+import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.util.client.RenderRangeW;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -22,6 +23,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.quad.MutableQuad;
 import org.joml.Vector3f;
@@ -40,14 +42,16 @@ class SectionCompilerMixin {
 		target = "Lnet/minecraft/core/SectionPos;origin()Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos compile_origin(BlockPos origin, @Local(argsOnly = true, name = "region") RenderSectionRegion region) {
-		return ((BlockPos4) origin).offset(0, 0, 0, SectionPos.sectionRelative(((RenderSectionRegion4) region).renderRangeW().blockW()));
+		// Makes vanilla cover -1 slice over too.
+		return ((BlockPos4) origin).offset(0, 0, 0, SectionPos.sectionRelative(((RenderSectionRegion4) region).renderRangeW().blockW()) - 1);
 	}
 	@Redirect(method = "compile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Ljava/util/List;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos compile_offset(BlockPos minPos, int x, int y, int z) {
-		return ((BlockPos4) minPos).offset(x, y, z, 0);
+		// Makes vanilla cover +1 slice over too.
+		return ((BlockPos4) minPos).offset(x, y, z, 2);
 	}
 	@WrapOperation(method = "compile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Ljava/util/List;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;", at = @At(
 		value = "INVOKE",
@@ -55,8 +59,15 @@ class SectionCompilerMixin {
 	))
 	private BlockState compile_peek(RenderSectionRegion region, BlockPos pos, Operation<BlockState> original, @Share("peeking") LocalBooleanRef peeking) {
 		final BlockState state = original.call(region, pos);
-		// If the current slice's block is invisible, show the next closest slice.
 		final RenderRangeW renderRangeW = ((RenderSectionRegion4) region).renderRangeW();
+		if (Vec4i.getW(pos) != renderRangeW.blockW()) {
+			// The vanilla loop covers slices outside the camera, we filter those out.
+			peeking.set(false);
+			return state.is(Blocks.MOVING_PISTON)
+				? state // Unless they are blocks moving into/out of the slice, just the block entity had already, then they are partially overlapping and may render.
+				: Blocks.AIR.defaultBlockState();
+		}
+		// If the current slice's block is invisible, show the next closest slice.
 		if (renderRangeW.neighbouringSliceRenderer && state.isAir()) {
 			//noinspection MixinExtrasOperationParameters - IDE false positive, wtf?
 			final BlockState neighbour = original.call(region, ((BlockPos4) pos).offset(0, 0, 0, renderRangeW.neighbourDeltaW()));

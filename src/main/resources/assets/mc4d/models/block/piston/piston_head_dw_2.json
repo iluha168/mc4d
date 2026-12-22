@@ -1,0 +1,8 @@
+{
+  "parent": "mc4d:block/piston/template_piston_head_dw_2",
+  "textures": {
+    "platform": "minecraft:block/piston_top",
+    "side": "minecraft:block/piston_side",
+    "unsticky": "minecraft:block/piston_top"
+  }
+}

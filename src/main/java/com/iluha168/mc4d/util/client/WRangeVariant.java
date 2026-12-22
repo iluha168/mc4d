@@ -36,7 +36,7 @@ public class WRangeVariant implements DynamicBlockStateModel {
 
 	/**
 	 * The "model" field of a blockstate variant definition.
-	 * We fall back to it when a block is rendered outside its own slice (possible with debug renderer), or outside a level.
+	 * We fall back to it when no range covers the camera.
 	 */
 	private final BlockStateModelPart fallbackPart;
 	@BakedQuad.MaterialFlags
@@ -47,18 +47,19 @@ public class WRangeVariant implements DynamicBlockStateModel {
 	 * @param slices may overlap, the first matching one wins.
 	 */
 	public WRangeVariant(ModelBaker modelBakery, Identifier fallbackModel, List<Variant4.WRangeModel> slices, ModelState modelState) {
-		// Start with 0 and 16 in the set.
-		final FloatRBTreeSet edgeSet = new FloatRBTreeSet(new float[]{0.0F, Variant4.W_SCALE});
+		// The edges cover all of W, because models can stick out of their block.
+		final FloatRBTreeSet edgeSet = new FloatRBTreeSet(new float[]{Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY});
 		// For every 3D model, add its range to the set.
 		for (final Variant4.WRangeModel slice : slices) {
-			edgeSet.add(Math.clamp(slice.minW(), 0.0F, Variant4.W_SCALE));
-			edgeSet.add(Math.clamp(slice.maxW(), 0.0F, Variant4.W_SCALE));
+			edgeSet.add(slice.minW());
+			edgeSet.add(slice.maxW());
 		}
 		this.edges = edgeSet.toFloatArray();
 		// Allocate space for models of every W slice defined by the edges.
 		this.parts = new BlockStateModelPart[this.edges.length - 1];
-		// The default, for W ranges not covered by the resource pack, we display missingno.
-		Arrays.fill(this.parts, modelBakery.missingBlockModelPart());
+		this.fallbackPart = SimpleModelWrapper.bake(modelBakery, fallbackModel, modelState);
+		// The default for W ranges not covered by the resource pack.
+		Arrays.fill(this.parts, this.fallbackPart);
 		// Figure out which edge corresponds to which model.
 		// Reversed, so that the 3D model closer to the top of the definition gets written last, and therefore, takes priority.
 		for (final Variant4.WRangeModel slice : slices.reversed()) {
@@ -68,7 +69,6 @@ public class WRangeVariant implements DynamicBlockStateModel {
 					this.parts[i] = part;
 		}
 
-		this.fallbackPart = SimpleModelWrapper.bake(modelBakery, fallbackModel, modelState);
 		int materialFlags = this.fallbackPart.materialFlags();
 		for (final BlockStateModelPart part : this.parts)
 			materialFlags |= part.materialFlags();

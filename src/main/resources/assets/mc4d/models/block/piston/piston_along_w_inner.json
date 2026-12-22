@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "minecraft:block/piston_side",
+    "all": "minecraft:block/piston_inner"
+  }
+}

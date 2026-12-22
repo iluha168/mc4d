@@ -3,13 +3,21 @@ package com.iluha168.mc4d.mixin.net.minecraft.core;
 import com.google.common.collect.ImmutableList;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
+import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.ArrayUtils;
 import org.joml.Quaternionf;
@@ -50,8 +58,50 @@ public enum DirectionMixin implements Direction4 {
 	@Final
 	private Vec3i normal;
 
-	// TODO orderedByNearest
-	// TODO makeDirectionArray
+	@Definition(id = "pitchCos", local = @Local(type = float.class, name = "pitchCos"))
+	@Expression("pitchCos = @(?)")
+	@ModifyExpressionValue(method = "orderedByNearest", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private static float orderedByNearest_pitchCos(
+		float pitchCos,
+		@Local(argsOnly = true, name = "entity") Entity entity,
+		@Share("wLook") LocalFloatRef wLook
+	) {
+		final float wRad = ((Entity4) entity).getWRot() * Mth.DEG_TO_RAD;
+		wLook.set(Mth.sin(wRad) * pitchCos);
+		return pitchCos * Mth.cos(wRad);
+	}
+	@Redirect(method = "orderedByNearest", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/core/Direction;makeDirectionArray(Lnet/minecraft/core/Direction;Lnet/minecraft/core/Direction;Lnet/minecraft/core/Direction;)[Lnet/minecraft/core/Direction;"
+	))
+	private static Direction[] orderedByNearest_makeDirectionArray(
+		Direction axis1, Direction axis2, Direction axis3,
+		@Local(name = "xMag") float xMag,
+		@Local(name = "yMag") float yMag,
+		@Local(name = "zMag") float zMag,
+		@Share("wLook") LocalFloatRef wLook
+	) {
+		final Direction axisW = wLook.get() > 0.0F ? Direction4.ANA : Direction4.KATA;
+		final float wMag = Math.abs(wLook.get());
+		// Vanilla already gives us sorted axes, so we just figure out where to put W: before first axis smaller than it.
+		final int index = (xMag >= wMag ? 1 : 0) + (yMag >= wMag ? 1 : 0) + (zMag >= wMag ? 1 : 0);
+		final Direction[] axes = ArrayUtils.insert(index, new Direction[]{axis1, axis2, axis3}, axisW);
+		return makeDirectionArray(axes[0], axes[1], axes[2], axes[3]);
+	}
+
+	@Overwrite
+	@Deprecated
+	private static Direction[] makeDirectionArray(Direction axis1, Direction axis2, Direction axis3) {
+		throw Err4.arguments3(null);
+	}
+	@Unique
+	private static Direction[] makeDirectionArray(Direction axis1, Direction axis2, Direction axis3, Direction axis4) {
+		return new Direction[]{
+			axis1, axis2, axis3, axis4,
+			axis4.getOpposite(), axis3.getOpposite(), axis2.getOpposite(), axis1.getOpposite()
+		};
+	}
+
 	// TODO rotate
 
 	@WrapMethod(method = "getYRot")

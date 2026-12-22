@@ -1,0 +1,280 @@
+{
+  "variants": {
+    "facing=down,short=false,type=normal": {
+      "model": "minecraft:block/piston_head",
+      "w": {
+        "6;10": "minecraft:block/piston_head",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "x": 90
+    },
+    "facing=down,short=false,type=sticky": {
+      "model": "minecraft:block/piston_head_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "x": 90
+    },
+    "facing=down,short=true,type=normal": {
+      "model": "minecraft:block/piston_head_short",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "x": 90
+    },
+    "facing=down,short=true,type=sticky": {
+      "model": "minecraft:block/piston_head_short_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "x": 90
+    },
+    "facing=east,short=false,type=normal": {
+      "model": "minecraft:block/piston_head",
+      "w": {
+        "6;10": "minecraft:block/piston_head",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "y": 90
+    },
+    "facing=east,short=false,type=sticky": {
+      "model": "minecraft:block/piston_head_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "y": 90
+    },
+    "facing=east,short=true,type=normal": {
+      "model": "minecraft:block/piston_head_short",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "y": 90
+    },
+    "facing=east,short=true,type=sticky": {
+      "model": "minecraft:block/piston_head_short_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "y": 90
+    },
+    "facing=north,short=false,type=normal": {
+      "model": "minecraft:block/piston_head",
+      "w": {
+        "6;10": "minecraft:block/piston_head",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      }
+    },
+    "facing=north,short=false,type=sticky": {
+      "model": "minecraft:block/piston_head_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      }
+    },
+    "facing=north,short=true,type=normal": {
+      "model": "minecraft:block/piston_head_short",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      }
+    },
+    "facing=north,short=true,type=sticky": {
+      "model": "minecraft:block/piston_head_short_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      }
+    },
+    "facing=south,short=false,type=normal": {
+      "model": "minecraft:block/piston_head",
+      "w": {
+        "6;10": "minecraft:block/piston_head",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "y": 180
+    },
+    "facing=south,short=false,type=sticky": {
+      "model": "minecraft:block/piston_head_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "y": 180
+    },
+    "facing=south,short=true,type=normal": {
+      "model": "minecraft:block/piston_head_short",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "y": 180
+    },
+    "facing=south,short=true,type=sticky": {
+      "model": "minecraft:block/piston_head_short_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "y": 180
+    },
+    "facing=up,short=false,type=normal": {
+      "model": "minecraft:block/piston_head",
+      "w": {
+        "6;10": "minecraft:block/piston_head",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "x": 270
+    },
+    "facing=up,short=false,type=sticky": {
+      "model": "minecraft:block/piston_head_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "x": 270
+    },
+    "facing=up,short=true,type=normal": {
+      "model": "minecraft:block/piston_head_short",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "x": 270
+    },
+    "facing=up,short=true,type=sticky": {
+      "model": "minecraft:block/piston_head_short_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "x": 270
+    },
+    "facing=west,short=false,type=normal": {
+      "model": "minecraft:block/piston_head",
+      "w": {
+        "6;10": "minecraft:block/piston_head",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "y": 270
+    },
+    "facing=west,short=false,type=sticky": {
+      "model": "minecraft:block/piston_head_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "y": 270
+    },
+    "facing=west,short=true,type=normal": {
+      "model": "minecraft:block/piston_head_short",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short",
+        "0;16": "mc4d:block/piston/piston_head_dw_2"
+      },
+      "y": 270
+    },
+    "facing=west,short=true,type=sticky": {
+      "model": "minecraft:block/piston_head_short_sticky",
+      "w": {
+        "6;10": "minecraft:block/piston_head_short_sticky",
+        "0;16": "mc4d:block/piston/piston_head_sticky_dw_2"
+      },
+      "y": 270
+    },
+    "facing=ana,short=false,type=normal": {
+      "model": "mc4d:block/piston/piston_along_w_top",
+      "w": {
+        "-4;-2": "mc4d:block/piston/piston_along_w_arm_iron",
+        "-2;0": "mc4d:block/piston/piston_along_w_arm_wood",
+        "0;3": "mc4d:block/piston/piston_along_w_arm_wood",
+        "3;5": "mc4d:block/piston/piston_along_w_arm_iron",
+        "5;10": "mc4d:block/piston/piston_along_w_arm_wood",
+        "10;12": "mc4d:block/piston/piston_along_w_arm_iron",
+        "12;16": "mc4d:block/piston/piston_along_w_top"
+      }
+    },
+    "facing=ana,short=false,type=sticky": {
+      "model": "mc4d:block/piston/piston_along_w_top_sticky",
+      "w": {
+        "-4;-2": "mc4d:block/piston/piston_along_w_arm_iron",
+        "-2;0": "mc4d:block/piston/piston_along_w_arm_wood",
+        "0;3": "mc4d:block/piston/piston_along_w_arm_wood",
+        "3;5": "mc4d:block/piston/piston_along_w_arm_iron",
+        "5;10": "mc4d:block/piston/piston_along_w_arm_wood",
+        "10;12": "mc4d:block/piston/piston_along_w_arm_iron",
+        "12;16": "mc4d:block/piston/piston_along_w_top_sticky"
+      }
+    },
+    "facing=ana,short=true,type=normal": {
+      "model": "mc4d:block/piston/piston_along_w_top",
+      "w": {
+        "0;3": "mc4d:block/piston/piston_along_w_arm_wood",
+        "3;5": "mc4d:block/piston/piston_along_w_arm_iron",
+        "5;10": "mc4d:block/piston/piston_along_w_arm_wood",
+        "10;12": "mc4d:block/piston/piston_along_w_arm_iron",
+        "12;16": "mc4d:block/piston/piston_along_w_top"
+      }
+    },
+    "facing=ana,short=true,type=sticky": {
+      "model": "mc4d:block/piston/piston_along_w_top_sticky",
+      "w": {
+        "0;3": "mc4d:block/piston/piston_along_w_arm_wood",
+        "3;5": "mc4d:block/piston/piston_along_w_arm_iron",
+        "5;10": "mc4d:block/piston/piston_along_w_arm_wood",
+        "10;12": "mc4d:block/piston/piston_along_w_arm_iron",
+        "12;16": "mc4d:block/piston/piston_along_w_top_sticky"
+      }
+    },
+    "facing=kata,short=false,type=normal": {
+      "model": "mc4d:block/piston/piston_along_w_top",
+      "w": {
+        "0;4": "mc4d:block/piston/piston_along_w_top",
+        "4;6": "mc4d:block/piston/piston_along_w_arm_iron",
+        "6;11": "mc4d:block/piston/piston_along_w_arm_wood",
+        "11;13": "mc4d:block/piston/piston_along_w_arm_iron",
+        "13;16": "mc4d:block/piston/piston_along_w_arm_wood",
+        "16;18": "mc4d:block/piston/piston_along_w_arm_wood",
+        "18;20": "mc4d:block/piston/piston_along_w_arm_iron"
+      }
+    },
+    "facing=kata,short=false,type=sticky": {
+      "model": "mc4d:block/piston/piston_along_w_top_sticky",
+      "w": {
+        "0;4": "mc4d:block/piston/piston_along_w_top_sticky",
+        "4;6": "mc4d:block/piston/piston_along_w_arm_iron",
+        "6;11": "mc4d:block/piston/piston_along_w_arm_wood",
+        "11;13": "mc4d:block/piston/piston_along_w_arm_iron",
+        "13;16": "mc4d:block/piston/piston_along_w_arm_wood",
+        "16;18": "mc4d:block/piston/piston_along_w_arm_wood",
+        "18;20": "mc4d:block/piston/piston_along_w_arm_iron"
+      }
+    },
+    "facing=kata,short=true,type=normal": {
+      "model": "mc4d:block/piston/piston_along_w_top",
+      "w": {
+        "0;4": "mc4d:block/piston/piston_along_w_top",
+        "4;6": "mc4d:block/piston/piston_along_w_arm_iron",
+        "6;11": "mc4d:block/piston/piston_along_w_arm_wood",
+        "11;13": "mc4d:block/piston/piston_along_w_arm_iron",
+        "13;16": "mc4d:block/piston/piston_along_w_arm_wood"
+      }
+    },
+    "facing=kata,short=true,type=sticky": {
+      "model": "mc4d:block/piston/piston_along_w_top_sticky",
+      "w": {
+        "0;4": "mc4d:block/piston/piston_along_w_top_sticky",
+        "4;6": "mc4d:block/piston/piston_along_w_arm_iron",
+        "6;11": "mc4d:block/piston/piston_along_w_arm_wood",
+        "11;13": "mc4d:block/piston/piston_along_w_arm_iron",
+        "13;16": "mc4d:block/piston/piston_along_w_arm_wood"
+      }
+    }
+  }
+}

@@ -38,7 +38,7 @@ public final class RenderRangeW {
 	public RenderRangeW(double cameraW) {
 		this.cameraW = cameraW;
 		this.validFromW = this.blockW();
-		this.validUntilW = this.validFromW + 1; // W-range models cannot be wider than 1 block, so this is a safe initial cap.
+		this.validUntilW = this.validFromW + 1; // A mesh only has blocks from a single slice, so this is a safe initial cap.
 	}
 
 	public int blockW() {

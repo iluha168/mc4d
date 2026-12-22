@@ -28,7 +28,7 @@ but not really needed - block hitboxes (voxel shapes) have 1/16 precision in van
 
 The order matters. In overlapping ranges, the topmost line wins.
 
-The `"model"` field from vanilla is used by MC4D for the debug renderer, for blocks outside the camera slice. Put the most "full-looking" model variant there.
+The `"model"` field from vanilla is used by MC4D for blocks outside the camera slice (e.g. in the debug renderer), when no range covers the camera position. Put the most "full-looking" model variant there.
 
 Look for "3D-only model", "Missing model for variant" or "Missing model for W ranges" in client logs to find models to work on.
 - The models must match the hitbox exactly, if the vanilla model does so too.
