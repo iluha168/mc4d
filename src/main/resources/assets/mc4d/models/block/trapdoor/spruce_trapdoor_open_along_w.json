@@ -1,0 +1,6 @@
+{
+  "parent": "mc4d:block/trapdoor/template_orientable_trapdoor_open_along_w",
+  "textures": {
+    "texture": "minecraft:block/spruce_trapdoor"
+  }
+}

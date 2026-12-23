@@ -1,0 +1,172 @@
+{
+  "variants": {
+    "facing=ana,half=bottom,open=false": {
+      "model": "minecraft:block/warped_trapdoor_bottom",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_bottom"
+      }
+    },
+    "facing=ana,half=bottom,open=true": {
+      "model": "mc4d:block/trapdoor/warped_trapdoor_open_along_w",
+      "w": {
+        "0;3": "mc4d:block/trapdoor/warped_trapdoor_open_along_w",
+        "0;16": "mc4d:block/trapdoor/warped_trapdoor_empty"
+      }
+    },
+    "facing=ana,half=top,open=false": {
+      "model": "minecraft:block/warped_trapdoor_top",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_top"
+      }
+    },
+    "facing=ana,half=top,open=true": {
+      "model": "mc4d:block/trapdoor/warped_trapdoor_open_along_w",
+      "w": {
+        "0;3": "mc4d:block/trapdoor/warped_trapdoor_open_along_w",
+        "0;16": "mc4d:block/trapdoor/warped_trapdoor_empty"
+      },
+      "x": 180,
+      "y": 180
+    },
+    "facing=east,half=bottom,open=false": {
+      "model": "minecraft:block/warped_trapdoor_bottom",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_bottom"
+      },
+      "y": 90
+    },
+    "facing=east,half=bottom,open=true": {
+      "model": "minecraft:block/warped_trapdoor_open",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_open"
+      },
+      "y": 90
+    },
+    "facing=east,half=top,open=false": {
+      "model": "minecraft:block/warped_trapdoor_top",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_top"
+      },
+      "y": 90
+    },
+    "facing=east,half=top,open=true": {
+      "model": "minecraft:block/warped_trapdoor_open",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_open"
+      },
+      "x": 180,
+      "y": 270
+    },
+    "facing=kata,half=bottom,open=false": {
+      "model": "minecraft:block/warped_trapdoor_bottom",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_bottom"
+      }
+    },
+    "facing=kata,half=bottom,open=true": {
+      "model": "mc4d:block/trapdoor/warped_trapdoor_open_along_w",
+      "w": {
+        "13;16": "mc4d:block/trapdoor/warped_trapdoor_open_along_w",
+        "0;16": "mc4d:block/trapdoor/warped_trapdoor_empty"
+      }
+    },
+    "facing=kata,half=top,open=false": {
+      "model": "minecraft:block/warped_trapdoor_top",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_top"
+      }
+    },
+    "facing=kata,half=top,open=true": {
+      "model": "mc4d:block/trapdoor/warped_trapdoor_open_along_w",
+      "w": {
+        "13;16": "mc4d:block/trapdoor/warped_trapdoor_open_along_w",
+        "0;16": "mc4d:block/trapdoor/warped_trapdoor_empty"
+      },
+      "x": 180,
+      "y": 180
+    },
+    "facing=north,half=bottom,open=false": {
+      "model": "minecraft:block/warped_trapdoor_bottom",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_bottom"
+      }
+    },
+    "facing=north,half=bottom,open=true": {
+      "model": "minecraft:block/warped_trapdoor_open",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_open"
+      }
+    },
+    "facing=north,half=top,open=false": {
+      "model": "minecraft:block/warped_trapdoor_top",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_top"
+      }
+    },
+    "facing=north,half=top,open=true": {
+      "model": "minecraft:block/warped_trapdoor_open",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_open"
+      },
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=bottom,open=false": {
+      "model": "minecraft:block/warped_trapdoor_bottom",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_bottom"
+      },
+      "y": 180
+    },
+    "facing=south,half=bottom,open=true": {
+      "model": "minecraft:block/warped_trapdoor_open",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_open"
+      },
+      "y": 180
+    },
+    "facing=south,half=top,open=false": {
+      "model": "minecraft:block/warped_trapdoor_top",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_top"
+      },
+      "y": 180
+    },
+    "facing=south,half=top,open=true": {
+      "model": "minecraft:block/warped_trapdoor_open",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_open"
+      },
+      "x": 180
+    },
+    "facing=west,half=bottom,open=false": {
+      "model": "minecraft:block/warped_trapdoor_bottom",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_bottom"
+      },
+      "y": 270
+    },
+    "facing=west,half=bottom,open=true": {
+      "model": "minecraft:block/warped_trapdoor_open",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_open"
+      },
+      "y": 270
+    },
+    "facing=west,half=top,open=false": {
+      "model": "minecraft:block/warped_trapdoor_top",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_top"
+      },
+      "y": 270
+    },
+    "facing=west,half=top,open=true": {
+      "model": "minecraft:block/warped_trapdoor_open",
+      "w": {
+        "0;16": "minecraft:block/warped_trapdoor_open"
+      },
+      "x": 180,
+      "y": 90
+    }
+  }
+}
