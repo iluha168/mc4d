@@ -18,6 +18,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(SetSpawnCommand.class)
 class SetSpawnCommandMixin {
+	// TODO RESPONSE_SET
+
 	@ModifyExpressionValue(method = "setSpawn", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/commands/arguments/coordinates/Coordinates;getRotation(Lnet/minecraft/commands/CommandSourceStack;)Lnet/minecraft/world/phys/Vec2;"
@@ -43,6 +45,4 @@ class SetSpawnCommandMixin {
 	) {
 		return LevelData4.RespawnData.of(dimension, pos, yaw, pitch, wRot.get(), vRot.get());
 	}
-
-	// TODO setSpawn success message
 }

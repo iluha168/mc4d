@@ -29,10 +29,10 @@ class EntityHitboxDebugRendererMixin {
 	// TODO I would @Overwrite this, but not necessary until 4D renderer
 	@Redirect(method = "emitGizmos", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;isEntityVisible(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z"
+		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;isEntityVisible(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDDFJ)Z"
 	))
-	boolean emitGizmos(LevelExtractor levelExtractor, Entity entity, Frustum frustum, double camX, double camY, double camZ) {
-		return ((LevelExtractor4) levelExtractor).isEntityVisible(entity, frustum, camX, camY, camZ, MC4DClient.cameraW());
+	boolean emitGizmos(LevelExtractor levelExtractor, Entity entity, Frustum frustum, double camX, double camY, double camZ, float partialTicks, long chunkFadeDuration) {
+		return ((LevelExtractor4) levelExtractor).isEntityVisible(entity, frustum, camX, camY, camZ, MC4DClient.cameraW(), partialTicks, chunkFadeDuration);
 	}
 
 	@Definition(id = "currentPosition", local = @Local(type = Vec3.class, name = "currentPosition"))

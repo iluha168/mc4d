@@ -1,61 +1,15 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.synth;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth.SimplexNoise4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth.GradientNoise4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
-import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(SimplexNoise.class)
-abstract
-class SimplexNoiseMixin implements SimplexNoise4 {
-	@Shadow
-	@Final
-	@Mutable
-	public static int[][] GRADIENT;
-
-	@Shadow
-	protected abstract int p(int x);
-
-	@Unique public double wo;
-	@Override
-	public double wo() {
-		return this.wo;
-	}
-
-	@Inject(method = "<clinit>", at = @At("TAIL"))
-	private static void GRADIENT(CallbackInfo ci) {
-		// Vanilla seems to lock one element to 0, and the other are permutations of +-1
-		GRADIENT = new int[][]{
-			{+0, +1, +1, +1}, {+0, +1, +1, -1}, {+0, +1, -1, +1}, {+0, +1, -1, -1},
-			{+0, -1, +1, +1}, {+0, -1, +1, -1}, {+0, -1, -1, +1}, {+0, -1, -1, -1},
-
-			{+1, +0, +1, +1}, {+1, +0, +1, -1}, {+1, +0, -1, +1}, {+1, +0, -1, -1},
-			{-1, +0, +1, +1}, {-1, +0, +1, -1}, {-1, +0, -1, +1}, {-1, +0, -1, -1},
-
-			{+1, +1, +0, +1}, {+1, +1, +0, -1}, {+1, -1, +0, +1}, {+1, -1, +0, -1},
-			{-1, +1, +0, +1}, {-1, +1, +0, -1}, {-1, -1, +0, +1}, {-1, -1, +0, -1},
-
-			{+1, +1, +1, +0}, {+1, +1, -1, +0}, {+1, -1, +1, +0}, {+1, -1, -1, +0},
-			{-1, +1, +1, +0}, {-1, +1, -1, +0}, {-1, -1, +1, +0}, {-1, -1, -1, +0},
-		};
-	}
-
-	@Inject(method = "<init>", at = @At("TAIL"))
-	void init(RandomSource random, CallbackInfo ci) {
-		this.wo = random.nextDouble() * 256.0;
-	}
-
-	@Overwrite
-	@Deprecated
-	protected static double dot(int[] g, double x, double y, double z) {
-		throw Err4.arguments3("SimplexNoise4#dot");
-	}
-
+abstract class SimplexNoiseMixin extends GradientNoiseMixin {
 	@Overwrite
 	@Deprecated
 	private double getCornerNoise3D(int index, double x, double y, double z, double base) {
@@ -69,7 +23,7 @@ class SimplexNoiseMixin implements SimplexNoise4 {
 			n0 = 0.0;
 		} else {
 			t0 *= t0;
-			n0 = t0 * t0 * SimplexNoise4.dot(GRADIENT[index], x, y, z, w);
+			n0 = t0 * t0 * GradientNoise4.Gradient.as(GRADIENT[index]).dot(x, y, z, w);
 		}
 
 		return n0;
@@ -77,11 +31,14 @@ class SimplexNoiseMixin implements SimplexNoise4 {
 
 	@Overwrite
 	@Deprecated
-	public double getValue(double xin, double yin) {
-		throw Err4.arguments2("SimplexNoise4#getValue4");
+	public float get(double x, double z) {
+		throw Err4.arguments2("Noise4#get4");
 	}
 	@Override
-	public double getValue4(double xin, double zin, double win) {
+	public float get4(double x, double z, double w) {
+		double xin = x + this.offsetX;
+		double zin = z + this.offsetZ;
+		double win = w + this.offsetW;
 		double F3 = 1.0 / 3.0;
 		double s = (xin + zin + win) * F3;
 		int i = Mth.floor(xin + s);
@@ -159,25 +116,29 @@ class SimplexNoiseMixin implements SimplexNoise4 {
 		int ii = i & 0xFF;
 		int jj = j & 0xFF;
 		int kk = k & 0xFF;
-		int gi0 = this.p(ii + this.p(jj + this.p(kk))) % 32;
-		int gi1 = this.p(ii + i1 + this.p(jj + j1 + this.p(kk + k1))) % 32;
-		int gi2 = this.p(ii + i2 + this.p(jj + j2 + this.p(kk + k2))) % 32;
-		int gi3 = this.p(ii + 1 + this.p(jj + 1 + this.p(kk + 1))) % 32;
+		int gi0 = this.permute(ii + this.permute(jj + this.permute(kk))) % 32;
+		int gi1 = this.permute(ii + i1 + this.permute(jj + j1 + this.permute(kk + k1))) % 32;
+		int gi2 = this.permute(ii + i2 + this.permute(jj + j2 + this.permute(kk + k2))) % 32;
+		int gi3 = this.permute(ii + 1 + this.permute(jj + 1 + this.permute(kk + 1))) % 32;
 		// The 4D gradient table is reused with a zeroed 4th component.
 		double n0 = this.getCornerNoise4D(gi0, x0, z0, w0, 0.0, 0.6);
 		double n1 = this.getCornerNoise4D(gi1, x1, z1, w1, 0.0, 0.6);
 		double n2 = this.getCornerNoise4D(gi2, x2, z2, w2, 0.0, 0.6);
 		double n3 = this.getCornerNoise4D(gi3, x3, z3, w3, 0.0, 0.6);
-		return 32.0 * (n0 + n1 + n2 + n3);
+		return (float) (32.0 * (n0 + n1 + n2 + n3));
 	}
 
 	@Overwrite
 	@Deprecated
-	public double getValue(double xin, double yin, double zin) {
-		throw Err4.arguments3("SimplexNoise4#getValue");
+	public float get(double x, double y, double z) {
+		throw Err4.arguments3("Noise4#get");
 	}
 	@Override
-	public double getValue(double xin, double yin, double zin, double win) {
+	public float get(double x, double y, double z, double w) {
+		double xin = x + this.offsetX;
+		double yin = y + this.offsetY;
+		double zin = z + this.offsetZ;
+		double win = w + this.offsetW;
 		double F4 = (Math.sqrt(5.0) - 1.0) / 4.0;
 		double s = (xin + yin + zin + win) * F4;
 		int i = Mth.floor(xin + s);
@@ -237,16 +198,16 @@ class SimplexNoiseMixin implements SimplexNoise4 {
 		int jj = j & 0xFF;
 		int kk = k & 0xFF;
 		int ll = l & 0xFF;
-		int gi0 = this.p(ii + this.p(jj + this.p(kk + this.p(ll)))) % 32;
-		int gi1 = this.p(ii + i1 + this.p(jj + j1 + this.p(kk + k1 + this.p(ll + l1)))) % 32;
-		int gi2 = this.p(ii + i2 + this.p(jj + j2 + this.p(kk + k2 + this.p(ll + l2)))) % 32;
-		int gi3 = this.p(ii + i3 + this.p(jj + j3 + this.p(kk + k3 + this.p(ll + l3)))) % 32;
-		int gi4 = this.p(ii + 1 + this.p(jj + 1 + this.p(kk + 1 + this.p(ll + 1)))) % 32;
+		int gi0 = this.permute(ii + this.permute(jj + this.permute(kk + this.permute(ll)))) % 32;
+		int gi1 = this.permute(ii + i1 + this.permute(jj + j1 + this.permute(kk + k1 + this.permute(ll + l1)))) % 32;
+		int gi2 = this.permute(ii + i2 + this.permute(jj + j2 + this.permute(kk + k2 + this.permute(ll + l2)))) % 32;
+		int gi3 = this.permute(ii + i3 + this.permute(jj + j3 + this.permute(kk + k3 + this.permute(ll + l3)))) % 32;
+		int gi4 = this.permute(ii + 1 + this.permute(jj + 1 + this.permute(kk + 1 + this.permute(ll + 1)))) % 32;
 		double n0 = this.getCornerNoise4D(gi0, x0, y0, z0, w0, 0.6);
 		double n1 = this.getCornerNoise4D(gi1, x1, y1, z1, w1, 0.6);
 		double n2 = this.getCornerNoise4D(gi2, x2, y2, z2, w2, 0.6);
 		double n3 = this.getCornerNoise4D(gi3, x3, y3, z3, w3, 0.6);
 		double n4 = this.getCornerNoise4D(gi4, x4, y4, z4, w4, 0.6);
-		return 27.0 * (n0 + n1 + n2 + n3 + n4);
+		return (float) (27.0 * (n0 + n1 + n2 + n3 + n4));
 	}
 }

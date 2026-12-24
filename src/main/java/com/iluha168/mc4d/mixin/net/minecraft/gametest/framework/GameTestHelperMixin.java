@@ -26,10 +26,12 @@ class GameTestHelperMixin {
 	// TODO moveTo
 	// TODO moveTo
 	// TODO pressButton
+	// TODO rotateEntityWithTest
 	// TODO pullLever
 	// TODO placeBlock
 	// TODO setBlock
 	// TODO setBlock
+	// TODO useItemOnBlock
 	// TODO assertBlockPresent
 	// TODO assertBlockPresent
 	// TODO assertBlockPresent

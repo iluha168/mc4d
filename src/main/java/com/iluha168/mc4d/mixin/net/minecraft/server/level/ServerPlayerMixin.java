@@ -4,6 +4,8 @@ import com.iluha168.mc4d.MC4D;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket4;
+import com.iluha168.mc4d.api.net.minecraft.server.level.ServerPlayer4;
+import com.iluha168.mc4d.api.net.minecraft.server.network.ServerGamePacketListenerImpl4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.player.Input4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
@@ -22,6 +24,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Input;
@@ -35,6 +39,7 @@ import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -43,7 +48,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.Set;
 
 @Mixin(ServerPlayer.class)
-abstract class ServerPlayerMixin extends PlayerMixin {
+abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 	@Shadow
 	public ServerGamePacketListenerImpl connection;
 
@@ -122,13 +127,87 @@ abstract class ServerPlayerMixin extends PlayerMixin {
 		return new AABB4(minX, minY, minZ, bedCenterW - 8.0, maxX, maxY, maxZ, bedCenterW + 8.0);
 	}
 
+	@Redirect(method = "startSleeping", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;teleport(DDDFF)V"
+	))
+	void startSleeping(ServerGamePacketListenerImpl instance, double x, double y, double z, float yRot, float xRot) {
+		((ServerGamePacketListenerImpl4) instance).teleport(x, y, z, this.getW(), yRot, xRot, this.getWRot(), this.getVRot());
+	}
+
 	// TODO isReachableBedBlock
 	// TODO stopSleepInBed
 	// TODO checkFallDamage
 	// TODO rideTick
-	// TODO checkMovementStatistics
+
+	@Overwrite
+	@Deprecated
+	public void checkMovementStatistics(double dx, double dy, double dz) {
+		throw Err4.arguments3("ServerPlayer4#checkMovementStatistics");
+	}
+	@SuppressWarnings({"deprecation", "DuplicateExpressions"})
+	@Override
+	public void checkMovementStatistics(double dx, double dy, double dz, double dw) {
+		if (!this.isPassenger() && !didNotMove(dx, dy, dz, dw)) {
+			if (this.isSwimming()) {
+				int distance = Math.round((float)Math.sqrt(dx * dx + dy * dy + dz * dz + dw * dw) * 100.0F);
+				if (distance > 0) {
+					this.awardStat(Stats.SWIM_ONE_CM, distance);
+					this.causeFoodExhaustion(0.01F * distance * 0.01F);
+				}
+			} else if (this.isEyeInFluid(FluidTags.WATER)) {
+				int distance = Math.round((float)Math.sqrt(dx * dx + dy * dy + dz * dz + dw * dw) * 100.0F);
+				if (distance > 0) {
+					this.awardStat(Stats.WALK_UNDER_WATER_ONE_CM, distance);
+					this.causeFoodExhaustion(0.01F * distance * 0.01F);
+				}
+			} else if (this.isInWater()) {
+				int horizontalDistance = Math.round((float)Math.sqrt(dx * dx + dz * dz + dw * dw) * 100.0F);
+				if (horizontalDistance > 0) {
+					this.awardStat(Stats.WALK_ON_WATER_ONE_CM, horizontalDistance);
+					this.causeFoodExhaustion(0.01F * horizontalDistance * 0.01F);
+				}
+			} else if (this.onClimbable()) {
+				if (dy > 0.0) {
+					this.awardStat(Stats.CLIMB_ONE_CM, (int)Math.round(dy * 100.0));
+				}
+			} else if (this.onGround()) {
+				int horizontalDistance = Math.round((float)Math.sqrt(dx * dx + dz * dz + dw * dw) * 100.0F);
+				if (horizontalDistance > 0) {
+					if (this.isSprinting()) {
+						this.awardStat(Stats.SPRINT_ONE_CM, horizontalDistance);
+						this.causeFoodExhaustion(0.1F * horizontalDistance * 0.01F);
+					} else if (this.isCrouching()) {
+						this.awardStat(Stats.CROUCH_ONE_CM, horizontalDistance);
+						this.causeFoodExhaustion(0.0F * horizontalDistance * 0.01F);
+					} else {
+						this.awardStat(Stats.WALK_ONE_CM, horizontalDistance);
+						this.causeFoodExhaustion(0.0F * horizontalDistance * 0.01F);
+					}
+				}
+			} else if (this.isFallFlying()) {
+				int distance = Math.round((float)Math.sqrt(dx * dx + dy * dy + dz * dz + dw * dw) * 100.0F);
+				this.awardStat(Stats.AVIATE_ONE_CM, distance);
+			} else {
+				int horizontalDistance = Math.round((float)Math.sqrt(dx * dx + dz * dz + dw * dw) * 100.0F);
+				if (horizontalDistance > 25) {
+					this.awardStat(Stats.FLY_ONE_CM, horizontalDistance);
+				}
+			}
+		}
+	}
+
 	// TODO checkRidingStatistics
-	// TODO didNotMove
+
+	@Overwrite
+	@Deprecated
+	private static boolean didNotMove(double dx, double dy, double dz) {
+		throw Err4.arguments3(null);
+	}
+	@Unique
+	private static boolean didNotMove(double dx, double dy, double dz, double dw) {
+		return dx == 0.0 && dy == 0.0 && dz == 0.0 && dw == 0.0;
+	}
 
 	@ModifyExpressionValue(method = "lookAt(Lnet/minecraft/commands/arguments/EntityAnchorArgument$Anchor;Lnet/minecraft/world/phys/Vec3;)V", at = @At(
 		value = "NEW",

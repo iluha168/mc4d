@@ -8,6 +8,7 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
@@ -67,14 +68,14 @@ public abstract class Vec3iMixin implements Vec4i {
 	@Unique	private int w;
 	@Unique	private boolean wNotSet;
 
-	@Expression("? < ?")
+	@Expression("? <= ?")
 	@ModifyExpressionValue(method = "lambda$offsetCodec$0", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
 	private static boolean offsetCodec(
 		boolean original,
 		@Local(argsOnly = true, name = "value") Vec3i value,
 		@Local(argsOnly = true, name = "maxOffsetPerAxis") int maxOffsetPerAxis
 	) {
-		return original && Math.abs(Vec4i.getW(value)) < maxOffsetPerAxis;
+		return original && Math.abs(Vec4i.getW(value)) <= maxOffsetPerAxis;
 	}
 
 	@Inject(method = "<init>", at = @At("TAIL"))
@@ -229,6 +230,11 @@ public abstract class Vec3iMixin implements Vec4i {
 	int distChessboard(int d3, @Local(argsOnly = true, name = "pos") Vec3i pos) {
 		final int wd = Math.abs(this.getW() - Vec4i.getW(pos));
 		return Math.max(d3, wd);
+	}
+
+	@ModifyReturnValue(method = "differsHorizontally", at = @At("RETURN"))
+	boolean differsHorizontally(boolean original, @Local(argsOnly = true, name = "pos") Vec3i pos) {
+		return original || this.getW() != Vec4i.getW(pos);
 	}
 
 	@Redirect(method = "get", at = @At(

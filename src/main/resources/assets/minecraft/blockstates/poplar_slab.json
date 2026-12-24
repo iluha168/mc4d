@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/poplar_slab",
+      "w": {
+        "0;16": "minecraft:block/poplar_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/poplar_planks",
+      "w": {
+        "0;16": "minecraft:block/poplar_planks"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/poplar_slab_top",
+      "w": {
+        "0;16": "minecraft:block/poplar_slab_top"
+      }
+    }
+  }
+}

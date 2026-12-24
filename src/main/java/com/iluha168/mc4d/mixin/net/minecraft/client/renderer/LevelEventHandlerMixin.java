@@ -2,6 +2,7 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
+import com.iluha168.mc4d.api.net.minecraft.util.BlockUtil4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
@@ -20,6 +21,7 @@ import net.minecraft.core.particles.ShriekParticleOption;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -74,6 +76,15 @@ class LevelEventHandlerMixin {
 
 	// TODO levelEvent
 
+	@Redirect(method = "levelEvent", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/util/BlockUtil;unpackDifferenceInPosition(Lnet/minecraft/core/BlockPos;IIII)Lnet/minecraft/core/BlockPos;"
+	))
+	BlockPos levelEvent_unpackDifferenceInPosition(BlockPos pos, int packedDiff, int xRadius, int yRadius, int zRadius) {
+		return BlockUtil4.unpackDifferenceInPosition(pos, packedDiff, xRadius, yRadius, zRadius, zRadius);
+	}
+	// TODO levelEvent 2018
+
 	@Definition(id = "addParticle", method = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V")
 	@Definition(id = "ShriekParticleOption", type = ShriekParticleOption.class)
 	@Expression("?.addParticle(new ShriekParticleOption(?), ?, ?, ?, ?, ?, ?)")
@@ -96,6 +107,22 @@ class LevelEventHandlerMixin {
 	}
 
 	// TODO levelEvent
+
+	@Redirect(method = "singleBlockTeleportationParticles", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
+	))
+	void singleBlockTeleportationParticles(
+		ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
+		@Local(argsOnly = true, name = "pos") BlockPos pos,
+		@Local(argsOnly = true, name = "random") RandomSource random,
+		@Local(argsOnly = true, name = "toPos") BlockPos toPos,
+		@Local(name = "randomDistance") double randomDistance
+	) {
+		final float velocityW = (random.nextFloat() - 0.5F) * 0.2F;
+		final double w = Mth.lerp(randomDistance, Vec4i.getW(toPos), Vec4i.getW(pos)) + (random.nextDouble() - 0.5) + 0.5;
+		((LevelAccessor4) instance).addParticle(particle, x, y, z, w, xd, yd, zd, velocityW);
+	}
 
 	@Definition(id = "normalZ", local = @Local(type = int.class, name = "normalZ"))
 	@Expression("normalZ = @(?)")
@@ -129,6 +156,8 @@ class LevelEventHandlerMixin {
 		final double velocityW = normalW * pow + random.nextGaussian() * 0.01;
 		((LevelAccessor4) instance).addParticle(particle, x, y, z, w, xd, yd, zd, velocityW);
 	}
+
+	// TODO potionSplashParticles
 
 	@Redirect(method = "notifyNearbyEntities", at = @At(
 		value = "NEW",

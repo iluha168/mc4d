@@ -33,7 +33,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MoverType;
-import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -79,7 +78,8 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 
 	@Override
 	public float getViewWRot(float partialTick) {
-		return this.isPassenger() ? super.getViewWRot(partialTick) : MC4D.getCameraSliceWRot();
+		// Makes block/entity selection camera-slice relative
+		return MC4D.getCameraSliceWRot();
 	}
 
 	@Override
@@ -292,17 +292,6 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		return ((Vec4) instance).add(x, y, z, z);
 	}
 
-	@ModifyExpressionValue(method = "rideTick", at = @At(
-		value = "NEW",
-		target = "(ZZZZZZZ)Lnet/minecraft/world/entity/player/Input;"
-	))
-	Input rideTick_copy(Input copy, @Local(name = "input") Input input) {
-		Input4 copy4 = Input4.as(copy);
-		Input4 input4 = Input4.as(input);
-		copy4.setAna(input4.ana());
-		copy4.setKata(input4.kata());
-		return copy;
-	}
 	@Inject(method = "rideTick", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat;setInput(ZZZZ)V"
@@ -381,7 +370,7 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		float moveDistInverted = Mth.invSqrt(moveDistSq);
 		Vec4 moveDir = moveDiff.scale(moveDistInverted);
 		// Vanilla does getForward() here, but it would see the real wRot, not getViewWRot() which would make it relative to the camera slice.
-		Vec4 facingDir = this.calculateViewVector(this.getXRot(), this.getYRot(), MC4D.getCameraSliceWRot());
+		Vec4 facingDir = Entity4.calculateViewVector(this.getXRot(), this.getYRot(), MC4D.getCameraSliceWRot());
 		float facingVsMovingDotProduct2 = (float)(facingDir.x * moveDir.x + facingDir.z * moveDir.z + facingDir.w * moveDir.w);
 		if (facingVsMovingDotProduct2 < -0.15F) {
 			return;

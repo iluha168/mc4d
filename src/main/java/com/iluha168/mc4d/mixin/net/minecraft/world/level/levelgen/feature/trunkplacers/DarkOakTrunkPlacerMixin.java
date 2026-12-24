@@ -16,7 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.DarkOakTrunkPlacer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,21 +31,21 @@ import java.util.function.BiConsumer;
 class DarkOakTrunkPlacerMixin {
 	@WrapOperation(method = "placeTrunk", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/feature/trunkplacers/DarkOakTrunkPlacer;placeBelowTrunkBlock(Lnet/minecraft/world/level/WorldGenLevel;Ljava/util/function/BiConsumer;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/feature/configurations/TreeConfiguration;)V"
+		target = "Lnet/minecraft/world/level/levelgen/feature/trunkplacers/DarkOakTrunkPlacer;placeBelowTrunkBlock(Lnet/minecraft/world/level/WorldGenLevel;Ljava/util/function/BiConsumer;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/feature/TreeFeature;)V"
 	))
 	private static void placeTrunk_placeBelowTrunkBlock(
 		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random,
-		BlockPos pos, TreeConfiguration config, Operation<Void> original
+		BlockPos pos, TreeFeature tree, Operation<Void> original
 	) {
-		original.call(level, trunkSetter, random, pos, config);
-		original.call(level, trunkSetter, random, ((BlockPos4) pos).ana(), config);
+		original.call(level, trunkSetter, random, pos, tree);
+		original.call(level, trunkSetter, random, ((BlockPos4) pos).ana(), tree);
 	}
 	@Inject(method = "placeTrunk", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;getX()I"
 	))
 	private void placeTrunk_tw(
-		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeConfiguration config, CallbackInfoReturnable<List<FoliagePlacer.FoliageAttachment>> cir,
+		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeFeature tree, CallbackInfoReturnable<List<FoliagePlacer.FoliageAttachment>> cir,
 		@Share("w") LocalIntRef w, @Share("tw") LocalIntRef tw
 	) {
 		w.set(Vec4i.getW(origin));
@@ -56,7 +56,7 @@ class DarkOakTrunkPlacerMixin {
 		target = "Lnet/minecraft/core/Direction;getStepX()I"
 	))
 	private void placeTrunk_tw_leadDirection(
-		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeConfiguration config, CallbackInfoReturnable<List<FoliagePlacer.FoliageAttachment>> cir,
+		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeFeature tree, CallbackInfoReturnable<List<FoliagePlacer.FoliageAttachment>> cir,
 		@Local(name = "leanDirection") Direction leanDirection, @Share("tw") LocalIntRef tw
 	) {
 		tw.set(tw.get() + Direction4.as(leanDirection).getStepW());
@@ -69,7 +69,7 @@ class DarkOakTrunkPlacerMixin {
 		Vec4i.setW(original, tw.get());
 		return original;
 	}
-	@Definition(id = "placeLog", method = "Lnet/minecraft/world/level/levelgen/feature/trunkplacers/DarkOakTrunkPlacer;placeLog(Lnet/minecraft/world/level/WorldGenLevel;Ljava/util/function/BiConsumer;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/feature/configurations/TreeConfiguration;)Z")
+	@Definition(id = "placeLog", method = "Lnet/minecraft/world/level/levelgen/feature/trunkplacers/DarkOakTrunkPlacer;placeLog(Lnet/minecraft/world/level/WorldGenLevel;Ljava/util/function/BiConsumer;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/feature/TreeFeature;)Z")
 	@Definition(id = "blockPos", local = @Local(type = BlockPos.class, name = "blockPos"))
 	@Expression({ // I wish this had a NOT operator of some kind...
 		"?.placeLog(?, ?, ?, blockPos, ?)",
@@ -77,9 +77,9 @@ class DarkOakTrunkPlacerMixin {
 		"?.placeLog(?, ?, ?, blockPos.?().?(), ?)"
 	})
 	@WrapOperation(method = "placeTrunk", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private boolean placeTrunk_placeLog(DarkOakTrunkPlacer This, WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, BlockPos pos, TreeConfiguration config, Operation<Boolean> original) {
-		final boolean placeKata = original.call(This, level, trunkSetter, random, pos, config);
-		final boolean placeAna = original.call(This, level, trunkSetter, random, ((BlockPos4) pos).ana(), config);
+	private boolean placeTrunk_placeLog(DarkOakTrunkPlacer This, WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, BlockPos pos, TreeFeature tree, Operation<Boolean> original) {
+		final boolean placeKata = original.call(This, level, trunkSetter, random, pos, tree);
+		final boolean placeAna = original.call(This, level, trunkSetter, random, ((BlockPos4) pos).ana(), tree);
 		return placeKata && placeAna;
 	}
 	@Definition(id = "oz", local = @Local(type = int.class, name = "oz"))

@@ -34,14 +34,14 @@ class EntityRenderDispatcherMixin implements EntityRenderDispatcher4 {
 
 	@Overwrite
 	@Deprecated
-	public <E extends Entity> boolean shouldRender(E entity, Frustum culler, double camX, double camY, double camZ) {
+	public <E extends Entity> boolean shouldRender(E entity, Frustum culler, double camX, double camY, double camZ, float partialTicks) {
 		throw Err4.arguments3("EntityRenderDispatcher4#shouldRender");
 	}
 	@Override
-	public <E extends Entity> boolean shouldRender(E entity, Frustum culler, double camX, double camY, double camZ, double camW) {
+	public <E extends Entity> boolean shouldRender(E entity, Frustum culler, double camX, double camY, double camZ, double camW, float partialTicks) {
 		EntityRenderer<? super E, ?> renderer = this.getRenderer(entity);
 		//noinspection unchecked
-		return ((EntityRenderer4<? super E, ?>) renderer).shouldRender(entity, culler, camX, camY, camZ, camW);
+		return ((EntityRenderer4<? super E, ?>) renderer).shouldRender(entity, culler, camX, camY, camZ, camW, partialTicks);
 	}
 
 	@Override
@@ -53,9 +53,10 @@ class EntityRenderDispatcherMixin implements EntityRenderDispatcher4 {
 			final Vec4 pos = (Vec4) renderer.getRenderOffset(renderState);
 			final double relativeW = w + pos.w;
 			final double sizeW = renderState.boundingBoxWidth * 0.5;
-			final TintedSubmitNodeCollector tintedCollector = new TintedSubmitNodeCollector(MC4DClient.getTintColor(relativeW / sizeW));
+			final SubmitNodeStorage submitNodeStorage = (SubmitNodeStorage) submitNodeCollector;
+			final TintedSubmitNodeCollector tintedCollector = new TintedSubmitNodeCollector(MC4DClient.getTintColor(relativeW / sizeW), submitNodeStorage);
 			this.submit(renderState, camera, x, y, z, poseStack, tintedCollector);
-			tintedCollector.flushInto((SubmitNodeStorage) submitNodeCollector);
+			tintedCollector.flushInto(submitNodeStorage);
 			return;
 		}
 

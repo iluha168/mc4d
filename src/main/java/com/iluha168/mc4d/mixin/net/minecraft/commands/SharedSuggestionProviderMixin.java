@@ -70,6 +70,48 @@ interface SharedSuggestionProviderMixin extends SharedSuggestionProvider4 {
 		}
 	}
 
+	// more like suggest3DCoordinates am I right
+	@Definition(id = "fullValue", local = @Local(type = String.class, name = "fullValue"))
+	@Definition(id = "coordinate", local = @Local(type = net.minecraft.commands.SharedSuggestionProvider.TextCoordinates.class, name = "coordinate"))
+	@Expression("fullValue = @(? + coordinate.?)")
+	@ModifyExpressionValue(method = "suggest2DCoordinates", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private static String suggest2DCoordinates_setFullValue(
+		String original,
+		@Local(name = "coordinate") SharedSuggestionProvider.TextCoordinates coordinate,
+		@Share("fullValue2") LocalRef<String> fullValue2
+	) {
+		fullValue2.set(original);
+		return original + " " + ((SharedSuggestionProvider4.TextCoordinates) coordinate).w();
+	}
+	@Definition(id = "add", method = "Ljava/util/List;add(Ljava/lang/Object;)Z")
+	@Definition(id = "fullValue", local = @Local(type = String.class, name = "fullValue"))
+	@Expression("?.add(fullValue)")
+	@Inject(method = "suggest2DCoordinates", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private static void suggest2DCoordinates_useFullValue2(
+		String currentInput, Collection<SharedSuggestionProvider.TextCoordinates> allSuggestions, SuggestionsBuilder builder, Predicate<String> validator, CallbackInfoReturnable<CompletableFuture<Suggestions>> cir,
+		@Local(name = "result") List<String> result,
+		@Share("fullValue2") LocalRef<String> fullValue2
+	) {
+		result.add(fullValue2.get());
+	}
+	@Definition(id = "fields", local = @Local(type = String[].class, name = "fields"))
+	@Expression("fields.length")
+	@Inject(method = "suggest2DCoordinates", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private static void suggest2DCoordinates_length2(
+		String currentInput, Collection<SharedSuggestionProvider.TextCoordinates> allSuggestions, SuggestionsBuilder builder, Predicate<String> validator, CallbackInfoReturnable<CompletableFuture<Suggestions>> cir,
+		@Local(name = "result") List<String> result,
+		@Local(name = "fields") String[] fields
+	) {
+		if (fields.length == 2) {
+			for (final SharedSuggestionProvider.TextCoordinates coordinate : allSuggestions) {
+				final String fullValue2 = fields[0] + " " + fields[1] + " " + ((SharedSuggestionProvider4.TextCoordinates) coordinate).w();
+				if (validator.test(fullValue2)) {
+					result.add(fullValue2);
+				}
+			}
+		}
+	}
+
 	@Mixin(SharedSuggestionProvider.TextCoordinates.class)
 	class TextCoordinatesMixin implements SharedSuggestionProvider4.TextCoordinates {
 		@Shadow

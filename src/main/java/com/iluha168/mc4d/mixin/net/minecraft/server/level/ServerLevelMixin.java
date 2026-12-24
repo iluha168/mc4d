@@ -41,6 +41,7 @@ import net.minecraft.world.level.BlockEventData;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -79,6 +80,10 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Final
 	private MinecraftServer server;
 
+	@Shadow
+	@Final
+	private BiomeResolver uncachedBiomeResolver;
+
 	@Inject(method = "<clinit>", at = @At("TAIL"))
 	private static void staticFixes(CallbackInfo ci) {
 		Vec4i.setW(END_SPAWN_POINT, END_SPAWN_POINT.getZ());
@@ -91,7 +96,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	}
 	@Override
 	public Holder<Biome> getUncachedNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {
-		return ((BiomeResolver4) this.getChunkSource().getGenerator().getBiomeSource()).getNoiseBiome(quartX, quartY, quartZ, quartW, this.getChunkSource().randomState().sampler());
+		return ((BiomeResolver4) this.uncachedBiomeResolver).getNoiseBiome(quartX, quartY, quartZ, quartW);
 	}
 
 	@Definition(id = "minZ", local = @Local(type = int.class, name = "minZ"))
@@ -221,28 +226,115 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Overwrite
 	@Deprecated
 	public <T extends ParticleOptions> int sendParticles(
-		T particle, double x, double y, double z, int count, double xDist, double yDist, double zDist, double speed
+		T particle,
+		double x, double y, double z,
+		int count,
+		double xDist, double yDist, double zDist,
+		double speed
 	) {
 		throw Err4.arguments3("ServerLevel4#sendParticles");
 	}
 	@Override
-	public <T extends ParticleOptions> int sendParticles(T particle, double x, double y, double z, double w, int count, double xDist, double yDist, double zDist, double wDist, double speed) {
-		return this.sendParticles(particle, false, false, x, y, z, w, count, xDist, yDist, zDist, wDist, speed);
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		double x, double y, double z, double w,
+		int count,
+		double xDist, double yDist, double zDist, double wDist,
+		double speed
+	) {
+		return this.sendParticles(
+			particle, false, false, x, y, z, w, count, xDist, yDist, zDist, wDist,
+			speed, speed, speed, speed, ClientboundLevelParticlesPacket.RandomizationType.DEFAULT
+		);
 	}
 
 	@Overwrite
 	@Deprecated
 	public <T extends ParticleOptions> int sendParticles(
 		T particle,
-		boolean overrideLimiter,
-		boolean alwaysShow,
-		double x,
-		double y,
-		double z,
+		double x, double y, double z,
 		int count,
-		double xDist,
-		double yDist,
-		double zDist,
+		double xDist, double yDist, double zDist,
+		double speed,
+		ClientboundLevelParticlesPacket.RandomizationType randomizationType
+	) {
+		throw Err4.arguments3("ServerLevel4#sendParticles");
+	}
+	@Override
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		double x, double y, double z, double w,
+		int count,
+		double xDist, double yDist, double zDist, double wDist,
+		double speed,
+		ClientboundLevelParticlesPacket.RandomizationType randomizationType
+	) {
+		return this.sendParticles(
+			particle, false, false, x, y, z, w, count, xDist, yDist, zDist, wDist,
+			speed, speed, speed, speed, randomizationType
+		);
+	}
+
+	@Overwrite
+	@Deprecated
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		double x, double y, double z,
+		int count,
+		double xDist, double yDist, double zDist,
+		double xSpeed, double ySpeed, double zSpeed
+	) {
+		throw Err4.arguments3("ServerLevel4#sendParticles");
+	}
+	@Override
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		double x, double y, double z, double w,
+		int count,
+		double xDist, double yDist, double zDist, double wDist,
+		double xSpeed, double ySpeed, double zSpeed, double wSpeed
+	) {
+		return this.sendParticles(
+			particle, false, false, x, y, z, w, count, xDist, yDist, zDist, wDist,
+			xSpeed, ySpeed, zSpeed, wSpeed, ClientboundLevelParticlesPacket.RandomizationType.DEFAULT
+		);
+	}
+
+	@Overwrite
+	@Deprecated
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		double x, double y, double z,
+		int count,
+		double xDist, double yDist, double zDist,
+		double xSpeed, double ySpeed, double zSpeed,
+		ClientboundLevelParticlesPacket.RandomizationType randomizationType
+	) {
+		throw Err4.arguments3("ServerLevel4#sendParticles");
+	}
+	@Override
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		double x, double y, double z, double w,
+		int count,
+		double xDist, double yDist, double zDist, double wDist,
+		double xSpeed, double ySpeed, double zSpeed, double wSpeed,
+		ClientboundLevelParticlesPacket.RandomizationType randomizationType
+	) {
+		return this.sendParticles(
+			particle, false, false, x, y, z, w, count, xDist, yDist, zDist, wDist,
+			xSpeed, ySpeed, zSpeed, wSpeed, randomizationType
+		);
+	}
+
+	@Overwrite
+	@Deprecated
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		boolean overrideLimiter, boolean alwaysShow,
+		double x, double y, double z,
+		int count,
+		double xDist, double yDist, double zDist,
 		double speed
 	) {
 		throw Err4.arguments3("ServerLevel4#sendParticles");
@@ -250,15 +342,75 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Override
 	public <T extends ParticleOptions> int sendParticles(
 		T particle,
-		boolean overrideLimiter,
-		boolean alwaysShow,
+		boolean overrideLimiter, boolean alwaysShow,
 		double x, double y, double z, double w,
 		int count,
 		double xDist, double yDist, double zDist, double wDist,
 		double speed
 	) {
-		ClientboundLevelParticlesPacket packet = ClientboundLevelParticlesPacket4.from(
-			particle, overrideLimiter, alwaysShow, x, y, z, w, (float)xDist, (float)yDist, (float)zDist, (float)wDist, (float)speed, count
+		return this.sendParticles(
+			particle, overrideLimiter, alwaysShow, x, y, z, w, count, xDist, yDist, zDist, wDist,
+			speed, speed, speed, speed, ClientboundLevelParticlesPacket.RandomizationType.DEFAULT
+		);
+	}
+
+	@Overwrite
+	@Deprecated
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		boolean overrideLimiter, boolean alwaysShow,
+		double x, double y, double z,
+		int count,
+		double xDist, double yDist, double zDist,
+		double speed,
+		ClientboundLevelParticlesPacket.RandomizationType randomizationType
+	) {
+		throw Err4.arguments3("ServerLevel4#sendParticles");
+	}
+	@Override
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		boolean overrideLimiter, boolean alwaysShow,
+		double x, double y, double z, double w,
+		int count,
+		double xDist, double yDist, double zDist, double wDist,
+		double speed,
+		ClientboundLevelParticlesPacket.RandomizationType randomizationType
+	) {
+		return this.sendParticles(
+			particle, overrideLimiter, alwaysShow, x, y, z, w, count, xDist, yDist, zDist, wDist,
+			speed, speed, speed, speed, randomizationType
+		);
+	}
+
+	@Overwrite
+	@Deprecated
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		boolean overrideLimiter, boolean alwaysShow,
+		double x, double y, double z,
+		int count,
+		double xDist, double yDist, double zDist,
+		double xSpeed, double ySpeed, double zSpeed,
+		ClientboundLevelParticlesPacket.RandomizationType randomizationType
+	) {
+		throw Err4.arguments3("ServerLevel4#sendParticles");
+	}
+	@Override
+	public <T extends ParticleOptions> int sendParticles(
+		T particle,
+		boolean overrideLimiter, boolean alwaysShow,
+		double x, double y, double z, double w,
+		int count,
+		double xDist, double yDist, double zDist, double wDist,
+		double xSpeed, double ySpeed, double zSpeed, double wSpeed,
+		ClientboundLevelParticlesPacket.RandomizationType randomizationType
+	) {
+		final ClientboundLevelParticlesPacket packet = ClientboundLevelParticlesPacket4.from(
+			particle, overrideLimiter, alwaysShow, x, y, z, w,
+			(float) xDist, (float) yDist, (float) zDist, (float) wDist,
+			(float) xSpeed, (float) ySpeed, (float) zSpeed, (float) wSpeed,
+			count, randomizationType
 		);
 		int result = 0;
 
@@ -309,6 +461,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	}
 	@Unique
 	private boolean sendParticles(ServerPlayer player, boolean overrideLimiter, double x, double y, double z, double w, Packet<?> packet) {
+		//noinspection resource
 		if (player.level() != (Object) this) {
 			return false;
 		}

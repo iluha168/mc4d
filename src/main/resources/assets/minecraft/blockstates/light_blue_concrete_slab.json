@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/light_blue_concrete_slab",
+      "w": {
+        "0;16": "minecraft:block/light_blue_concrete_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/light_blue_concrete",
+      "w": {
+        "0;16": "minecraft:block/light_blue_concrete"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/light_blue_concrete_slab_top",
+      "w": {
+        "0;16": "minecraft:block/light_blue_concrete_slab_top"
+      }
+    }
+  }
+}

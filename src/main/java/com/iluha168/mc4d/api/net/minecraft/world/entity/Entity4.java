@@ -5,10 +5,11 @@ import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.PositionPath;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
-import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -83,14 +84,16 @@ public interface Entity4 {
 
 	void push(double xa, double ya, double za, double wa);
 
-	Vec4 calculateViewVector(float xRot, float yRot, float wRot);
+	static Vec4 calculateViewVector(float xRot, float yRot, float wRot) {
+		return Vec4.directionFromRotation(xRot, yRot, wRot);
+	}
 
 	boolean shouldRender(double camX, double camY, double camZ, double camW);
 
+	void moveOrInterpolateTo(PositionPath position, float yRot, float xRot, float wRot, float vRot);
 	void moveOrInterpolateTo(Vec3 position, float yRot, float xRot, float wRot, float vRot);
 	void moveOrInterpolateTo(float yRot, float xRot, float wRot, float vRot);
-	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-	void moveOrInterpolateTo(Optional<Vec3> position, Optional<Float> yRot, Optional<Float> xRot, Optional<Float> wRot, Optional<Float> vRot);
+	void moveOrInterpolateTo(@Nullable PositionPath position, float yRot, float xRot, float wRot, float vRot, boolean hasRotation);
 
 	void lerpHeadTo(float yHeadRot, float wHeadRot, int steps);
 

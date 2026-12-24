@@ -14,7 +14,7 @@ class GameTestRunnerMixin {
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/ServerLevel;setChunkForced(IIZ)Z"
 	))
-	boolean testCompleted(ServerLevel instance, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "pos") long pos) {
+	private static boolean testCompleted(ServerLevel instance, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "pos") long pos) {
 		return ((ServerLevel4) instance).setChunkForced(chunkX, chunkZ, ChunkPos4.getW(pos), forced);
 	}
 
@@ -22,7 +22,7 @@ class GameTestRunnerMixin {
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/ServerLevel;setChunkForced(IIZ)Z"
 	))
-	boolean testFailed(ServerLevel instance, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "pos") long pos) {
+	private static boolean testFailed(ServerLevel instance, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "pos") long pos) {
 		return ((ServerLevel4) instance).setChunkForced(chunkX, chunkZ, ChunkPos4.getW(pos), forced);
 	}
 }

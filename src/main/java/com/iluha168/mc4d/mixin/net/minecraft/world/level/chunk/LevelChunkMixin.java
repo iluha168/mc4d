@@ -1,8 +1,10 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
+import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunk4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.DebugLevelSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
@@ -18,7 +20,11 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkSource;
@@ -28,15 +34,25 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.lighting.ChunkSkyLightSources;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.TagValueInput;
+import org.slf4j.Logger;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Map;
+
 @Mixin(LevelChunk.class)
-class LevelChunkMixin extends ChunkAccessMixin {
+class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
+	@Shadow
+	@Final
+	private static Logger LOGGER;
+
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = @(?)")
 	@Inject(method = "getBlockState", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -133,5 +149,35 @@ class LevelChunkMixin extends ChunkAccessMixin {
 	))
 	BlockState setBlockState(LevelChunkSection section, int sectionX, int sectionY, int sectionZ, @Share("localW") LocalIntRef localW) {
 		return ((LevelChunkSection4) section).getBlockState(sectionX, sectionY, sectionZ, localW.get());
+	}
+
+	@Overwrite
+	@Deprecated
+	public void replaceWithPacketData(int chunkX, int chunkZ, ClientboundLevelChunkPacketData chunkData) {
+		throw Err4.arguments2("LevelChunk4#replaceWithPacketData");
+	}
+	@Override
+	public void replaceWithPacketData(int chunkX, int chunkZ, int chunkW, ClientboundLevelChunkPacketData chunkData) {
+		final LevelChunk This = (LevelChunk) (Object) this;
+		final FriendlyByteBuf buffer = chunkData.getReadBuffer();
+		final Map<Heightmap.Types, long[]> heightmaps = chunkData.getHeightmaps();
+		This.clearAllBlockEntities();
+
+		for (final LevelChunkSection section : This.getSections()) {
+			section.read(buffer);
+		}
+
+		heightmaps.forEach(This::setHeightmap);
+		This.initializeLightSources();
+
+		try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(This.problemPath(), LOGGER)) {
+			((ClientboundLevelChunkPacketData4) chunkData).forEachBlockEntityTag(chunkX, chunkZ, chunkW, (pos, type, tag) -> {
+				final BlockEntity blockEntity = This.getBlockEntity(pos, LevelChunk.EntityCreationType.IMMEDIATE);
+				if (blockEntity != null && tag != null && blockEntity.getType() == type) {
+					// Neo: let the BE handle update tag separate from disk serialization
+					blockEntity.handleUpdateTag(TagValueInput.create(reporter.forChild(blockEntity.problemPath()), This.getLevel().registryAccess(), tag));
+				}
+			});
+		}
 	}
 }

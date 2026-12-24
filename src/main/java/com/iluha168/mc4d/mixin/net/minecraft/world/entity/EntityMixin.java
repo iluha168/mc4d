@@ -2,6 +2,7 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
+import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundAddEntityPacket4;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
@@ -42,6 +43,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
@@ -53,6 +55,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityInLevelCallback;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.AABB;
@@ -60,6 +63,7 @@ import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.waypoints.WaypointTransmitter;
 import net.neoforged.neoforge.common.extensions.IEntityExtension;
+import org.joml.Quaternionf;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.*;
@@ -70,7 +74,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Locale;
-import java.util.Optional;
 import java.util.Set;
 
 @Mixin(Entity.class)
@@ -116,7 +119,8 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	protected abstract void reapplyPosition();
 
 	@Shadow
-	public abstract @Nullable InterpolationHandler getInterpolation();
+	@Final
+	protected InterpolationHandler interpolationHandler;
 
 	@Shadow	public double xo, yo, zo;
 	@Unique	public double wo;
@@ -247,9 +251,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	public abstract @Nullable Entity getVehicle();
 
 	@Shadow
-	public abstract boolean isPassenger();
-
-	@Shadow
 	public abstract boolean onGround();
 
 	@Shadow
@@ -269,6 +270,22 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 
 	@Shadow
 	public boolean syncPosition;
+
+	@Shadow public abstract boolean isPassenger();
+
+	@SuppressWarnings("DeprecatedIsStillUsed")
+	@Shadow
+	@Deprecated
+	public abstract boolean isEyeInFluid(TagKey<Fluid> type);
+
+	@Shadow
+	public abstract boolean isInWater();
+
+	@Shadow
+	public abstract boolean isSprinting();
+
+	@Shadow
+	public abstract boolean isCrouching();
 
 	@Override
 	public void setWO(double wo) {
@@ -627,12 +644,10 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	) {
 		return ((AABB4) instance).expandTowards(xa, ya, za, ((Vec4) movement).w);
 	}
-	@Redirect(method = "collide", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;expandTowards(DDD)Lnet/minecraft/world/phys/AABB;",
-		ordinal = 1
-	))
-	AABB collide_stepUpAABB(AABB instance, double xa, double ya, double za) {
+	@Definition(id = "expandTowards", method = "Lnet/minecraft/world/phys/AABB;expandTowards(DDD)Lnet/minecraft/world/phys/AABB;")
+	@Expression("?.expandTowards(0.0, ?, 0.0)")
+	@Redirect(method = "collide", at = @At("MIXINEXTRAS:EXPRESSION"))
+	AABB collide_expandVertically(AABB instance, double xa, double ya, double za) {
 		return ((AABB4) instance).expandTowards(xa, ya, za, za);
 	}
 	@Redirect(method = "collide", at = @At(
@@ -1002,8 +1017,8 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;calculateViewVector(FF)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 getViewVector(Entity instance, float xRot, float yRot, @Local(argsOnly = true, name = "a") float a) {
-		return this.calculateViewVector(xRot, yRot, this.getViewWRot(a));
+	Vec3 getViewVector(float xRot, float yRot, @Local(argsOnly = true, name = "a") float a) {
+		return Entity4.calculateViewVector(xRot, yRot, this.getViewWRot(a));
 	}
 
 	@Override
@@ -1025,30 +1040,32 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 
 	@Overwrite
 	@Deprecated
-	public final Vec3 calculateViewVector(float xRot, float yRot) {
+	public static Vec3 calculateViewVector(float xRot, float yRot) {
 		throw Err4.rotation("Entity4#calculateViewVector");
 	}
-	@Override
-	public Vec4 calculateViewVector(float xRot, float yRot, float wRot) {
-		return Vec4.directionFromRotation(xRot, yRot, wRot);
+
+	@Overwrite
+	@Deprecated
+	public static Quaternionf calculateViewQuaternion(float xRot, float yRot) {
+		throw Err4.rotation("Vec4#applyLocalCoordinatesToRotation");
 	}
 
 	@Redirect(method = "getUpVector", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;calculateUpVector(FF)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 getUpVector(Entity instance, float xRot, float yRot, @Local(argsOnly = true, name = "a") float a) {
-		return this.calculateUpVector(xRot, yRot, this.getViewWRot(a));
+	Vec3 getUpVector(float xRot, float yRot, @Local(argsOnly = true, name = "a") float a) {
+		return calculateUpVector(xRot, yRot, this.getViewWRot(a));
 	}
 
 	@Overwrite
 	@Deprecated
-	protected final Vec3 calculateUpVector(float xRot, float yRot) {
+	protected static Vec3 calculateUpVector(float xRot, float yRot) {
 		throw Err4.rotation(null);
 	}
 	@Unique
-	protected Vec4 calculateUpVector(float xRot, float yRot, float wRot) {
-		return this.calculateViewVector(xRot - 90.0F, yRot, wRot);
+	private static Vec4 calculateUpVector(float xRot, float yRot, float wRot) {
+		return Entity4.calculateViewVector(xRot - 90.0F, yRot, wRot);
 	}
 
 	@Redirect(method = "getEyePosition()Lnet/minecraft/world/phys/Vec3;", at = @At(
@@ -1244,14 +1261,22 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 
 	@Overwrite
 	@Deprecated
+	public final void moveOrInterpolateTo(PositionPath position, float yRot, float xRot) {
+		throw Err4.rotation("Entity4#moveOrInterpolateTo");
+	}
+	@Override
+	public final void moveOrInterpolateTo(PositionPath position, float yRot, float xRot, float wRot, float vRot) {
+		this.moveOrInterpolateTo(position, yRot, xRot, wRot, vRot, true);
+	}
+	@Overwrite
+	@Deprecated
 	public final void moveOrInterpolateTo(Vec3 position, float yRot, float xRot) {
 		throw Err4.rotation("Entity4#moveOrInterpolateTo");
 	}
 	@Override
 	public final void moveOrInterpolateTo(Vec3 position, float yRot, float xRot, float wRot, float vRot) {
-		this.moveOrInterpolateTo(Optional.of(position), Optional.of(yRot), Optional.of(xRot), Optional.of(wRot), Optional.of(vRot));
+		this.moveOrInterpolateTo(PositionPath.of(position), yRot, xRot, wRot, vRot, true);
 	}
-
 	@Overwrite
 	@Deprecated
 	public final void moveOrInterpolateTo(float yRot, float xRot) {
@@ -1259,42 +1284,30 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	}
 	@Override
 	public final void moveOrInterpolateTo(float yRot, float xRot, float wRot, float vRot) {
-		this.moveOrInterpolateTo(Optional.empty(), Optional.of(yRot), Optional.of(xRot), Optional.of(wRot), Optional.of(vRot));
+		this.moveOrInterpolateTo(null, yRot, xRot, wRot, vRot, true);
 	}
-
-	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-	@Redirect(method = "moveOrInterpolateTo(Lnet/minecraft/world/phys/Vec3;)V", at = @At(
+	@Redirect(method = "moveOrInterpolateTo(Lnet/minecraft/world/entity/PositionPath;)V", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;moveOrInterpolateTo(Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;)V"
+		target = "Lnet/minecraft/world/entity/Entity;moveOrInterpolateTo(Lnet/minecraft/world/entity/PositionPath;FFZ)V"
 	))
-	void moveOrInterpolateTo_positionOnly(Entity instance, Optional<Vec3> position, Optional<Float> yRot, Optional<Float> xRot) {
-		((Entity4) instance).moveOrInterpolateTo(position, yRot, xRot, xRot, yRot);
+	void moveOrInterpolateTo_positionOnly(Entity instance, PositionPath position, float yRot, float xRot, boolean hasRotation) {
+		((Entity4) instance).moveOrInterpolateTo(position, yRot, xRot, xRot, yRot, hasRotation);
 	}
-
-	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 	@Overwrite
 	@Deprecated
-	public final void moveOrInterpolateTo(Optional<Vec3> position, Optional<Float> yRot, Optional<Float> xRot) {
+	public final void moveOrInterpolateTo(@Nullable PositionPath position, float yRot, float xRot, boolean hasRotation) {
 		throw Err4.rotation("Entity4#moveOrInterpolateTo");
 	}
 	@Override
-	public final void moveOrInterpolateTo(Optional<Vec3> position, Optional<Float> yRot, Optional<Float> xRot, Optional<Float> wRot, Optional<Float> vRot) {
-		final InterpolationHandler interpolationHandler = this.getInterpolation();
-		if (interpolationHandler != null) {
-			final InterpolationHandler4 interpolationHandler4 = (InterpolationHandler4) interpolationHandler;
-			interpolationHandler4.interpolateTo(
-				position.orElse(interpolationHandler.position()),
-				yRot.orElse(interpolationHandler.yRot()),
-				xRot.orElse(interpolationHandler.xRot()),
-				wRot.orElse(interpolationHandler4.wRot()),
-				vRot.orElse(interpolationHandler4.vRot())
-			);
-		} else {
-			position.ifPresent(this::setPos);
-			yRot.ifPresent(y -> this.setYRot(y % 360.0F));
-			xRot.ifPresent(x -> this.setXRot(x % 360.0F));
-			wRot.ifPresent(w -> this.setWRot(w % 360.0F));
-			vRot.ifPresent(v -> this.setVRot(v % 360.0F));
+	public final void moveOrInterpolateTo(@Nullable PositionPath position, float yRot, float xRot, float wRot, float vRot, boolean hasRotation) {
+		if (((InterpolationHandler4) this.interpolationHandler).interpolateTo(position, yRot, xRot, wRot, vRot, hasRotation)) {
+			return;
+		}
+		if (position != null) {
+			this.setPos(position.endPosition());
+		}
+		if (hasRotation) {
+			this.setRot(yRot, xRot, wRot, vRot);
 		}
 	}
 
@@ -1312,23 +1325,29 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;calculateViewVector(FF)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 getLookAngle(Entity instance, float xRot, float yRot) {
-		return this.calculateViewVector(xRot, yRot, this.getWRot());
+	Vec3 getLookAngle(float xRot, float yRot) {
+		return Entity4.calculateViewVector(xRot, yRot, this.getWRot());
+	}
+
+	@Overwrite
+	@Deprecated
+	public Quaternionf getLookQuaternion() {
+		throw Err4.return3("Vec4#applyLocalCoordinatesToRotation");
 	}
 
 	@Redirect(method = "getHeadLookAngle", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;calculateViewVector(FF)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 getHeadLookAngle(Entity instance, float xRot, float yRot) {
-		return this.calculateViewVector(xRot, yRot, this.getWHeadRot());
+	Vec3 getHeadLookAngle(float xRot, float yRot) {
+		return Entity4.calculateViewVector(xRot, yRot, this.getWHeadRot());
 	}
 
 	@Redirect(method = "getHandHoldingItemAngle", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;calculateViewVector(FF)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 getHandHoldingItemAngle_calculateViewVector(Entity instance, float xRot, float yRot) {
+	Vec3 getHandHoldingItemAngle_calculateViewVector(float xRot, float yRot) {
 		final float armOffset = (yRot - this.getYRot()) * Mth.DEG_TO_RAD;
 		final RotationVec rotation = new RotationVec(xRot, this.getYRot(), this.getWRot(), this.getVRot());
 		return        Vec4.directionFromRotation(rotation).scale(Mth.cos(armOffset))
@@ -1592,6 +1611,25 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	// TODO rotate
 	// TODO mirror
 
+	@Definition(id = "zOld", field = "Lnet/minecraft/world/entity/Entity;zOld:D")
+	@Definition(id = "getZ", method = "Lnet/minecraft/world/entity/Entity;getZ()D")
+	@Expression("this.zOld == this.getZ()")
+	@ModifyExpressionValue(method = "getInterpolatedBoundingBox", at = @At("MIXINEXTRAS:EXPRESSION"))
+	boolean getInterpolatedBoundingBox_wOld(boolean original) {
+		return original && this.wOld == this.getW();
+	}
+	@Redirect(method = "getInterpolatedBoundingBox", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/phys/AABB;move(DDD)Lnet/minecraft/world/phys/AABB;"
+	))
+	AABB getInterpolatedBoundingBox_move(
+		AABB instance, double xa, double ya, double za,
+		@Local(argsOnly = true, name = "partialTicks") float partialTicks
+	) {
+		final double w = this.getW();
+		return ((AABB4) instance).move(xa, ya, za, Mth.lerp(partialTicks, this.wOld, w) - w);
+	}
+
 	@Overwrite
 	@Deprecated
 	protected static Vec3 getCollisionHorizontalEscapeVector(double colliderWidth, double collidingWidth, float directionDegrees) {
@@ -1730,6 +1768,14 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	void recreateFromPacket(Entity instance, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "packet") ClientboundAddEntityPacket packet) {
 		final ClientboundAddEntityPacket4 packet4 = (ClientboundAddEntityPacket4) packet;
 		((Entity4) instance).snapTo(x, y, z, packet4.getW(), yRot, xRot, packet4.getWRot(), packet4.getVRot());
+	}
+
+	@Redirect(method = "storePositionAndRotation", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/core/PositionAndRotation;of(Lnet/minecraft/world/phys/Vec3;FF)Lnet/minecraft/core/PositionAndRotation;"
+	))
+	PositionAndRotation storePositionAndRotation(Vec3 position, float yRot, float xRot) {
+		return PositionAndRotation4.of(position, yRot, xRot, this.getWRot(), this.getVRot());
 	}
 
 	// TODO getVisualRotationYInDegrees (compass)

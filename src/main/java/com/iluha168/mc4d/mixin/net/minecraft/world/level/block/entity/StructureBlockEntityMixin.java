@@ -15,16 +15,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BoundingBoxRenderable;
 import net.minecraft.world.level.block.entity.StructureBlockEntity;
-import net.minecraft.world.level.block.state.properties.StructureMode;
+import net.minecraft.world.level.blockscan.BlockMatcher;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -32,15 +32,12 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Objects;
-import java.util.stream.Stream;
 
 @Mixin(StructureBlockEntity.class)
 abstract class StructureBlockEntityMixin extends BlockEntityMixin {
 	@Shadow @Final private static BlockPos DEFAULT_POS;
 	@Shadow private BlockPos structurePos;
 	@Shadow private Vec3i structureSize;
-
-	@Shadow public abstract String getStructureName();
 
 	@Shadow
 	@Final
@@ -81,22 +78,6 @@ abstract class StructureBlockEntityMixin extends BlockEntityMixin {
 		return original;
 	}
 
-	@Definition(id = "BlockPos", type = BlockPos.class)
-	@Definition(id = "getMinY", method = "Lnet/minecraft/world/level/Level;getMinY()I")
-	@Expression("new BlockPos(?, ?.getMinY(), ?)")
-	@ModifyExpressionValue(method = "detectSize", at = @At("MIXINEXTRAS:EXPRESSION"))
-	BlockPos detectSize_corner1(BlockPos original, @Local(name = "pos") BlockPos pos, @Local(name = "radius") int radius) {
-		Vec4i.setW(original, Vec4i.getW(pos) - radius);
-		return original;
-	}
-	@Definition(id = "BlockPos", type = BlockPos.class)
-	@Definition(id = "getMaxY", method = "Lnet/minecraft/world/level/Level;getMaxY()I")
-	@Expression("new BlockPos(?, ?.getMaxY(), ?)")
-	@ModifyExpressionValue(method = "detectSize", at = @At("MIXINEXTRAS:EXPRESSION"))
-	BlockPos detectSize_corner2(BlockPos original, @Local(name = "pos") BlockPos pos, @Local(name = "radius") int radius) {
-		Vec4i.setW(original, Vec4i.getW(pos) + radius);
-		return original;
-	}
 	@Definition(id = "deltaX", local = @Local(type = int.class, name = "deltaX"))
 	@Expression("deltaX > 1")
 	@ModifyExpressionValue(method = "lambda$detectSize$0", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -122,19 +103,39 @@ abstract class StructureBlockEntityMixin extends BlockEntityMixin {
 		return original;
 	}
 
-	@Overwrite // Scanning a 160x384x160x160 box block-by-block lagged way too much.
-	private Stream<BlockPos> getRelatedCorners(BlockPos corner1, BlockPos corner2) {
-		@SuppressWarnings("DataFlowIssue") final ChunkSource4 chunkSource = (ChunkSource4) this.level.getChunkSource();
-		return ChunkPos
+	@Definition(id = "BlockPos", type = BlockPos.class)
+	@Definition(id = "getMinY", method = "Lnet/minecraft/world/level/Level;getMinY()I")
+	@Expression("new BlockPos(?, ?.getMinY(), ?)")
+	@ModifyExpressionValue(method = "getEnclosingBoundingBox", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private static BlockPos getEnclosingBoundingBox_corner1(BlockPos original, @Local(argsOnly = true, name = "selfPos") BlockPos selfPos) {
+		Vec4i.setW(original, Vec4i.getW(selfPos) - 80);
+		return original;
+	}
+	@Definition(id = "BlockPos", type = BlockPos.class)
+	@Definition(id = "getMaxY", method = "Lnet/minecraft/world/level/Level;getMaxY()I")
+	@Expression("new BlockPos(?, ?.getMaxY(), ?)")
+	@ModifyExpressionValue(method = "getEnclosingBoundingBox", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private static BlockPos getEnclosingBoundingBox_corner2(BlockPos original, @Local(argsOnly = true, name = "selfPos") BlockPos selfPos) {
+		Vec4i.setW(original, Vec4i.getW(selfPos) + 80);
+		return original;
+	}
+	// Scanning a 160x384x160x160 box block-by-block lagged way too much.
+	@Redirect(method = "getEnclosingBoundingBox", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/level/Level;findBlocksIn(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/blockscan/BlockMatcher;"
+	))
+	private static BlockMatcher getEnclosingBoundingBox_findLoadedStructureBlocks(Level level, BlockPos corner1, BlockPos corner2) {
+		final ChunkSource4 chunkSource = (ChunkSource4) level.getChunkSource();
+		return level.findBlocksIn(ChunkPos
 			.rangeClosed(ChunkPos.containing(corner1), ChunkPos.containing(corner2))
 			.map(chunkPos -> chunkSource.getChunkNow(chunkPos.x(), chunkPos.z(), ChunkPos4.as(chunkPos).w()))
 			.filter(Objects::nonNull)
 			.flatMap(chunk -> chunk.getBlockEntities().values().stream())
-			.filter(blockEntity -> blockEntity instanceof StructureBlockEntity input
-				&& input.getMode() == StructureMode.CORNER
-				&& Objects.equals(this.getStructureName(), input.getStructureName()))
+			.filter(StructureBlockEntity.class::isInstance)
 			.map(BlockEntity::getBlockPos)
-			.filter(BoundingBox.fromCorners(corner1, corner2)::isInside);
+			.filter(BoundingBox.fromCorners(corner1, corner2)::isInside)
+			.toList()
+		);
 	}
 
 	@Redirect(method = "getRenderableBox", at = @At(

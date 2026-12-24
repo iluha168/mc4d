@@ -26,73 +26,58 @@
           },
           {
             "type": "minecraft:would_survive",
-            "state": {
-              "Name": "minecraft:firefly_bush"
-            }
+            "state": "minecraft:firefly_bush"
           },
           {
             "type": "minecraft:any_of",
             "predicates": [
-
               {
                 "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
-                "offset": [1, -1, 0, -1]
-              },
-              {
-                "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
-                "offset": [-1, -1, 0, -1]
-              },
-              {
-                "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
-                "offset": [0, -1, 1, -1]
-              },
-              {
-                "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
-                "offset": [0, -1, -1, -1]
-              },
-              {
-                "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
                 "offset": [1, -1, 0, 0]
               },
               {
                 "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
                 "offset": [-1, -1, 0, 0]
               },
               {
                 "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
                 "offset": [0, -1, 1, 0]
               },
               {
                 "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
                 "offset": [0, -1, -1, 0]
               },
               {
                 "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
-                "offset": [1, -1, 0, 1]
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
+                "offset": [0, -1, 0, 1]
               },
               {
                 "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
-                "offset": [-1, -1, 0, 1]
-              },
-              {
-                "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
-                "offset": [0, -1, 1, 1]
-              },
-              {
-                "type": "minecraft:matching_fluids",
-                "fluids": ["minecraft:water", "minecraft:flowing_water"],
-                "offset": [0, -1, -1, 1]
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
+                "offset": [0, -1, 0, -1]
               }
             ]
           }
@@ -104,17 +89,23 @@
       "count": 20
     },
     {
-      "type": "minecraft:random_offset",
-      "xz_spread": {
+      "type": "minecraft:offset",
+      "x": {
         "type": "minecraft:trapezoid",
         "max": 4,
         "min": -4,
         "plateau": 0
       },
-      "y_spread": {
+      "y": {
         "type": "minecraft:trapezoid",
         "max": 3,
         "min": -3,
+        "plateau": 0
+      },
+      "z": {
+        "type": "minecraft:trapezoid",
+        "max": 4,
+        "min": -4,
         "plateau": 0
       }
     },

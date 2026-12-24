@@ -307,18 +307,18 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	@SuppressWarnings({"RedundantMethodOverride", "deprecation"})
 	@Overwrite
 	@Deprecated
-	public void createFireworks(double x, double y, double z, double xd, double yd, double zd, List<FireworkExplosion> explosions) {
+	public void createFireworks(double x, double y, double z, double xd, double yd, double zd, List<FireworkExplosion> explosions, boolean playSound) {
 		throw Err4.arguments3("Level4#createFireworks");
 	}
 	@Override
-	public void createFireworks(double x, double y, double z, double w, double xd, double yd, double zd, double wd, List<FireworkExplosion> explosions) {
+	public void createFireworks(double x, double y, double z, double w, double xd, double yd, double zd, double wd, List<FireworkExplosion> explosions, boolean playSound) {
 		if (explosions.isEmpty()) {
 			for (int i = 0; i < this.random.nextInt(3) + 2; i++) {
 				this.addParticle(ParticleTypes.POOF, x, y, z, w, this.random.nextGaussian() * 0.05, 0.005, this.random.nextGaussian() * 0.05, this.random.nextGaussian() * 0.05);
 			}
 		} else {
 			final ParticleEngine particleEngine = this.minecraft.particleEngine;
-			final Particle starter = new FireworkParticles.Starter((ClientLevel) (Object) this, x, y, z, xd, yd, zd, particleEngine, explosions);
+			final Particle starter = new FireworkParticles.Starter((ClientLevel) (Object) this, x, y, z, xd, yd, zd, particleEngine, explosions, playSound);
 			//noinspection DataFlowIssue
 			((Particle4) starter).init_finish(w, xd, yd, zd, wd);
 			particleEngine.add(starter);
@@ -522,11 +522,11 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		});
 	}
 
-	@ModifyExpressionValue(method = "addBreakingBlockEffect(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/world/phys/HitResult;)V", at = @At(
+	@ModifyExpressionValue(method = "addBreakingParticles", at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/client/particle/TerrainParticle;"
 	))
-	TerrainParticle addBreakingBlockEffect(
+	TerrainParticle addBreakingParticles(
 		TerrainParticle original,
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "direction") Direction direction,

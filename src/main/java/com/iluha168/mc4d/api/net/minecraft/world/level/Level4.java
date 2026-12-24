@@ -20,7 +20,7 @@ public interface Level4 {
 
 	LevelChunk getChunk(int chunkX, int chunkZ, int chunkW);
 
-	void createFireworks(double x, double y, double z, double w, double xd, double yd, double zd, double wd, List<FireworkExplosion> explosions);
+	void createFireworks(double x, double y, double z, double w, double xd, double yd, double zd, double wd, List<FireworkExplosion> explosions, boolean playSound);
 
 	BlockPos getBlockRandomPos(int xo, int yo, int zo, int wo, int yMask);
 

@@ -100,7 +100,9 @@ public interface BoundingBox4 {
 		};
 	}
 
-	boolean intersects(int minX, int minZ, int minW, int maxX, int maxZ, int maxW);
+	boolean intersects(int minX, int minY, int minZ, int minW, int maxX, int maxY, int maxZ, int maxW);
+	/** {@link BoundingBox#intersects(int, int, int, int)} */
+	boolean intersects4(int minX, int minZ, int minW, int maxX, int maxZ, int maxW);
 
 	BoundingBox move(int dx, int dy, int dz, int dw);
 	BoundingBox moved(int dx, int dy, int dz, int dw);

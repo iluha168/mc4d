@@ -16,12 +16,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.TestInstanceBlockEntity;
 import net.minecraft.world.phys.AABB;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(TestInstanceBlockEntity.class)
 class TestInstanceBlockEntityMixin {
+	@Shadow
+	@Final
+	private static Vec3i STRUCTURE_OFFSET;
+
 	@Definition(id = "STRUCTURE_OFFSET", field = "Lnet/minecraft/world/level/block/entity/TestInstanceBlockEntity;STRUCTURE_OFFSET:Lnet/minecraft/core/Vec3i;")
 	@Expression("STRUCTURE_OFFSET = @(?)")
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -46,12 +52,13 @@ class TestInstanceBlockEntityMixin {
 		return ((BlockPos4) instance).offset(x, y, z, z);
 	}
 
-	@Redirect(method = "getRenderableBox", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
+	@ModifyExpressionValue(method = "getRenderableBox", at = @At(
+		value = "NEW",
+		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
-	BlockPos getRenderableBox(BlockPos instance, int x, int y, int z) {
-		return ((BlockPos4) instance).offset(x, y, z, z);
+	BlockPos getRenderableBox(BlockPos original, @Local(name = "padding") int padding) {
+		Vec4i.setW(original, Vec4i.getW(STRUCTURE_OFFSET) + padding);
+		return original;
 	}
 
 	@ModifyExpressionValue(method = "getTransformedSize", at = @At(

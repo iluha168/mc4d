@@ -40,7 +40,7 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 	protected abstract boolean affectedByCulling(T entity);
 
 	@Shadow
-	protected abstract AABB getBoundingBoxForCulling(T entity);
+	protected abstract AABB getBoundingBoxForCulling(T entity, float partialTicks);
 
 	@Shadow
 	@Final
@@ -59,11 +59,11 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 
 	@Overwrite
 	@Deprecated
-	public boolean shouldRender(T entity, Frustum culler, double camX, double camY, double camZ) {
+	public boolean shouldRender(T entity, Frustum culler, double camX, double camY, double camZ, float partialTicks) {
 		throw Err4.arguments3("EntityRenderer4#shouldRender");
 	}
 	@Override
-	public boolean shouldRender(T entity, Frustum culler, double camX, double camY, double camZ, double camW) {
+	public boolean shouldRender(T entity, Frustum culler, double camX, double camY, double camZ, double camW, float partialTicks) {
 		Entity4 entity4 = (Entity4) entity;
 
 		if (!entity4.shouldRender(camX, camY, camZ, camW)) {
@@ -74,7 +74,7 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 		}
 		// TODO: return inflate(0.5) when 4D renderer
 		final double dwMax = Minecraft.getInstance().debugEntries.isCurrentlyEnabled(MC4DClient.NEIGHBOURING_SLICE_ENTITY_RENDERER) ? 1 : 0;
-		AABB boundingBox = ((AABB4) this.getBoundingBoxForCulling(entity)).inflate(0.5, 0.5, 0.5, dwMax);
+		AABB boundingBox = ((AABB4) this.getBoundingBoxForCulling(entity, partialTicks)).inflate(0.5, 0.5, 0.5, dwMax);
 		if (boundingBox.hasNaN() || boundingBox.getSize() == 0.0) {
 			boundingBox = new AABB4(
 				entity.getX() - 2.0,
@@ -94,7 +94,7 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 		if (entity instanceof Leashable leashable) {
 			Entity leashHolder = leashable.getLeashHolder();
 			if (leashHolder != null) {
-				@SuppressWarnings("unchecked") AABB leasherBox = ((EntityRenderer4<Entity, ?>) this.entityRenderDispatcher.getRenderer(leashHolder)).getBoundingBoxForCulling4(leashHolder);
+				@SuppressWarnings("unchecked") AABB leasherBox = ((EntityRenderer4<Entity, ?>) this.entityRenderDispatcher.getRenderer(leashHolder)).getBoundingBoxForCulling4(leashHolder, partialTicks);
 				return culler.isVisible(leasherBox) || culler.isVisible(boundingBox.minmax(leasherBox));
 			}
 		}
@@ -103,8 +103,8 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 	}
 
 	@Override
-	public AABB getBoundingBoxForCulling4(T entity) {
-		return this.getBoundingBoxForCulling(entity);
+	public AABB getBoundingBoxForCulling4(T entity, float partialTicks) {
+		return this.getBoundingBoxForCulling(entity, partialTicks);
 	}
 
 	// TODO everything else

@@ -1,0 +1,6 @@
+{
+  "parent": "mc4d:block/fence_gate/template_fence_gate_open_along_w",
+  "textures": {
+    "texture": "minecraft:block/poplar_planks"
+  }
+}

@@ -2,7 +2,7 @@ package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundMoveEntityPacket4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundRotateHeadPacket4;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.VecDeltaCodec4;
+import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.VecDelta4;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ServerEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior4;
@@ -12,19 +12,19 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalByteRef;
-import com.llamalad7.mixinextras.sugar.ref.LocalLongRef;
-import net.minecraft.network.protocol.game.ClientboundMoveEntityPacket;
-import net.minecraft.network.protocol.game.ClientboundMoveMinecartPacket;
-import net.minecraft.network.protocol.game.ClientboundRotateHeadPacket;
-import net.minecraft.network.protocol.game.VecDeltaCodec;
+import net.minecraft.network.protocol.game.*;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.PositionPath;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -50,6 +50,11 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 	protected abstract void sendDirtyEntityData();
 
 	@Shadow
+	private boolean isFullPrecisionEncodingRequired(Vec3 pos, VecDelta delta) {
+		throw new UnsupportedOperationException("Implemented via mixin");
+	}
+
+	@Shadow
 	private Vec3 lastSentMovement;
 	@Shadow
 	@Final
@@ -59,6 +64,15 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 	@Shadow
 	@Final
 	public static int FORCED_POS_UPDATE_PERIOD;
+	@Shadow
+	@Final
+	private static int FORCED_TELEPORT_PERIOD;
+	@Shadow
+	private int teleportDelay;
+	@Shadow
+	private boolean wasRiding;
+	@Shadow
+	private boolean wasOnGround;
 	@Shadow
 	private byte lastSentYRot;
 	@Shadow
@@ -103,7 +117,6 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 	) {
 		return original || Math.abs(wRotn.get() - this.lastSentWRot) >= 1 || Math.abs(vRotn.get() - this.lastSentVRot) >= 1;
 	}
-	// "new ClientboundMoveEntityPacket.Rot" is covered by sendChanges_rot below
 	// "this.lastSentXRot =" is covered by sendChanges_lastSentWRot
 	@Definition(id = "handleMinecartPosRot", method = "Lnet/minecraft/server/level/ServerEntity;handleMinecartPosRot(Lnet/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior;BBZ)V")
 	@Expression("this.handleMinecartPosRot(?, ?, ?, ?)")
@@ -115,56 +128,16 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 	) {
 		this.handleMinecartPosRot(newMinecartBehavior, yRotn, xRotn, wRotn.get(), vRotn.get(), shouldSendRotation);
 	}
-	@Inject(method = "sendChanges", at = @At(
+	@Redirect(method = "sendChanges", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/network/protocol/game/VecDeltaCodec;encodeZ(Lnet/minecraft/world/phys/Vec3;)J"
+		target = "Lnet/minecraft/server/level/ServerEntity;createMovePacket(Lnet/minecraft/world/entity/PositionPath;BBZZ)Lnet/minecraft/network/protocol/game/MovementPacket;"
 	))
-	void sendChanges_wa(CallbackInfo ci, @Share("wa") LocalLongRef wa, @Local(name = "currentPosition") Vec3 currentPosition) {
-		wa.set(((VecDeltaCodec4) this.positionCodec).encodeW((Vec4) currentPosition));
-	}
-	@ModifyExpressionValue(method = "sendChanges", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;getRequiresPrecisePosition()Z"))
-	boolean sendChanges_deltaTooBig(boolean deltaTooBig, @Share("wa") LocalLongRef wa) {
-		return deltaTooBig || wa.get() < -32768L || wa.get() > 32767L;
-	}
-	@ModifyExpressionValue(method = "sendChanges", at = @At(
-		value = "NEW",
-		target = "(ISSSZ)Lnet/minecraft/network/protocol/game/ClientboundMoveEntityPacket$Pos;"
-	))
-	ClientboundMoveEntityPacket.Pos sendChanges_pos(ClientboundMoveEntityPacket.Pos packet, @Share("wa") LocalLongRef wa) {
-		((ClientboundMoveEntityPacket4) packet).setWa((short) wa.get());
-		return packet;
-	}
-	@ModifyExpressionValue(method = "sendChanges", at = @At(
-		value = "NEW",
-		target = "(IBBZ)Lnet/minecraft/network/protocol/game/ClientboundMoveEntityPacket$Rot;"
-	))
-	ClientboundMoveEntityPacket.Rot sendChanges_rot(
-		ClientboundMoveEntityPacket.Rot packet,
+	MovementPacket<ClientGamePacketListener> sendChanges_createMovePacket(
+		ServerEntity instance, PositionPath position, byte yRotn, byte xRotn, boolean shouldSendPosition, boolean shouldSendRotation,
 		@Share("wRotn") LocalByteRef wRotn,
 		@Share("vRotn") LocalByteRef vRotn
 	) {
-		final ClientboundMoveEntityPacket4 packet4 = (ClientboundMoveEntityPacket4) packet;
-		packet4.setWRotPacked(wRotn.get());
-		packet4.setVRotPacked(vRotn.get());
-		return packet;
-	}
-	@ModifyExpressionValue(method = "sendChanges", at = @At(
-		value = "NEW",
-		target = "(ISSSBBZ)Lnet/minecraft/network/protocol/game/ClientboundMoveEntityPacket$PosRot;"
-	))
-	ClientboundMoveEntityPacket.PosRot sendChanges_posRot(
-		ClientboundMoveEntityPacket.PosRot packet,
-		@Share("wa") LocalLongRef wa,
-		@Share("wRotn") LocalByteRef wRotn,
-		@Share("vRotn") LocalByteRef vRotn
-	) {
-		final ClientboundMoveEntityPacket4 packet4 = (ClientboundMoveEntityPacket4) packet;
-		packet4.setWa((short) wa.get());
-		packet4.setWRotPacked(wRotn.get());
-		packet4.setVRotPacked(vRotn.get());
-		return packet;
+		return this.createMovePacket(position, yRotn, xRotn, wRotn.get(), vRotn.get(), shouldSendPosition, shouldSendRotation);
 	}
 	@Inject(method = "sendChanges", at = @At(
 		value = "FIELD",
@@ -194,6 +167,62 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 		((ClientboundRotateHeadPacket4) packet).setWHeadRotPacked(wHeadRot.get());
 		this.lastSentWHeadRot = wHeadRot.get();
 		return packet;
+	}
+
+	@Overwrite
+	@Deprecated
+	private @Nullable MovementPacket<ClientGamePacketListener> createMovePacket(
+		PositionPath position, byte yRotn, byte xRotn, boolean shouldSendPosition, boolean shouldSendRotation
+	) {
+		throw Err4.rotation(null);
+	}
+	@Unique
+	private @Nullable MovementPacket<ClientGamePacketListener> createMovePacket(
+		PositionPath position, byte yRotn, byte xRotn, byte wRotn, byte vRotn, boolean shouldSendPosition, boolean shouldSendRotation
+	) {
+		if (this.entity.getRequiresPrecisePosition() || this.teleportDelay > FORCED_TELEPORT_PERIOD || this.wasRiding || this.wasOnGround != this.entity.onGround()) {
+			this.wasOnGround = this.entity.onGround();
+			this.teleportDelay = 0;
+			return ClientboundEntityPositionSyncPacket.of(this.entity, position);
+		}
+
+		if (shouldSendPosition) {
+			VecDelta encodedDelta = this.positionCodec.tryEncode(position);
+			//noinspection ConstantValue
+			if (encodedDelta == null || this.isFullPrecisionEncodingRequired(position.endPosition(), encodedDelta)) {
+				return ClientboundEntityPositionSyncPacket.of(this.entity, position);
+			} else {
+				return shouldSendRotation
+					? ClientboundMoveEntityPacket4.PosRot.of(this.entity.getId(), encodedDelta, yRotn, xRotn, wRotn, vRotn, this.entity.onGround())
+					: new ClientboundMoveEntityPacket.Pos(this.entity.getId(), encodedDelta, this.entity.onGround());
+			}
+		} else {
+			return shouldSendRotation ? ClientboundMoveEntityPacket4.Rot.of(this.entity.getId(), yRotn, xRotn, wRotn, vRotn, this.entity.onGround()) : null;
+		}
+	}
+
+	@ModifyReturnValue(method = "isFullPrecisionEncodingRequired", at = @At("TAIL"))
+	boolean isFullPrecisionEncodingRequired(
+		boolean original,
+		@Local(argsOnly = true, name = "pos") Vec3 pos,
+		@Local(argsOnly = true, name = "delta") VecDelta delta
+	) {
+		if (this.entity instanceof ItemEntity) {
+			final boolean hasDeltaW = VecDelta4.as(delta).hasDeltaW();
+			final boolean losesW = VecDeltaCodec.encodingPrecisionLoss(((Vec4) pos).w) != 0.0;
+			if (this.entity.verticalCollision && hasDeltaW && losesW) {
+				return true;
+			}
+			if (this.entity.horizontalCollision && (
+				delta.hasDeltaX() && losesW
+					|| delta.hasDeltaZ() && losesW
+					|| hasDeltaW && VecDeltaCodec.encodingPrecisionLoss(pos.x) != 0.0
+					|| hasDeltaW && VecDeltaCodec.encodingPrecisionLoss(pos.z) != 0.0
+			)) {
+				return true;
+			}
+		}
+		return original;
 	}
 
 	@Overwrite

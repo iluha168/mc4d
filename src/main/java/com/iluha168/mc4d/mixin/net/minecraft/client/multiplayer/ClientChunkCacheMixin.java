@@ -5,12 +5,12 @@ import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtracto
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunk4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.extract.LevelExtractor;
@@ -20,15 +20,11 @@ import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.levelgen.Heightmap;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
-
-import java.util.Map;
-import java.util.function.Consumer;
 
 @Mixin(ClientChunkCache.class)
 abstract
@@ -130,17 +126,11 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 
 	@Overwrite
 	@Deprecated
-	public @Nullable LevelChunk replaceWithPacketData(
-		int chunkX,
-		int chunkZ,
-		FriendlyByteBuf readBuffer,
-		Map<Heightmap.Types, long[]> heightmaps,
-		Consumer<ClientboundLevelChunkPacketData.BlockEntityTagOutput> blockEntities
-	) {
+	public @Nullable LevelChunk replaceWithPacketData(int chunkX, int chunkZ, ClientboundLevelChunkPacketData chunkData) {
 		throw Err4.arguments2("ClientChunkCache4#replaceWithPacketData");
 	}
 	@Override
-	public @Nullable LevelChunk replaceWithPacketData(int chunkX, int chunkZ, int chunkW, FriendlyByteBuf readBuffer, Map<Heightmap.Types, long[]> heightmaps, Consumer<ClientboundLevelChunkPacketData.BlockEntityTagOutput> blockEntities) {
+	public @Nullable LevelChunk replaceWithPacketData(int chunkX, int chunkZ, int chunkW, ClientboundLevelChunkPacketData chunkData) {
 		ClientChunkCache4.Storage storage4 = ClientChunkCache4.Storage.as(this.storage);
 		if (!storage4.inRange(chunkX, chunkZ, chunkW)) {
 			LOGGER.warn("Ignoring chunk since it's not in the view range: {}, {}, {}", chunkX, chunkZ, chunkW);
@@ -151,10 +141,10 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 		ChunkPos pos = ChunkPos4.from(chunkX, chunkZ, chunkW);
 		if (!isValidChunk(chunk, chunkX, chunkZ, chunkW)) {
 			chunk = new LevelChunk(this.level, pos);
-			chunk.replaceWithPacketData(readBuffer, heightmaps, blockEntities);
+			((LevelChunk4) chunk).replaceWithPacketData(chunkX, chunkZ, chunkW, chunkData);
 			this.storage.replace(index, chunk);
 		} else {
-			chunk.replaceWithPacketData(readBuffer, heightmaps, blockEntities);
+			((LevelChunk4) chunk).replaceWithPacketData(chunkX, chunkZ, chunkW, chunkData);
 			this.storage.refreshEmptySections(chunk);
 		}
 
@@ -221,12 +211,19 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 	private static final class StorageMixin implements ClientChunkCache4.Storage {
 		@Shadow @Final private int viewRange;
 		@Shadow @Final private int chunkRadius;
-		@Shadow @Final private LongOpenHashSet[] addedEmptySections;
-		@Shadow @Final private LongOpenHashSet[] removedEmptySections;
-		@Shadow private int updatingSetsIndex;
 		@Shadow public volatile int viewCenterX;
 		@Shadow public volatile int viewCenterZ;
 		@Unique private volatile int viewCenterW;
+
+		@Shadow
+		private void markSectionEmpty(long sectionNode) {
+			throw new UnsupportedOperationException("Implemented via mixin");
+		}
+
+		@Shadow
+		private void markSectionNotEmpty(long sectionNode) {
+			throw new UnsupportedOperationException("Implemented via mixin");
+		}
 
 		@Override
 		public int viewCenterW() {
@@ -266,9 +263,9 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 			if (this.inRange(sectionX, sectionZ, sectionW)) {
 				long sectionNode = SectionPos4.asLong(sectionX, sectionY, sectionZ, sectionW);
 				if (empty) {
-					this.addedEmptySections[this.updatingSetsIndex].add(sectionNode);
+					this.markSectionEmpty(sectionNode);
 				} else {
-					this.removedEmptySections[this.updatingSetsIndex].add(sectionNode);
+					this.markSectionNotEmpty(sectionNode);
 				}
 			}
 		}

@@ -6,6 +6,10 @@ import net.minecraft.server.level.ColumnPos;
  * Implemented by {@link ColumnPos}.
  */
 public interface ColumnPos4 {
+	static ColumnPos4 as(ColumnPos pos) {
+		return (ColumnPos4) (Object) pos;
+	}
+
 	int COORD_BITS = Long.SIZE / 3;
 	long COORD_MASK = (1L << COORD_BITS) - 1L;
 

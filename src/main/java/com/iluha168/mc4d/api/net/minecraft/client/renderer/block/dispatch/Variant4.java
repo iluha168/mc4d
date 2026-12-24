@@ -84,7 +84,6 @@ public interface Variant4 {
 
 		/** The W cross-sections in declaration order, or {@code null} for a 3D-only variant (no {@code "w"} field). */
 		@Nullable List<WRangeModel> wRangeModels();
-		void setWRangeModels(@Nullable List<WRangeModel> wRangeModels);
 	}
 
 	static void warnWCoverage(BlockStateModel.Unbaked model, String selector, Supplier<String> source) {

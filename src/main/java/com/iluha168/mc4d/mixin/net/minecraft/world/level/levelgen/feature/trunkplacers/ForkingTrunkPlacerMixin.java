@@ -12,7 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlacer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,7 +31,7 @@ class ForkingTrunkPlacerMixin {
 		target = "Lnet/minecraft/core/BlockPos;getX()I"
 	))
 	private void placeTrunk_tw(
-		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeConfiguration config, CallbackInfoReturnable<List<FoliagePlacer.FoliageAttachment>> cir,
+		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeFeature tree, CallbackInfoReturnable<List<FoliagePlacer.FoliageAttachment>> cir,
 		@Share("tw") LocalIntRef tw
 	) {
 		tw.set(Vec4i.getW(origin));

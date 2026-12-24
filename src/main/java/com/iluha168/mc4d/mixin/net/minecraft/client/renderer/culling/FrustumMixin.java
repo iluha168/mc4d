@@ -8,6 +8,7 @@ import com.iluha168.mc4d.api.org.joml.FrustumIntersection4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -30,7 +31,7 @@ class FrustumMixin implements Frustum4 {
 
 	@Inject(method = "set", at = @At("TAIL"))
 	void set(Frustum frustum, CallbackInfo ci) {
-		this.camW = ((Frustum4) frustum).getCamW();
+		this.camW = ((FrustumMixin) (Object) frustum).camW;
 	}
 
 	// TODO offset when 4D renderer
@@ -101,8 +102,9 @@ class FrustumMixin implements Frustum4 {
 
 	// TODO getFrustumPoints
 
-	@Override
-	public double getCamW() {
-		return this.camW;
+	@ModifyReturnValue(method = "getNearPlaneBounds", at = @At("RETURN"))
+	AABB getNearPlaneBounds(AABB bounds) {
+		// The camera only sees a single 3D slice.
+		return new AABB4(bounds.minX, bounds.minY, bounds.minZ, 0.0, bounds.maxX, bounds.maxY, bounds.maxZ, 0.0);
 	}
 }

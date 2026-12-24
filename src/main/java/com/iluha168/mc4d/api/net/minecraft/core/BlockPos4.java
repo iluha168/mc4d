@@ -94,8 +94,15 @@ public interface BlockPos4 {
 		};
 	}
 
-	static Iterable<BlockPos> withinManhattan(BlockPos origin, int reachX, int reachY, int reachZ, int reachW) {
-		int maxDepth = reachX + reachY + reachZ + reachW;
+	static Iterable<BlockPos> withinClippedManhattan(BlockPos origin, int reachX, int reachY, int reachZ, int reachW) {
+		return manhattanOrdered(origin, reachX, reachY, reachZ, reachW, Math.max(Math.max(reachX, reachY), Math.max(reachZ, reachW)));
+	}
+
+	static Iterable<BlockPos> withinBoxByManhattanDistance(BlockPos origin, int reachX, int reachY, int reachZ, int reachW) {
+		return manhattanOrdered(origin, reachX, reachY, reachZ, reachW, reachX + reachY + reachZ + reachW);
+	}
+
+	static Iterable<BlockPos> manhattanOrdered(BlockPos origin, int reachX, int reachY, int reachZ, int reachW, int maxDepth) {
 		int originX = origin.getX();
 		int originY = origin.getY();
 		int originZ = origin.getZ();
@@ -154,10 +161,6 @@ public interface BlockPos4 {
 				return found;
 			}
 		};
-	}
-
-	static Stream<BlockPos> withinManhattanStream(BlockPos origin, int reachX, int reachY, int reachZ, int reachW) {
-		return StreamSupport.stream(BlockPos4.withinManhattan(origin, reachX, reachY, reachZ, reachW).spliterator(), false);
 	}
 
 	static Stream<BlockPos> betweenClosedStream(

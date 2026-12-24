@@ -40,10 +40,23 @@ public class StaticCache3D<T> extends StaticCache2D<T> {
 
 	@Override
 	@Deprecated
+	public <U> @NonNull StaticCache2D<U> map(StaticCache2D.@NonNull MappingFunction<T, U> function) {
+		throw Err4.arguments2("StaticCache3D#map");
+	}
+	public <U> @NonNull StaticCache3D<U> map(StaticCache3D.@NonNull MappingFunction<T, U> function) {
+		return new StaticCache3D<>(
+			this.minX, this.minZ, this.minW,
+			this.sizeX, this.sizeZ, this.sizeW,
+			(x, z, w) -> function.apply(this.get(x, z, w), x, z, w)
+		);
+	}
+
+	@Override
+	@Deprecated
 	public @NonNull T get(int x, int z) {
 		throw Err4.arguments2("StaticCache3D#get");
 	}
-	public @NonNull T get(int x, int z, int w) {
+	public T get(int x, int z, int w) {
 		if (this.contains(x, z, w)) {
 			//noinspection unchecked
 			return (T) this.cache[this.getIndex(x, z, w)];
@@ -80,5 +93,10 @@ public class StaticCache3D<T> extends StaticCache2D<T> {
 	@FunctionalInterface
 	public interface Initializer<T> {
 		T get(int x, int z, int w);
+	}
+
+	@FunctionalInterface
+	public interface MappingFunction<T, U> {
+		U apply(T value, int x, int z, int w);
 	}
 }

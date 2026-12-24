@@ -474,19 +474,6 @@ public class Vec4 extends Vec3 {
 		);
 	}
 
-	/**
-	 * Why remove this method?
-	 * To add in the local coordinates space, we need to know the local coordinate frame, obviously.
-	 * To get that, we need to know all 4 rotations, vRot included.
-	 * vRot does not affect the look direction, therefore, vRot cannot be determined from look direction.
-	 * But direction is all we get in this signature.
-	 */
-	@Override
-	@Deprecated
-	public @NonNull Vec3 addLocalCoordinates(@NonNull Vec3 direction) {
-		throw Err4.rotation("Vec4#applyLocalCoordinatesToRotation");
-	}
-
 	@Override
 	public boolean isFinite() {
 		return super.isFinite() && Double.isFinite(this.w);

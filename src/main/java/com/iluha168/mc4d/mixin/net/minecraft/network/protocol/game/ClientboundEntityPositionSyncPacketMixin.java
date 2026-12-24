@@ -1,26 +1,68 @@
 package com.iluha168.mc4d.mixin.net.minecraft.network.protocol.game;
 
+import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.PositionMoveRotation4;
+import com.iluha168.mc4d.util.Err4;
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.PositionMoveRotation;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ClientboundEntityPositionSyncPacket.class)
-class ClientboundEntityPositionSyncPacketMixin {
-	@ModifyExpressionValue(method = "of", at = @At(
+class ClientboundEntityPositionSyncPacketMixin implements ClientboundEntityPositionSyncPacket4 {
+	@Unique private float wRot = Float.NaN;
+	@Unique private float vRot = Float.NaN;
+
+	@Override
+	public float wRot() {
+		if (Float.isNaN(this.wRot)) throw Err4.field4missing("wRot");
+		return this.wRot;
+	}
+
+	@Override
+	public float vRot() {
+		if (Float.isNaN(this.vRot)) throw Err4.field4missing("vRot");
+		return this.vRot;
+	}
+
+	@Definition(id = "STREAM_CODEC", field = "Lnet/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket;STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;")
+	@Expression("STREAM_CODEC = @(?)")
+	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private static StreamCodec<FriendlyByteBuf, ClientboundEntityPositionSyncPacket> STREAM_CODEC(StreamCodec<FriendlyByteBuf, ClientboundEntityPositionSyncPacket> original) {
+		return StreamCodec.of(
+			(output, value) -> {
+				original.encode(output, value);
+				final ClientboundEntityPositionSyncPacket4 value4 = ClientboundEntityPositionSyncPacket4.as(value);
+				output.writeFloat(value4.wRot());
+				output.writeFloat(value4.vRot());
+			},
+			input -> {
+				final ClientboundEntityPositionSyncPacket value = original.decode(input);
+				final ClientboundEntityPositionSyncPacketMixin value4 = (ClientboundEntityPositionSyncPacketMixin) (Object) value;
+				value4.wRot = input.readFloat();
+				value4.vRot = input.readFloat();
+				return value;
+			}
+		);
+	}
+
+	@ModifyExpressionValue(method = "of(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/PositionPath;)Lnet/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket;", at = @At(
 		value = "NEW",
-		target = "(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;FF)Lnet/minecraft/world/entity/PositionMoveRotation;"
+		target = "(ILnet/minecraft/world/entity/PositionPath;FFZ)Lnet/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket;"
 	))
-	private static PositionMoveRotation of(PositionMoveRotation original, @Local(argsOnly = true, name = "entity") Entity entity) {
-		final PositionMoveRotation4 original4 = PositionMoveRotation4.as(original);
+	private static ClientboundEntityPositionSyncPacket of(ClientboundEntityPositionSyncPacket packet, @Local(argsOnly = true, name = "entity") Entity entity) {
+		final ClientboundEntityPositionSyncPacketMixin packet4 = (ClientboundEntityPositionSyncPacketMixin) (Object) packet;
 		final Entity4 entity4 = (Entity4) entity;
-		original4.setWRot(entity4.getWRot());
-		original4.setVRot(entity4.getVRot());
-		return original;
+		//noinspection DataFlowIssue
+		packet4.wRot = entity4.getWRot();
+		packet4.vRot = entity4.getVRot();
+		return packet;
 	}
 }

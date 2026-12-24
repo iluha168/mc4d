@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/orange_poplar_leaves",
+      "w": {
+        "0;16": "minecraft:block/orange_poplar_leaves"
+      }
+    }
+  }
+}

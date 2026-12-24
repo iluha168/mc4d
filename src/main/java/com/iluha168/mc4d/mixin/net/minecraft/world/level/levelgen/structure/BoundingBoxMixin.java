@@ -9,8 +9,6 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.lib.apache.commons.ArrayUtils;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.serialization.Codec;
@@ -170,20 +168,35 @@ class BoundingBoxMixin implements BoundingBox4 {
 		return original;
 	}
 
-	@WrapMethod(method = "intersects(Lnet/minecraft/world/level/levelgen/structure/BoundingBox;)Z")
-	boolean intersects(BoundingBox other, Operation<Boolean> original) {
-		return original.call(other)
-			&& this.maxW() >= ((BoundingBox4) other).minW()
-			&& this.minW() <= ((BoundingBox4) other).maxW();
+	@Redirect(method = "intersects(Lnet/minecraft/world/level/levelgen/structure/BoundingBox;)Z", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;intersects(IIIIII)Z"
+	))
+	boolean intersects(BoundingBox instance, int minX, int minY, int minZ, int maxX, int maxY, int maxZ, @Local(argsOnly = true, name = "other") BoundingBox other) {
+		final BoundingBox4 other4 = (BoundingBox4) other;
+		return ((BoundingBox4) instance).intersects(minX, minY, minZ, other4.minW(), maxX, maxY, maxZ, other4.maxW());
+	}
+
+	@Overwrite
+	@Deprecated
+	public boolean intersects(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+		throw Err4.arguments3("BoundingBox4#intersects");
+	}
+	@Override
+	public boolean intersects(int minX, int minY, int minZ, int minW, int maxX, int maxY, int maxZ, int maxW) {
+		return this.maxX >= minX && this.minX <= maxX
+			&& this.maxZ >= minZ && this.minZ <= maxZ
+			&& this.maxY >= minY && this.minY <= maxY
+			&& this.maxW() >= minW && this.minW() <= maxW;
 	}
 
 	@Overwrite
 	@Deprecated
 	public boolean intersects(int minX, int minZ, int maxX, int maxZ) {
-		throw Err4.arguments2("BoundingBox4#intersects");
+		throw Err4.arguments2("BoundingBox4#intersects4");
 	}
 	@Override
-	public boolean intersects(int minX, int minZ, int minW, int maxX, int maxZ, int maxW) {
+	public boolean intersects4(int minX, int minZ, int minW, int maxX, int maxZ, int maxW) {
 		return this.maxX >= minX && this.minX <= maxX && this.maxZ >= minZ && this.minZ <= maxZ && this.maxW() >= minW && this.minW() <= maxW;
 	}
 

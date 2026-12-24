@@ -599,6 +599,14 @@ public class AABB4 extends AABB {
 		);
 	}
 
+	@Override
+	public @NonNull AABB4 nextDeflated() {
+		return new AABB4(
+			Math.nextUp(this.minX), Math.nextUp(this.minY), Math.nextUp(this.minZ), Math.nextUp(this.minW),
+			Math.nextDown(this.maxX), Math.nextDown(this.maxY), Math.nextDown(this.maxZ), Math.nextDown(this.maxW)
+		);
+	}
+
 	/**
 	 * {@return true if this AABB4 is infinite in all directions}
 	 */

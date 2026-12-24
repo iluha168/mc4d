@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/white_wool_slab",
+      "w": {
+        "0;16": "minecraft:block/white_wool_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/white_wool",
+      "w": {
+        "0;16": "minecraft:block/white_wool"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/white_wool_slab_top",
+      "w": {
+        "0;16": "minecraft:block/white_wool_slab_top"
+      }
+    }
+  }
+}

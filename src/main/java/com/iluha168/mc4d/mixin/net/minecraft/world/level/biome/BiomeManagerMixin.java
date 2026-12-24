@@ -2,6 +2,7 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.biome;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeManager4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -11,6 +12,7 @@ import net.minecraft.util.LinearCongruentialGenerator;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.biome.BiomeResolver;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -28,56 +30,65 @@ class BiomeManagerMixin implements BiomeManager4 {
 
 	@Shadow
 	@Final
-	private BiomeManager.NoiseBiomeSource noiseBiomeSource;
+	private BiomeResolver noiseBiomeSource;
 
-	/**
-	 * @author iluha168
-	 * @reason TODO way too coupled with 3D, split into a thousand mixins.
-	 */
+	@Redirect(method = "getBiome(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/Holder;", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/level/biome/BiomeManager;getBiome(III)Lnet/minecraft/core/Holder;"
+	))
+	Holder<Biome> getBiome(BiomeManager instance, int x, int y, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
+		return ((BiomeManager4) instance).getBiome(x, y, z, Vec4i.getW(pos));
+	}
+
 	@Overwrite
-	public Holder<Biome> getBiome(BlockPos pos) {
-		if (!(this.noiseBiomeSource instanceof BiomeManager4.NoiseBiomeSource noiseBiomeSource4)) {
+	@Deprecated
+	public Holder<Biome> getBiome(int x, int y, int z) {
+		throw Err4.arguments3("BiomeManager4#getBiome");
+	}
+	@Override
+	public Holder<Biome> getBiome(int x, int y, int z, int w) {
+		if (!(this.noiseBiomeSource instanceof BiomeResolver4 noiseBiomeSource4)) {
 			throw Err4.container3();
 		}
-		int absX = pos.getX() - 2;
-		int absY = pos.getY() - 2;
-		int absZ = pos.getZ() - 2;
-		int absW = Vec4i.getW(pos) - 2;
-		int parentX = absX >> 2;
-		int parentY = absY >> 2;
-		int parentZ = absZ >> 2;
-		int parentW = absW >> 2;
-		double fractX = (absX & 3) / 4.0;
-		double fractY = (absY & 3) / 4.0;
-		double fractZ = (absZ & 3) / 4.0;
-		double fractW = (absW & 3) / 4.0;
+		final int absX = x - 2;
+		final int absY = y - 2;
+		final int absZ = z - 2;
+		final int absW = w - 2;
+		final int parentX = absX >> 2;
+		final int parentY = absY >> 2;
+		final int parentZ = absZ >> 2;
+		final int parentW = absW >> 2;
+		final double fractX = (absX & 3) / 4.0;
+		final double fractY = (absY & 3) / 4.0;
+		final double fractZ = (absZ & 3) / 4.0;
+		final double fractW = (absW & 3) / 4.0;
 		int minI = 0;
 		double minFiddledDistance = Double.POSITIVE_INFINITY;
 
 		for (int i = 0; i < 16; i++) {
-			boolean xEven = (i & 4) == 0;
-			boolean yEven = (i & 2) == 0;
-			boolean zEven = (i & 1) == 0;
-			boolean wEven = (i & 8) == 0;
-			int cornerX = xEven ? parentX : parentX + 1;
-			int cornerY = yEven ? parentY : parentY + 1;
-			int cornerZ = zEven ? parentZ : parentZ + 1;
-			int cornerW = wEven ? parentW : parentW + 1;
-			double distanceX = xEven ? fractX : fractX - 1.0;
-			double distanceY = yEven ? fractY : fractY - 1.0;
-			double distanceZ = zEven ? fractZ : fractZ - 1.0;
-			double distanceW = wEven ? fractW : fractW - 1.0;
-			double next = getFiddledDistance(this.biomeZoomSeed, cornerX, cornerY, cornerZ, cornerW, distanceX, distanceY, distanceZ, distanceW);
+			final boolean xEven = (i & 4) == 0;
+			final boolean yEven = (i & 2) == 0;
+			final boolean zEven = (i & 1) == 0;
+			final boolean wEven = (i & 8) == 0;
+			final int cornerX = xEven ? parentX : parentX + 1;
+			final int cornerY = yEven ? parentY : parentY + 1;
+			final int cornerZ = zEven ? parentZ : parentZ + 1;
+			final int cornerW = wEven ? parentW : parentW + 1;
+			final double distanceX = xEven ? fractX : fractX - 1.0;
+			final double distanceY = yEven ? fractY : fractY - 1.0;
+			final double distanceZ = zEven ? fractZ : fractZ - 1.0;
+			final double distanceW = wEven ? fractW : fractW - 1.0;
+			final double next = getFiddledDistance(this.biomeZoomSeed, cornerX, cornerY, cornerZ, cornerW, distanceX, distanceY, distanceZ, distanceW);
 			if (minFiddledDistance > next) {
 				minI = i;
 				minFiddledDistance = next;
 			}
 		}
 
-		int biomeX = (minI & 4) == 0 ? parentX : parentX + 1;
-		int biomeY = (minI & 2) == 0 ? parentY : parentY + 1;
-		int biomeZ = (minI & 1) == 0 ? parentZ : parentZ + 1;
-		int biomeW = (minI & 8) == 0 ? parentW : parentW + 1;
+		final int biomeX = (minI & 4) == 0 ? parentX : parentX + 1;
+		final int biomeY = (minI & 2) == 0 ? parentY : parentY + 1;
+		final int biomeZ = (minI & 1) == 0 ? parentZ : parentZ + 1;
+		final int biomeW = (minI & 8) == 0 ? parentW : parentW + 1;
 		return noiseBiomeSource4.getNoiseBiome(biomeX, biomeY, biomeZ, biomeW);
 	}
 
@@ -110,7 +121,7 @@ class BiomeManagerMixin implements BiomeManager4 {
 	}
 	@Override
 	public Holder<Biome> getNoiseBiomeAtQuart(int quartX, int quartY, int quartZ, int quartW) {
-		return ((BiomeManager4.NoiseBiomeSource) this.noiseBiomeSource).getNoiseBiome(quartX, quartY, quartZ, quartW);
+		return ((BiomeResolver4) this.noiseBiomeSource).getNoiseBiome(quartX, quartY, quartZ, quartW);
 	}
 
 	@Overwrite

@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.client.particle;
 
 import net.minecraft.client.particle.ItemPickupParticleGroup;
-import org.jetbrains.annotations.ApiStatus;
 
 /**
  * Implemented by {@link ItemPickupParticleGroup}.
@@ -16,7 +15,5 @@ public interface ItemPickupParticleGroup4 {
 		}
 
 		double wOffset();
-		@ApiStatus.Internal
-		void setWOffset(double wOffset);
 	}
 }

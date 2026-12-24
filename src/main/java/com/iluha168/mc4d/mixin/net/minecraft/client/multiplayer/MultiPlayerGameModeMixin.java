@@ -32,7 +32,7 @@ class MultiPlayerGameModeMixin {
 		target = "(Lnet/minecraft/world/InteractionHand;IFF)Lnet/minecraft/network/protocol/game/ServerboundUseItemPacket;"
 	))
 	ServerboundUseItemPacket useItem(ServerboundUseItemPacket packet, @Local(argsOnly = true, name = "player") Player player) {
-		final ServerboundUseItemPacket4 packet4 = (ServerboundUseItemPacket4) packet;
+		final ServerboundUseItemPacket4 packet4 = ServerboundUseItemPacket4.as(packet);
 		final Entity4 player4 = (Entity4) player;
 		packet4.setWRot(player4.getWRot());
 		packet4.setVRot(player4.getVRot());

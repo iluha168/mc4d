@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/lime_wool_slab",
+      "w": {
+        "0;16": "minecraft:block/lime_wool_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/lime_wool",
+      "w": {
+        "0;16": "minecraft:block/lime_wool"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/lime_wool_slab_top",
+      "w": {
+        "0;16": "minecraft:block/lime_wool_slab_top"
+      }
+    }
+  }
+}

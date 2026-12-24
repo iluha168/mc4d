@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -79,6 +80,13 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 		return ((AABB4) aabb).expandTowards(xa, ya, za, za);
 	}
 
+	@Redirect(method = "getSpawnAABB(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/AABB;", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/entity/EntityType;getSpawnAABB(DDD)Lnet/minecraft/world/phys/AABB;"
+	))
+	AABB getSpawnAABB(EntityType<?> instance, double x, double y, double z, @Local(argsOnly = true, name = "at") Vec3 at) {
+		return this.getSpawnAABB(x, y, z, ((Vec4) at).w);
+	}
 	@Overwrite
 	@Deprecated
 	public AABB getSpawnAABB(double x, double y, double z) {

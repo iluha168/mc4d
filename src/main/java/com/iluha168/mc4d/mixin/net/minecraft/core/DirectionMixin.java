@@ -9,6 +9,7 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -22,8 +23,10 @@ import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.ArrayUtils;
 import org.joml.Quaternionf;
 import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 import java.util.Arrays;
@@ -232,159 +235,68 @@ public enum DirectionMixin implements Direction4 {
 
 	@Mixin(Direction.Axis.class)
 	enum AxisMixin implements Direction4.Axis {
-		W("w") {
-			@Override
-			public Direction getPositive() {
-				return Direction4.ANA;
-			}
-
-			@Override
-			public Direction getNegative() {
-				return Direction4.KATA;
-			}
-
-			@Override
-			public int choose(int x, int y, int z) {
-				throw Err4.arguments3("Direction4.Axis#choose");
-			}
-
-			@Override
-			public double choose(double x, double y, double z) {
-				throw Err4.arguments3("Direction4.Axis#choose");
-			}
-
-			@Override
-			public boolean choose(boolean x, boolean y, boolean z) {
-				throw Err4.arguments3("Direction4.Axis#choose");
-			}
-
-			@Override
-			public int choose(int x, int y, int z, int w) {
-				return w;
-			}
-
-			@Override
-			public double choose(double x, double y, double z, double w) {
-				return w;
-			}
-
-			@Override
-			public boolean choose(boolean x, boolean y, boolean z, boolean w) {
-				return w;
-			}
-		};
-
-		@Mixin(targets = "net/minecraft/core/Direction$Axis$1")
-		static class XAxisMixin implements Direction4.Axis {
-			@Override
-			public int choose(int x, int y, int z, int w) {
-				return x;
-			}
-
-			@Override
-			public double choose(double x, double y, double z, double w) {
-				return x;
-			}
-
-			@Override
-			public boolean choose(boolean x, boolean y, boolean z, boolean w) {
-				return x;
-			}
-		}
-
-		@Mixin(targets = "net/minecraft/core/Direction$Axis$2")
-		static class YAxisMixin implements Direction4.Axis {
-			@Override
-			public int choose(int x, int y, int z, int w) {
-				return y;
-			}
-
-			@Override
-			public double choose(double x, double y, double z, double w) {
-				return y;
-			}
-
-			@Override
-			public boolean choose(boolean x, boolean y, boolean z, boolean w) {
-				return y;
-			}
-		}
-
-		@Mixin(targets = "net/minecraft/core/Direction$Axis$3")
-		static class ZAxisMixin implements Direction4.Axis {
-			@Override
-			public int choose(int x, int y, int z, int w) {
-				return z;
-			}
-
-			@Override
-			public double choose(double x, double y, double z, double w) {
-				return z;
-			}
-
-			@Override
-			public boolean choose(boolean x, boolean y, boolean z, boolean w) {
-				return z;
-			}
-		}
-
-		@Mixin(targets = {
-			"net/minecraft/core/Direction$Axis$1",
-			"net/minecraft/core/Direction$Axis$2",
-			"net/minecraft/core/Direction$Axis$3",
-		})
-		static class XYZAxisMixin {
-			@Inject(method = "choose(III)I", at = @At("HEAD"))
-			void choose(int x, int y, int z, CallbackInfoReturnable<Integer> cir) {
-				throw Err4.arguments3("Direction4.Axis#choose");
-			}
-
-			@Inject(method = "choose(ZZZ)Z", at = @At("HEAD"))
-			void choose(boolean x, boolean y, boolean z, CallbackInfoReturnable<Boolean> cir) {
-				throw Err4.arguments3("Direction4.Axis#choose");
-			}
-
-			@Inject(method = "choose(DDD)D", at = @At("HEAD"))
-			void choose(double x, double y, double z, CallbackInfoReturnable<Double> cir) {
-				throw Err4.arguments3("Direction4.Axis#choose");
-			}
-		}
-
-		@Shadow
-		public abstract Direction getPositive();
-
-		@Shadow
-		public abstract Direction getNegative();
-
-		@Shadow
-		public abstract int choose(int x, int y, int z);
-
-		@Shadow
-		public abstract double choose(double x, double y, double z);
-
-		@Shadow
-		public abstract boolean choose(boolean x, boolean y, boolean z);
+		W("w");
 
 		@Shadow
 		AxisMixin(String name) {}
 
-		@Override
-		public abstract int choose(int x, int y, int z, int w);
+		@ModifyReturnValue(method = "isHorizontal", at = @At("RETURN"))
+		boolean isHorizontal(boolean original) {
+			return original || ((Object) this) == Direction4.Axis.W;
+		}
 
-		@Override
-		public abstract boolean choose(boolean x, boolean y, boolean z, boolean w);
+		@WrapMethod(method = "getPositive")
+		Direction getPositive(Operation<Direction> original) {
+			return ((Object) this) == Direction4.Axis.W ? Direction4.ANA : original.call();
+		}
 
-		@Override
-		public abstract double choose(double x, double y, double z, double w);
-
-		@WrapMethod(method = "isHorizontal")
-		boolean isHorizontal(Operation<Boolean> original) {
-			return original.call() || ((Object) this) == Direction4.Axis.W;
+		@WrapMethod(method = "getNegative")
+		Direction getNegative(Operation<Direction> original) {
+			return ((Object) this) == Direction4.Axis.W ? Direction4.KATA : original.call();
 		}
 
 		@WrapMethod(method = "getPlane")
 		Direction.Plane getPlane(Operation<Direction.Plane> original) {
 			return ((Object) this) == Direction4.Axis.W ? Direction.Plane.HORIZONTAL : original.call();
+		}
+
+		@Overwrite
+		@Deprecated
+		public int choose(int x, int y, int z) {
+			throw Err4.arguments3("Direction4.Axis#choose");
+		}
+		@Override
+		public int choose(int x, int y, int z, int w) {
+			final Object This = this;
+			if (This == Direction.Axis.X) return x;
+			if (This == Direction.Axis.Y) return y;
+			return This == Direction.Axis.Z ? z : w;
+		}
+
+		@Overwrite
+		@Deprecated
+		public double choose(double x, double y, double z) {
+			throw Err4.arguments3("Direction4.Axis#choose");
+		}
+		@Override
+		public double choose(double x, double y, double z, double w) {
+			final Object This = this;
+			if (This == Direction.Axis.X) return x;
+			if (This == Direction.Axis.Y) return y;
+			return This == Direction.Axis.Z ? z : w;
+		}
+
+		@Overwrite
+		@Deprecated
+		public boolean choose(boolean x, boolean y, boolean z) {
+			throw Err4.arguments3("Direction4.Axis#choose");
+		}
+		@Override
+		public boolean choose(boolean x, boolean y, boolean z, boolean w) {
+			final Object This = this;
+			if (This == Direction.Axis.X) return x;
+			if (This == Direction.Axis.Y) return y;
+			return This == Direction.Axis.Z ? z : w;
 		}
 	}
 

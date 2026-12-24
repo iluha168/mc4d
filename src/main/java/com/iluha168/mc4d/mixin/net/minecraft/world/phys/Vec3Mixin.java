@@ -49,6 +49,14 @@ class Vec3Mixin {
 		return Vec4.atLowerCornerWithOffset(pos, x, y, z, z);
 	}
 
+	@Redirect(method = "atCenterOfWithY", at = @At(
+		value = "NEW",
+		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
+	))
+	private static Vec3 atCenterOfWithY(double x, double y, double z, @Local(argsOnly = true, name = "pos") Vec3i pos) {
+		return new Vec4(x, y, z, Vec4i.getW(pos) + 0.5);
+	}
+
 	@Redirect(method = "atBottomCenterOf", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/Vec3;atLowerCornerWithOffset(Lnet/minecraft/core/Vec3i;DDD)Lnet/minecraft/world/phys/Vec3;"
@@ -81,11 +89,5 @@ class Vec3Mixin {
 	@Deprecated
 	public static Vec3 directionFromRotation(float rotX, float rotY) {
 		throw Err4.rotation("Vec4#directionFromRotation");
-	}
-
-	@Overwrite // Other mods that target this SHOULD fail mixin applications, why modify math?
-	@Deprecated
-	public static Vec3 applyLocalCoordinatesToRotation(Vec2 rotation, Vec3 direction) {
-		return Vec4.applyLocalCoordinatesToRotation((RotationVec) rotation, (Vec4) direction);
 	}
 }

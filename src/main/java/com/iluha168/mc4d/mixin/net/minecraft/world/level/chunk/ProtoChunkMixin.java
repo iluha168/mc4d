@@ -80,11 +80,11 @@ abstract class ProtoChunkMixin extends ChunkAccessMixin implements ChunkAccess4 
 		return ((Heightmap4) heightmap).update(localX, localY, localZ, localW.get(), state);
 	}
 
-	@SuppressWarnings("deprecation")
+	@SuppressWarnings({"deprecation", "RedundantMethodOverride"})
 	@Overwrite
 	@Deprecated
 	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
-		throw Err4.arguments3("BiomeManager4.NoiseBiomeSource#getNoiseBiome");
+		throw Err4.arguments3("BiomeResolver4#getNoiseBiome");
 	}
 	@Override
 	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {

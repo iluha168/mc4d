@@ -6,5 +6,9 @@ import net.minecraft.network.protocol.game.ClientboundLightUpdatePacket;
  * Implemented by {@link ClientboundLightUpdatePacket}.
  */
 public interface ClientboundLightUpdatePacket4 {
-	int getW();
+	static ClientboundLightUpdatePacket4 as(ClientboundLightUpdatePacket packet) {
+		return (ClientboundLightUpdatePacket4) (Object) packet;
+	}
+
+	int w();
 }

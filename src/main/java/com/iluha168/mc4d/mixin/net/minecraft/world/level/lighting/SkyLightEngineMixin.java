@@ -246,8 +246,8 @@ class SkyLightEngineMixin {
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;asLong(III)J"
 	))
-	long propagateFromEmptySections_blockAsLong(int x, int y, int z, @Share("sectionW") LocalIntRef sectionW) {
-		return BlockPos4.asLong(x, y, z, sectionW.get());
+	long propagateFromEmptySections_blockAsLong(int x, int y, int z, @Share("w") LocalIntRef w) {
+		return BlockPos4.asLong(x, y, z, w.get());
 	}
 
 	@Overwrite

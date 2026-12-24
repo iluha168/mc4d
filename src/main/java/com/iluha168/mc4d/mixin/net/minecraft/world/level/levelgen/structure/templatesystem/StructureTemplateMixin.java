@@ -177,7 +177,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;updateShapeAtEdge(Lnet/minecraft/world/level/LevelAccessor;ILnet/minecraft/world/phys/shapes/DiscreteVoxelShape;III)V"
 	))
 	void placeInWorld(
-		LevelAccessor level, int updateMode, DiscreteVoxelShape shape, int startX, int startY, int startZ,
+		LevelAccessor level, @Block.UpdateFlags int updateMode, DiscreteVoxelShape shape, int startX, int startY, int startZ,
 		@Share("shape") LocalRef<DiscreteVoxelShape> shape4,
 		@Share("minW") LocalIntRef minW
 	) {
@@ -188,7 +188,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;updateShapeAtEdge(Lnet/minecraft/world/level/LevelAccessor;ILnet/minecraft/world/phys/shapes/DiscreteVoxelShape;III)V"
 	))
-	private static void updateShapeAtEdge_shortcut(LevelAccessor level, int updateMode, DiscreteVoxelShape shape, int startX, int startY, int startZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
+	private static void updateShapeAtEdge_shortcut(LevelAccessor level, @Block.UpdateFlags int updateMode, DiscreteVoxelShape shape, int startX, int startY, int startZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		StructureTemplate4.updateShapeAtEdge(level, updateMode, shape, startX, startY, startZ, Vec4i.getW(pos));
 	}
 
@@ -198,37 +198,37 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		throw Err4.arguments3("StructureTemplate4#updateShapeAtEdge");
 	}
 
-	@ModifyArg(method = "addEntitiesToWorld", index = 1, at = @At(
+	@ModifyArg(method = "placeEntities", index = 1, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/nbt/CompoundTag;put(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;"
 	))
-	Tag addEntitiesToWorld(Tag tag, @Local(name = "pos") Vec3 pos) {
+	Tag placeEntities(Tag tag, @Local(name = "pos") Vec3 pos) {
 		((ListTag) tag).add(DoubleTag.valueOf(((Vec4) pos).w));
 		return tag;
 	}
 
-	@Redirect(method = "lambda$addEntitiesToWorld$0", at = @At(
+	@Redirect(method = "lambda$placeEntities$0", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"
 	))
-	private static void addEntitiesToWorld_snapTo(Entity entity, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "pos") Vec3 pos) {
+	private static void placeEntities_snapTo(Entity entity, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "pos") Vec3 pos) {
 		// TODO mirror ANTH_KENTH wRot.set()
 		final Entity4 entity4 = (Entity4) entity;
 		entity4.snapTo(x, y, z, ((Vec4) pos).w, yRot, xRot, entity4.getWRot(), entity4.getVRot());
 	}
-	@Redirect(method = "lambda$addEntitiesToWorld$0", at = @At(
+	@Redirect(method = "lambda$placeEntities$0", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;setYBodyRot(F)V"
 	))
-	private static void addEntitiesToWorld_setYBodyRot(Entity entity, float yBodyRot) {
+	private static void placeEntities_setYBodyRot(Entity entity, float yBodyRot) {
 		final Entity4 entity4 = (Entity4) entity;
 		entity4.setYBodyRot(yBodyRot, entity4.getWRot()); // TODO wRot.get()
 	}
-	@Redirect(method = "lambda$addEntitiesToWorld$0", at = @At(
+	@Redirect(method = "lambda$placeEntities$0", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;setYHeadRot(F)V"
 	))
-	private static void addEntitiesToWorld_setYHeadRot(Entity entity, float yHeadRot) {
+	private static void placeEntities_setYHeadRot(Entity entity, float yHeadRot) {
 		final Entity4 entity4 = (Entity4) entity;
 		entity4.setYHeadRot(yHeadRot, entity4.getWRot()); // TODO wRot.get()
 	}

@@ -4,6 +4,7 @@ import com.iluha168.mc4d.api.net.minecraft.client.SectionUpdateTracker4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRegion4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
+import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
@@ -24,6 +25,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.SectionUpdateTracker;
 import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.chunk.RenderSectionRegion;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -37,7 +39,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -102,13 +106,13 @@ class LevelExtractorMixin implements LevelExtractor4 {
 	}
 	@Redirect(method = "extractVisibleEntities", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;isEntityVisible(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z"
+		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;isEntityVisible(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDDFJ)Z"
 	))
 	boolean extractVisibleEntities_isEntityVisible(
-		LevelExtractor This, Entity entity, Frustum frustum, double camX, double camY, double camZ,
+		LevelExtractor This, Entity entity, Frustum frustum, double camX, double camY, double camZ, float partialTicks, long chunkFadeDuration,
 		@Share("camW") LocalDoubleRef camW
 	) {
-		return this.isEntityVisible(entity, frustum, camX, camY, camZ, camW.get());
+		return this.isEntityVisible(entity, frustum, camX, camY, camZ, camW.get(), partialTicks, chunkFadeDuration);
 	}
 	@Definition(id = "zOld", field = "Lnet/minecraft/world/entity/Entity;zOld:D")
 	@Definition(id = "entity", local = @Local(type = Entity.class, name = "entity"))
@@ -125,19 +129,19 @@ class LevelExtractorMixin implements LevelExtractor4 {
 
 	@Overwrite
 	@Deprecated
-	public boolean isEntityVisible(Entity entity, Frustum frustum, double camX, double camY, double camZ) {
+	public boolean isEntityVisible(Entity entity, Frustum frustum, double camX, double camY, double camZ, float partialTicks, long chunkFadeDuration) {
 		throw Err4.arguments3("LevelExtractor4#isEntityVisible");
 	}
 	@Override
-	public boolean isEntityVisible(Entity entity, Frustum frustum, double camX, double camY, double camZ, double camW) {
+	public boolean isEntityVisible(Entity entity, Frustum frustum, double camX, double camY, double camZ, double camW, float partialTicks, long chunkFadeDuration) {
 		if (this.level == null) {
 			return false;
 		}
-		if (((EntityRenderDispatcher4) this.levelRenderer.entityRenderDispatcher()).shouldRender(entity, frustum, camX, camY, camZ, camW)
+		if (((EntityRenderDispatcher4) this.levelRenderer.entityRenderDispatcher()).shouldRender(entity, frustum, camX, camY, camZ, camW, partialTicks)
 			|| this.minecraft.player != null && entity.hasIndirectPassenger(this.minecraft.player)
 		) {
 			final BlockPos blockPos = entity.blockPosition();
-			return this.level.isOutsideBuildHeight(blockPos.getY()) || this.levelRenderer.isSectionCompiledAndVisible(blockPos);
+			return this.level.isOutsideBuildHeight(blockPos.getY()) || this.levelRenderer.isSectionCompiledAndVisible(blockPos, chunkFadeDuration);
 		}
 		return false;
 	}
@@ -163,6 +167,23 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		// Right now we just check for intersections with the camera slice.
 		final VoxelShape shape = this.level.getBlockState(pos).getShape(this.level, pos);
 		return ((VoxelShape4) shape).sliceW(((Vec4) cameraPos).w - Vec4i.getW(pos)).isEmpty();
+	}
+
+	@ModifyConstant(method = "getViewBlockingStateAndPos", constant = @Constant(intValue = 1<<3))
+	private static int getViewBlockingStateAndPos_attempts(int attempts) {
+		return attempts << 1;
+	}
+	@Redirect(method = "getViewBlockingStateAndPos", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(DDD)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
+	))
+	private static BlockPos.MutableBlockPos getViewBlockingStateAndPos_set(
+		BlockPos.MutableBlockPos testPos, double x, double y, double z,
+		@Local(argsOnly = true, name = "player") LocalPlayer player,
+		@Local(name = "i") int i
+	) {
+		final double w = ((Entity4) player).getW() + ((i >> 3) % 2 - 0.5F) * player.getBbWidth() * 0.8F;
+		return ((BlockPos4.MutableBlockPos) testPos).set(x, y, z, w);
 	}
 
 	@Redirect(method = "setBlockDirty(Lnet/minecraft/core/BlockPos;Z)V", at = @At(

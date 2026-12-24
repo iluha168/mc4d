@@ -3,7 +3,6 @@ package com.iluha168.mc4d.api.net.minecraft.world.level.chunk;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 
@@ -20,5 +19,5 @@ public interface LevelChunkSection4 {
 	BlockState setBlockState(int sectionX, int sectionY, int sectionZ, int sectionW, BlockState state, boolean checkThreading);
 
 	Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, int quartW);
-	void fillBiomesFromNoise(BiomeResolver4 biomeResolver, Climate.Sampler sampler, int quartMinX, int quartMinY, int quartMinZ, int quartMinW);
+	void fillBiomesFromNoise(BiomeResolver4 biomeResolver, int quartMinX, int quartMinY, int quartMinZ, int quartMinW);
 }

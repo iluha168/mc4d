@@ -81,11 +81,6 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		return 3;
 	}
 
-	@Inject(method = "<init>(Lnet/minecraft/core/Vec3i;)V", at = @At("TAIL"))
-	void initCopyW(Vec3i vec3i, CallbackInfo ci) {
-		((Vec4i) this).setW(Vec4i.getW(vec3i));
-	}
-
 	@Redirect(method = "offset(JLnet/minecraft/core/Direction;)J", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;offset(JIII)J"
@@ -265,29 +260,35 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		);
 	}
 
-	// I dont think squareOutSouthEast needs a patch
-
 	@Overwrite
 	public static Iterable<BlockPos> randomBetweenClosed(RandomSource random, int limit, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
 		throw Err4.arguments3("BlockPos4#randomBetweenClosed");
 	}
 
-	@Overwrite
-	public static Iterable<BlockPos> withinManhattan(BlockPos origin, int reachX, int reachY, int reachZ) {
-		throw Err4.arguments3("BlockPos4#withinManhattan");
-	}
-
-	@Redirect(method = "findClosestMatch", at = @At(
+	@Redirect(method = "withinManhattan", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;withinManhattan(Lnet/minecraft/core/BlockPos;III)Ljava/lang/Iterable;"
+		target = "Lnet/minecraft/core/BlockPos;manhattanOrdered(Lnet/minecraft/core/BlockPos;IIII)Ljava/lang/Iterable;"
 	))
-	private static Iterable<BlockPos> findClosestMatch(BlockPos origin, int reachX, int reachY, int reachZ) {
-		return BlockPos4.withinManhattan(origin, reachX, reachY, reachZ, reachZ);
+	private static Iterable<BlockPos> withinManhattan(BlockPos origin, int reachX, int reachY, int reachZ, int maxDepth) {
+		return BlockPos4.manhattanOrdered(origin, reachX, reachY, reachZ, reachZ, maxDepth);
 	}
 
 	@Overwrite
-	public static Stream<BlockPos> withinManhattanStream(BlockPos origin, int reachX, int reachY, int reachZ) {
-		throw Err4.arguments3("BlockPos4#withinManhattanStream");
+	@Deprecated
+	public static Iterable<BlockPos> withinClippedManhattan(BlockPos origin, int reachX, int reachY, int reachZ) {
+		throw Err4.arguments3("BlockPos4#withinClippedManhattan");
+	}
+
+	@Overwrite
+	@Deprecated
+	public static Iterable<BlockPos> withinBoxByManhattanDistance(BlockPos origin, int reachX, int reachY, int reachZ) {
+		throw Err4.arguments3("BlockPos4#withinBoxByManhattanDistance");
+	}
+
+	@Overwrite
+	@Deprecated
+	private static Iterable<BlockPos> manhattanOrdered(BlockPos origin, int reachX, int reachY, int reachZ, int maxDepth) {
+		throw Err4.arguments3("BlockPos4#manhattanOrdered");
 	}
 
 	@Definition(id = "containing", method = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;")
@@ -540,6 +541,15 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		))
 		BlockPos.MutableBlockPos clamp_3(BlockPos.MutableBlockPos This, int x, int y, int z) {
 			return ((BlockPos4.MutableBlockPos) This).set(x, y, z, ((Vec4i) this).getW());
+		}
+
+		@ModifyExpressionValue(method = "immutable", at = @At(
+			value = "NEW",
+			target = "(III)Lnet/minecraft/core/BlockPos;"
+		))
+		BlockPos immutable(BlockPos original) {
+			Vec4i.setW(original, ((Vec4i) this).getW());
+			return original;
 		}
 	}
 }

@@ -4,14 +4,16 @@ import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.Biome4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeSpecialEffects4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth.Noise4;
 import com.iluha168.mc4d.util.Err4;
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
-import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
+import net.minecraft.world.level.levelgen.synth.Noise;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,10 +35,10 @@ class BiomeMixin implements Biome4 {
 
 	@Redirect(method = "getHeightAdjustedTemperature", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/synth/PerlinSimplexNoise;getValue(DDZ)D"
+		target = "Lnet/minecraft/world/level/levelgen/synth/Noise;get(DD)F"
 	))
-	double getHeightAdjustedTemperature(PerlinSimplexNoise instance, double x, double y, boolean useNoiseStart, BlockPos pos, int seaLevel) {
-		return ((PerlinSimplexNoise4)instance).getValue(x, y, Vec4i.getW(pos) / 8.0F, useNoiseStart);
+	float getHeightAdjustedTemperature(Noise instance, double x, double z, BlockPos pos, int seaLevel) {
+		return Noise4.as(instance).get4(x, z, Vec4i.getW(pos) / 8.0F);
 	}
 
 	@ModifyExpressionValue(method = "shouldFreeze(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Z)Z", at = @At(
@@ -62,14 +64,26 @@ class BiomeMixin implements Biome4 {
 
 	@Mixin(targets = "net/minecraft/world/level/biome/Biome$TemperatureModifier$2")
 	static class FrozenTemperatureModifierMixin {
-		// Why is IDE like this 😭
-		@Redirect(method = "modifyTemperature", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/levelgen/synth/PerlinSimplexNoise;getValue(DDZ)D"
-		))
-		double modifyTemperature_largeVariation(PerlinSimplexNoise instance, double x, double y, boolean useNoiseStart, BlockPos pos, float baseTemperature) {
-			final double ratio = y / pos.getZ();
-			return ((PerlinSimplexNoise4) instance).getValue(x, y, Vec4i.getW(pos) * ratio, useNoiseStart);
+		@Definition(id = "FROZEN_TEMPERATURE_NOISE", field = "Lnet/minecraft/world/level/biome/Biome;FROZEN_TEMPERATURE_NOISE:Lnet/minecraft/world/level/levelgen/synth/Noise;")
+		@Definition(id = "get", method = "Lnet/minecraft/world/level/levelgen/synth/Noise;get(DD)F")
+		@Expression("FROZEN_TEMPERATURE_NOISE.get(?, ?)")
+		@Redirect(method = "modifyTemperature", at = @At("MIXINEXTRAS:EXPRESSION"))
+		float modifyTemperature_largeVariation(Noise instance, double x, double z, BlockPos pos, float baseTemperature) {
+			return Noise4.as(instance).get4(x, z, Vec4i.getW(pos) * 0.05);
+		}
+		@Definition(id = "BIOME_INFO_NOISE", field = "Lnet/minecraft/world/level/biome/Biome;BIOME_INFO_NOISE:Lnet/minecraft/world/level/levelgen/synth/Noise;")
+		@Definition(id = "get", method = "Lnet/minecraft/world/level/levelgen/synth/Noise;get(DD)F")
+		@Expression("BIOME_INFO_NOISE.get(? * 0.2, ?)")
+		@Redirect(method = "modifyTemperature", at = @At("MIXINEXTRAS:EXPRESSION"))
+		float modifyTemperature_edgeVariation(Noise instance, double x, double z, BlockPos pos, float baseTemperature) {
+			return Noise4.as(instance).get4(x, z, Vec4i.getW(pos) * 0.2);
+		}
+		@Definition(id = "BIOME_INFO_NOISE", field = "Lnet/minecraft/world/level/biome/Biome;BIOME_INFO_NOISE:Lnet/minecraft/world/level/levelgen/synth/Noise;")
+		@Definition(id = "get", method = "Lnet/minecraft/world/level/levelgen/synth/Noise;get(DD)F")
+		@Expression("BIOME_INFO_NOISE.get(? * 0.09, ?)")
+		@Redirect(method = "modifyTemperature", at = @At("MIXINEXTRAS:EXPRESSION"))
+		float modifyTemperature_smallVariation(Noise instance, double x, double z, BlockPos pos, float baseTemperature) {
+			return Noise4.as(instance).get4(x, z, Vec4i.getW(pos) * 0.09);
 		}
 	}
 }

@@ -47,10 +47,6 @@ class VariantMixin implements Variant4 {
 		public @Nullable List<Variant4.WRangeModel> wRangeModels() {
 			return this.wRangeModels;
 		}
-		@Override
-		public void setWRangeModels(@Nullable List<Variant4.WRangeModel> wRangeModels) {
-			this.wRangeModels = wRangeModels;
-		}
 
 		@Definition(id = "MAP_CODEC", field = "Lnet/minecraft/client/renderer/block/dispatch/Variant$SimpleModelState;MAP_CODEC:Lcom/mojang/serialization/MapCodec;")
 		@Expression("MAP_CODEC = @(?)")
@@ -67,7 +63,7 @@ class VariantMixin implements Variant4 {
 					)
 					.apply(i, (x, y, z, uvLock, w) -> {
 						final Variant.SimpleModelState state = new Variant.SimpleModelState(x, y, z, uvLock);
-						w.ifPresent(Variant4.SimpleModelState.as(state)::setWRangeModels);
+						((SimpleModelStateMixin) (Object) state).wRangeModels = w.orElse(null);
 						return state;
 					})
 			);
@@ -75,25 +71,25 @@ class VariantMixin implements Variant4 {
 
 		@ModifyReturnValue(method = "withX", at = @At("RETURN"))
 		Variant.SimpleModelState withX(Variant.SimpleModelState result) {
-			Variant4.SimpleModelState.as(result).setWRangeModels(this.wRangeModels);
+			((SimpleModelStateMixin) (Object) result).wRangeModels = this.wRangeModels;
 			return result;
 		}
 
 		@ModifyReturnValue(method = "withY", at = @At("RETURN"))
 		Variant.SimpleModelState withY(Variant.SimpleModelState result) {
-			Variant4.SimpleModelState.as(result).setWRangeModels(this.wRangeModels);
+			((SimpleModelStateMixin) (Object) result).wRangeModels = this.wRangeModels;
 			return result;
 		}
 
 		@ModifyReturnValue(method = "withZ", at = @At("RETURN"))
 		Variant.SimpleModelState withZ(Variant.SimpleModelState result) {
-			Variant4.SimpleModelState.as(result).setWRangeModels(this.wRangeModels);
+			((SimpleModelStateMixin) (Object) result).wRangeModels = this.wRangeModels;
 			return result;
 		}
 
 		@ModifyReturnValue(method = "withUvLock", at = @At("RETURN"))
 		Variant.SimpleModelState withUvLock(Variant.SimpleModelState result) {
-			Variant4.SimpleModelState.as(result).setWRangeModels(this.wRangeModels);
+			((SimpleModelStateMixin) (Object) result).wRangeModels = this.wRangeModels;
 			return result;
 		}
 	}

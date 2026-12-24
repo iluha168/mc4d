@@ -31,10 +31,6 @@ class ItemPickupParticleGroupMixin implements ItemPickupParticleGroup4 {
 		public double wOffset() {
 			return this.wOffset;
 		}
-		@Override
-		public void setWOffset(double wOffset) {
-			this.wOffset = wOffset;
-		}
 
 		@ModifyExpressionValue(method = "fromParticle", at = @At(
 			value = "NEW",
@@ -51,7 +47,7 @@ class ItemPickupParticleGroupMixin implements ItemPickupParticleGroup4 {
 			EntityRenderState4 renderState4 = (EntityRenderState4) particle.itemRenderState;
 			final double wt = Mth.lerp(partialTickTime, particle4.targetWOld(), particle4.targetW());
 			final double ww = Mth.lerp(time, renderState4.w(), wt);
-			ItemPickupParticleGroup4.ParticleInstance.as(original).setWOffset(ww - ((Vec4) pos).w);
+			((ParticleInstanceMixin) (Object) original).wOffset = ww - ((Vec4) pos).w;
 			return original;
 		}
 	}

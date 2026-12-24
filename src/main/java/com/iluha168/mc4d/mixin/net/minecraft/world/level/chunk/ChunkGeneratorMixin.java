@@ -138,7 +138,7 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;intersects(IIII)Z"
 	))
 	boolean createReferences_intersects(BoundingBox instance, int minX, int minZ, int maxX, int maxZ, @Share("targetBlockW") LocalIntRef targetBlockW) {
-		return ((BoundingBox4) instance).intersects(minX, minZ, targetBlockW.get(), maxX, maxZ, targetBlockW.get() + 15);
+		return ((BoundingBox4) instance).intersects4(minX, minZ, targetBlockW.get(), maxX, maxZ, targetBlockW.get() + 15);
 	}
 
 	@Overwrite

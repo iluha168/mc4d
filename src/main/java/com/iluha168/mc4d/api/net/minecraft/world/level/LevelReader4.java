@@ -1,6 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeManager4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * All implementations of {@link net.minecraft.world.level.LevelReader} also implement {@link LevelReader4}.
  */
-public interface LevelReader4 extends CollisionGetter4, BiomeManager4.NoiseBiomeSource {
+public interface LevelReader4 extends CollisionGetter4, BiomeResolver4 {
 	@Nullable ChunkAccess getChunk(
 		final int chunkX, final int chunkZ, final int chunkW,
 		final ChunkStatus targetStatus, final boolean loadOrGenerate

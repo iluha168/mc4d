@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.state.properties.BlockStateProperties4;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -65,7 +64,7 @@ public class VineBlockMixin extends BlockMixin {
 			sideHasConnectingFace[i] = state.getValue(getPropertyForFace(sideDirection));
 			sideTestPos[i] = testPos.relative(sideDirection);
 			if (sideHasConnectingFace[i] && isAcceptableNeighbour(level, sideTestPos[i], sideDirection)) {
-				level.setBlock(testPos, this.defaultBlockState().setValue(getPropertyForFace(sideDirection), true), 2);
+				level.setBlock(testPos, this.defaultBlockState().setValue(getPropertyForFace(sideDirection), true), Block.UPDATE_CLIENTS);
 				return;
 			}
 		}
@@ -76,13 +75,13 @@ public class VineBlockMixin extends BlockMixin {
 				&& level.isEmptyBlock(sideTestPos[i])
 				&& isAcceptableNeighbour(level, pos.relative(neighborDirections[i]), opposite)
 			) {
-				level.setBlock(sideTestPos[i], this.defaultBlockState().setValue(getPropertyForFace(opposite), true), 2);
+				level.setBlock(sideTestPos[i], this.defaultBlockState().setValue(getPropertyForFace(opposite), true), Block.UPDATE_CLIENTS);
 				return;
 			}
 		}
 		//noinspection ConstantValue
 		if (random.nextFloat() < 0.05 && isAcceptableNeighbour(level, testPos.above(), Direction.UP)) {
-			level.setBlock(testPos, this.defaultBlockState().setValue(BlockStateProperties.UP, true), 2);
+			level.setBlock(testPos, this.defaultBlockState().setValue(BlockStateProperties.UP, true), Block.UPDATE_CLIENTS);
 		}
 	}
 
@@ -93,11 +92,10 @@ public class VineBlockMixin extends BlockMixin {
 
 	@Redirect(method = "canSpread", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;betweenClosed(IIIIII)Ljava/lang/Iterable;"
+		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
-	Iterable<BlockPos> canSpread(int minX, int minY, int minZ, int maxX, int maxY, int maxZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int w = Vec4i.getW(pos);
-		return BlockPos4.betweenClosed(minX, minY, minZ, w - 4, maxX, maxY, maxZ, w + 4);
+	BlockPos canSpread(BlockPos pos, int x, int y, int z) {
+		return ((BlockPos4) pos).offset(x, y, z, z);
 	}
 
 	@Inject(method = "createBlockStateDefinition", at = @At("TAIL"))

@@ -32,8 +32,8 @@ public enum RelativeMixin implements Relative4 {
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static Set<Relative> ROTATION(Set<Relative> original) {
 		Set<Relative> set = new HashSet<>(original);
-		set.add(Relative4.W_ROT);
-		set.add(Relative4.V_ROT);
+		set.add(Relative.valueOf("W_ROT"));
+		set.add(Relative.valueOf("V_ROT"));
 		return ImmutableSet.copyOf(set);
 	}
 	@Definition(id = "DELTA", field = "Lnet/minecraft/world/entity/Relative;DELTA:Ljava/util/Set;")
@@ -41,7 +41,7 @@ public enum RelativeMixin implements Relative4 {
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static Set<Relative> DELTA(Set<Relative> original) {
 		Set<Relative> set = new HashSet<>(original);
-		set.add(Relative4.DELTA_W);
+		set.add(Relative.valueOf("DELTA_W"));
 		return ImmutableSet.copyOf(set);
 	}
 

@@ -313,11 +313,11 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 
 	@Overwrite
 	@Deprecated
-	public void createFireworks(double x, double y, double z, double xd, double yd, double zd, List<FireworkExplosion> explosions) {
+	public void createFireworks(double x, double y, double z, double xd, double yd, double zd, List<FireworkExplosion> explosions, boolean playSound) {
 		throw Err4.arguments3("Level4#createFireworks");
 	}
 	@Override
-	public void createFireworks(double x, double y, double z, double w, double xd, double yd, double zd, double wd, List<FireworkExplosion> explosions) {}
+	public void createFireworks(double x, double y, double z, double w, double xd, double yd, double zd, double wd, List<FireworkExplosion> explosions, boolean playSound) {}
 
 	@Overwrite
 	public BlockPos getBlockRandomPos(int xo, int yo, int zo, int yMask) {

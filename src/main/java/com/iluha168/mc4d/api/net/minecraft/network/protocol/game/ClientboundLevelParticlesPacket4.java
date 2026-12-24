@@ -8,6 +8,10 @@ import org.jetbrains.annotations.ApiStatus;
  * Implemented by {@link ClientboundLevelParticlesPacket}.
  */
 public interface ClientboundLevelParticlesPacket4 {
+	static ClientboundLevelParticlesPacket4 as(ClientboundLevelParticlesPacket packet) {
+		return (ClientboundLevelParticlesPacket4) (Object) packet;
+	}
+
 	static <T extends ParticleOptions> ClientboundLevelParticlesPacket from(
 		T particle,
 		boolean overrideLimiter,
@@ -16,18 +20,39 @@ public interface ClientboundLevelParticlesPacket4 {
 		float xDist, float yDist, float zDist, float wDist,
 		float maxSpeed, int count
 	) {
-		ClientboundLevelParticlesPacket packet = new ClientboundLevelParticlesPacket(particle, overrideLimiter, alwaysShow, x, y, z, xDist, yDist, zDist, maxSpeed, count);
-		ClientboundLevelParticlesPacket4 packet4 = (ClientboundLevelParticlesPacket4) packet;
+		return from(
+			particle, overrideLimiter, alwaysShow, x, y, z, w, xDist, yDist, zDist, wDist,
+			maxSpeed, maxSpeed, maxSpeed, maxSpeed, count, ClientboundLevelParticlesPacket.RandomizationType.DEFAULT
+		);
+	}
+	static <T extends ParticleOptions> ClientboundLevelParticlesPacket from(
+		T particle,
+		boolean overrideLimiter,
+		boolean alwaysShow,
+		double x, double y, double z, double w,
+		float xDist, float yDist, float zDist, float wDist,
+		float xMaxSpeed, float yMaxSpeed, float zMaxSpeed, float wMaxSpeed,
+		int count, ClientboundLevelParticlesPacket.RandomizationType randomizationType
+	) {
+		final ClientboundLevelParticlesPacket packet = new ClientboundLevelParticlesPacket(
+			particle, overrideLimiter, alwaysShow, x, y, z, xDist, yDist, zDist, xMaxSpeed, yMaxSpeed, zMaxSpeed, count, randomizationType
+		);
+		final ClientboundLevelParticlesPacket4 packet4 = ClientboundLevelParticlesPacket4.as(packet);
 		packet4.setW(w);
 		packet4.setWDist(wDist);
+		packet4.setWMaxSpeed(wMaxSpeed);
 		return packet;
 	}
 
-	double getW();
+	double w();
 	@ApiStatus.Internal
 	void setW(double w);
 
-	float getWDist();
+	float wDist();
 	@ApiStatus.Internal
 	void setWDist(float wDist);
+
+	float wMaxSpeed();
+	@ApiStatus.Internal
+	void setWMaxSpeed(float wMaxSpeed);
 }

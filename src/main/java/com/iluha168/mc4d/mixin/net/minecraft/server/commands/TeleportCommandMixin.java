@@ -35,6 +35,8 @@ import java.util.Set;
 
 @Mixin(TeleportCommand.class)
 class TeleportCommandMixin {
+	// TODO RESPONSE_TELEPORT_TO_POS
+
 	@Redirect(method = "teleportToEntity", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/commands/TeleportCommand;performTeleport(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;DDDLjava/util/Set;FFLnet/minecraft/server/commands/LookAt;)V"
@@ -86,7 +88,6 @@ class TeleportCommandMixin {
 			lookAt
 		);
 	}
-	// TODO teleportToPos sendSuccess translations
 
 	@Shadow
 	@Final

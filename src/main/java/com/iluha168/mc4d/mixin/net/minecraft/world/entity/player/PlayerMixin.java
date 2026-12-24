@@ -13,6 +13,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -33,6 +34,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PlayerMixin extends LivingEntityMixin {
 	@Shadow
 	public abstract float getSpeed();
+
+	@Shadow public abstract boolean isSwimming();
+
+	@Shadow
+	public abstract void awardStat(Identifier location, int count);
+
+	@Shadow
+	public abstract void causeFoodExhaustion(float amount);
+
+	@Shadow
+	public abstract boolean onClimbable();
 
 	@ModifyConstant(method = "createAttributes", constant = @Constant(doubleValue = 2 * Level.MAX_LEVEL_SIZE))
 	private static double createAttributes(double constant) {
@@ -171,6 +183,7 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 	private boolean canFallAtLeast(double deltaX, double deltaZ, double deltaW, double minHeight) {
 		Entity player = (Entity) (Object) this;
 		AABB4 boundingBox = (AABB4) player.getBoundingBox();
+		//noinspection resource
 		return player.level().noCollision(
 			player,
 			new AABB4(

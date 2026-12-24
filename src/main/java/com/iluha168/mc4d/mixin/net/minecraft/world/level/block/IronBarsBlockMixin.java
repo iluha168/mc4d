@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -23,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(IronBarsBlock.class)
 public abstract class IronBarsBlockMixin {
 	@Shadow
-	public abstract boolean attachsTo(BlockState state, boolean faceSolid);
+	public abstract boolean attachesTo(BlockState state, boolean faceSolid, Direction direction);
 
 	@WrapOperation(method = "<init>", at = @At(
 		value = "INVOKE",
@@ -48,8 +49,8 @@ public abstract class IronBarsBlockMixin {
 		final BlockState anaState = level.getBlockState(ana);
 		final BlockState kataState = level.getBlockState(kata);
 		return state
-			.setValue(BlockStateProperties4.ANA, this.attachsTo(anaState, anaState.isFaceSturdy(level, ana, Direction4.KATA)))
-			.setValue(BlockStateProperties4.KATA, this.attachsTo(kataState, kataState.isFaceSturdy(level, kata, Direction4.ANA)));
+			.setValue(BlockStateProperties4.ANA, this.attachesTo(anaState, anaState.isFaceSturdy(level, ana, Direction4.KATA), Direction4.KATA))
+			.setValue(BlockStateProperties4.KATA, this.attachesTo(kataState, kataState.isFaceSturdy(level, kata, Direction4.ANA), Direction4.ANA));
 	}
 
 	@Inject(method = "createBlockStateDefinition", at = @At("TAIL"))

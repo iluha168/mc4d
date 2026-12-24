@@ -9,7 +9,7 @@ import net.minecraft.world.phys.AABB;
  * Implemented by {@link net.minecraft.client.renderer.entity.EntityRenderer}.
  */
 public interface EntityRenderer4<T extends Entity, S extends EntityRenderState> {
-	boolean shouldRender(T entity, Frustum culler, double camX, double camY, double camZ, double camW);
+	boolean shouldRender(T entity, Frustum culler, double camX, double camY, double camZ, double camW, float partialTicks);
 
-	AABB getBoundingBoxForCulling4(T entity);
+	AABB getBoundingBoxForCulling4(T entity, float partialTicks);
 }

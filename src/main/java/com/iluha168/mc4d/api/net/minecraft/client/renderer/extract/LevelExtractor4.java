@@ -7,7 +7,7 @@ import net.minecraft.world.entity.Entity;
  * Implemented by {@link net.minecraft.client.renderer.extract.LevelExtractor}.
  */
 public interface LevelExtractor4 {
-	boolean isEntityVisible(Entity entity, Frustum frustum, double camX, double camY, double camZ, double camW);
+	boolean isEntityVisible(Entity entity, Frustum frustum, double camX, double camY, double camZ, double camW, float partialTicks, long chunkFadeDuration);
 
 	void setBlocksDirty(int x0, int y0, int z0, int w0, int x1, int y1, int z1, int w1);
 

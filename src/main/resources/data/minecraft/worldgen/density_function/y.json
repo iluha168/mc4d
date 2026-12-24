@@ -1,7 +1,8 @@
 {
-  "type": "minecraft:y_clamped_gradient",
+  "type": "minecraft:gradient",
+  "axis": "y",
+  "from_coordinate": -992,
   "from_value": -992.0,
-  "from_y": -992,
-  "to_value": 990.0,
-  "to_y": 990
+  "to_coordinate": 990,
+  "to_value": 990.0
 }

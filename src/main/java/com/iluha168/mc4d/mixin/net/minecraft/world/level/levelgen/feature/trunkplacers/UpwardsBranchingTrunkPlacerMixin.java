@@ -12,7 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.UpwardsBranchingTrunkPlacer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -42,7 +42,7 @@ class UpwardsBranchingTrunkPlacerMixin {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;getX()I"
 	))
 	private void placeBranch_logW(
-		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, TreeConfiguration config, List<FoliagePlacer.FoliageAttachment> attachments, BlockPos.MutableBlockPos logPos, int currentHeight, Direction branchDir, int branchPos, int branchSteps, CallbackInfo ci,
+		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, TreeFeature tree, List<FoliagePlacer.FoliageAttachment> attachments, BlockPos.MutableBlockPos logPos, int currentHeight, Direction branchDir, int branchPos, int branchSteps, CallbackInfo ci,
 		@Share("logW") LocalIntRef logW
 	) {
 		logW.set(Vec4i.getW(logPos));
@@ -52,7 +52,7 @@ class UpwardsBranchingTrunkPlacerMixin {
 		target = "Lnet/minecraft/core/Direction;getStepX()I"
 	))
 	private void placeBranch_getStepW(
-		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, TreeConfiguration config, List<FoliagePlacer.FoliageAttachment> attachments, BlockPos.MutableBlockPos logPos, int currentHeight, Direction branchDir, int branchPos, int branchSteps, CallbackInfo ci,
+		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, TreeFeature tree, List<FoliagePlacer.FoliageAttachment> attachments, BlockPos.MutableBlockPos logPos, int currentHeight, Direction branchDir, int branchPos, int branchSteps, CallbackInfo ci,
 	    @Share("logW") LocalIntRef logW
 	) {
 		logW.set(logW.get() + Direction4.as(branchDir).getStepW());

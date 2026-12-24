@@ -61,9 +61,9 @@ abstract class SoundEngineMixin {
 		if (!(listenerPos3 instanceof Vec4 listenerPos4)) throw Err4.field4missing("ListenerTransform#position#w");
 		final double dwAbs = Math.abs(((SoundInstance4) instance).getW() - listenerPos4.w);
 
-		// Copies volume logic from vanilla `play` method
+		// Copies volume logic from vanilla `playWithoutEvent` method
 		final float instanceVolume = instance.getVolume();
-		final float attenuationDistance = Math.max(instanceVolume, 1.0F) * sound.getAttenuationDistance();
+		final float attenuationDistance = sound.getAttenuationDistance(instanceVolume);
 		final SoundSource soundSource = instance.getSource();
 		final float volume = this.calculateVolume(instanceVolume, soundSource);
 			// we are not modifying pitch
@@ -87,7 +87,7 @@ abstract class SoundEngineMixin {
 				}
 			});
 		} else {
-			// Restores mono mode - this is a partial copy of vanilla `play`
+			// Restores mono mode - this is a partial copy of vanilla `playWithoutEvent`
 			Vec4 position = new Vec4(instance.getX(), instance.getY(), instance.getZ(), ((SoundInstance4) instance).getW());
 			handle.execute(channel -> {
 				if (((Channel4) channel).setStereoMode(false)) {
@@ -119,19 +119,19 @@ abstract class SoundEngineMixin {
 		this.tickDecorrelationMode(instance, handle);
 	}
 
-	@Redirect(method = "play", at = @At(
+	@Redirect(method = "playWithoutEvent", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 play_position(double x, double y, double z, @Local(name = "instance", argsOnly = true) SoundInstance instance) {
+	Vec3 playWithoutEvent_position(double x, double y, double z, @Local(name = "instance", argsOnly = true) SoundInstance instance) {
 		return new Vec4(x, y, z, ((SoundInstance4) instance).getW());
 	}
-	@Inject(method = "play", at = @At(
+	@Inject(method = "playWithoutEvent", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/sounds/ChannelAccess$ChannelHandle;execute(Ljava/util/function/Consumer;)V",
 		shift = At.Shift.AFTER
 	))
-	void play(SoundInstance instance, CallbackInfoReturnable<SoundEngine.PlayResult> cir, @Local(name = "handle") ChannelAccess.ChannelHandle handle) {
+	void playWithoutEvent(SoundInstance instance, CallbackInfoReturnable<SoundEngine.PlayResult> cir, @Local(name = "handle") ChannelAccess.ChannelHandle handle) {
 		this.tickDecorrelationMode(instance, handle);
 	}
 }

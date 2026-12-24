@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.InterpolationHandler4;
+import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.PositionMoveRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Relative4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.portal.TeleportTransition4;
@@ -18,10 +17,10 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import com.mojang.datafixers.util.Function4;
+import net.minecraft.core.PositionAndRotation;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PositionMoveRotation;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.level.portal.TeleportTransition;
@@ -101,27 +100,15 @@ public abstract class PositionMoveRotationMixin implements PositionMoveRotation4
 		}
 	}
 
-	@Definition(id = "PositionMoveRotation", type = PositionMoveRotation.class)
-	@Definition(id = "xRot", method = "Lnet/minecraft/world/entity/InterpolationHandler;xRot()F")
-	@Expression("new PositionMoveRotation(?, ?, ?, ?.xRot())")
-	@ModifyExpressionValue(method = "of(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/entity/PositionMoveRotation;", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static PositionMoveRotation of_interpolating(PositionMoveRotation rotation, @Local(argsOnly = true, name = "entity") Entity entity) {
+	@ModifyExpressionValue(method = "of(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/entity/PositionMoveRotation;", at = @At(
+		value = "NEW",
+		target = "(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;FF)Lnet/minecraft/world/entity/PositionMoveRotation;"
+	))
+	private static PositionMoveRotation of_entity(PositionMoveRotation rotation, @Local(name = "current") PositionAndRotation current) {
 		final PositionMoveRotation4 rotation4 = PositionMoveRotation4.as(rotation);
-		final InterpolationHandler4 interpolation4 = (InterpolationHandler4) entity.getInterpolation();
-		//noinspection DataFlowIssue
-		rotation4.setWRot(interpolation4.wRot());
-		rotation4.setVRot(interpolation4.vRot());
-		return rotation;
-	}
-	@Definition(id = "PositionMoveRotation", type = PositionMoveRotation.class)
-	@Definition(id = "getXRot", method = "Lnet/minecraft/world/entity/Entity;getXRot()F")
-	@Expression("new PositionMoveRotation(?, ?, ?, ?.getXRot())")
-	@ModifyExpressionValue(method = "of(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/entity/PositionMoveRotation;", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static PositionMoveRotation of_real(PositionMoveRotation rotation, @Local(argsOnly = true, name = "entity") Entity entity) {
-		final PositionMoveRotation4 rotation4 = PositionMoveRotation4.as(rotation);
-		final Entity4 entity4 = (Entity4) entity;
-		rotation4.setWRot(entity4.getWRot());
-		rotation4.setVRot(entity4.getVRot());
+		final PositionAndRotation4 current4 = (PositionAndRotation4) current;
+		rotation4.setWRot(current4.wRot());
+		rotation4.setVRot(current4.vRot());
 		return rotation;
 	}
 

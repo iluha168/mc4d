@@ -50,7 +50,7 @@ public class PlayerListMixin implements PlayerList4 {
 	) {
 		Entity4 player4 = (Entity4) player;
 		((ServerGamePacketListenerImpl4) playerConnection).teleport(
-			new Vec4(x, y, z, player4.getW()),
+			x, y, z, player4.getW(),
 			yRot, xRot, player4.getWRot(), player4.getVRot()
 		);
 	}
@@ -106,6 +106,7 @@ public class PlayerListMixin implements PlayerList4 {
 	@Override
 	public void broadcast(@Nullable Player except, double x, double y, double z, double w, double range, ResourceKey<Level> dimension, Packet<?> packet) {
 		for (ServerPlayer player : this.players) {
+			//noinspection resource
 			if (player != except && player.level().dimension() == dimension) {
 				final double xd = x - player.getX();
 				final double yd = y - player.getY();

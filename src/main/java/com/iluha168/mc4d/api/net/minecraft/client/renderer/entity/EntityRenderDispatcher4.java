@@ -11,7 +11,7 @@ import net.minecraft.world.entity.Entity;
  * Implemented by {@link net.minecraft.client.renderer.entity.EntityRenderDispatcher}.
  */
 public interface EntityRenderDispatcher4 {
-	<E extends Entity> boolean shouldRender(E entity, Frustum culler, double camX, double camY, double camZ, double camW);
+	<E extends Entity> boolean shouldRender(E entity, Frustum culler, double camX, double camY, double camZ, double camW, float partialTicks);
 
 	<S extends EntityRenderState> void submit(
 		S renderState, CameraRenderState camera, double x, double y, double z, double w, PoseStack poseStack, SubmitNodeCollector submitNodeCollector

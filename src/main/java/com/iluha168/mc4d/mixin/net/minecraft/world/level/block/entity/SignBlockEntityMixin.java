@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(SignBlockEntity.class)
 class SignBlockEntityMixin {
-	// TODO isFacingFrontText
+	// TODO getSlotPlayerIsFacing
 
 	@Redirect(method = "createCommandSourceStack", at = @At(
 		value = "FIELD",

@@ -1,6 +1,7 @@
 package com.iluha168.mc4d;
 
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -41,9 +42,9 @@ public class MC4DClient {
     public static final Identifier NEIGHBOURING_SLICE_PARTICLE_RENDERER = Identifier.fromNamespaceAndPath(MC4D.MODID, "neighbouring_slice_particle_renderer");
     public static final Identifier NEIGHBOURING_SLICE_ENTITY_RENDERER = Identifier.fromNamespaceAndPath(MC4D.MODID, "neighbouring_slice_entity_renderer");
 
-    public static final KeyMapping keyAna = new KeyMapping("key."+MC4D.MODID+".ana", -1, KeyMapping.Category.MOVEMENT);
-    public static final KeyMapping keyKata = new KeyMapping("key."+MC4D.MODID+".kata", -1, KeyMapping.Category.MOVEMENT);
-    public static final KeyMapping keyMouseAlternativeLook = new KeyMapping("key."+MC4D.MODID+".mouse_alternative_look", -1, KeyMapping.Category.MOVEMENT);
+    public static final KeyMapping keyAna = new KeyMapping("key."+MC4D.MODID+".ana", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MOVEMENT);
+    public static final KeyMapping keyKata = new KeyMapping("key."+MC4D.MODID+".kata", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MOVEMENT);
+    public static final KeyMapping keyMouseAlternativeLook = new KeyMapping("key."+MC4D.MODID+".mouse_alternative_look", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MOVEMENT);
 
     public MC4DClient() {
     }

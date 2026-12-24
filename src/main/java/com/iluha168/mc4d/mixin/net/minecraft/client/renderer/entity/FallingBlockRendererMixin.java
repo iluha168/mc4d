@@ -23,12 +23,14 @@ abstract class FallingBlockRendererMixin extends EntityRendererMixin<FallingBloc
 	@SuppressWarnings({"RedundantMethodOverride", "deprecation"})
 	@Overwrite
 	@Deprecated
-	public boolean shouldRender(FallingBlockEntity entity, Frustum culler, double camX, double camY, double camZ) {
+	public boolean shouldRender(FallingBlockEntity entity, Frustum culler, double camX, double camY, double camZ, float partialTicks) {
 		throw Err4.arguments3("EntityRenderer4#shouldRender");
 	}
 	@Override
-	public boolean shouldRender(FallingBlockEntity entity, Frustum culler, double camX, double camY, double camZ, double camW) {
-		return super.shouldRender(entity, culler, camX, camY, camZ, camW) && entity.getBlockState() != entity.level().getBlockState(entity.blockPosition());
+	public boolean shouldRender(FallingBlockEntity entity, Frustum culler, double camX, double camY, double camZ, double camW, float partialTicks) {
+		//noinspection resource
+		return super.shouldRender(entity, culler, camX, camY, camZ, camW, partialTicks)
+			&& entity.getBlockState() != entity.level().getBlockState(entity.blockPosition());
 	}
 
 	@Redirect(method = "extractRenderState(Lnet/minecraft/world/entity/item/FallingBlockEntity;Lnet/minecraft/client/renderer/entity/state/FallingBlockRenderState;F)V", at = @At(

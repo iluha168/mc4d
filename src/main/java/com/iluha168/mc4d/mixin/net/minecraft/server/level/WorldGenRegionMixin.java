@@ -53,9 +53,10 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	@Final
 	private ChunkStep generatingStep;
 
+	@SuppressWarnings("NullableProblems")
 	@Shadow
 	@Final
-	private StaticCache2D<GenerationChunkHolder> cache;
+	private StaticCache2D<@Nullable ChunkAccess> cache;
 
 	@Shadow
 	@Final
@@ -78,8 +79,25 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	@Final
 	private int writeRadius;
 
+	@SuppressWarnings("NullableProblems")
+	@Redirect(method = "<init>", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/util/StaticCache2D;map(Lnet/minecraft/util/StaticCache2D$MappingFunction;)Lnet/minecraft/util/StaticCache2D;"
+	))
+	StaticCache2D<@Nullable ChunkAccess> init_cache(
+		StaticCache2D<GenerationChunkHolder> cache, StaticCache2D.MappingFunction<GenerationChunkHolder, ChunkAccess> function,
+		@Local(argsOnly = true, name = "generatingStep") ChunkStep generatingStep,
+		@Local(argsOnly = true, name = "center") ChunkAccess center
+	) {
+		final ChunkPos4 centerPos = ChunkPos4.as(center.getPos());
+		return ((StaticCache3D<GenerationChunkHolder>) cache).map((holder, x, z, w) -> {
+			final int distance = centerPos.getChessboardDistance(x, z, w);
+			ChunkStatus maxAllowedStatus = distance >= generatingStep.directDependencies().size() ? null : generatingStep.directDependencies().get(distance);
+			return maxAllowedStatus == null ? null : holder.getChunkIfPresentUnchecked(maxAllowedStatus);
+		});
+	}
 	@Inject(method = "<init>", at = @At("TAIL"))
-	void init(ServerLevel level, StaticCache2D<GenerationChunkHolder> cache, ChunkStep generatingStep, ChunkAccess center, CallbackInfo ci) {
+	void init_centerChunkW(ServerLevel level, StaticCache2D<GenerationChunkHolder> cache, ChunkStep generatingStep, ChunkAccess center, CallbackInfo ci) {
 		this.centerChunkW = ChunkPos4.as(center.getPos()).w();
 	}
 
@@ -93,20 +111,16 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		ChunkStatus maxAllowedStatus = distance >= this.generatingStep.directDependencies().size()
 			? null
 			: this.generatingStep.directDependencies().get(distance);
-		GenerationChunkHolder chunkHolder;
-		if (maxAllowedStatus == null) {
-			chunkHolder = null;
-		} else {
-			chunkHolder = ((StaticCache3D<GenerationChunkHolder>) this.cache).get(chunkX, chunkZ, chunkW);
-			if (targetStatus.isOrBefore(maxAllowedStatus)) {
-				ChunkAccess chunk = chunkHolder.getChunkIfPresentUnchecked(maxAllowedStatus);
-				if (chunk != null) {
-					return chunk;
-				}
+		ChunkAccess chunk;
+		if (maxAllowedStatus != null) {
+			chunk = ((StaticCache3D<@Nullable ChunkAccess>) this.cache).get(chunkX, chunkZ, chunkW);
+			if (chunk != null && targetStatus.isOrBefore(maxAllowedStatus)) {
+				return chunk;
 			}
+		} else {
+			chunk = null;
 		}
 
-		ChunkStatus status = chunkHolder == null ? null : chunkHolder.getPersistedStatus();
 		CrashReport report = CrashReport.forThrowable(
 			new IllegalStateException("Requested chunk unavailable during world generation"), "Exception generating new chunk"
 		);
@@ -114,7 +128,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		category.setDetail("Requested chunk", String.format(Locale.ROOT, "%d, %d, %d", chunkX, chunkZ, chunkW));
 		category.setDetail("Generating status", () -> this.generatingStep.targetStatus().getName());
 		category.setDetail("Requested status", targetStatus::getName);
-		category.setDetail("Actual status", () -> chunkHolder == null || status == null ? "[out of cache bounds]" : status.getName());
+		category.setDetail("Actual status", () -> chunk == null ? "[out of cache bounds]" : chunk.getPersistedStatus().getName());
 		category.setDetail("Maximum allowed status", () -> maxAllowedStatus == null ? "null" : maxAllowedStatus.getName());
 		category.setDetail("Dependencies", this.generatingStep.directDependencies()::toString);
 		category.setDetail("Requested distance", distance);
@@ -204,6 +218,22 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 					+ (this.currentlyGenerating == null ? "" : ", currently generating: " + this.currentlyGenerating.get());
 				Util.logAndPauseIfInIde(warning);
 			}
+		}
+	}
+
+	@Redirect(method = "findBlocksIn", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/server/level/WorldGenRegion;warnIfReadOutsideWriteZone(II)V"
+	))
+	void findBlocksIn(
+		WorldGenRegion instance, int chunkX, int chunkZ,
+		@Local(argsOnly = true, name = "from") BlockPos from,
+		@Local(argsOnly = true, name = "to") BlockPos to
+	) {
+		final int fromChunkW = SectionPos.blockToSectionCoord(Vec4i.getW(from));
+		final int toChunkW = SectionPos.blockToSectionCoord(Vec4i.getW(to));
+		for (int chunkW = fromChunkW; chunkW <= toChunkW; chunkW++) {
+			this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW);
 		}
 	}
 

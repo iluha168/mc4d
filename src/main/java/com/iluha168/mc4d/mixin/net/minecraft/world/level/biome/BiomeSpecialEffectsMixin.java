@@ -1,7 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.biome;
 
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeSpecialEffects4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth.Noise4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.level.biome.Biome;
@@ -55,7 +55,7 @@ class BiomeSpecialEffectsMixin implements BiomeSpecialEffects4 {
 			@Override
 			@SuppressWarnings("removal")
 			public int modifyColor(double x, double z, double w, int baseColor) {
-				double groundValue = ((PerlinSimplexNoise4) Biome.BIOME_INFO_NOISE).getValue(x * 0.0225, z * 0.0225, w * 0.0225, false);
+				double groundValue = Noise4.as(Biome.BIOME_INFO_NOISE).get4(x * 0.0225, z * 0.0225, w * 0.0225);
 				return groundValue < -0.1 ? -11766212 : -9801671;
 			}
 		}

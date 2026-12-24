@@ -12,8 +12,6 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
@@ -30,7 +28,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LevelReader.class)
 interface LevelReaderMixin extends LevelReader4 {
@@ -58,7 +55,7 @@ interface LevelReaderMixin extends LevelReader4 {
 	@Overwrite
 	@Deprecated
 	default Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
-		throw Err4.arguments3("BiomeManager4.NoiseBiomeSource#getNoiseBiome");
+		throw Err4.arguments3("BiomeResolver4#getNoiseBiome");
 	}
 
 	@Redirect(method = "getHeightmapPos", at = @At(
@@ -110,43 +107,6 @@ interface LevelReaderMixin extends LevelReader4 {
 		throw Err4.arguments2("LevelReader4#getChunkForCollisions");
 	}
 
-	@Definition(id = "z1", local = @Local(type = int.class, name = "z1"))
-	@Expression("z1 = @(?)")
-	@Inject(method = "containsAnyLiquid", at = @At("MIXINEXTRAS:EXPRESSION"))
-	default void containsAnyLiquid_w0_w1(
-		AABB box, CallbackInfoReturnable<Boolean> cir,
-		@Share("w0") LocalIntRef w0,
-		@Share("w1") LocalIntRef w1
-	) {
-		if (!(box instanceof AABB4 box4)) throw Err4.container3();
-		w0.set(Mth.floor(box4.minW));
-		w1.set(Mth.ceil (box4.maxW));
-	}
-	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
-	@Definition(id = "z0", local = @Local(type = int.class, name = "z0"))
-	@Expression("z = z0")
-	@Inject(method = "containsAnyLiquid", at = @At("MIXINEXTRAS:EXPRESSION"))
-	default void containsAnyLiquid_w(AABB box, CallbackInfoReturnable<Boolean> cir, @Share("w") LocalIntRef w, @Share("w0") LocalIntRef w0) {
-		w.set(w0.get());
-	}
-	// This does apply properly, IDE is lying. hold on, what?
-	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
-	@Expression("z = z + @(1)")
-	@ModifyExpressionValue(method = "containsAnyLiquid", at = @At("MIXINEXTRAS:EXPRESSION"))
-	default int containsAnyLiquid_incrementW(int one, @Share("w") LocalIntRef w, @Share("w0") LocalIntRef w0, @Share("w1") LocalIntRef w1) {
-		w.set(w.get() + 1);
-		if (w.get() < w1.get()) return 0;
-		w.set(w0.get());
-		return 1;
-	}
-	@Redirect(method = "containsAnyLiquid", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-	))
-	default BlockPos.MutableBlockPos containsAnyLiquid_set(BlockPos.MutableBlockPos instance, int x, int y, int z, @Share("w") LocalIntRef w) {
-		return ((BlockPos4.MutableBlockPos) instance).set(x, y, z, w.get());
-	}
-
 	@ModifyConstant(method = "getMaxLocalRawBrightness(Lnet/minecraft/core/BlockPos;I)I", constant = @Constant(intValue = 30000000))
 	private static int getMaxLocalRawBrightness(int constant) {
 		return Level4.MAX_LEVEL_SIZE;
@@ -160,6 +120,17 @@ interface LevelReaderMixin extends LevelReader4 {
 	private static boolean getMaxLocalRawBrightness(boolean original, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		final int w = Vec4i.getW(pos);
 		return original && w >= -Level4.MAX_LEVEL_SIZE && w < Level4.MAX_LEVEL_SIZE;
+	}
+
+	@Redirect(method = {
+		"findBlocksInBoxByManhattanDistance(Lnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/level/blockscan/OrderedBlockMatcher;",
+		"findBlocksInBoxByManhattanDistance(Lnet/minecraft/core/BlockPos;II)Lnet/minecraft/world/level/blockscan/OrderedBlockMatcher;"
+	}, at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/core/BlockPos;withinBoxByManhattanDistance(Lnet/minecraft/core/BlockPos;III)Ljava/lang/Iterable;"
+	))
+	private static Iterable<BlockPos> findBlocksInBoxByManhattanDistance(BlockPos origin, int reachX, int reachY, int reachZ) {
+		return BlockPos4.withinBoxByManhattanDistance(origin, reachX, reachY, reachZ, reachZ);
 	}
 
 	@Overwrite

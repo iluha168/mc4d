@@ -14,7 +14,9 @@ import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,6 +31,16 @@ class LocalCoordinatesMixin implements Coordinates4, LocalCoordinates4 {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
+	@Shadow
+	@Final
+	private double left;
+	@Shadow
+	@Final
+	private double up;
+	@Shadow
+	@Final
+	private double forwards;
+
 	@Unique	private double ana;
 
 	@Override
@@ -37,29 +49,18 @@ class LocalCoordinatesMixin implements Coordinates4, LocalCoordinates4 {
 			throw Err4.field4missing("ana");
 		return this.ana;
 	}
-	@Override
-	public void setAna(double ana) {
-		this.ana = ana;
-	}
 
 	@Inject(method = "<init>", at = @At("TAIL"))
 	void init(double left, double up, double forwards, CallbackInfo ci) {
 		this.ana = Double.NaN;
 	}
 
-	@Redirect(method = "getPosition", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 getPosition_new(double x, double y, double z) {
-		return new Vec4(x, y, z, this.ana());
-	}
-	@Redirect(method = "getPosition", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 getPosition_add(Vec3 rotated, double x, double y, double z, @Local(name = "source") Vec3 source) {
-		return ((Vec4) rotated).add(x, y, z, ((Vec4) source).w);
+	@Overwrite // Other mods that target this SHOULD fail mixin applications, why modify math?
+	public Vec3 apply(Vec3 source, Vec2 rotation) {
+		return source.add(Vec4.applyLocalCoordinatesToRotation(
+			(RotationVec) rotation,
+			new Vec4(this.left, this.up, this.forwards, this.ana())
+		));
 	}
 
 	@Redirect(method = "getRotation", at = @At(
@@ -87,7 +88,7 @@ class LocalCoordinatesMixin implements Coordinates4, LocalCoordinates4 {
 	) throws CommandSyntaxException {
 		if (reader.canRead() && reader.peek() == ' ') {
 			reader.skip();
-			LocalCoordinates4.as(parsed).setAna(readDouble(reader, start));
+			((LocalCoordinatesMixin) (Object) parsed).ana = readDouble(reader, start);
 			return parsed;
 		} else {
 			reader.setCursor(start);

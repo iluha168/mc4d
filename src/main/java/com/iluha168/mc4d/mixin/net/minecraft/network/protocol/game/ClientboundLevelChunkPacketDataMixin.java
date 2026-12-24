@@ -10,18 +10,13 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 @Mixin(ClientboundLevelChunkPacketData.class)
 class ClientboundLevelChunkPacketDataMixin implements ClientboundLevelChunkPacketData4 {
@@ -31,72 +26,69 @@ class ClientboundLevelChunkPacketDataMixin implements ClientboundLevelChunkPacke
 
 	@Overwrite
 	@Deprecated
-	public Consumer<ClientboundLevelChunkPacketData.BlockEntityTagOutput> getBlockEntitiesTagsConsumer(int x, int z) {
-		throw Err4.arguments2("ClientboundLevelChunkPacketData4#getBlockEntitiesTagsConsumer");
+	public void forEachBlockEntityTag(int chunkX, int chunkZ, ClientboundLevelChunkPacketData.BlockEntityTagOutput output) {
+		throw Err4.arguments2("ClientboundLevelChunkPacketData4#forEachBlockEntityTag");
 	}
 	@Override
-	public Consumer<ClientboundLevelChunkPacketData.BlockEntityTagOutput> getBlockEntitiesTagsConsumer(int x, int z, int w) {
-		return output -> this.getBlockEntitiesTags(output, x, z, w);
-	}
+	public void forEachBlockEntityTag(int chunkX, int chunkZ, int chunkW, ClientboundLevelChunkPacketData.BlockEntityTagOutput output) {
+		final int baseX = 16 * chunkX;
+		final int baseZ = 16 * chunkZ;
+		final int baseW = 16 * chunkW;
+		final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		final BlockPos4.MutableBlockPos pos4 = (BlockPos4.MutableBlockPos) pos;
 
-	@Overwrite
-	@Deprecated
-	private void getBlockEntitiesTags(ClientboundLevelChunkPacketData.BlockEntityTagOutput output, int x, int z) {
-		throw Err4.arguments2(null);
-	}
-	@Unique
-	private void getBlockEntitiesTags(ClientboundLevelChunkPacketData.BlockEntityTagOutput output, int x, int z, int w) {
-		int baseX = 16 * x;
-		int baseZ = 16 * z;
-		int baseW = 16 * w;
-		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-
-		for (ClientboundLevelChunkPacketData.BlockEntityInfo data : this.blockEntitiesData) {
-			int unpackedX = baseX + SectionPos.sectionRelative(data.packedXZ >> 4);
-			int unpackedZ = baseZ + SectionPos.sectionRelative(data.packedXZ);
-			int unpackedW = baseW + SectionPos.sectionRelative(data.packedXZ >> 8);
-			((BlockPos4.MutableBlockPos) pos).set(unpackedX, data.y, unpackedZ, unpackedW);
-			output.accept(pos, data.type, data.tag);
+		for (final ClientboundLevelChunkPacketData.BlockEntityInfo data : this.blockEntitiesData) {
+			final int unpackedX = baseX + SectionPos.sectionRelative(data.packedXZ() >> 4);
+			final int unpackedZ = baseZ + SectionPos.sectionRelative(data.packedXZ());
+			final int unpackedW = baseW + SectionPos.sectionRelative(ClientboundLevelChunkPacketData4.BlockEntityInfo.as(data).packedW());
+			pos4.set(unpackedX, data.y(), unpackedZ, unpackedW);
+			output.accept(pos, data.type(), data.tag().orElse(null));
 		}
 	}
 
 	@Mixin(ClientboundLevelChunkPacketData.BlockEntityInfo.class)
-	static class BlockEntityInfoMixin {
-		@Mutable
-		@Shadow
-		@Final
-		public int packedXZ;
+	static class BlockEntityInfoMixin implements ClientboundLevelChunkPacketData4.BlockEntityInfo {
+		@Unique private byte packedW;
+		@Unique private boolean packedWNotSet = true;
 
-		@Definition(id = "packedXZ", field = "Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData$BlockEntityInfo;packedXZ:I")
-		@Definition(id = "readByte", method = "Lnet/minecraft/network/RegistryFriendlyByteBuf;readByte()B")
-		@Expression("this.packedXZ = @(?.readByte())")
-		@Redirect(method = "<init>(Lnet/minecraft/network/RegistryFriendlyByteBuf;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
-		byte read(RegistryFriendlyByteBuf instance) {
-			return 0; // Reading a short instead
+		@Override
+		public byte packedW() {
+			if (this.packedWNotSet) throw Err4.field4missing("packedW");
+			return this.packedW;
 		}
-		@Inject(method = "<init>(Lnet/minecraft/network/RegistryFriendlyByteBuf;)V", at = @At(
-			value = "FIELD",
-			target = "Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData$BlockEntityInfo;packedXZ:I",
-			opcode = Opcodes.PUTFIELD,
-			shift = At.Shift.AFTER
+		@Unique
+		private void setPackedW(byte packedW) {
+			this.packedW = packedW;
+			this.packedWNotSet = false;
+		}
+
+		@Definition(id = "STREAM_CODEC", field = "Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData$BlockEntityInfo;STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;")
+		@Expression("STREAM_CODEC = @(?)")
+		@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
+		private static StreamCodec<RegistryFriendlyByteBuf, ClientboundLevelChunkPacketData.BlockEntityInfo> STREAM_CODEC(StreamCodec<RegistryFriendlyByteBuf, ClientboundLevelChunkPacketData.BlockEntityInfo> original) {
+			return StreamCodec.of(
+				(output, value) -> {
+					original.encode(output, value);
+					final ClientboundLevelChunkPacketData4.BlockEntityInfo value4 = ClientboundLevelChunkPacketData4.BlockEntityInfo.as(value);
+					output.writeByte(value4.packedW());
+				},
+				input -> {
+					final ClientboundLevelChunkPacketData.BlockEntityInfo value = original.decode(input);
+					final BlockEntityInfoMixin value4 = (BlockEntityInfoMixin) (Object) value;
+					value4.setPackedW(input.readByte());
+					return value;
+				}
+			);
+		}
+
+		@ModifyExpressionValue(method = "create", at = @At(
+			value = "NEW",
+			target = "(BSLnet/minecraft/world/level/block/entity/BlockEntityType;Ljava/util/Optional;)Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData$BlockEntityInfo;"
 		))
-		void read(RegistryFriendlyByteBuf input, CallbackInfo ci) {
-			this.packedXZ = input.readShort();
-		}
-
-		@Definition(id = "writeByte", method = "Lnet/minecraft/network/RegistryFriendlyByteBuf;writeByte(I)Lnet/minecraft/network/FriendlyByteBuf;")
-		@Definition(id = "packedXZ", field = "Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData$BlockEntityInfo;packedXZ:I")
-		@Expression("?.writeByte(this.packedXZ)")
-		@Redirect(method = "write", at = @At("MIXINEXTRAS:EXPRESSION"))
-		FriendlyByteBuf write(RegistryFriendlyByteBuf instance, int packedXZ) {
-			return instance.writeShort(packedXZ);
-		}
-
-		@Definition(id = "xz", local = @Local(type = int.class, name = "xz"))
-		@Expression("xz = @(?)")
-		@ModifyExpressionValue(method = "create", at = @At("MIXINEXTRAS:EXPRESSION"))
-		private static int create(int xz, @Local(name = "pos") BlockPos pos) {
-			return xz | SectionPos.sectionRelative(Vec4i.getW(pos)) << 8;
+		private static ClientboundLevelChunkPacketData.BlockEntityInfo create(ClientboundLevelChunkPacketData.BlockEntityInfo info, @Local(name = "pos") BlockPos pos) {
+			final byte w = (byte) SectionPos.sectionRelative(Vec4i.getW(pos));
+			((BlockEntityInfoMixin) (Object) info).setPackedW(w);
+			return info;
 		}
 	}
 }

@@ -1,58 +1,38 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.SectionPos;
-import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.LevelAccessor;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.world.level.StructureManager;
-import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+
+// TODO when 4D structures
 @Mixin(StructureManager.class)
 class StructureManagerMixin {
-	@Redirect(method = "startsForStructure(Lnet/minecraft/world/level/ChunkPos;Ljava/util/function/Predicate;)Ljava/util/List;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/LevelAccessor;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;)Lnet/minecraft/world/level/chunk/ChunkAccess;"
-	))
-	ChunkAccess startsForStructure(LevelAccessor level, int x, int z, ChunkStatus chunkStatus, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ((LevelReader4) level).getChunk(x, z, ChunkPos4.as(pos).w(), chunkStatus);
+	@Inject(method = "startsForStructure(IILjava/util/function/Predicate;)Ljava/util/List;", at = @At("HEAD"), cancellable = true)
+	void startsForStructure(int sectionX, int sectionZ, Predicate<Structure> matcher, CallbackInfoReturnable<List<StructureStart>> cir) {
+		cir.setReturnValue(List.of());
 	}
 
-	@Redirect(method = "startsForStructure(Lnet/minecraft/core/SectionPos;Lnet/minecraft/world/level/levelgen/structure/Structure;)Ljava/util/List;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/LevelAccessor;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;)Lnet/minecraft/world/level/chunk/ChunkAccess;"
-	))
-	ChunkAccess startsForStructure(LevelAccessor level, int x, int z, ChunkStatus chunkStatus, @Local(argsOnly = true, name = "pos") SectionPos pos) {
-		return ((LevelReader4) level).getChunk(x, z, ((SectionPos4) pos).w(), chunkStatus);
+	@Inject(method = "startsForStructure(IILnet/minecraft/world/level/levelgen/structure/Structure;)Ljava/util/List;", at = @At("HEAD"), cancellable = true)
+	void startsForStructure(int sectionX, int sectionZ, Structure structure, CallbackInfoReturnable<List<StructureStart>> cir) {
+		cir.setReturnValue(List.of());
 	}
 
-	@Redirect(method = "fillStartsForStructure", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/LevelAccessor;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;)Lnet/minecraft/world/level/chunk/ChunkAccess;"
-	))
-	ChunkAccess fillStartsForStructure(LevelAccessor level, int x, int z, ChunkStatus chunkStatus, @Local(name = "sectionPos") SectionPos sectionPos) {
-		return ((LevelReader4) level).getChunk(x, z, ((SectionPos4) sectionPos).w(), chunkStatus);
+	@Inject(method = "shouldGenerateStructures", at = @At("HEAD"), cancellable = true)
+	void shouldGenerateStructures(CallbackInfoReturnable<Boolean> cir) {
+		cir.setReturnValue(false);
 	}
 
-	@Redirect(method = "hasAnyStructureAt", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/LevelAccessor;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;)Lnet/minecraft/world/level/chunk/ChunkAccess;"
-	))
-	ChunkAccess hasAnyStructureAt(LevelAccessor level, int x, int z, ChunkStatus chunkStatus, @Local(name = "sectionPos") SectionPos sectionPos) {
-		return ((LevelReader4) level).getChunk(x, z, ((SectionPos4) sectionPos).w(), chunkStatus);
-	}
-
-	@Redirect(method = "getAllStructuresAt", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/LevelAccessor;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;)Lnet/minecraft/world/level/chunk/ChunkAccess;"
-	))
-	ChunkAccess getAllStructuresAt(LevelAccessor level, int x, int z, ChunkStatus chunkStatus, @Local(name = "sectionPos") SectionPos sectionPos) {
-		return ((LevelReader4) level).getChunk(x, z, ((SectionPos4) sectionPos).w(), chunkStatus);
+	@Inject(method = "getAllStructuresAt(III)Ljava/util/Map;", at = @At("HEAD"), cancellable = true)
+	void getAllStructuresAt(int x, int y, int z, CallbackInfoReturnable<Map<Structure, LongSet>> cir) {
+		cir.setReturnValue(Map.of());
 	}
 }

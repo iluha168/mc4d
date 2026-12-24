@@ -6,5 +6,9 @@ import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
  * Implemented by {@link ClientboundLevelChunkWithLightPacket}.
  */
 public interface ClientboundLevelChunkWithLightPacket4 {
-	int getW();
+	static ClientboundLevelChunkWithLightPacket4 as(ClientboundLevelChunkWithLightPacket packet) {
+		return (ClientboundLevelChunkWithLightPacket4) (Object) packet;
+	}
+
+	int w();
 }

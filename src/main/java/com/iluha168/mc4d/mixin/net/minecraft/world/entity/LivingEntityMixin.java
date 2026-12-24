@@ -74,6 +74,8 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	@Shadow
 	public abstract double getAttributeValue(Holder<Attribute> attribute);
 
+	@Shadow public abstract boolean isFallFlying();
+
 	@Override
 	public float getWBodyRot() {
 		return this.wBodyRot;
@@ -130,14 +132,12 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 
 	@Inject(method = "baseTick", at = @At(
 		value = "FIELD",
-		target = "Lnet/minecraft/world/entity/LivingEntity;yRotO:F",
+		target = "Lnet/minecraft/world/entity/LivingEntity;yBodyRotO:F",
 		opcode = Opcodes.PUTFIELD
 	))
 	void baseTick(CallbackInfo ci) {
 		this.wHeadRotO = this.wHeadRot;
 		this.wBodyRotO = this.wBodyRot;
-		this.wRotO = this.getWRot();
-		this.vRotO = this.getVRot();
 	}
 
 	@Redirect(method = "onEquipItem", at = @At(
@@ -165,8 +165,8 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/LivingEntity;calculateViewVector(FF)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 applyItemBlocking_calculateViewVector(LivingEntity instance, float xRot, float yHeadRot) {
-		return ((Entity4) instance).calculateViewVector(xRot, yHeadRot, this.getWHeadRot());
+	Vec3 applyItemBlocking_calculateViewVector(float xRot, float yHeadRot) {
+		return Entity4.calculateViewVector(xRot, yHeadRot, this.getWHeadRot());
 	}
 	@Redirect(method = "applyItemBlocking", at = @At(
 		value = "NEW",
@@ -371,11 +371,11 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		instance.setDeltaMovement(new Vec4(x, y, z, ((Vec4) movement).w));
 	}
 
-	@Redirect(method = "floatInWaterWhileRidden", at = @At(
+	@Redirect(method = "floatInLiquidWhileRidden", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 floatInWaterWhileRidden(Vec3 instance, double x, double y, double z) {
+	Vec3 floatInLiquidWhileRidden(Vec3 instance, double x, double y, double z) {
 		return ((Vec4) instance).add(x, y, z, z);
 	}
 
@@ -588,7 +588,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	) {
 		final double dirW = RotationVec.randomWRotRad(this.random);
 		final double cosW = Math.cos(dirW);
-		final Vec4 look = this.calculateViewVector(this.getXRot(), this.getYRot(), this.getWRot());
+		final Vec4 look = Entity4.calculateViewVector(this.getXRot(), this.getYRot(), this.getWRot());
 		instance.setDeltaMovement(new Vec4(
 			look.x * pow + Math.cos(dir) * cosW * pow2,
 			y,
@@ -607,7 +607,8 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	// TODO getPreciseBodyRotation when 4D renderer
 	// TODO spawnItemParticles
 	// TODO randomTeleport
-	// TODO randomTeleport
+	// TODO checkPositionAndTeleport
+	// TODO canRandomlyTeleportTo
 
 	@Redirect(method = "getLocalBoundsForPose", at = @At(
 		value = "NEW",
@@ -617,7 +618,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		return new AABB4(minX, minY, minZ, minZ, maxX, maxY, maxZ, maxZ);
 	}
 
-	@Redirect(method = "setPosToBed", at = @At(
+	@Redirect(method = "setPosToBed(DLnet/minecraft/core/BlockPos;)V", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/LivingEntity;setPos(DDD)V"
 	))

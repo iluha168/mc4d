@@ -1,16 +1,19 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer;
 
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.block.BlockAndTintGetter4;
+import com.iluha168.mc4d.api.net.minecraft.client.renderer.block.MovingBlockRenderState4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.state.EntityRenderState4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.MovingBlockRenderState;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
@@ -66,6 +69,21 @@ class LevelRendererMixin {
 		return pos;
 	}
 	// TODO submitBlockDestroyAnimation when 4D renderer
+
+	@WrapWithCondition(method = "submitTransientBlocks", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitMovingBlock(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/block/MovingBlockRenderState;I)V"
+	))
+	boolean submitTransientBlocks(
+		SubmitNodeCollector instance, PoseStack poseStack, MovingBlockRenderState block, int outlineColor,
+		@Local(name = "cameraPos") Vec3 cameraPos
+	) {
+		final double cameraW = ((Vec4) cameraPos).w;
+		((MovingBlockRenderState4) block).setCameraW(cameraW);
+		// Do not render outside camera slice.
+		final double localW = cameraW - Vec4i.getW(block.blockPos);
+		return 0.0 <= localW && localW < 1.0;
+	}
 
 	// TODO submitBlockOutline when 4D renderer
 

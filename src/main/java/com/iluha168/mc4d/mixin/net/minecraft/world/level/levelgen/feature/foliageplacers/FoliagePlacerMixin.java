@@ -15,7 +15,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -30,7 +30,7 @@ import java.util.Arrays;
 @Mixin(FoliagePlacer.class)
 abstract class FoliagePlacerMixin implements FoliagePlacer4 {
 	@Shadow
-	private static boolean tryPlaceExtension(WorldGenLevel level, FoliagePlacer.FoliageSetter foliageSetter, RandomSource random, TreeConfiguration config, float chance, BlockPos logPos, BlockPos.MutableBlockPos pos) {
+	private static boolean tryPlaceExtension(WorldGenLevel level, FoliagePlacer.FoliageSetter foliageSetter, RandomSource random, TreeFeature tree, float chance, BlockPos logPos, BlockPos.MutableBlockPos pos) {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
@@ -62,7 +62,7 @@ abstract class FoliagePlacerMixin implements FoliagePlacer4 {
 	@Expression("dx = @(-currentRadius)")
 	@Inject(method = "placeLeavesRow", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static void placeLeavesRow_dw(
-		WorldGenLevel level, FoliagePlacer.FoliageSetter foliageSetter, RandomSource random, TreeConfiguration config,
+		WorldGenLevel level, FoliagePlacer.FoliageSetter foliageSetter, RandomSource random, TreeFeature tree,
 		BlockPos origin, int currentRadius, int y, boolean doubleTrunk, CallbackInfo ci, @Share("dw") LocalIntRef dw
 	) {
 		dw.set(-currentRadius);
@@ -97,7 +97,7 @@ abstract class FoliagePlacerMixin implements FoliagePlacer4 {
 		target = "Lnet/minecraft/core/Direction$Plane;iterator()Ljava/util/Iterator;"
 	))
 	void placeLeavesRowWithHangingLeavesBelow(
-		WorldGenLevel level, FoliagePlacer.FoliageSetter foliageSetter, RandomSource random, TreeConfiguration config, BlockPos origin, int currentRadius, int y, boolean doubleTrunk, float hangingLeavesChance, float hangingLeavesExtensionChance, CallbackInfo ci,
+		WorldGenLevel level, FoliagePlacer.FoliageSetter foliageSetter, RandomSource random, TreeFeature tree, BlockPos origin, int currentRadius, int y, boolean doubleTrunk, float hangingLeavesChance, float hangingLeavesExtensionChance, CallbackInfo ci,
 		@Local(name = "offset") final int offset,
 		@Local(name = "logPos") final BlockPos logPos,
 		@Local(name = "pos") final BlockPos.MutableBlockPos pos
@@ -123,9 +123,9 @@ abstract class FoliagePlacerMixin implements FoliagePlacer4 {
 					final boolean leavesAbove = foliageSetter.isSet(pos.move(Direction.UP));
 					pos.move(Direction.DOWN);
 					//noinspection ConstantValue
-					if (leavesAbove && tryPlaceExtension(level, foliageSetter, random, config, hangingLeavesChance, logPos, pos)) {
+					if (leavesAbove && tryPlaceExtension(level, foliageSetter, random, tree, hangingLeavesChance, logPos, pos)) {
 						pos.move(Direction.DOWN);
-						tryPlaceExtension(level, foliageSetter, random, config, hangingLeavesExtensionChance, logPos, pos);
+						tryPlaceExtension(level, foliageSetter, random, tree, hangingLeavesExtensionChance, logPos, pos);
 					}
 				}
 		}
