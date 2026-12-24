@@ -95,7 +95,6 @@ class RedstoneWireBlockMixin {
 	boolean getConnectionState_eastWestEmpty(boolean original, @Share("anaKataEmpty") LocalBooleanRef anaKataEmpty) {
 		return original && anaKataEmpty.get();
 	}
-
 	@Expression("return @(?)")
 	@ModifyExpressionValue(method = "getConnectionState", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 1))
 	BlockState getConnectionState_w(
@@ -144,6 +143,9 @@ class RedstoneWireBlockMixin {
 		final double w = 0.5 + sideOfBlock * Direction4.as(side).getStepW() + positionOnLine * Direction4.as(along).getStepW();
 		((LevelAccessor4) level).addParticle(particle, x, y, z, Vec4i.getW(pos) + w, xd, yd, zd, 0.0);
 	}
+
+	// TODO rotate
+	// TODO mirror
 
 	@Inject(method = "createBlockStateDefinition", at = @At("TAIL"))
 	void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder, CallbackInfo ci) {

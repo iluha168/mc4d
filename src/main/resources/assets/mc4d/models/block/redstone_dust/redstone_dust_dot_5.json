@@ -1,0 +1,34 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/redstone_dust_dot",
+    "line": {
+      "sprite": "minecraft:block/redstone_dust_dot",
+      "force_translucent": true
+    },
+    "overlay": {
+      "sprite": "minecraft:block/redstone_dust_overlay",
+      "force_translucent": true
+    }
+  },
+  "elements": [
+    {
+      "from": [ 6, 0.25, 6 ],
+      "to": [ 10, 0.25, 10 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "up": { "uv": [ 6.1, 6.1, 9.9, 9.9 ], "texture": "#line", "tintindex": 0 },
+        "down": { "uv": [ 6.1, 9.9, 9.9, 6.1 ], "texture": "#line", "tintindex": 0 }
+      }
+    },
+    {
+      "from": [ 6, 0.25, 6 ],
+      "to": [ 10, 0.25, 10 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "up": { "uv": [ 6.1, 6.1, 9.9, 9.9 ], "texture": "#overlay" },
+        "down": { "uv": [ 6.1, 9.9, 9.9, 6.1 ], "texture": "#overlay" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/redstone_dust_dot",
+        "w": {
+          "6;10": "minecraft:block/redstone_dust_dot",
+          "5;11": "mc4d:block/redstone_dust/redstone_dust_dot_5",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        }
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "none",
+            "west": "none",
+            "south": "none",
+            "north": "none",
+            "ana": "none",
+            "kata": "none"
+          },
+          {
+            "east": "side|up",
+            "south": "side|up"
+          },
+          {
+            "east": "side|up",
+            "north": "side|up"
+          },
+          {
+            "west": "side|up",
+            "south": "side|up"
+          },
+          {
+            "west": "side|up",
+            "north": "side|up"
+          },
+          {
+            "east": "side|up",
+            "ana": "side|up"
+          },
+          {
+            "east": "side|up",
+            "kata": "side|up"
+          },
+          {
+            "west": "side|up",
+            "ana": "side|up"
+          },
+          {
+            "west": "side|up",
+            "kata": "side|up"
+          },
+          {
+            "south": "side|up",
+            "ana": "side|up"
+          },
+          {
+            "south": "side|up",
+            "kata": "side|up"
+          },
+          {
+            "north": "side|up",
+            "ana": "side|up"
+          },
+          {
+            "north": "side|up",
+            "kata": "side|up"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/redstone_dust_side0",
+        "w": {
+          "7;9": "minecraft:block/redstone_dust_side0",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        }
+      },
+      "when": {
+        "north": "side|up"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/redstone_dust_side_alt0",
+        "w": {
+          "7;9": "minecraft:block/redstone_dust_side_alt0",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        }
+      },
+      "when": {
+        "south": "side|up"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/redstone_dust_side_alt1",
+        "w": {
+          "7;9": "minecraft:block/redstone_dust_side_alt1",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        },
+        "y": 270
+      },
+      "when": {
+        "east": "side|up"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/redstone_dust_side1",
+        "w": {
+          "7;9": "minecraft:block/redstone_dust_side1",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        },
+        "y": 270
+      },
+      "when": {
+        "west": "side|up"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/redstone_dust_up",
+        "w": {
+          "7;9": "minecraft:block/redstone_dust_up",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        }
+      },
+      "when": {
+        "north": "up"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/redstone_dust_up",
+        "w": {
+          "7;9": "minecraft:block/redstone_dust_up",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "east": "up"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/redstone_dust_up",
+        "w": {
+          "7;9": "minecraft:block/redstone_dust_up",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        },
+        "y": 180
+      },
+      "when": {
+        "south": "up"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/redstone_dust_up",
+        "w": {
+          "7;9": "minecraft:block/redstone_dust_up",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        },
+        "y": 270
+      },
+      "when": {
+        "west": "up"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/redstone_dust/redstone_dust_side_along_w_10",
+        "w": {
+          "8;9": "mc4d:block/redstone_dust/redstone_dust_side_along_w_8",
+          "9;10": "mc4d:block/redstone_dust/redstone_dust_side_along_w_9",
+          "10;11": "mc4d:block/redstone_dust/redstone_dust_side_along_w_10",
+          "11;12": "mc4d:block/redstone_dust/redstone_dust_side_along_w_11",
+          "12;13": "mc4d:block/redstone_dust/redstone_dust_side_along_w_12",
+          "13;14": "mc4d:block/redstone_dust/redstone_dust_side_along_w_13",
+          "14;15": "mc4d:block/redstone_dust/redstone_dust_side_along_w_14",
+          "15;16": "mc4d:block/redstone_dust/redstone_dust_side_along_w_15",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        }
+      },
+      "when": {
+        "ana": "side|up"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/redstone_dust/redstone_dust_side_along_w_3",
+        "w": {
+          "0;1": "mc4d:block/redstone_dust/redstone_dust_side_along_w_0",
+          "1;2": "mc4d:block/redstone_dust/redstone_dust_side_along_w_1",
+          "2;3": "mc4d:block/redstone_dust/redstone_dust_side_along_w_2",
+          "3;4": "mc4d:block/redstone_dust/redstone_dust_side_along_w_3",
+          "4;5": "mc4d:block/redstone_dust/redstone_dust_side_along_w_4",
+          "5;6": "mc4d:block/redstone_dust/redstone_dust_side_along_w_5",
+          "6;7": "mc4d:block/redstone_dust/redstone_dust_side_along_w_6",
+          "7;8": "mc4d:block/redstone_dust/redstone_dust_side_along_w_7",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        }
+      },
+      "when": {
+        "kata": "side|up"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/redstone_dust/redstone_dust_up_along_w",
+        "w": {
+          "15;16": "mc4d:block/redstone_dust/redstone_dust_up_along_w",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        }
+      },
+      "when": {
+        "ana": "up"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/redstone_dust/redstone_dust_up_along_w",
+        "w": {
+          "0;1": "mc4d:block/redstone_dust/redstone_dust_up_along_w",
+          "0;16": "mc4d:block/redstone_dust/redstone_dust_empty"
+        }
+      },
+      "when": {
+        "kata": "up"
+      }
+    }
+  ]
+}
