@@ -1,0 +1,404 @@
+{
+  "variants": {
+    "face=ceiling,facing=east,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=north,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=south,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180
+    },
+    "face=ceiling,facing=south,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180
+    },
+    "face=ceiling,facing=west,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=ana,powered=false": {
+      "model": "mc4d:block/lever/lever_along_w_vertical_3",
+      "w": {
+        "6;7": "mc4d:block/lever/lever_along_w_vertical_1",
+        "5;6": "mc4d:block/lever/lever_along_w_vertical_2",
+        "4;5": "mc4d:block/lever/lever_along_w_vertical_3",
+        "3;4": "mc4d:block/lever/lever_along_w_vertical_4",
+        "2;3": "mc4d:block/lever/lever_along_w_vertical_5",
+        "1;2": "mc4d:block/lever/lever_along_w_vertical_6",
+        "0;1": "mc4d:block/lever/lever_along_w_vertical_7",
+        "4;12": "mc4d:block/lever/lever_along_w_vertical_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180
+    },
+    "face=ceiling,facing=ana,powered=true": {
+      "model": "mc4d:block/lever/lever_along_w_vertical_3",
+      "w": {
+        "9;10": "mc4d:block/lever/lever_along_w_vertical_1",
+        "10;11": "mc4d:block/lever/lever_along_w_vertical_2",
+        "11;12": "mc4d:block/lever/lever_along_w_vertical_3",
+        "12;13": "mc4d:block/lever/lever_along_w_vertical_4",
+        "13;14": "mc4d:block/lever/lever_along_w_vertical_5",
+        "14;15": "mc4d:block/lever/lever_along_w_vertical_6",
+        "15;16": "mc4d:block/lever/lever_along_w_vertical_7",
+        "4;12": "mc4d:block/lever/lever_along_w_vertical_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180
+    },
+    "face=ceiling,facing=kata,powered=false": {
+      "model": "mc4d:block/lever/lever_along_w_vertical_3",
+      "w": {
+        "9;10": "mc4d:block/lever/lever_along_w_vertical_1",
+        "10;11": "mc4d:block/lever/lever_along_w_vertical_2",
+        "11;12": "mc4d:block/lever/lever_along_w_vertical_3",
+        "12;13": "mc4d:block/lever/lever_along_w_vertical_4",
+        "13;14": "mc4d:block/lever/lever_along_w_vertical_5",
+        "14;15": "mc4d:block/lever/lever_along_w_vertical_6",
+        "15;16": "mc4d:block/lever/lever_along_w_vertical_7",
+        "4;12": "mc4d:block/lever/lever_along_w_vertical_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=kata,powered=true": {
+      "model": "mc4d:block/lever/lever_along_w_vertical_3",
+      "w": {
+        "6;7": "mc4d:block/lever/lever_along_w_vertical_1",
+        "5;6": "mc4d:block/lever/lever_along_w_vertical_2",
+        "4;5": "mc4d:block/lever/lever_along_w_vertical_3",
+        "3;4": "mc4d:block/lever/lever_along_w_vertical_4",
+        "2;3": "mc4d:block/lever/lever_along_w_vertical_5",
+        "1;2": "mc4d:block/lever/lever_along_w_vertical_6",
+        "0;1": "mc4d:block/lever/lever_along_w_vertical_7",
+        "4;12": "mc4d:block/lever/lever_along_w_vertical_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180,
+      "y": 180
+    },
+    "face=floor,facing=east,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "y": 90
+    },
+    "face=floor,facing=east,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "y": 90
+    },
+    "face=floor,facing=north,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      }
+    },
+    "face=floor,facing=north,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      }
+    },
+    "face=floor,facing=south,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "y": 180
+    },
+    "face=floor,facing=south,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "y": 180
+    },
+    "face=floor,facing=west,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "y": 270
+    },
+    "face=floor,facing=west,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "y": 270
+    },
+    "face=floor,facing=ana,powered=false": {
+      "model": "mc4d:block/lever/lever_along_w_vertical_3",
+      "w": {
+        "6;7": "mc4d:block/lever/lever_along_w_vertical_1",
+        "5;6": "mc4d:block/lever/lever_along_w_vertical_2",
+        "4;5": "mc4d:block/lever/lever_along_w_vertical_3",
+        "3;4": "mc4d:block/lever/lever_along_w_vertical_4",
+        "2;3": "mc4d:block/lever/lever_along_w_vertical_5",
+        "1;2": "mc4d:block/lever/lever_along_w_vertical_6",
+        "0;1": "mc4d:block/lever/lever_along_w_vertical_7",
+        "4;12": "mc4d:block/lever/lever_along_w_vertical_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      }
+    },
+    "face=floor,facing=ana,powered=true": {
+      "model": "mc4d:block/lever/lever_along_w_vertical_3",
+      "w": {
+        "9;10": "mc4d:block/lever/lever_along_w_vertical_1",
+        "10;11": "mc4d:block/lever/lever_along_w_vertical_2",
+        "11;12": "mc4d:block/lever/lever_along_w_vertical_3",
+        "12;13": "mc4d:block/lever/lever_along_w_vertical_4",
+        "13;14": "mc4d:block/lever/lever_along_w_vertical_5",
+        "14;15": "mc4d:block/lever/lever_along_w_vertical_6",
+        "15;16": "mc4d:block/lever/lever_along_w_vertical_7",
+        "4;12": "mc4d:block/lever/lever_along_w_vertical_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      }
+    },
+    "face=floor,facing=kata,powered=false": {
+      "model": "mc4d:block/lever/lever_along_w_vertical_3",
+      "w": {
+        "9;10": "mc4d:block/lever/lever_along_w_vertical_1",
+        "10;11": "mc4d:block/lever/lever_along_w_vertical_2",
+        "11;12": "mc4d:block/lever/lever_along_w_vertical_3",
+        "12;13": "mc4d:block/lever/lever_along_w_vertical_4",
+        "13;14": "mc4d:block/lever/lever_along_w_vertical_5",
+        "14;15": "mc4d:block/lever/lever_along_w_vertical_6",
+        "15;16": "mc4d:block/lever/lever_along_w_vertical_7",
+        "4;12": "mc4d:block/lever/lever_along_w_vertical_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "y": 180
+    },
+    "face=floor,facing=kata,powered=true": {
+      "model": "mc4d:block/lever/lever_along_w_vertical_3",
+      "w": {
+        "6;7": "mc4d:block/lever/lever_along_w_vertical_1",
+        "5;6": "mc4d:block/lever/lever_along_w_vertical_2",
+        "4;5": "mc4d:block/lever/lever_along_w_vertical_3",
+        "3;4": "mc4d:block/lever/lever_along_w_vertical_4",
+        "2;3": "mc4d:block/lever/lever_along_w_vertical_5",
+        "1;2": "mc4d:block/lever/lever_along_w_vertical_6",
+        "0;1": "mc4d:block/lever/lever_along_w_vertical_7",
+        "4;12": "mc4d:block/lever/lever_along_w_vertical_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "y": 180
+    },
+    "face=wall,facing=east,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=north,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 90
+    },
+    "face=wall,facing=north,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 90
+    },
+    "face=wall,facing=south,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,powered=false": {
+      "model": "minecraft:block/lever_on",
+      "w": {
+        "7;9": "minecraft:block/lever_on",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,powered=true": {
+      "model": "minecraft:block/lever",
+      "w": {
+        "7;9": "minecraft:block/lever",
+        "5;11": "mc4d:block/lever/lever_base",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=ana,powered=false": {
+      "model": "mc4d:block/lever/lever_along_w_horizontal_base",
+      "w": {
+        "0;3": "mc4d:block/lever/lever_along_w_horizontal_base",
+        "3;4": "mc4d:block/lever/lever_along_w_horizontal_1",
+        "4;5": "mc4d:block/lever/lever_along_w_horizontal_2",
+        "5;6": "mc4d:block/lever/lever_along_w_horizontal_3",
+        "6;7": "mc4d:block/lever/lever_along_w_horizontal_4",
+        "7;8": "mc4d:block/lever/lever_along_w_horizontal_5",
+        "8;9": "mc4d:block/lever/lever_along_w_horizontal_6",
+        "0;16": "mc4d:block/lever/lever_empty"
+      }
+    },
+    "face=wall,facing=ana,powered=true": {
+      "model": "mc4d:block/lever/lever_along_w_horizontal_base",
+      "w": {
+        "0;3": "mc4d:block/lever/lever_along_w_horizontal_base",
+        "3;4": "mc4d:block/lever/lever_along_w_horizontal_1",
+        "4;5": "mc4d:block/lever/lever_along_w_horizontal_2",
+        "5;6": "mc4d:block/lever/lever_along_w_horizontal_3",
+        "6;7": "mc4d:block/lever/lever_along_w_horizontal_4",
+        "7;8": "mc4d:block/lever/lever_along_w_horizontal_5",
+        "8;9": "mc4d:block/lever/lever_along_w_horizontal_6",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180
+    },
+    "face=wall,facing=kata,powered=false": {
+      "model": "mc4d:block/lever/lever_along_w_horizontal_base",
+      "w": {
+        "13;16": "mc4d:block/lever/lever_along_w_horizontal_base",
+        "12;13": "mc4d:block/lever/lever_along_w_horizontal_1",
+        "11;12": "mc4d:block/lever/lever_along_w_horizontal_2",
+        "10;11": "mc4d:block/lever/lever_along_w_horizontal_3",
+        "9;10": "mc4d:block/lever/lever_along_w_horizontal_4",
+        "8;9": "mc4d:block/lever/lever_along_w_horizontal_5",
+        "7;8": "mc4d:block/lever/lever_along_w_horizontal_6",
+        "0;16": "mc4d:block/lever/lever_empty"
+      }
+    },
+    "face=wall,facing=kata,powered=true": {
+      "model": "mc4d:block/lever/lever_along_w_horizontal_base",
+      "w": {
+        "13;16": "mc4d:block/lever/lever_along_w_horizontal_base",
+        "12;13": "mc4d:block/lever/lever_along_w_horizontal_1",
+        "11;12": "mc4d:block/lever/lever_along_w_horizontal_2",
+        "10;11": "mc4d:block/lever/lever_along_w_horizontal_3",
+        "9;10": "mc4d:block/lever/lever_along_w_horizontal_4",
+        "8;9": "mc4d:block/lever/lever_along_w_horizontal_5",
+        "7;8": "mc4d:block/lever/lever_along_w_horizontal_6",
+        "0;16": "mc4d:block/lever/lever_empty"
+      },
+      "x": 180
+    }
+  }
+}

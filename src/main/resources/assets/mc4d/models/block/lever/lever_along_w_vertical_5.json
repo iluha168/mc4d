@@ -1,0 +1,40 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/cobblestone",
+    "base": "minecraft:block/cobblestone",
+    "lever": "minecraft:block/lever"
+  },
+  "elements": [
+    {
+      "from": [ 7, 5.09, 7 ],
+      "to": [ 9, 7.91, 9 ],
+      "faces": {
+        "down": {
+          "uv": [ 7, 10, 9, 12 ],
+          "texture": "#lever"
+        },
+        "up": {
+          "uv": [ 7, 8, 9, 10 ],
+          "texture": "#lever"
+        },
+        "north": {
+          "uv": [ 7, 8, 9, 10.82 ],
+          "texture": "#lever"
+        },
+        "south": {
+          "uv": [ 7, 8, 9, 10.82 ],
+          "texture": "#lever"
+        },
+        "west": {
+          "uv": [ 7, 8, 9, 10.82 ],
+          "texture": "#lever"
+        },
+        "east": {
+          "uv": [ 7, 8, 9, 10.82 ],
+          "texture": "#lever"
+        }
+      }
+    }
+  ]
+}
