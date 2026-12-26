@@ -30,9 +30,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 import java.util.Locale;
@@ -40,6 +39,16 @@ import java.util.concurrent.CompletableFuture;
 
 @Mixin(ChunkMap.class)
 class ChunkMapMixin implements ChunkMap4 {
+	@Mutable
+	@Shadow
+	@Final
+	public static int MAX_VIEW_DISTANCE;
+
+	@Inject(method = "<clinit>", at = @At("TAIL"))
+	private static void MAX_VIEW_DISTANCE(CallbackInfo ci) {
+		MAX_VIEW_DISTANCE = ChunkMap4.MAX_VIEW_DISTANCE;
+	}
+
 	@Overwrite
 	@Deprecated
 	public boolean isChunkTracked(ServerPlayer player, int chunkX, int chunkZ) {
@@ -133,6 +142,11 @@ class ChunkMapMixin implements ChunkMap4 {
 	))
 	long applyStep_reportPositionHash(int x, int z, @Local(name = "pos") ChunkPos pos) {
 		return ChunkPos4.pack(x, z, ChunkPos4.as(pos).w());
+	}
+
+	@ModifyConstant(method = "setServerViewDistance", constant = @Constant(intValue = ChunkMap.MAX_VIEW_DISTANCE))
+	int setServerViewDistance(int maxViewDistance) {
+		return ChunkMap4.MAX_VIEW_DISTANCE;
 	}
 
 	// TODO dumpChunks
