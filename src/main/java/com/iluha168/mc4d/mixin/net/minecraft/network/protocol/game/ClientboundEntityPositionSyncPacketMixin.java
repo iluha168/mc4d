@@ -19,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
 class ClientboundEntityPositionSyncPacketMixin implements ClientboundEntityPositionSyncPacket4 {
 	@Unique private float wRot = Float.NaN;
 	@Unique private float vRot = Float.NaN;
+	@Unique private float wHeadRot = Float.NaN;
 
 	@Override
 	public float wRot() {
@@ -32,6 +33,12 @@ class ClientboundEntityPositionSyncPacketMixin implements ClientboundEntityPosit
 		return this.vRot;
 	}
 
+	@Override
+	public float wHeadRot() {
+		if (Float.isNaN(this.wHeadRot)) throw Err4.field4missing("wHeadRot");
+		return this.wHeadRot;
+	}
+
 	@Definition(id = "STREAM_CODEC", field = "Lnet/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket;STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;")
 	@Expression("STREAM_CODEC = @(?)")
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -42,12 +49,14 @@ class ClientboundEntityPositionSyncPacketMixin implements ClientboundEntityPosit
 				final ClientboundEntityPositionSyncPacket4 value4 = ClientboundEntityPositionSyncPacket4.as(value);
 				output.writeFloat(value4.wRot());
 				output.writeFloat(value4.vRot());
+				output.writeFloat(value4.wHeadRot());
 			},
 			input -> {
 				final ClientboundEntityPositionSyncPacket value = original.decode(input);
 				final ClientboundEntityPositionSyncPacketMixin value4 = (ClientboundEntityPositionSyncPacketMixin) (Object) value;
 				value4.wRot = input.readFloat();
 				value4.vRot = input.readFloat();
+				value4.wHeadRot = input.readFloat();
 				return value;
 			}
 		);
@@ -55,7 +64,7 @@ class ClientboundEntityPositionSyncPacketMixin implements ClientboundEntityPosit
 
 	@ModifyExpressionValue(method = "of(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/PositionPath;)Lnet/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket;", at = @At(
 		value = "NEW",
-		target = "(ILnet/minecraft/world/entity/PositionPath;FFZ)Lnet/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket;"
+		target = "(ILnet/minecraft/world/entity/PositionPath;FFFZ)Lnet/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket;"
 	))
 	private static ClientboundEntityPositionSyncPacket of(ClientboundEntityPositionSyncPacket packet, @Local(argsOnly = true, name = "entity") Entity entity) {
 		final ClientboundEntityPositionSyncPacketMixin packet4 = (ClientboundEntityPositionSyncPacketMixin) (Object) packet;
@@ -63,6 +72,7 @@ class ClientboundEntityPositionSyncPacketMixin implements ClientboundEntityPosit
 		//noinspection DataFlowIssue
 		packet4.wRot = entity4.getWRot();
 		packet4.vRot = entity4.getVRot();
+		packet4.wHeadRot = entity4.getWHeadRot();
 		return packet;
 	}
 }

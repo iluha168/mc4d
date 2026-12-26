@@ -2,7 +2,6 @@ package com.iluha168.mc4d.api.net.minecraft.world.phys.shapes;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.NonNull;
 
 public final class SubShape4 extends DiscreteVoxelShape4 {
@@ -56,6 +55,6 @@ public final class SubShape4 extends DiscreteVoxelShape4 {
 	private int clampToShape(Direction4.Axis axis, int parentResult) {
 		int start = axis.choose(this.startX, this.startY, this.startZ, this.startW);
 		int end = axis.choose(this.endX, this.endY, this.endZ, this.endW);
-		return Mth.clamp(parentResult, start, end) - start;
+		return Math.clamp(parentResult, start, end) - start;
 	}
 }

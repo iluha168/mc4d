@@ -47,8 +47,8 @@ public interface LevelData4 {
 			return RespawnData.from(
 				GlobalPos.of(dimension, pos.immutable()),
 				Mth.wrapDegrees(yaw),
-				Mth.clamp(pitch, -90.0F, 90.0F),
-				Mth.clamp(wRot, -90.0F, 90.0F),
+				Math.clamp(pitch, -90.0F, 90.0F),
+				Math.clamp(wRot, -90.0F, 90.0F),
 				Mth.wrapDegrees(vRot)
 			);
 		}

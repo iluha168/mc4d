@@ -4,8 +4,8 @@ import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundSetC
 import com.iluha168.mc4d.api.net.minecraft.server.level.ChunkMap4;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ChunkTrackingView4;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ThreadedLevelLightEngine4;
-import com.iluha168.mc4d.api.net.minecraft.util.StaticCache3D;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.storage.SectionStorage4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.math.MathHelpers;
 import com.iluha168.mc4d.util.Err4;
@@ -24,10 +24,11 @@ import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ChunkTrackingView;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ThreadedLevelLightEngine;
-import net.minecraft.util.StaticCache2D;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
@@ -109,13 +110,14 @@ class ChunkMapMixin implements ChunkMap4 {
 		return ChunkPos4.pack(x, z, ChunkPos4.as(centerPos).w() + w.get());
 	}
 
-	@Redirect(method = "applyStep", at = @At(
+	@Redirect(method = "scheduleChunkLoad", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/util/StaticCache2D;get(II)Ljava/lang/Object;"
+		target = "Lnet/minecraft/world/entity/ai/village/poi/PoiManager;prefetch(II)Ljava/util/concurrent/CompletableFuture;"
 	))
-	<T> T applyStep_holder(StaticCache2D<T> cache, int x, int z, @Local(name = "pos") ChunkPos pos) {
-		return ((StaticCache3D<T>) cache).get(x, z, ChunkPos4.as(pos).w());
+	@Nullable CompletableFuture<?> scheduleChunkLoad(PoiManager poiManager, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
+		return ((SectionStorage4) poiManager).prefetch(x, z, ChunkPos4.as(pos).w());
 	}
+
 	@ModifyArgs(method = "applyStep", at = @At(
 		value = "INVOKE",
 		target = "Ljava/lang/String;format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"

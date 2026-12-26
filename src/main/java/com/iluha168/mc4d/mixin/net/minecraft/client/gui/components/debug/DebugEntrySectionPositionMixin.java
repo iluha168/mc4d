@@ -14,11 +14,11 @@ import java.util.Locale;
 
 @Mixin(DebugEntrySectionPosition.class)
 class DebugEntrySectionPositionMixin {
-	@Redirect(method = "display", at = @At(
+	@Redirect(method = "lambda$display$0", at = @At(
 		value = "INVOKE",
 		target = "Ljava/lang/String;format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"
 	))
-	String display(Locale l, String format, Object[] args, @Local(name = "feetPos") BlockPos feetPos) {
+	private static String display(Locale l, String format, Object[] args, @Local(argsOnly = true, name = "feetPos") BlockPos feetPos) {
 		return String.format(l, format+" %02d", ArrayUtils.addAll(args,
 			SectionPos.sectionRelative(Vec4i.getW(feetPos))
 		));

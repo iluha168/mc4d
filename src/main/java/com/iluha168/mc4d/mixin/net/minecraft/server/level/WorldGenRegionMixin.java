@@ -2,10 +2,12 @@ package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.util.StaticCache3D;
+import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -24,8 +26,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.GenerationChunkHolder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.util.DevUtil;
 import net.minecraft.util.StaticCache2D;
-import net.minecraft.util.Util;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -195,8 +198,8 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	// TODO getNearestPlayer
 
 	@Override
-	public Holder<Biome> getUncachedNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {
-		return ((LevelReader4) this.level).getUncachedNoiseBiome(quartX, quartY, quartZ, quartW);
+	public Holder<Biome> getUncachedBiome(int x, int y, int z, int w) {
+		return ((LevelReader4) this.level).getUncachedBiome(x, y, z, w);
 	}
 
 	@Overwrite
@@ -216,7 +219,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 					+ ", write radius: " + this.writeRadius
 					+ "), step: " + this.generatingStep.targetStatus().getName()
 					+ (this.currentlyGenerating == null ? "" : ", currently generating: " + this.currentlyGenerating.get());
-				Util.logAndPauseIfInIde(warning);
+				DevUtil.logAndPauseIfInIde(warning);
 			}
 		}
 	}
@@ -272,7 +275,15 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		tag.putInt("w", Vec4i.getW(pos));
 	}
 
-	// TODO addFreshEntity
+	@Redirect(method = "addFreshEntity", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/server/level/WorldGenRegion;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
+	))
+	ChunkAccess addFreshEntity(WorldGenRegion instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "entity") Entity entity) {
+		final int wc =SectionPos.blockToSectionCoord(((Entity4) entity).getBlockW());
+		return ((LevelReader4) instance).getChunk(chunkX, chunkZ, wc);
+	}
+
 	// TODO getCurrentDifficultyAt
 
 	@Overwrite
@@ -292,6 +303,50 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 			SectionPos.sectionRelative(z),
 			SectionPos.sectionRelative(w)
 		) + 1;
+	}
+
+	@Overwrite
+	@Deprecated
+	public boolean anyHeightMatches(Heightmap.Types type, int minX, int minZ, int maxX, int maxZ, int requiredMinY, int requiredMaxY) {
+		throw Err4.arguments2("LevelReader4#anyHeightMatches");
+	}
+	@Override
+	public boolean anyHeightMatches(
+		Heightmap.Types type,
+		int minX, int minZ, int minW,
+		int maxX, int maxZ, int maxW,
+		int requiredMinY, int requiredMaxY
+	) {
+		for (int chunkW = SectionPos.blockToSectionCoord(minW); chunkW <= SectionPos.blockToSectionCoord(maxW); chunkW++) {
+			final int wFrom = Math.max(minW, SectionPos.sectionToBlockCoord(chunkW));
+			final int wTo = Math.min(maxW, SectionPos.sectionToBlockCoord(chunkW, 15));
+
+			for (int chunkZ = SectionPos.blockToSectionCoord(minZ); chunkZ <= SectionPos.blockToSectionCoord(maxZ); chunkZ++) {
+				final int zFrom = Math.max(minZ, SectionPos.sectionToBlockCoord(chunkZ));
+				final int zTo = Math.min(maxZ, SectionPos.sectionToBlockCoord(chunkZ, 15));
+
+				for (int chunkX = SectionPos.blockToSectionCoord(minX); chunkX <= SectionPos.blockToSectionCoord(maxX); chunkX++) {
+					this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW);
+					final Heightmap4 heightmap = (Heightmap4) this.getChunk(chunkX, chunkZ, chunkW).getHeightmap(type);
+					final int xFrom = Math.max(minX, SectionPos.sectionToBlockCoord(chunkX));
+					final int xTo = Math.min(maxX, SectionPos.sectionToBlockCoord(chunkX, 15));
+
+					for (int x = xFrom; x <= xTo; x++)
+						for (int z = zFrom; z <= zTo; z++)
+							for (int w = wFrom; w <= wTo; w++) {
+								final int height = heightmap.getFirstAvailable(
+									SectionPos.sectionRelative(x),
+									SectionPos.sectionRelative(z),
+									SectionPos.sectionRelative(w)
+								);
+								if (height >= requiredMinY && height <= requiredMaxY) {
+									return true;
+								}
+							}
+				}
+			}
+		}
+		return false;
 	}
 
 	@Overwrite

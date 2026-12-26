@@ -44,23 +44,6 @@ public class ChunkGenerationTaskMixin {
 		);
 	}
 
-	@Redirect(method = "releaseClaim", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/util/StaticCache2D;get(II)Ljava/lang/Object;"
-	))
-	<T> T releaseClaim(StaticCache2D<T> cache, int x, int z) {
-		return ((StaticCache3D<T>) cache).get(x, z, ChunkPos4.as(this.pos).w());
-	}
-
-	@Redirect(method = "canLoadWithoutGeneration", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/util/StaticCache2D;get(II)Ljava/lang/Object;",
-		ordinal = 0
-	))
-	<T> T canLoadWithoutGeneration_highestGeneratedStatus(StaticCache2D<T> cache, int x, int z) {
-		return ((StaticCache3D<T>) cache).get(x, z, ChunkPos4.as(this.pos).w());
-	}
-
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "range", local = @Local(type = int.class, name = "range"))
 	@Expression("z = @(? - range)")
@@ -99,19 +82,10 @@ public class ChunkGenerationTaskMixin {
 
 	@Redirect(method = "canLoadWithoutGeneration", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/util/StaticCache2D;get(II)Ljava/lang/Object;",
-		ordinal = 1
+		target = "Lnet/minecraft/util/StaticCache2D;get(II)Ljava/lang/Object;"
 	))
 	<T> T canLoadWithoutGeneration_persistedStatus(StaticCache2D<T> cache, int x, int z, @Share("w") LocalIntRef w) {
 		return ((StaticCache3D<T>) cache).get(x, z, w.get());
-	}
-
-	@Redirect(method = "getCenter", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/util/StaticCache2D;get(II)Ljava/lang/Object;"
-	))
-	<T> T getCenter(StaticCache2D<T> cache, int x, int z) {
-		return ((StaticCache3D<T>) cache).get(x, z, ChunkPos4.as(this.pos).w());
 	}
 
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))

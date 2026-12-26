@@ -107,4 +107,9 @@ class FrustumMixin implements Frustum4 {
 		// The camera only sees a single 3D slice.
 		return new AABB4(bounds.minX, bounds.minY, bounds.minZ, 0.0, bounds.maxX, bounds.maxY, bounds.maxZ, 0.0);
 	}
+
+	@Override
+	public double getCamW() {
+		return this.camW;
+	}
 }

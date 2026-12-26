@@ -207,32 +207,23 @@ class LevelChunkSectionMixin implements LevelChunkSection4 {
 	}
 
 	@Overwrite
-	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
-		throw Err4.arguments3("LevelChunkSection4#getNoiseBiome");
+	@Deprecated
+	public Holder<Biome> getBiome(int x, int y, int z) {
+		throw Err4.arguments3("LevelChunkSection4#getBiome");
 	}
 	@Override
-	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {
+	public Holder<Biome> getBiome(int x, int y, int z, int w) {
 		//noinspection unchecked
-		return ((PalettedContainer4<Holder<Biome>>) this.biomes).get(quartX, quartY, quartZ, quartW);
+		return ((PalettedContainer4<Holder<Biome>>) this.biomes).get(x, y, z, w);
 	}
 
 	@Overwrite
-	public void fillBiomesFromNoise(BiomeResolver biomeResolver, int quartMinX, int quartMinY, int quartMinZ) {
-		throw Err4.arguments3("LevelChunkSection4#fillBiomesFromNoise");
+	@Deprecated
+	public void fillBiome(BiomeResolver biomeResolver, int minX, int minY, int minZ) {
+		throw Err4.arguments3("LevelChunkSection4#fillBiome");
 	}
 	@Override
-	public void fillBiomesFromNoise(BiomeResolver4 biomeResolver, int quartMinX, int quartMinY, int quartMinZ, int quartMinW) {
-		PalettedContainer<Holder<Biome>> newBiomes = this.biomes.recreate();
-		@SuppressWarnings("unchecked") PalettedContainer4<Holder<Biome>> newBiomes4 = (PalettedContainer4<Holder<Biome>>) newBiomes;
-		final int size = 4;
-		for (int x = 0; x < size; x++)
-			for (int y = 0; y < size; y++)
-				for (int z = 0; z < size; z++)
-					for (int w = 0; w < size; w++)
-						newBiomes4.getAndSetUnchecked(
-							x, y, z, w,
-							biomeResolver.getNoiseBiome(quartMinX + x, quartMinY + y, quartMinZ + z, quartMinW + w)
-						);
-		this.biomes = newBiomes;
+	public void fillBiome(BiomeResolver4 biomeResolver, int minX, int minY, int minZ, int minW) {
+		this.biomes = biomeResolver.fillSection(this.biomes, minX, minY, minZ, minW);
 	}
 }

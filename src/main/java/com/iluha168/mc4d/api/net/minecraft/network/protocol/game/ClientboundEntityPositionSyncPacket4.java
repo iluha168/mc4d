@@ -13,4 +13,6 @@ public interface ClientboundEntityPositionSyncPacket4 {
 	float wRot();
 
 	float vRot();
+
+	float wHeadRot();
 }

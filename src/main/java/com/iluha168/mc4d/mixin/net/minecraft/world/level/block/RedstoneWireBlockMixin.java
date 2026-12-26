@@ -36,10 +36,9 @@ import java.util.Map;
 
 @Mixin(RedstoneWireBlock.class)
 class RedstoneWireBlockMixin {
-	@ModifyArg(method = "<clinit>", at = @At(
-		value = "INVOKE",
-		target = "Lcom/google/common/collect/Maps;newEnumMap(Ljava/util/Map;)Ljava/util/EnumMap;"
-	))
+	@Definition(id = "PROPERTY_BY_DIRECTION", field = "Lnet/minecraft/world/level/block/RedstoneWireBlock;PROPERTY_BY_DIRECTION:Ljava/util/Map;")
+	@Expression("PROPERTY_BY_DIRECTION = @(?)")
+	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static Map<Direction, EnumProperty<RedstoneSide>> PROPERTY_BY_DIRECTION(Map<Direction, EnumProperty<RedstoneSide>> map) {
 		HashMap<Direction, EnumProperty<RedstoneSide>> total = new HashMap<>(map);
 		total.put(Direction4.ANA, BlockStateProperties4.ANA_REDSTONE);

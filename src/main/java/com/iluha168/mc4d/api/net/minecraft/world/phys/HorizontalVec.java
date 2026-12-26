@@ -6,6 +6,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec2;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -24,9 +25,6 @@ public class HorizontalVec extends Vec2 {
 	public static final HorizontalVec NEG_UNIT_Y = new HorizontalVec(0.0F, -1.0F, 0.0F);
 	public static final HorizontalVec UNIT_Z = new HorizontalVec(0.0F, 0.0F, 1.0F);
 	public static final HorizontalVec NEG_UNIT_Z = new HorizontalVec(0.0F, 0.0F, -1.0F);
-
-	public static final HorizontalVec MAX = new HorizontalVec(Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE);
-	public static final HorizontalVec MIN = new HorizontalVec(Float.MIN_VALUE, Float.MIN_VALUE, Float.MIN_VALUE);
 
 	public static final Codec<HorizontalVec> CODEC = Codec.FLOAT
 		.listOf()
@@ -66,7 +64,7 @@ public class HorizontalVec extends Vec2 {
 	}
 
 	@Override
-	public boolean equals(@NonNull Object rhs) {
+	public boolean equals(@Nullable Object rhs) {
 		if (this == rhs) return true;
 		if (!(rhs instanceof Vec2)) return false;
 		if (!(rhs instanceof HorizontalVec rhs3)) throw Err4.container3();

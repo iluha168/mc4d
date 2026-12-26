@@ -11,7 +11,6 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.commands.arguments.coordinates.WorldCoordinate;
 import net.minecraft.commands.arguments.coordinates.WorldCoordinates;
 import net.minecraft.world.phys.Vec2;
@@ -49,6 +48,8 @@ class WorldCoordinatesMixin implements Coordinates4, WorldCoordinates4 {
 		return new RotationVec(x, y, x, y);
 	}
 
+	// TODO ERROR_NOT_COMPLETE_2D, ERROR_NOT_COMPLETE_3D
+
 	@Redirect(method = "getPosition", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
@@ -71,42 +72,43 @@ class WorldCoordinatesMixin implements Coordinates4, WorldCoordinates4 {
 		return this.w().isRelative();
 	}
 
-	@ModifyExpressionValue(method = "parseInt", at = @At(
+	@ModifyExpressionValue(method = "parseXYZ", at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;)Lnet/minecraft/commands/arguments/coordinates/WorldCoordinates;"
 	))
-	private static WorldCoordinates parseInt(
+	private static WorldCoordinates parseXYZ(
 		WorldCoordinates coordinates,
 		@Local(argsOnly = true, name = "reader") StringReader reader,
+		@Local(argsOnly = true, name = "parserXZ") WorldCoordinate.Parser parserXZ,
 		@Local(name = "start") int start
 	) throws CommandSyntaxException {
 		if (reader.canRead() && reader.peek() == ' ') {
 			reader.skip();
-			WorldCoordinates4.as(coordinates).setW(WorldCoordinate.parseInt(reader));
+			WorldCoordinates4.as(coordinates).setW(parserXZ.parse(reader));
 			return coordinates;
 		} else {
 			reader.setCursor(start);
-			throw Vec3Argument.ERROR_NOT_COMPLETE.createWithContext(reader);
+			throw WorldCoordinates.ERROR_NOT_COMPLETE_3D.createWithContext(reader);
 		}
 	}
 
-	@ModifyExpressionValue(method = "parseDouble", at = @At(
+	@ModifyExpressionValue(method = "parseXZ", at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;)Lnet/minecraft/commands/arguments/coordinates/WorldCoordinates;"
 	))
-	private static WorldCoordinates parseDouble(
+	private static WorldCoordinates parseXZ(
 		WorldCoordinates coordinates,
 		@Local(argsOnly = true, name = "reader") StringReader reader,
-		@Local(argsOnly = true, name = "centerCorrect") boolean centerCorrect,
+		@Local(argsOnly = true, name = "parser") WorldCoordinate.Parser parser,
 		@Local(name = "start") int start
 	) throws CommandSyntaxException {
 		if (reader.canRead() && reader.peek() == ' ') {
 			reader.skip();
-			WorldCoordinates4.as(coordinates).setW(WorldCoordinate.parseDouble(reader, centerCorrect));
+			WorldCoordinates4.as(coordinates).setW(parser.parse(reader));
 			return coordinates;
 		} else {
 			reader.setCursor(start);
-			throw Vec3Argument.ERROR_NOT_COMPLETE.createWithContext(reader);
+			throw WorldCoordinates.ERROR_NOT_COMPLETE_2D.createWithContext(reader);
 		}
 	}
 

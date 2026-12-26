@@ -317,10 +317,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 			//noinspection resource
 			this.player.level().getChunkSource().move(this.player);
 		} else {
-			final double startX = this.player.getX();
-			final double startY = this.player.getY();
-			final double startZ = this.player.getZ();
-			final double startW = player4.getW();
+			final Vec4 start = (Vec4) this.player.position();
 			double xDist = targetX - this.firstGoodX;
 			double yDist = targetY - this.firstGoodY;
 			double zDist = targetZ - this.firstGoodZ;
@@ -364,11 +361,11 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 
 				@SuppressWarnings("BooleanVariableAlwaysNegated")
 				final boolean playerStandsOnSomething = this.player.verticalCollisionBelow;
+				this.player.move(MoverType.PLAYER, new Vec4(xDist, yDist, zDist, wDist));
 				if (isOnGround && !playerStandsOnSomething) {
 					this.forceSendPlayerSupportBlocks();
 				}
 
-				this.player.move(MoverType.PLAYER, new Vec4(xDist, yDist, zDist, wDist));
 				final double oyDist = yDist;
 				xDist = targetX - this.player.getX();
 				yDist = targetY - this.player.getY();
@@ -406,14 +403,9 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 						&& this.noBlocksAround(this.player);
 					//noinspection resource
 					this.player.level().getChunkSource().move(this.player);
-					final Vec4 clientDeltaMovement = new Vec4(
-						this.player.getX() - startX,
-						this.player.getY() - startY,
-						this.player.getZ() - startZ,
-						player4.getW() - startW
-					);
+					final Vec4 clientDeltaMovement = (Vec4) this.player.position().subtract(start);
 					this.player.setOnGroundWithMovement(isOnGround, horizontalCollision, clientDeltaMovement);
-					player4.doCheckFallDamage(clientDeltaMovement.x, clientDeltaMovement.y, clientDeltaMovement.z, clientDeltaMovement.w, isOnGround);
+					this.player.updateFallDistanceAndCheckFallDamageForClientControlledEntity(clientDeltaMovement, isOnGround);
 					this.handlePlayerKnownMovement(clientDeltaMovement);
 					if (movedUpwards) {
 						this.player.resetFallDistance();
@@ -428,14 +420,14 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 						this.player.tryResetCurrentImpulseContext();
 					}
 
-					((ServerPlayer4) this.player).checkMovementStatistics(this.player.getX() - startX, this.player.getY() - startY, this.player.getZ() - startZ, player4.getW() - startW);
+					((ServerPlayer4) this.player).checkMovementStatistics(clientDeltaMovement.x, clientDeltaMovement.y, clientDeltaMovement.z, clientDeltaMovement.w);
 					this.lastGoodX = this.player.getX();
 					this.lastGoodY = this.player.getY();
 					this.lastGoodZ = this.player.getZ();
 					this.lastGoodW = player4.getW();
 				} else {
-					this.teleport(startX, startY, startZ, startW, targetYRot, targetXRot, targetWRot, targetVRot);
-					player4.doCheckFallDamage(this.player.getX() - startX, this.player.getY() - startY, this.player.getZ() - startZ, player4.getW() - startW, isOnGround);
+					this.teleport(start.x, start.y, start.z, start.w, targetYRot, targetXRot, targetWRot, targetVRot);
+					this.player.updateFallDistanceAndCheckFallDamageForClientControlledEntity(this.player.position().subtract(start), isOnGround);
 					this.player.removeLatestMovementRecording();
 				}
 			}

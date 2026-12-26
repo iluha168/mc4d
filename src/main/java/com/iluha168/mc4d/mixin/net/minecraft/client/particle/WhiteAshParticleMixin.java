@@ -18,10 +18,13 @@ import org.spongepowered.asm.mixin.Shadow;
 @Mixin(WhiteAshParticle.class)
 abstract class WhiteAshParticleMixin extends BaseAshSmokeParticleMixin {
 	@Mixin(WhiteAshParticle.Provider.class)
-	static class ProviderMixin implements ParticleProvider4<SimpleParticleType> {
+	static abstract class ProviderMixin implements ParticleProvider4<SimpleParticleType> {
 		@Shadow
 		@Final
 		private SpriteSet sprites;
+
+		@Shadow
+		protected abstract float randomDirection(RandomSource random);
 
 		@Overwrite
 		@Deprecated
@@ -32,10 +35,10 @@ abstract class WhiteAshParticleMixin extends BaseAshSmokeParticleMixin {
 		}
 		@Override
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
-			final double xa = random.nextFloat() * -1.9 * random.nextFloat() * 0.1;
+			final double xa = this.randomDirection(random) * -1.9 * this.randomDirection(random) * 0.1;
 			final double ya = random.nextFloat() * -0.5 * random.nextFloat() * 0.1 * 5.0;
-			final double za = random.nextFloat() * -1.9 * random.nextFloat() * 0.1;
-			final double wa = random.nextFloat() * -1.9 * random.nextFloat() * 0.1;
+			final double za = this.randomDirection(random) * -1.9 * this.randomDirection(random) * 0.1;
+			final double wa = this.randomDirection(random) * -1.9 * this.randomDirection(random) * 0.1;
 			WhiteAshParticle particle = new WhiteAshParticle(level, x, y, z, xa, ya, za, 1.0F, this.sprites);
 			((BaseAshSmokeParticle4) particle).init_finish(w, 0.1F, -0.1F, 0.1F, 0.1F, xa, ya, za, wa);
 			return particle;

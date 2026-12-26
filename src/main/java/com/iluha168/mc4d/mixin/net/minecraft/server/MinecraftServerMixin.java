@@ -88,7 +88,7 @@ class MinecraftServerMixin implements MinecraftServer4 {
 
 	// TODO everything else
 
-	@Redirect(method = "createCommandSourceStack", at = @At(
+	@Redirect(method = "createCommandSourceStack(Lnet/minecraft/server/level/ServerLevel;)Lnet/minecraft/commands/CommandSourceStack;", at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/phys/Vec2;ZERO:Lnet/minecraft/world/phys/Vec2;",
 		opcode = Opcodes.GETSTATIC

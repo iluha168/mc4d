@@ -16,7 +16,6 @@ import net.minecraft.core.AxisCycle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.*;
@@ -243,10 +242,10 @@ class VoxelShapeMixin implements VoxelShape4 {
 	) {
 		Vec4 point4 = (Vec4) point;
 		((VoxelShape4) instance).forAllBoxes((x1, y1, z1, w1, x2, y2, z2, w2) -> {
-			final double x = Mth.clamp(point4.x, x1, x2);
-			final double y = Mth.clamp(point4.y, y1, y2);
-			final double z = Mth.clamp(point4.z, z1, z2);
-			final double w = Mth.clamp(point4.w, w1, w2);
+			final double x = Math.clamp(point4.x, x1, x2);
+			final double y = Math.clamp(point4.y, y1, y2);
+			final double z = Math.clamp(point4.z, z1, z2);
+			final double w = Math.clamp(point4.w, w1, w2);
 			Vec3 currentClosest = closest.get();
 			if (currentClosest == null || point4.distanceToSqr(x, y, z, w) < point.distanceToSqr(currentClosest)) {
 				closest.setValue(new Vec4(x, y, z, w));

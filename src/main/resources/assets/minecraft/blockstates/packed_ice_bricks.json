@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/packed_ice_bricks",
+      "w": {
+        "0;16": "minecraft:block/packed_ice_bricks"
+      }
+    }
+  }
+}

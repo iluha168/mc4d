@@ -9,6 +9,9 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.lib.apache.commons.ArrayUtils;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
@@ -16,7 +19,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -29,6 +31,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.Locale;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin extends LivingEntityMixin {
@@ -67,7 +71,7 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 	@Expression("nz != ?")
 	@ModifyExpressionValue(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean tick(boolean original, @Share("nw") LocalDoubleRef nw) {
-		nw.set(Mth.clamp(this.getW(), -(Level4.MAX_LEVEL_SIZE - 1), Level4.MAX_LEVEL_SIZE - 1));
+		nw.set(Math.clamp(this.getW(), -(Level4.MAX_LEVEL_SIZE - 1), Level4.MAX_LEVEL_SIZE - 1));
 		return original || nw.get() != this.getW();
 	}
 	@Redirect(method = "tick", at = @At(
@@ -201,10 +205,10 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 
 	@Redirect(method = "playServerSideSound", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
+		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
 	))
-	void playServerSideSound(Level level, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch) {
-		((Level4) level).playSound(except, x, y, z, this.getW(), sound, source, volume, pitch);
+	void playServerSideSound(Level level, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source) {
+		((Level4) level).playSound(except, x, y, z, this.getW(), sound, source);
 	}
 
 	@Redirect(method = "deflectProjectile", at = @At(
@@ -229,10 +233,10 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 	}
 	@Redirect(method = "travel", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
+		target = "Lnet/minecraft/world/entity/player/Player;addDeltaMovement(DDD)V"
 	))
-	Vec3 travel_add(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
+	void travel_addDeltaMovement(Player instance, double xd, double yd, double zd) {
+		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
 	}
 
 	@Redirect(method = "giveExperienceLevels", at = @At(
@@ -253,5 +257,13 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 	))
 	AABB isWithinBlockInteractionRange(BlockPos pos) {
 		return new AABB4(pos);
+	}
+
+	@WrapOperation(method = "debugInfoBuilder", at = @At(
+		value = "INVOKE",
+		target = "Ljava/lang/String;format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"
+	))
+	String debugInfoBuilder(Locale l, String format, Object[] args, Operation<String> original, @Local(name = "position") Vec3 position) {
+		return original.call(l, format.replace("]", ",%.2f]"), ArrayUtils.add(args, ((Vec4) position).w));
 	}
 }

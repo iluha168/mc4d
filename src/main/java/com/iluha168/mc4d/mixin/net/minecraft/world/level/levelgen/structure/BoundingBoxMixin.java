@@ -362,6 +362,38 @@ class BoundingBoxMixin implements BoundingBox4 {
 		consumer.accept(pos4.set(this.minX, this.minY, this.minZ, this.minW));
 	}
 
+	@Redirect(method = "forAllTopCorners", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
+	))
+	BlockPos.MutableBlockPos forAllTopCorners(BlockPos.MutableBlockPos instance, int x, int y, int z) {
+		return ((BlockPos4.MutableBlockPos) instance).set(x, y, z, this.maxW());
+	}
+	@Inject(method = "forAllTopCorners", at = @At("TAIL"))
+	void forAllTopCorners(Consumer<BlockPos> consumer, CallbackInfo ci, @Local(name = "pos") BlockPos.MutableBlockPos pos) {
+		final BlockPos4.MutableBlockPos pos4 = (BlockPos4.MutableBlockPos) pos;
+		consumer.accept(pos4.set(this.maxX, this.maxY, this.maxZ, this.minW));
+		consumer.accept(pos4.set(this.minX, this.maxY, this.maxZ, this.minW));
+		consumer.accept(pos4.set(this.maxX, this.maxY, this.minZ, this.minW));
+		consumer.accept(pos4.set(this.minX, this.maxY, this.minZ, this.minW));
+	}
+
+	@Redirect(method = "forAllBottomCorners", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
+	))
+	BlockPos.MutableBlockPos forAllBottomCorners(BlockPos.MutableBlockPos instance, int x, int y, int z) {
+		return ((BlockPos4.MutableBlockPos) instance).set(x, y, z, this.maxW());
+	}
+	@Inject(method = "forAllBottomCorners", at = @At("TAIL"))
+	void forAllBottomCorners(Consumer<BlockPos> consumer, CallbackInfo ci, @Local(name = "pos") BlockPos.MutableBlockPos pos) {
+		BlockPos4.MutableBlockPos pos4 = (BlockPos4.MutableBlockPos) pos;
+		consumer.accept(pos4.set(this.maxX, this.minY, this.maxZ, this.minW));
+		consumer.accept(pos4.set(this.minX, this.minY, this.maxZ, this.minW));
+		consumer.accept(pos4.set(this.maxX, this.minY, this.minZ, this.minW));
+		consumer.accept(pos4.set(this.minX, this.minY, this.minZ, this.minW));
+	}
+
 	@Definition(id = "add", method = "Lcom/google/common/base/MoreObjects$ToStringHelper;add(Ljava/lang/String;I)Lcom/google/common/base/MoreObjects$ToStringHelper;")
 	@Definition(id = "minZ", field = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;minZ:I")
 	@Expression("?.add(?, this.minZ)")

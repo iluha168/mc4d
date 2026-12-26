@@ -72,6 +72,13 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 
 	@Redirect(method = "handleEntityPositionSync", at = @At(
 		value = "INVOKE",
+		target = "Lnet/minecraft/world/entity/Entity;lerpHeadTo(F)V"
+	))
+	void handleEntityPositionSync_lerpHeadTo(Entity entity, float yRot, @Local(argsOnly = true, name = "packet") ClientboundEntityPositionSyncPacket packet) {
+		((Entity4) entity).lerpHeadTo(yRot, ClientboundEntityPositionSyncPacket4.as(packet).wHeadRot());
+	}
+	@Redirect(method = "handleEntityPositionSync", at = @At(
+		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;moveOrInterpolateTo(Lnet/minecraft/world/entity/PositionPath;FF)V"
 	))
 	void handleEntityPositionSync_moveOrInterpolate(Entity entity, PositionPath position, float yRot, float xRot, @Local(argsOnly = true, name = "packet") ClientboundEntityPositionSyncPacket packet) {
@@ -111,10 +118,10 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 
 	@Redirect(method = "handleRotateMob", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;lerpHeadTo(FI)V"
+		target = "Lnet/minecraft/world/entity/Entity;lerpHeadTo(F)V"
 	))
-	void handleRotateMob(Entity instance, float yRot, int steps, @Local(argsOnly = true, name = "packet") ClientboundRotateHeadPacket packet) {
-		((Entity4) instance).lerpHeadTo(yRot, ((ClientboundRotateHeadPacket4) packet).getWHeadRot(), steps);
+	void handleRotateMob(Entity instance, float yRot, @Local(argsOnly = true, name = "packet") ClientboundRotateHeadPacket packet) {
+		((Entity4) instance).lerpHeadTo(yRot, ((ClientboundRotateHeadPacket4) packet).getWHeadRot());
 	}
 
 	@ModifyExpressionValue(method = "handleMovePlayer", at = @At(

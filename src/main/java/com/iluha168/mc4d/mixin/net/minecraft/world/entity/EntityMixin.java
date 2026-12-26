@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
+import com.iluha168.mc4d.api.net.minecraft.CrashReportUtil4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
@@ -44,14 +45,15 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.DevUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.Util;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityInLevelCallback;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -135,18 +137,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 
 	@Shadow
 	public abstract void setDeltaMovement(Vec3 deltaMovement);
-
-	@Shadow
-	public abstract boolean touchingUnloadedChunk();
-
-	@Shadow
-	protected abstract void checkSupportingBlock(boolean onGround, @Nullable Vec3 movement);
-
-	@Shadow
-	public abstract BlockPos getOnPosLegacy();
-
-	@Shadow
-	protected abstract void checkFallDamage(double ya, boolean onGround, BlockState onState, BlockPos pos);
 
 	@Shadow
 	public boolean horizontalCollision;
@@ -311,7 +301,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Override
 	public void setWRot(float wRot) {
 		if (!Float.isFinite(wRot)) {
-			Util.logAndPauseIfInIde("Invalid entity rotation: " + wRot + ", discarding.");
+			DevUtil.logAndPauseIfInIde("Invalid entity rotation: " + wRot + ", discarding.");
 		} else {
 			this.wRot = Math.clamp(wRot % 360.0F, -90.0F, 90.0F);
 		}
@@ -332,7 +322,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Override
 	public void setVRot(float vRot) {
 		if (!Float.isFinite(vRot)) {
-			Util.logAndPauseIfInIde("Invalid entity rotation: " + vRot + ", discarding.");
+			DevUtil.logAndPauseIfInIde("Invalid entity rotation: " + vRot + ", discarding.");
 		} else {
 			this.vRot = vRot;
 		}
@@ -432,15 +422,15 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		final float vDelta = (float) vo * 0.15F;
 		this.setXRot(this.getXRot() + xDelta);
 		this.setYRot(this.getYRot() + yDelta);
-		this.setWRot(Mth.clamp(this.getWRot() + wDelta, -90.0F, 90.0F));
+		this.setWRot(Math.clamp(this.getWRot() + wDelta, -90.0F, 90.0F));
 		this.setVRot(this.getVRot() + vDelta);
-		this.setXRot(Mth.clamp(this.getXRot(), -90.0F, 90.0F));
+		this.setXRot(Math.clamp(this.getXRot(), -90.0F, 90.0F));
 		this.xRotO += xDelta;
 		this.yRotO += yDelta;
 		this.wRotO += wDelta;
 		this.vRotO += vDelta;
-		this.xRotO = Mth.clamp(this.xRotO, -90.0F, 90.0F);
-		this.wRotO = Mth.clamp(this.wRotO, -90.0F, 90.0F);
+		this.xRotO = Math.clamp(this.xRotO, -90.0F, 90.0F);
+		this.wRotO = Math.clamp(this.wRotO, -90.0F, 90.0F);
 		if (this.vehicle != null) {
 			this.vehicle.onPassengerTurned((Entity) (Object) this);
 		}
@@ -687,10 +677,10 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 
 	@Redirect(method = "applyGravity", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
+		target = "Lnet/minecraft/world/entity/Entity;addDeltaMovement(DDD)V"
 	))
-	Vec3 applyGravity(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
+	void applyGravity(Entity instance, double xd, double yd, double zd) {
+		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
 	}
 
 	@Redirect(method = "playSound(Lnet/minecraft/sounds/SoundEvent;FF)V", at = @At(
@@ -699,21 +689,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	))
 	void playSound(Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch) {
 		((Level4) instance).playSound(except, x, y, z, this.getW(), sound, source, volume, pitch);
-	}
-
-	@Overwrite
-	@Deprecated
-	public final void doCheckFallDamage(double xa, double ya, double za, boolean onGround) {
-		throw Err4.arguments3("Entity4#doCheckFallDamage");
-	}
-	@Override
-	public void doCheckFallDamage(double xa, double ya, double za, double wa, boolean onGround) {
-		if (!this.touchingUnloadedChunk()) {
-			this.checkSupportingBlock(onGround, new Vec4(xa, ya, za, wa));
-			BlockPos pos = this.getOnPosLegacy();
-			BlockState state = this.level.getBlockState(pos);
-			this.checkFallDamage(ya, onGround, state, pos);
-		}
 	}
 
 	@Redirect(method = "isInRain", at = @At(
@@ -754,7 +729,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		double w = this.getW() + (this.random.nextDouble() - 0.5) * this.dimensions.width();
 		final int posW = Vec4i.getW(pos);
 		if (Vec4i.getW(entityPosition) != posW) {
-			w = Mth.clamp(w, posW, posW + 1.0);
+			w = Math.clamp(w, posW, posW + 1.0);
 		}
 		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, ((Vec4) movement).w * -4.0);
 	}
@@ -807,8 +782,8 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Override
 	public void absSnapRotationTo(float yRot, float xRot, float wRot, float vRot) {
 		this.setYRot(yRot % 360.0F);
-		this.setXRot(Mth.clamp(xRot, -90.0F, 90.0F) % 360.0F);
-		this.setWRot(Mth.clamp(wRot, -90.0F, 90.0F) % 360.0F);
+		this.setXRot(Math.clamp(xRot, -90.0F, 90.0F) % 360.0F);
+		this.setWRot(Math.clamp(wRot, -90.0F, 90.0F) % 360.0F);
 		this.setVRot(vRot % 360.0F);
 		this.yRotO = this.getYRot();
 		this.xRotO = this.getXRot();
@@ -823,9 +798,9 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	}
 	@Override
 	public void absSnapTo(double x, double y, double z, double w) {
-		double cx = Mth.clamp(x, -3.0E7, 3.0E7);
-		double cz = Mth.clamp(z, -3.0E7, 3.0E7);
-		double cw = Mth.clamp(w, -3.0E7, 3.0E7);
+		double cx = Math.clamp(x, -3.0E7, 3.0E7);
+		double cz = Math.clamp(z, -3.0E7, 3.0E7);
+		double cw = Math.clamp(w, -3.0E7, 3.0E7);
 		this.xo = cx;
 		this.yo = y;
 		this.zo = cz;
@@ -1198,7 +1173,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		@Local(name = "pos") Vec3 pos,
 		@Local(name = "maxHorizontalPosition") double maxHorizontalPosition
 	) {
-		this.setPosRaw(x, y, z, Mth.clamp(((Vec4) pos).w, -maxHorizontalPosition, maxHorizontalPosition));
+		this.setPosRaw(x, y, z, Math.clamp(((Vec4) pos).w, -maxHorizontalPosition, maxHorizontalPosition));
 	}
 	@Inject(method = "load", at = @At(
 		value = "INVOKE",
@@ -1313,11 +1288,11 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 
 	@Overwrite
 	@Deprecated
-	public void lerpHeadTo(float yRot, int steps) {
+	public void lerpHeadTo(float yRot) {
 		throw Err4.rotation("Entity4#lerpHeadTo");
 	}
 	@Override
-	public void lerpHeadTo(float yHeadRot, float wHeadRot, int steps) {
+	public void lerpHeadTo(float yHeadRot, float wHeadRot) {
 		this.setYHeadRot(yHeadRot, wHeadRot);
 	}
 
@@ -1544,7 +1519,23 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.setOldRot();
 	}
 
-	// TODO fillCrashReportCategory
+	@Expression("?.?('Entity\\'s Exact location', @(?))")
+	@ModifyExpressionValue(method = "fillCrashReportCategory", at = @At("MIXINEXTRAS:EXPRESSION"))
+	String fillCrashReportCategory_exactLocation(String original) {
+		return original + String.format(Locale.ROOT, ", %.2f", this.getW());
+	}
+	@Redirect(method = "fillCrashReportCategory", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/CrashReportUtil;formatLocation(Lnet/minecraft/world/level/LevelHeightAccessor;III)Ljava/lang/String;"
+	))
+	String fillCrashReportCategory_blockLocation(LevelHeightAccessor levelHeightAccessor, int x, int y, int z) {
+		return CrashReportUtil4.formatLocation(levelHeightAccessor, x, y, z, Mth.floor(this.getW()));
+	}
+	@Expression("?.?('Entity\\'s Momentum', @(?))")
+	@ModifyExpressionValue(method = "fillCrashReportCategory", at = @At("MIXINEXTRAS:EXPRESSION"))
+	String fillCrashReportCategory_momentum(String original, @Local(name = "movement") Vec3 movement) {
+		return original + String.format(Locale.ROOT, ", %.2f", ((Vec4) movement).w);
+	}
 
 	@Overwrite
 	@Deprecated
@@ -1681,6 +1672,12 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		throw Err4.arguments3("Entity#setDeltaMovement(Vec4)");
 	}
 
+	@Overwrite
+	@Deprecated
+	public void addDeltaMovement(double xd, double yd, double zd) {
+		throw Err4.arguments3("Entity#addDeltaMovement(Vec4)");
+	}
+
 	@Override
 	public int getBlockW() {
 		return Vec4i.getW(this.blockPosition);
@@ -1779,26 +1776,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	}
 
 	// TODO getVisualRotationYInDegrees (compass)
-
-	@Overwrite
-	@Deprecated
-	protected void lerpPositionAndRotationStep(int stepsToTarget, double targetX, double targetY, double targetZ, double targetYRot, double targetXRot) {
-		throw Err4.arguments3("Entity4#lerpPositionAndRotationStep");
-	}
-	@Override
-	public void lerpPositionAndRotationStep(int stepsToTarget, double targetX, double targetY, double targetZ, double targetW, double targetYRot, double targetXRot, double targetWRot, double targetVRot) {
-		final double alpha = 1.0 / stepsToTarget;
-		final double x = Mth.lerp(alpha, this.getX(), targetX);
-		final double y = Mth.lerp(alpha, this.getY(), targetY);
-		final double z = Mth.lerp(alpha, this.getZ(), targetZ);
-		final double w = Mth.lerp(alpha, this.getW(), targetW);
-		float yRot = (float)Mth.rotLerp(alpha, this.getYRot(), targetYRot);
-		float xRot = (float)Mth.lerp(alpha, this.getXRot(), targetXRot);
-		float wRot = (float)Mth.lerp(alpha, this.getWRot(), targetWRot);
-		float vRot = (float)Mth.rotLerp(alpha, this.getVRot(), targetVRot);
-		this.setPos(new Vec4(x, y, z, w));
-		this.setRot(yRot, xRot, wRot, vRot);
-	}
 
 	// TODO MoveFunction
 }

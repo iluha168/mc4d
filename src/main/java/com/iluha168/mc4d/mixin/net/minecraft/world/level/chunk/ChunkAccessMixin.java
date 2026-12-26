@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk;
 
+import com.iluha168.mc4d.api.net.minecraft.CrashReportUtil4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.blockscan.BlockScanUtils4;
@@ -7,20 +8,13 @@ import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
-import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
@@ -28,44 +22,21 @@ import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.blockscan.BlockStateConsumer;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
-import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.EnumSet;
-import java.util.Map;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
 @Mixin(ChunkAccess.class)
 public abstract class ChunkAccessMixin implements ChunkAccess4 {
-	@Shadow
-	@Final
-	protected Map<Heightmap.Types, Heightmap> heightmaps;
-
-	@Shadow
-	@Final
-	private static Logger LOGGER;
-
-	@Shadow
-	public int getMinY() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
-
-	@Shadow
-	public int getHeight() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
-
 	@Shadow
 	@Final
 	public LevelChunkSection[] sections;
@@ -74,6 +45,17 @@ public abstract class ChunkAccessMixin implements ChunkAccess4 {
 	@Final
 	protected ChunkPos chunkPos;
 
+	@Shadow
+	public abstract Heightmap getHeightmap(Heightmap.Types type);
+
+	@ModifyArg(method = "getHeightmap", at = @At(
+		value = "INVOKE",
+		target = "Lorg/slf4j/Logger;error(Ljava/lang/String;[Ljava/lang/Object;)V"
+	))
+	String getHeightmap(String format) {
+		return format + " " + ChunkPos4.as(this.chunkPos).w();
+	}
+
 	@Overwrite
 	@Deprecated
 	public int getHeight(Heightmap.Types type, int x, int z) {
@@ -81,18 +63,7 @@ public abstract class ChunkAccessMixin implements ChunkAccess4 {
 	}
 	@Override
 	public int getHeight(Heightmap.Types type, int x, int z, int w) {
-		Heightmap heightmap = this.heightmaps.get(type);
-		if (heightmap == null) {
-			//noinspection ConstantValue
-			if (SharedConstants.IS_RUNNING_IN_IDE && ((ChunkAccess) (Object) this) instanceof LevelChunk) {
-				LOGGER.error("Unprimed heightmap: {} {} {} {}", type, x, z, w);
-			}
-
-			Heightmap.primeHeightmaps((ChunkAccess) (Object) this, EnumSet.of(type));
-			heightmap = this.heightmaps.get(type);
-		}
-
-		return ((Heightmap4) heightmap).getFirstAvailable(
+		return ((Heightmap4) this.getHeightmap(type)).getFirstAvailable(
 			SectionPos.sectionRelative(x),
 			SectionPos.sectionRelative(z),
 			SectionPos.sectionRelative(w)
@@ -114,45 +85,35 @@ public abstract class ChunkAccessMixin implements ChunkAccess4 {
 
 	@Overwrite
 	@Deprecated
-	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
-		throw Err4.arguments3("BiomeResolver4#getNoiseBiome");
+	public Holder<Biome> getBiome(int x, int y, int z) {
+		throw Err4.arguments3("BiomeResolver4#getBiome");
 	}
 	@Override
-	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {
+	public Holder<Biome> getBiome(int x, int y, int z, int w) {
+		final LevelHeightAccessor This = (LevelHeightAccessor) this;
 		try {
-			int quartMinY = QuartPos.fromBlock(this.getMinY());
-			int quartMaxY = quartMinY + QuartPos.fromBlock(this.getHeight()) - 1;
-			int clampedQuartY = Mth.clamp(quartY, quartMinY, quartMaxY);
-			int sectionIndex = ((LevelHeightAccessor) this).getSectionIndex(QuartPos.toBlock(clampedQuartY));
-			return ((LevelChunkSection4) this.sections[sectionIndex]).getNoiseBiome(quartX & 3, clampedQuartY & 3, quartZ & 3, quartW & 3);
-		} catch (Throwable var8) {
-			CrashReport report = CrashReport.forThrowable(var8, "Getting biome");
-			CrashReportCategory category = report.addCategory("Biome being got");
-			category.setDetail("Location", () -> CrashReportCategory.formatLocation((LevelHeightAccessor) this, quartX, quartY, quartZ)); // TODO formatLocation4
+			final int clampedY = Math.clamp(y, This.getMinY(), This.getMaxY());
+			return ((LevelChunkSection4) this.sections[This.getSectionIndex(clampedY)]).getBiome(
+				SectionPos.sectionRelative(x),
+				SectionPos.sectionRelative(clampedY),
+				SectionPos.sectionRelative(z),
+				SectionPos.sectionRelative(w)
+			);
+		} catch (Throwable t) {
+			final CrashReport report = CrashReport.forThrowable(t, "Getting biome");
+			final CrashReportCategory category = report.addCategory("Biome being got");
+			category.setDetail("Location", () -> CrashReportUtil4.formatLocation(This, x, y, z, w));
 			throw new ReportedException(report);
 		}
 	}
 
-	@Definition(id = "quartMinZ", local = @Local(type = int.class, name = "quartMinZ"))
-	@Expression("quartMinZ = @(?)")
-	@Inject(method = "fillBiomesFromNoise", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void fillBiomesFromNoise_quartMinW(
-		BiomeResolver biomeResolver, CallbackInfo ci,
-		@Local(name = "pos") ChunkPos pos,
-		@Share("quartMinW") LocalIntRef quartMinW
-	) {
-		quartMinW.set(QuartPos.fromBlock(ChunkPos4.as(pos).getMinBlockW()));
-	}
-	@Redirect(method = "fillBiomesFromNoise", at = @At(
+	@Redirect(method = "fillBiomes", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/chunk/LevelChunkSection;fillBiomesFromNoise(Lnet/minecraft/world/level/biome/BiomeResolver;III)V"
+		target = "Lnet/minecraft/world/level/chunk/LevelChunkSection;fillBiome(Lnet/minecraft/world/level/biome/BiomeResolver;III)V"
 	))
-	void fillBiomesFromNoise(
-		LevelChunkSection section, BiomeResolver biomeResolver,
-		int quartMinX, int quartMinY, int quartMinZ, @Share("quartMinW") LocalIntRef quartMinW
-	) {
-		if (!(section instanceof LevelChunkSection4 section4 && biomeResolver instanceof BiomeResolver4 biomeResolver4))
-			throw Err4.container3();
-		section4.fillBiomesFromNoise(biomeResolver4, quartMinX, quartMinY, quartMinZ, quartMinW.get());
+	void fillBiomes(LevelChunkSection section, BiomeResolver biomeResolver, int minX, int minY, int minZ, @Local(name = "pos") ChunkPos pos) {
+		if (!(biomeResolver instanceof BiomeResolver4 biomeResolver4)) throw Err4.container3();
+		final int minW = ChunkPos4.as(pos).getMinBlockW();
+		((LevelChunkSection4) section).fillBiome(biomeResolver4, minX, minY, minZ, minW);
 	}
 }

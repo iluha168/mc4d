@@ -2,6 +2,7 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ItemPickupParticle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ItemPickupParticleGroup4;
+import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.state.EntityRenderState4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -32,22 +33,33 @@ class ItemPickupParticleGroupMixin implements ItemPickupParticleGroup4 {
 			return this.wOffset;
 		}
 
+		@Redirect(method = "fromParticle", at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/phys/Vec3;distanceToSqr(DDD)D"
+		))
+		private static double fromParticle_distanceToSqr(
+			Vec3 pos, double xx, double yy, double zz,
+			@Local(argsOnly = true, name = "particle") ItemPickupParticle particle,
+			@Local(argsOnly = true, name = "partialTickTime") float partialTickTime,
+			@Local(name = "state") EntityRenderState state,
+			@Local(name = "time") float time
+		) {
+			final ItemPickupParticle4 particle4 = (ItemPickupParticle4) particle;
+			final double wt = Mth.lerp(partialTickTime, particle4.targetWOld(), particle4.targetW());
+			final double ww = Mth.lerp(time, ((Particle4) particle).w(), wt);
+			((EntityRenderState4) state).setW(ww);
+			return ((Vec4) pos).distanceToSqr(xx, yy, zz, ww);
+		}
 		@ModifyExpressionValue(method = "fromParticle", at = @At(
 			value = "NEW",
 			target = "(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;DDD)Lnet/minecraft/client/particle/ItemPickupParticleGroup$ParticleInstance;"
 		))
-		private static ItemPickupParticleGroup.ParticleInstance fromParticle(
+		private static ItemPickupParticleGroup.ParticleInstance fromParticle_wOffset(
 			ItemPickupParticleGroup.ParticleInstance original,
-			@Local(argsOnly = true, name = "particle") ItemPickupParticle particle,
-			@Local(argsOnly = true, name = "partialTickTime") float partialTickTime,
-			@Local(name = "time") float time,
+			@Local(name = "state") EntityRenderState state,
 			@Local(name = "pos") Vec3 pos
 		) {
-			ItemPickupParticle4 particle4 = (ItemPickupParticle4) particle;
-			EntityRenderState4 renderState4 = (EntityRenderState4) particle.itemRenderState;
-			final double wt = Mth.lerp(partialTickTime, particle4.targetWOld(), particle4.targetW());
-			final double ww = Mth.lerp(time, renderState4.w(), wt);
-			((ParticleInstanceMixin) (Object) original).wOffset = ww - ((Vec4) pos).w;
+			((ParticleInstanceMixin) (Object) original).wOffset = ((EntityRenderState4) state).w() - ((Vec4) pos).w;
 			return original;
 		}
 	}

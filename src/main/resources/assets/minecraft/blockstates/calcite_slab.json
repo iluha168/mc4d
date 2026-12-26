@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/calcite_slab",
+      "w": {
+        "0;16": "minecraft:block/calcite_slab"
+      }
+    },
+    "type=double": {
+      "model": "minecraft:block/calcite",
+      "w": {
+        "0;16": "minecraft:block/calcite"
+      }
+    },
+    "type=top": {
+      "model": "minecraft:block/calcite_slab_top",
+      "w": {
+        "0;16": "minecraft:block/calcite_slab_top"
+      }
+    }
+  }
+}

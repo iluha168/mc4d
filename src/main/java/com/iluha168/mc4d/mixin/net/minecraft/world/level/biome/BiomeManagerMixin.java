@@ -1,21 +1,15 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.biome;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeManager4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.biome.NoiseBiomeResolver4;
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
-import net.minecraft.util.LinearCongruentialGenerator;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BiomeManager.class)
 class BiomeManagerMixin implements BiomeManager4 {
@@ -24,20 +18,17 @@ class BiomeManagerMixin implements BiomeManager4 {
 	private long biomeZoomSeed;
 
 	@Shadow
-	private static double getFiddle(long rval) {
+	@Final
+	private NoiseBiomeResolver noiseBiomeSource;
+
+	@Shadow
+	public static long nextFiddleSeed(long seed, long fiddleSeed) {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
 	@Shadow
-	@Final
-	private BiomeResolver noiseBiomeSource;
-
-	@Redirect(method = "getBiome(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/Holder;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/biome/BiomeManager;getBiome(III)Lnet/minecraft/core/Holder;"
-	))
-	Holder<Biome> getBiome(BiomeManager instance, int x, int y, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((BiomeManager4) instance).getBiome(x, y, z, Vec4i.getW(pos));
+	public static double getFiddle(long rval) {
+		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
 	@Overwrite
@@ -47,7 +38,7 @@ class BiomeManagerMixin implements BiomeManager4 {
 	}
 	@Override
 	public Holder<Biome> getBiome(int x, int y, int z, int w) {
-		if (!(this.noiseBiomeSource instanceof BiomeResolver4 noiseBiomeSource4)) {
+		if (!(this.noiseBiomeSource instanceof NoiseBiomeResolver4 noiseBiomeSource4)) {
 			throw Err4.container3();
 		}
 		final int absX = x - 2;
@@ -92,36 +83,16 @@ class BiomeManagerMixin implements BiomeManager4 {
 		return noiseBiomeSource4.getNoiseBiome(biomeX, biomeY, biomeZ, biomeW);
 	}
 
+	@SuppressWarnings("deprecation")
 	@Overwrite
 	@Deprecated
-	public Holder<Biome> getNoiseBiomeAtPosition(double x, double y, double z) {
-		throw Err4.arguments3("BiomeManager4#getNoiseBiomeAtPosition");
-	}
-	public Holder<Biome> getNoiseBiomeAtPosition(double x, double y, double z, double w) {
-		int quartX = QuartPos.fromBlock(Mth.floor(x));
-		int quartY = QuartPos.fromBlock(Mth.floor(y));
-		int quartZ = QuartPos.fromBlock(Mth.floor(z));
-		int quartW = QuartPos.fromBlock(Mth.floor(w));
-		return this.getNoiseBiomeAtQuart(quartX, quartY, quartZ, quartW);
-	}
-
-	@Redirect(method = "getNoiseBiomeAtPosition(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/Holder;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/biome/BiomeManager;getNoiseBiomeAtQuart(III)Lnet/minecraft/core/Holder;"
-	))
-	Holder<Biome> getNoiseBiomeAtPosition(BiomeManager instance, int quartX, int quartY, int quartZ, @Local(argsOnly = true, name = "blockPos") BlockPos blockPos) {
-		final int quartW = QuartPos.fromBlock(Vec4i.getW(blockPos));
-		return ((BiomeManager4) instance).getNoiseBiomeAtQuart(quartX, quartY, quartZ, quartW);
-	}
-
-	@Overwrite
-	@Deprecated
-	public Holder<Biome> getNoiseBiomeAtQuart(int quartX, int quartY, int quartZ) {
-		throw Err4.arguments3("BiomeManager4#getNoiseBiomeAtQuart");
+	public @NonNull Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
+		throw Err4.arguments3("NoiseBiomeResolver4#getNoiseBiome");
 	}
 	@Override
-	public Holder<Biome> getNoiseBiomeAtQuart(int quartX, int quartY, int quartZ, int quartW) {
-		return ((BiomeResolver4) this.noiseBiomeSource).getNoiseBiome(quartX, quartY, quartZ, quartW);
+	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {
+		if (!(this.noiseBiomeSource instanceof NoiseBiomeResolver4 noiseBiomeSource4)) throw Err4.container3();
+		return noiseBiomeSource4.getNoiseBiome(quartX, quartY, quartZ, quartW);
 	}
 
 	@Overwrite
@@ -131,24 +102,23 @@ class BiomeManagerMixin implements BiomeManager4 {
 	}
 	@Unique
 	private static double getFiddledDistance(long seed, int xRandom, int yRandom, int zRandom, int wRandom, double distanceX, double distanceY, double distanceZ, double distanceW) {
-		long rval = LinearCongruentialGenerator.next(seed, xRandom);
-		rval = LinearCongruentialGenerator.next(rval, yRandom);
-		rval = LinearCongruentialGenerator.next(rval, zRandom);
-		rval = LinearCongruentialGenerator.next(rval, wRandom);
-		rval = LinearCongruentialGenerator.next(rval, xRandom);
-		rval = LinearCongruentialGenerator.next(rval, yRandom);
-		rval = LinearCongruentialGenerator.next(rval, zRandom);
-		rval = LinearCongruentialGenerator.next(rval, wRandom);
-		double fiddleX = getFiddle(rval);
-		rval = LinearCongruentialGenerator.next(rval, seed);
-		double fiddleY = getFiddle(rval);
-		rval = LinearCongruentialGenerator.next(rval, seed);
-		double fiddleZ = getFiddle(rval);
-		rval = LinearCongruentialGenerator.next(rval, seed);
-		double fiddleW = getFiddle(rval);
+		long fiddleSeed = BiomeManager4.prepareFiddleSeed(seed, xRandom, yRandom, zRandom, wRandom);
+		final double fiddleX = getFiddle(fiddleSeed);
+		fiddleSeed = nextFiddleSeed(seed, fiddleSeed);
+		final double fiddleY = getFiddle(fiddleSeed);
+		fiddleSeed = nextFiddleSeed(seed, fiddleSeed);
+		final double fiddleZ = getFiddle(fiddleSeed);
+		fiddleSeed = nextFiddleSeed(seed, fiddleSeed);
+		final double fiddleW = getFiddle(fiddleSeed);
 		return Mth.square(distanceW + fiddleW)
 			 + Mth.square(distanceZ + fiddleZ)
 			 + Mth.square(distanceY + fiddleY)
 			 + Mth.square(distanceX + fiddleX);
+	}
+
+	@Overwrite
+	@Deprecated
+	public static long prepareFiddleSeed(long seed, int xRandom, int yRandom, int zRandom) {
+		throw Err4.arguments3("BiomeManager4#prepareFiddleSeed");
 	}
 }

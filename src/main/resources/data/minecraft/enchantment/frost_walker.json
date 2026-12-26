@@ -50,7 +50,10 @@
               },
               {
                 "type": "minecraft:matching_fluids",
-                "fluids": "minecraft:water"
+                "fluids": "minecraft:water",
+                "state": {
+                  "source": "true"
+                }
               },
               {
                 "type": "minecraft:unobstructed"

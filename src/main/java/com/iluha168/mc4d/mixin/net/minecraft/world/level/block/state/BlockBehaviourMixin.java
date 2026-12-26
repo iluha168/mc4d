@@ -11,7 +11,6 @@ import com.llamalad7.mixinextras.lib.apache.commons.ArrayUtils;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -45,7 +44,7 @@ class BlockBehaviourMixin {
 			@Local(name = "seed") long seed,
 			@Local(name = "maxHorizontalOffset") float maxHorizontalOffset
 		) {
-			final double w = Mth.clamp(((float) (seed >> 12 & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
+			final double w = Math.clamp(((float) (seed >> 12 & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
 			return new Vec4(x, y, z, w);
 		}
 	}

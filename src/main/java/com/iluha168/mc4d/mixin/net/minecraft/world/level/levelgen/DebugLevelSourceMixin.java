@@ -1,23 +1,34 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
+import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.DebugLevelSource4;
+import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk.ChunkGeneratorMixin;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.world.level.*;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.DebugLevelSource;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -73,22 +84,12 @@ class DebugLevelSourceMixin extends ChunkGeneratorMixin implements DebugLevelSou
 	BlockPos.MutableBlockPos applyBiomeDecoration_set(BlockPos.MutableBlockPos instance, int x, int y, int z, @Share("worldW") LocalIntRef worldW) {
 		return ((BlockPos4.MutableBlockPos) instance).set(x, y, z, worldW.get());
 	}
-	@Redirect(method = "applyBiomeDecoration", at = @At(
+	@WrapOperation(method = "applyBiomeDecoration", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/levelgen/DebugLevelSource;getBlockStateFor(II)Lnet/minecraft/world/level/block/state/BlockState;"
 	))
-	BlockState applyBiomeDecoration(int worldX, int worldZ, @Share("worldW") LocalIntRef worldW) {
-		return DebugLevelSource4.getBlockStateFor(worldX, worldZ, worldW.get());
-	}
-
-	@Overwrite
-	@Deprecated
-	public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor heightAccessor, RandomState randomState) {
-		throw Err4.arguments2("ChunkGenerator4#getBaseHeight");
-	}
-	@Override
-	public int getBaseHeight(int x, int z, int w, Heightmap.Types type, LevelHeightAccessor heightAccessor, RandomState randomState) {
-		return 0;
+	BlockState applyBiomeDecoration_getBlockStateFor(DebugLevelSource instance, int worldX, int worldZ, Operation<BlockState> original, @Share("worldW") LocalIntRef worldW) {
+		return worldW.get() == SLICE_W ? original.call(instance, worldX, worldZ) : Blocks.AIR.defaultBlockState();
 	}
 
 	@Overwrite
@@ -98,12 +99,36 @@ class DebugLevelSourceMixin extends ChunkGeneratorMixin implements DebugLevelSou
 	}
 	@Override
 	public NoiseColumn getBaseColumn(int x, int z, int w, LevelHeightAccessor heightAccessor, RandomState randomState) {
-		return new NoiseColumn(0, new BlockState[0]);
+		return new NoiseColumn(heightAccessor.getMinY(), 0);
 	}
 
-	@Overwrite
-	@Deprecated
-	public static BlockState getBlockStateFor(int worldX, int worldZ) {
-		throw Err4.arguments2("DebugLevelSource4#getBlockStateFor");
+	@Inject(method = "spawnOriginalMobs", at = @At("HEAD"), cancellable = true)
+	void spawnOriginalMobs(WorldGenRegion worldGenRegion, CallbackInfo ci) {
+		if (ChunkPos4.as(worldGenRegion.getCenter()).w() != SectionPos.blockToSectionCoord(SLICE_W)) ci.cancel();
+	}
+
+	@Redirect(method = "spawnEntity", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/entity/Entity;setPos(DDD)V"
+	))
+	void spawnEntity_setPos(Entity entity, double x, double y, double z) {
+		entity.setPos(new Vec4(x, y, z, SLICE_W));
+	}
+	@Redirect(method = "spawnEntity", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/entity/AgeableMob;setPos(DDD)V"
+	))
+	void spawnEntity_baby(AgeableMob baby, double x, double y, double z) {
+		baby.setPos(new Vec4(x, y, z, SLICE_W));
+	}
+
+	@Inject(method = "addEntity", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/entity/Entity;setYRot(F)V"
+	))
+	void addEntity(WorldGenRegion worldGenRegion, Entity entity, CallbackInfo ci) {
+		final Entity4 entity4 = (Entity4) entity;
+		entity4.setWRot(0.0F);
+		entity4.setVRot(0.0F);
 	}
 }

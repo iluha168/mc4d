@@ -4,7 +4,6 @@ import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.BlockUtil;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Locale;
@@ -20,14 +19,14 @@ public interface BlockUtil4 {
 		int xRadius, int yRadius, int zRadius, int wRadius
 	) {
 		return packDifferenceInPositionInternal(
-			Mth.clamp(xRadius, 0, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
-			Mth.clamp(yRadius, 0, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
-			Mth.clamp(zRadius, 0, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
-			Mth.clamp(wRadius, 0, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
-			Mth.clamp(testPos.getX() - pos.getX(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
-			Mth.clamp(testPos.getY() - pos.getY(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
-			Mth.clamp(testPos.getZ() - pos.getZ(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
-			Mth.clamp(Vec4i.getW(testPos) - Vec4i.getW(pos), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS)
+			Math.clamp(xRadius, 0, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
+			Math.clamp(yRadius, 0, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
+			Math.clamp(zRadius, 0, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
+			Math.clamp(wRadius, 0, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
+			Math.clamp(testPos.getX() - pos.getX(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
+			Math.clamp(testPos.getY() - pos.getY(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
+			Math.clamp(testPos.getZ() - pos.getZ(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
+			Math.clamp(Vec4i.getW(testPos) - Vec4i.getW(pos), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS)
 		);
 	}
 

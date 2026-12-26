@@ -13,6 +13,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -266,7 +267,7 @@ public class Vec4 extends Vec3 {
 	}
 
 	@Override
-	public boolean equals(@NonNull Object o) {
+	public boolean equals(@Nullable Object o) {
 		if (this == o) {
 			return true;
 		} else if (!(o instanceof Vec4 vec4)) {

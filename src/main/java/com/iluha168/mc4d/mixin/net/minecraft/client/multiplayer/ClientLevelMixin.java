@@ -1,6 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.multiplayer;
 
 import com.iluha168.mc4d.MC4DClient;
+import com.iluha168.mc4d.api.net.minecraft.CrashReportUtil4;
 import com.iluha168.mc4d.api.net.minecraft.client.color.block.BlockTintCache4;
 import com.iluha168.mc4d.api.net.minecraft.client.multiplayer.ClientLevel4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
@@ -426,13 +427,13 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 			category.setDetail(
 				"Parameters", () -> ParticleTypes.CODEC.encodeStart(this.registryAccess().createSerializationContext(NbtOps.INSTANCE), particle).toString()
 			);
-			category.setDetail("Position", () -> CrashReportCategory.formatLocation((Level) (Object) this, x, y, z)); // TODO formatLocation 4D
+			category.setDetail("Position", () -> CrashReportUtil4.formatLocation((Level) (Object) this, x, y, z, w));
 			throw new ReportedException(report);
 		}
 	}
 
 	@Override
-	public Holder<Biome> getUncachedNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {
+	public Holder<Biome> getUncachedBiome(int x, int y, int z, int w) {
 		return this.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
 	}
 

@@ -3,7 +3,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.blockentity;
 import com.iluha168.mc4d.MC4DClient;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -17,9 +16,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -79,13 +76,4 @@ class BlockEntityWithBoundingBoxRendererMixin {
 	// TODO renderInvisibleBlocks when 4D renderer
 
 	// TODO renderStructureVoids - never used??
-
-	@Redirect(method = "getRenderBoundingBox(Lnet/minecraft/world/level/block/entity/BlockEntity;)Lnet/minecraft/world/phys/AABB;", at = @At(
-		value = "FIELD",
-		target = "Lnet/minecraft/world/phys/AABB;INFINITE:Lnet/minecraft/world/phys/AABB;",
-		opcode = Opcodes.GETSTATIC
-	))
-	AABB getRenderBoundingBox() {
-		return AABB4.INFINITE;
-	}
 }

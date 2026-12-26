@@ -5,7 +5,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.attribute.GaussianSampler;
 
 public class GaussianSampler4 extends GaussianSampler {
-	public static <V> void sample(Vec4 position, GaussianSampler4.Sampler<V> sampler, GaussianSampler.Accumulator<V> accumulator) {
+	public static void sample(Vec4 position, GaussianSampler4.Accumulator accumulator) {
 		position = position.subtract(0.5, 0.5, 0.5, 0.5);
 		int integralX = Mth.floor(position.x);
 		int integralY = Mth.floor(position.y);
@@ -34,8 +34,7 @@ public class GaussianSampler4 extends GaussianSampler {
 						int sampleY = integralY - GAUSSIAN_SAMPLE_RADIUS + y;
 
 						double sampleWeight = weightX * weightY * weightZ * weightW;
-						V value = sampler.get(sampleX, sampleY, sampleZ, sampleW);
-						accumulator.accumulate(sampleWeight, value);
+						accumulator.accumulate(sampleX, sampleY, sampleZ, sampleW, sampleWeight);
 					}
 				}
 			}
@@ -43,7 +42,7 @@ public class GaussianSampler4 extends GaussianSampler {
 	}
 
 	@FunctionalInterface
-	public interface Sampler<V> {
-		V get(int x, int y, int z, int w);
+	public interface Accumulator {
+		void accumulate(int sampleX, int sampleY, int sampleZ, int sampleW, double weight);
 	}
 }

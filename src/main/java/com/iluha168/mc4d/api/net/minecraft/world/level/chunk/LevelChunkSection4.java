@@ -18,6 +18,6 @@ public interface LevelChunkSection4 {
 	}
 	BlockState setBlockState(int sectionX, int sectionY, int sectionZ, int sectionW, BlockState state, boolean checkThreading);
 
-	Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, int quartW);
-	void fillBiomesFromNoise(BiomeResolver4 biomeResolver, int quartMinX, int quartMinY, int quartMinZ, int quartMinW);
+	Holder<Biome> getBiome(int x, int y, int z, int w);
+	void fillBiome(BiomeResolver4 biomeResolver, int minX, int minY, int minZ, int minW);
 }

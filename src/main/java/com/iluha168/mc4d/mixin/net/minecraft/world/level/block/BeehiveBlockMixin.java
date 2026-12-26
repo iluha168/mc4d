@@ -47,13 +47,13 @@ class BeehiveBlockMixin {
 
 	@Redirect(method = "useItemOn", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
+		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
 	))
 	void useItemOn(
-		Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch,
+		Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source,
 		@Local(argsOnly = true, name = "player") Player player
 	) {
-		((Level4) instance).playSound(except, x, y, z, ((Entity4) player).getW(), sound, source, volume, pitch);
+		((Level4) instance).playSound(except, x, y, z, ((Entity4) player).getW(), sound, source);
 	}
 
 	@Redirect(method = "spawnParticle", at = @At(

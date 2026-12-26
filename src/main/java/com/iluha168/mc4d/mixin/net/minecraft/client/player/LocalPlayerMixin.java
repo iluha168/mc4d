@@ -228,14 +228,14 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		this.setYRot(this.getYRot() + yDelta);
 		this.setWRot(this.getWRot() + wDelta);
 		this.setVRot(this.getVRot() + vDelta);
-		this.setXRot(Mth.clamp(this.getXRot(), -90.0F, 90.0F));
-		this.setWRot(Mth.clamp(this.getWRot(), -90.0F, 90.0F));
+		this.setXRot(Math.clamp(this.getXRot(), -90.0F, 90.0F));
+		this.setWRot(Math.clamp(this.getWRot(), -90.0F, 90.0F));
 		this.xRotO += xDelta;
 		this.yRotO += yDelta;
 		this.wRotO += wDelta;
 		this.vRotO += vDelta;
-		this.xRotO = Mth.clamp(this.xRotO, -90.0F, 90.0F);
-		this.wRotO = Mth.clamp(this.wRotO, -90.0F, 90.0F);
+		this.xRotO = Math.clamp(this.xRotO, -90.0F, 90.0F);
+		this.wRotO = Math.clamp(this.wRotO, -90.0F, 90.0F);
 		final Entity vehicle = this.getVehicle();
 		if (vehicle != null) {
 			vehicle.onPassengerTurned((Entity) (Object) this);
@@ -286,10 +286,10 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 	}
 	@Redirect(method = "aiStep", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
+		target = "Lnet/minecraft/client/player/LocalPlayer;addDeltaMovement(DDD)V"
 	))
-	Vec3 aiStep_flyingUpDown(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
+	void aiStep_flyingUpDown(LocalPlayer This, double xd, double yd, double zd) {
+		This.addDeltaMovement(new Vec4(xd, yd, zd, zd));
 	}
 
 	@Inject(method = "rideTick", at = @At(
@@ -406,7 +406,7 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 				Vec4 rightSegEnd = segEnd.add(rightOffset);
 				Iterable<VoxelShape> collisions = this.level().getCollisions(This, testBox);
 				Iterator<AABB> shape = StreamSupport.stream(collisions.spliterator(), false).flatMap(s -> s.toAabbs().stream()).iterator();
-				float obstacleHeight = Float.MIN_VALUE;
+				float obstacleHeight = Float.NEGATIVE_INFINITY;
 
 				while (shape.hasNext()) {
 					AABB4 box = (AABB4) shape.next();
@@ -438,7 +438,7 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 					}
 				}
 
-				if (obstacleHeight != Float.MIN_VALUE) {
+				if (obstacleHeight != Float.NEGATIVE_INFINITY) {
 					float yDelta = (float)(obstacleHeight - this.getY());
 					if (!(yDelta <= 0.5F) && !(yDelta > jumpHeight)) {
 						this.autoJumpTime = 1;

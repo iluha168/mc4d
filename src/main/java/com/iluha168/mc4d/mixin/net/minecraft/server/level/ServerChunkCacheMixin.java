@@ -9,7 +9,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.*;
-import net.minecraft.util.Util;
+import net.minecraft.util.DevUtil;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.ChunkPos;
@@ -157,7 +157,7 @@ class ServerChunkCacheMixin extends ChunkSourceMixin implements ServerChunkCache
 				chunkHolder = this.getVisibleChunkIfPresent(key);
 				profiler.pop();
 				if (this.chunkAbsent(chunkHolder, targetTicketLevel)) {
-					throw Util.pauseInIde(new IllegalStateException("No chunk holder after ticket has been added"));
+					throw DevUtil.pauseInIde(new IllegalStateException("No chunk holder after ticket has been added"));
 				}
 			}
 		}
@@ -175,7 +175,7 @@ class ServerChunkCacheMixin extends ChunkSourceMixin implements ServerChunkCache
 	@Override
 	public @Nullable ChunkAccess getChunk(int x, int z, int w, ChunkStatus targetStatus, boolean loadOrGenerate) {
 		if (Thread.currentThread() != this.mainThread) {
-			return CompletableFuture.supplyAsync(() -> this.getChunk(x, z, targetStatus, loadOrGenerate), this.mainThreadProcessor).join();
+			return CompletableFuture.supplyAsync(() -> this.getChunk(x, z, w, targetStatus, loadOrGenerate), this.mainThreadProcessor).join();
 		}
 		ProfilerFiller profiler = Profiler.get();
 		profiler.incrementCounter("getChunk");
@@ -200,7 +200,7 @@ class ServerChunkCacheMixin extends ChunkSourceMixin implements ServerChunkCache
 		ChunkResult<ChunkAccess> chunkResult = serverFuture.join();
 		ChunkAccess chunk = chunkResult.orElse(null);
 		if (chunk == null && loadOrGenerate) {
-			throw Util.pauseInIde(new IllegalStateException("Chunk not there when requested: " + chunkResult.getError()));
+			throw DevUtil.pauseInIde(new IllegalStateException("Chunk not there when requested: " + chunkResult.getError()));
 		}
 		this.storeInCache(pos, chunk, targetStatus);
 		return chunk;

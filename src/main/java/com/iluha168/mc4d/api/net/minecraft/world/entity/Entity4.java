@@ -44,8 +44,6 @@ public interface Entity4 {
 
 	boolean isFree(double xa, double ya, double za, double wa);
 
-	void doCheckFallDamage(double xa, double ya, double za, double wa, boolean onGround);
-
 	static Vec4 getInputVector(Vec4 input, float speed, float yRot, float wRot, float vRot) {
 		final double length = input.lengthSqr();
 		if (length < AABB4.EPSILON) {
@@ -95,7 +93,7 @@ public interface Entity4 {
 	void moveOrInterpolateTo(float yRot, float xRot, float wRot, float vRot);
 	void moveOrInterpolateTo(@Nullable PositionPath position, float yRot, float xRot, float wRot, float vRot, boolean hasRotation);
 
-	void lerpHeadTo(float yHeadRot, float wHeadRot, int steps);
+	void lerpHeadTo(float yHeadRot, float wHeadRot);
 
 	void moveTowardsClosestSpace(double x, double y, double z, double w);
 
@@ -126,6 +124,4 @@ public interface Entity4 {
 	double getRandomW(double spread);
 
 	void setPosRaw(double x, double y, double z, double w);
-
-	void lerpPositionAndRotationStep(int stepsToTarget, double targetX, double targetY, double targetZ, double targetW, double targetYRot, double targetXRot, double targetWRot, double targetVRot);
 }

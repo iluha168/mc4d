@@ -4,13 +4,18 @@ import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.components.debug.DebugEntryNoop;
+import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ARGB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = MC4D.MODID, dist = Dist.CLIENT)
@@ -36,17 +41,31 @@ public class MC4DClient {
         return ((Vec4) Minecraft.getInstance().gameRenderer.mainCamera().position()).w;
     }
 
-    public static final Identifier NEIGHBOURING_SLICE_BLOCK_RENDERER = Identifier.fromNamespaceAndPath(MC4D.MODID, "neighbouring_slice_block_renderer");
+    public static final ResourceKey<DebugScreenEntry> NEIGHBOURING_SLICE_BLOCK_RENDERER = key("neighbouring_slice_block_renderer");
     /** Use this to see the target block outline cleanly. Useful for debugging voxel shapes. */
-    public static final Identifier NO_BLOCK_MODEL_RENDERER = Identifier.fromNamespaceAndPath(MC4D.MODID, "no_block_model_renderer");
-    public static final Identifier NEIGHBOURING_SLICE_PARTICLE_RENDERER = Identifier.fromNamespaceAndPath(MC4D.MODID, "neighbouring_slice_particle_renderer");
-    public static final Identifier NEIGHBOURING_SLICE_ENTITY_RENDERER = Identifier.fromNamespaceAndPath(MC4D.MODID, "neighbouring_slice_entity_renderer");
+    public static final ResourceKey<DebugScreenEntry> NO_BLOCK_MODEL_RENDERER = key("no_block_model_renderer");
+    public static final ResourceKey<DebugScreenEntry> NEIGHBOURING_SLICE_PARTICLE_RENDERER = key("neighbouring_slice_particle_renderer");
+    public static final ResourceKey<DebugScreenEntry> NEIGHBOURING_SLICE_ENTITY_RENDERER = key("neighbouring_slice_entity_renderer");
+
+    private static ResourceKey<DebugScreenEntry> key(String name) {
+        return ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY, Identifier.fromNamespaceAndPath(MC4D.MODID, name));
+    }
 
     public static final KeyMapping keyAna = new KeyMapping("key."+MC4D.MODID+".ana", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MOVEMENT);
     public static final KeyMapping keyKata = new KeyMapping("key."+MC4D.MODID+".kata", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MOVEMENT);
     public static final KeyMapping keyMouseAlternativeLook = new KeyMapping("key."+MC4D.MODID+".mouse_alternative_look", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MOVEMENT);
 
     public MC4DClient() {
+    }
+
+    @SubscribeEvent
+    private static void bootstrapDebugScreenEntries(RegisterEvent event) {
+        event.register(ClientRegistries.DEBUG_SCREEN_ENTRY, registry -> {
+            registry.register(NEIGHBOURING_SLICE_BLOCK_RENDERER, new DebugEntryNoop());
+            registry.register(NO_BLOCK_MODEL_RENDERER, new DebugEntryNoop());
+            registry.register(NEIGHBOURING_SLICE_PARTICLE_RENDERER, new DebugEntryNoop());
+            registry.register(NEIGHBOURING_SLICE_ENTITY_RENDERER, new DebugEntryNoop());
+        });
     }
 
     @SubscribeEvent

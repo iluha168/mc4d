@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
+import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundMoveEntityPacket4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundRotateHeadPacket4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.VecDelta4;
@@ -150,6 +151,13 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 	) {
 		this.lastSentWRot = wRotn.get();
 		this.lastSentVRot = vRotn.get();
+	}
+	@Inject(method = "sendChanges", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket;yHeadRot()F"
+	))
+	void sendChanges_lastSentWHeadRotOnPositionSync(CallbackInfo ci, @Local(name = "positionSyncPacket") ClientboundEntityPositionSyncPacket positionSyncPacket) {
+		this.lastSentWHeadRot = Mth.packDegrees(ClientboundEntityPositionSyncPacket4.as(positionSyncPacket).wHeadRot());
 	}
 	@Definition(id = "abs", method = "Ljava/lang/Math;abs(I)I")
 	@Definition(id = "lastSentYHeadRot", field = "Lnet/minecraft/server/level/ServerEntity;lastSentYHeadRot:B")

@@ -9,7 +9,6 @@ import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleResources;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
@@ -53,7 +52,7 @@ abstract class ParticleEngineMixin implements ParticleEngine4 {
 	}
 	@Unique
 	private <T extends ParticleOptions> @Nullable Particle makeParticle(T options, double x, double y, double z, double w, double xa, double ya, double za, double wa) {
-		ParticleProvider<?> provider = this.resourceManager.getProviders().get(BuiltInRegistries.PARTICLE_TYPE.getKey(options.getType()));
+		ParticleProvider<T> provider = this.resourceManager.getProvider(options);
 		if (provider == null) return null;
 		if (!(provider instanceof ParticleProvider4<?> provider4)) throw Err4.container3();
 		//noinspection unchecked

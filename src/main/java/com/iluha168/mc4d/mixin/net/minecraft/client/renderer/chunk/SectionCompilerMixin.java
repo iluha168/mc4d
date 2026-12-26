@@ -104,9 +104,10 @@ class SectionCompilerMixin {
 			previewRenderer.get(),
 			(BlockQuadOutput) (quadX, quadY, quadZ, quad, instance) -> {
 				instance.setLightCoords(LightCoordsUtil.FULL_SKY);
+				instance.setColor(ARGB.alphaBlend(ARGB.scaleRGB(instance.getColor(), instance.getBrightness(0)), tintColor));
+				instance.setBrightness((short) 255);
 				ghostQuad.setFrom(quad);
 				for (int vertex = 0; vertex < 4; vertex++) {
-					instance.setColor(vertex, ARGB.alphaBlend(instance.getColor(vertex), tintColor));
 					ghostQuad.setPosition(vertex, FaceBakery.BLOCK_MIDDLE.lerp(quad.position(vertex), shrinkFactor, new Vector3f()));
 				}
 				output.put(quadX, quadY, quadZ, ghostQuad.toBakedQuad(), instance);

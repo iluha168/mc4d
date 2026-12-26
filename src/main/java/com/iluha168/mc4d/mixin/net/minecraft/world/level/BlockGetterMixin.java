@@ -280,10 +280,10 @@ public interface BlockGetterMixin {
 			if (hitPointOpt.isPresent()) {
 				iterations++;
 				Vec4 hitPoint = (Vec4) hitPointOpt.get();
-				double cornerHitX = Mth.clamp(hitPoint.x, cornerVisitedBlockX + Mth.EPSILON, cornerVisitedBlockX + 1.0 - Mth.EPSILON);
-				double cornerHitY = Mth.clamp(hitPoint.y, cornerVisitedBlockY + Mth.EPSILON, cornerVisitedBlockY + 1.0 - Mth.EPSILON);
-				double cornerHitZ = Mth.clamp(hitPoint.z, cornerVisitedBlockZ + Mth.EPSILON, cornerVisitedBlockZ + 1.0 - Mth.EPSILON);
-				double cornerHitW = Mth.clamp(hitPoint.w, cornerVisitedBlockW + Mth.EPSILON, cornerVisitedBlockW + 1.0 - Mth.EPSILON);
+				double cornerHitX = Math.clamp(hitPoint.x, cornerVisitedBlockX + Mth.EPSILON, cornerVisitedBlockX + 1.0 - Mth.EPSILON);
+				double cornerHitY = Math.clamp(hitPoint.y, cornerVisitedBlockY + Mth.EPSILON, cornerVisitedBlockY + 1.0 - Mth.EPSILON);
+				double cornerHitZ = Math.clamp(hitPoint.z, cornerVisitedBlockZ + Mth.EPSILON, cornerVisitedBlockZ + 1.0 - Mth.EPSILON);
+				double cornerHitW = Math.clamp(hitPoint.w, cornerVisitedBlockW + Mth.EPSILON, cornerVisitedBlockW + 1.0 - Mth.EPSILON);
 
 				int oppositeCornerX = Mth.floor(cornerHitX - boxSizeX * cornerDir.getX());
 				int oppositeCornerY = Mth.floor(cornerHitY - boxSizeY * cornerDir.getY());

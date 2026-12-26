@@ -103,7 +103,7 @@ public class AABB4 extends AABB {
 	}
 
 	@Override
-	public boolean equals(@NonNull Object o) {
+	public boolean equals(@Nullable Object o) {
 		return this == o || (
 			o instanceof AABB4 aabb
 			&& Double.compare(aabb.minX, this.minX) == 0
@@ -589,13 +589,21 @@ public class AABB4 extends AABB {
 	}
 
 	public static AABB4 ofSize(Vec4 center, double sizeX, double sizeY, double sizeZ, double sizeW) {
-		double halfX = sizeX / 2.0;
-		double halfY = sizeY / 2.0;
-		double halfZ = sizeZ / 2.0;
-		double halfW = sizeW / 2.0;
+		return ofRadius(center, sizeX / 2.0, sizeY / 2.0, sizeZ / 2.0, sizeW / 2.0);
+	}
+
+	public static AABB4 ofRadius(Vec4 center, double xAdd, double yAdd, double zAdd, double wAdd) {
+		return sizedAround(center, xAdd, yAdd, zAdd, wAdd, xAdd, yAdd, zAdd, wAdd);
+	}
+
+	public static AABB4 sizedAround(
+		Vec4 center,
+		double negativeSizeX, double negativeSizeY, double negativeSizeZ, double negativeSizeW,
+		double positiveSizeX, double positiveSizeY, double positiveSizeZ, double positiveSizeW
+	) {
 		return new AABB4(
-			center.x - halfX, center.y - halfY, center.z - halfZ, center.w - halfW,
-			center.x + halfX, center.y + halfY, center.z + halfZ, center.w + halfW
+			center.x - negativeSizeX, center.y - negativeSizeY, center.z - negativeSizeZ, center.w - negativeSizeW,
+			center.x + positiveSizeX, center.y + positiveSizeY, center.z + positiveSizeZ, center.w + positiveSizeW
 		);
 	}
 
@@ -610,6 +618,7 @@ public class AABB4 extends AABB {
 	/**
 	 * {@return true if this AABB4 is infinite in all directions}
 	 */
+	@Override
 	public boolean isInfinite() {
 		return this == INFINITE || (
 			Double.isInfinite(this.minX) && Double.isInfinite(this.minY) && Double.isInfinite(this.minZ) && Double.isInfinite(this.minW) &&

@@ -42,7 +42,7 @@ abstract class SoundEngineMixin {
 	private static float wOffsetToAngleRadians(double wOffset, double saturateDistance) {
 		wOffset -= Channel4.W_NEAR;
 		saturateDistance -= Channel4.W_NEAR;
-		double t = Mth.clamp(Math.abs(wOffset) / Math.max(saturateDistance, Mth.EPSILON), 0.0, 1.0);
+		double t = Math.clamp(Math.abs(wOffset) / Math.max(saturateDistance, Mth.EPSILON), 0.0, 1.0);
 		double degrees = 90.0 * (1.0 - (1.0 - t) * (1.0 - t));
 		return (float) Math.toRadians(degrees);
 	}
@@ -54,9 +54,6 @@ abstract class SoundEngineMixin {
 			return;
 		}
 		Sound sound = instance.getSound();
-		if (sound == null) {
-			return;
-		}
 		Vec3 listenerPos3 = this.listener.getTransform().position();
 		if (!(listenerPos3 instanceof Vec4 listenerPos4)) throw Err4.field4missing("ListenerTransform#position#w");
 		final double dwAbs = Math.abs(((SoundInstance4) instance).getW() - listenerPos4.w);
@@ -76,7 +73,7 @@ abstract class SoundEngineMixin {
 			handle.execute(channel -> {
 				Channel4 channel4 = (Channel4) channel;
 				// AL_POSITION call in setSelfPosition is 3D, so we have to multiply by distance to w to get the same fade effect
-				channel.setVolume(volume * (float) Mth.square(Mth.clamp(1.0 - dwAbs / attenuationDistance, 0.0, 1.0)));
+				channel.setVolume(volume * (float) Mth.square(Math.clamp(1.0 - dwAbs / attenuationDistance, 0.0, 1.0)));
 				channel4.setStereoAngle(wOffsetToAngleRadians(dwAbs, sound.getAttenuationDistance()));
 
 				if (channel4.setStereoMode(true)) {

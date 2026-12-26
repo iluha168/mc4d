@@ -313,32 +313,32 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		return ArrayUtils.addAll(values, Vec4i.getW(this.size));
 	}
 
-	@ModifyExpressionValue(method = "load", at = @At(
+	@ModifyExpressionValue(method = "loadFrom", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/Vec3i;"
 	))
-	Vec3i load_size(Vec3i original, @Local(name = "sizeTag") ListTag sizeTag) {
+	Vec3i loadFrom_size(Vec3i original, @Local(name = "sizeTag") ListTag sizeTag) {
 		// TODO make strict and force W to be present
 		sizeTag.getInt(3).ifPresent(w -> Vec4i.setW(original, w));
 		return original;
 	}
 
-	@ModifyExpressionValue(method = "lambda$load$0", at = @At(
+	@ModifyExpressionValue(method = "lambda$loadFrom$0", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
-	private static Vec3 load_entityPos(Vec3 original, @Local(name = "posTag") ListTag posTag) {
+	private static Vec3 loadFrom_entityPos(Vec3 original, @Local(name = "posTag") ListTag posTag) {
 		Optional<Double> w = posTag.getDouble(3);
 		if (w.isPresent()) {
 			return new Vec4(original.x, original.y, original.z, w.get());
 		}
 		return original;
 	}
-	@ModifyExpressionValue(method = "lambda$load$0", at = @At(
+	@ModifyExpressionValue(method = "lambda$loadFrom$0", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
-	private static BlockPos load_entityBlockPos(BlockPos original, @Local(name = "blockPosTag") ListTag blockPosTag) {
+	private static BlockPos loadFrom_entityBlockPos(BlockPos original, @Local(name = "blockPosTag") ListTag blockPosTag) {
 		// TODO make strict and force W to be present
 		blockPosTag.getInt(3).ifPresent(w -> Vec4i.setW(original, w));
 		return original;

@@ -21,9 +21,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Unique;
@@ -54,14 +54,14 @@ class EntityFluidInteractionMixin {
 	@Definition(id = "eyeBlockZ", local = @Local(type = int.class, name = "eyeBlockZ"))
 	@Expression("eyeBlockZ = @(?)")
 	@Inject(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)Z", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void update_eyeBlockW(Entity entity, Predicate<FluidType> typePushPredicate, CallbackInfoReturnable<Boolean> cir, @Share("eyeBlockW") LocalIntRef eyeBlockW) {
+	void update_eyeBlockW(Entity entity, Predicate<Fluid> fluidPushPredicate, CallbackInfoReturnable<Boolean> cir, @Share("eyeBlockW") LocalIntRef eyeBlockW) {
 		eyeBlockW.set(((Entity4) entity).getBlockW());
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "z0", local = @Local(type = int.class, name = "z0"))
 	@Expression("z = @(z0)")
 	@Inject(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)Z", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void update_w0(Entity entity, Predicate<FluidType> typePushPredicate, CallbackInfoReturnable<Boolean> cir, @Share("w") LocalIntRef w, @Share("w0") LocalIntRef w0) {
+	void update_w0(Entity entity, Predicate<Fluid> fluidPushPredicate, CallbackInfoReturnable<Boolean> cir, @Share("w") LocalIntRef w, @Share("w0") LocalIntRef w0) {
 		w.set(w0.get());
 	}
 	// This does apply properly, IDE is lying. hold on, what?
@@ -132,14 +132,11 @@ class EntityFluidInteractionMixin {
 		return hasFluid;
 	}
 
-	@Mixin(targets = "net.minecraft.world.entity.EntityFluidInteraction$CurrentAccumulator")
-	static class CurrentAccumulatorMixin {
-		@Definition(id = "abs", method = "Ljava/lang/Math;abs(D)D")
-		@Definition(id = "z", field = "Lnet/minecraft/world/phys/Vec3;z:D")
-		@Expression("abs(?.z) < 0.003")
-		@ModifyExpressionValue(method = "applyTo", at = @At("MIXINEXTRAS:EXPRESSION"))
-		boolean applyTo(boolean original, @Local(name = "oldMovement") Vec3 oldMovement) {
-			return original && Math.abs(((Vec4) oldMovement).w) < 0.003;
-		}
+	@Redirect(method = "applyCurrentsTo", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/util/Mth;lengthSquared(DD)D"
+	))
+	double applyCurrentsTo(double x, double z, @Local(name = "oldMovement") Vec3 oldMovement, @Local(name = "impulse") Vec3 impulse) {
+		return Mth.lengthSquared(x, z, ((Vec4) oldMovement).w + ((Vec4) impulse).w);
 	}
 }

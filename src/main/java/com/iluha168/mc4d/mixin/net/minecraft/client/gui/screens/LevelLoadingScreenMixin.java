@@ -30,7 +30,7 @@ class LevelLoadingScreenMixin {
 	@Expression("z = @(0)")
 	@Inject(method = "extractChunksForRendering", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static void extractChunksForRendering_w(
-		GuiGraphicsExtractor graphics, int xCenter, int yCenter, int size, int margin, ChunkLoadStatusView statusView, CallbackInfo ci,
+		GuiGraphicsExtractor graphics, int xCenter, int yCenter, int size, int margin, ChunkLoadStatusView statusView, boolean showCenter, CallbackInfo ci,
 		@Share("w") LocalIntRef w
 	) {
 		w.set(-TRUNCATE_W_VIEW);

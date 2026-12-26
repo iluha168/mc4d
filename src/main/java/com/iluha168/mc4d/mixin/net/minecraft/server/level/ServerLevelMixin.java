@@ -41,7 +41,7 @@ import net.minecraft.world.level.BlockEventData;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -82,7 +82,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 
 	@Shadow
 	@Final
-	private BiomeResolver uncachedBiomeResolver;
+	private BiomeManager uncachedBiomeResolver;
 
 	@Inject(method = "<clinit>", at = @At("TAIL"))
 	private static void staticFixes(CallbackInfo ci) {
@@ -91,12 +91,12 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 
 	@Overwrite
 	@Deprecated
-	public Holder<Biome> getUncachedNoiseBiome(int quartX, int quartY, int quartZ) {
-		throw Err4.arguments3("LevelReader4#getUncachedNoiseBiome");
+	public Holder<Biome> getUncachedBiome(int x, int y, int z) {
+		throw Err4.arguments3("LevelReader4#getUncachedBiome");
 	}
 	@Override
-	public Holder<Biome> getUncachedNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {
-		return ((BiomeResolver4) this.uncachedBiomeResolver).getNoiseBiome(quartX, quartY, quartZ, quartW);
+	public Holder<Biome> getUncachedBiome(int x, int y, int z, int w) {
+		return ((BiomeResolver4) this.uncachedBiomeResolver).getBiome(x, y, z, w);
 	}
 
 	@Definition(id = "minZ", local = @Local(type = int.class, name = "minZ"))

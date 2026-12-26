@@ -42,6 +42,12 @@ interface LevelReaderMixin extends LevelReader4 {
 		return ((LevelReader4) instance).getHeight(types, x, z, Vec4i.getW(pos));
 	}
 
+	@Overwrite
+	@Deprecated
+	default boolean anyHeightMatches(Heightmap.Types type, int minX, int minZ, int maxX, int maxZ, int requiredMinY, int requiredMaxY) {
+		throw Err4.arguments2("LevelReader4#anyHeightMatches");
+	}
+
 	@Definition(id = "hasChunksAt", method = "Lnet/minecraft/world/level/LevelReader;hasChunksAt(IIIIII)Z")
 	@Expression("this.hasChunksAt(?, ?, ?, ?, ?, ?)")
 	@Redirect(method = "getBlockStatesIfLoaded", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -54,8 +60,8 @@ interface LevelReaderMixin extends LevelReader4 {
 
 	@Overwrite
 	@Deprecated
-	default Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
-		throw Err4.arguments3("BiomeResolver4#getNoiseBiome");
+	default Holder<Biome> getBiome(int x, int y, int z) {
+		throw Err4.arguments3("BiomeResolver4#getBiome");
 	}
 
 	@Redirect(method = "getHeightmapPos", at = @At(

@@ -13,7 +13,6 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -66,7 +65,7 @@ abstract class StructureBlockEntityMixin extends BlockEntityMixin {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos loadAdditional_structurePos(BlockPos original, @Local(argsOnly = true, name = "input") ValueInput input) {
-		Vec4i.setW(original, Mth.clamp(input.getIntOr("posW", Vec4i.getW(DEFAULT_POS)), -MAX_OFFSET_PER_AXIS, MAX_OFFSET_PER_AXIS));
+		Vec4i.setW(original, Math.clamp(input.getIntOr("posW", Vec4i.getW(DEFAULT_POS)), -MAX_OFFSET_PER_AXIS, MAX_OFFSET_PER_AXIS));
 		return original;
 	}
 	@ModifyExpressionValue(method = "loadAdditional", at = @At(
@@ -74,7 +73,7 @@ abstract class StructureBlockEntityMixin extends BlockEntityMixin {
 		target = "(III)Lnet/minecraft/core/Vec3i;"
 	))
 	Vec3i loadAdditional_structureSize(Vec3i original, @Local(argsOnly = true, name = "input") ValueInput input) {
-		Vec4i.setW(original, Mth.clamp(input.getIntOr("sizeW", 0), 0, MAX_SIZE_PER_AXIS));
+		Vec4i.setW(original, Math.clamp(input.getIntOr("sizeW", 0), 0, MAX_SIZE_PER_AXIS));
 		return original;
 	}
 

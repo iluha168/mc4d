@@ -30,7 +30,7 @@ class SetSpawnCommandMixin {
 		@Share("vRot") LocalFloatRef vRot
 	) {
 		final RotationVec rot4 = (RotationVec) rotationVector;
-		wRot.set(Mth.clamp(rot4.w, -90.0F, 90.0F));
+		wRot.set(Math.clamp(rot4.w, -90.0F, 90.0F));
 		vRot.set(Mth.wrapDegrees(rot4.v));
 		return rotationVector;
 	}

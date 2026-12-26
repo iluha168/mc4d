@@ -36,12 +36,12 @@ class CameraMixin {
 	@Shadow
 	private Vec3 position;
 
-	@Redirect(method = "prepareCullFrustum", at = @At(
+	@Redirect(method = "createCullFrustum", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/renderer/culling/Frustum;prepare(DDD)V"
 	))
-	void prepareCullFrustum(Frustum frustum, double camX, double camY, double camZ, @Local(argsOnly = true, name = "cameraPos") Vec3 cameraPos) {
-		((Frustum4) frustum).prepare(camX, camY, camZ, ((Vec4) cameraPos).w);
+	void createCullFrustum(Frustum frustum, double camX, double camY, double camZ) {
+		((Frustum4) frustum).prepare(camX, camY, camZ, ((Vec4) this.position).w);
 	}
 
 	@Redirect(method = "alignWithEntity", at = @At(
@@ -66,9 +66,9 @@ class CameraMixin {
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 getMaxZoom_from(Vec3 position, double x, double y, double z, @Local(name = "i") int i) {
+	Vec3 getMaxZoom_from(Vec3 position, double x, double y, double z, @Local(name = "i") int i, @Local(name = "jitterScale") float jitterScale) {
 		float offsetW = (i >> 3 & 1) * 2 - 1;
-		return ((Vec4) position).add(x, y, z, offsetW * 0.1F);
+		return ((Vec4) position).add(x, y, z, offsetW * jitterScale);
 	}
 	@ModifyExpressionValue(method = "getMaxZoom", at = @At(
 		value = "NEW",

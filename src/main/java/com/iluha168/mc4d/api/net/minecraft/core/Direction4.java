@@ -43,7 +43,7 @@ public interface Direction4 {
 
 	static Direction getApproximateNearest(float dx, float dy, float dz, float dw) {
 		Direction result = Direction.NORTH;
-		float highestDot = Float.MIN_VALUE;
+		float highestDot = Float.NEGATIVE_INFINITY;
 
 		for (Direction direction : Direction.values()) {
 			Vec3i normal = direction.getUnitVec3i();

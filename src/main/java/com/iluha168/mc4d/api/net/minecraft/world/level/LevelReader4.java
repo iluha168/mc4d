@@ -3,7 +3,6 @@ package com.iluha168.mc4d.api.net.minecraft.world.level;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -25,12 +24,34 @@ public interface LevelReader4 extends CollisionGetter4, BiomeResolver4 {
 
 	int getHeight(Heightmap.Types type, int x, int z, int w);
 
-	@Override
-	default Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {
-		ChunkAccess chunk = this.getChunk(QuartPos.toSection(quartX), QuartPos.toSection(quartZ), QuartPos.toSection(quartW), ChunkStatus.BIOMES, false);
-		return chunk != null ? ((ChunkAccess4) chunk).getNoiseBiome(quartX, quartY, quartZ, quartW) : this.getUncachedNoiseBiome(quartX, quartY, quartZ, quartW);
+	default boolean anyHeightMatches(
+		Heightmap.Types type,
+		int minX, int minZ, int minW,
+		int maxX, int maxZ, int maxW,
+		int requiredMinY, int requiredMaxY
+	) {
+		for (int xprobe = minX; xprobe <= maxX; xprobe++)
+			for (int zprobe = minZ; zprobe <= maxZ; zprobe++)
+				for (int wprobe = minW; wprobe <= maxW; wprobe++) {
+                    int height = this.getHeight(type, xprobe, zprobe, wprobe);
+                    if (height >= requiredMinY && height <= requiredMaxY) {
+                        return true;
+                    }
+                }
+		return false;
 	}
-	Holder<Biome> getUncachedNoiseBiome(int quartX, int quartY, int quartZ, int quartW);
+
+	@Override
+	default Holder<Biome> getBiome(int x, int y, int z, int w) {
+		final ChunkAccess chunk = this.getChunk(
+			SectionPos.blockToSectionCoord(x),
+			SectionPos.blockToSectionCoord(z),
+			SectionPos.blockToSectionCoord(w),
+			ChunkStatus.BIOMES, false
+		);
+		return chunk != null ? ((ChunkAccess4) chunk).getBiome(x, y, z, w) : this.getUncachedBiome(x, y, z, w);
+	}
+	Holder<Biome> getUncachedBiome(int x, int y, int z, int w);
 
 	default ChunkAccess getChunk(int chunkX, int chunkZ, int chunkW) {
 		return this.getChunk(chunkX, chunkZ, chunkW, ChunkStatus.FULL, true);

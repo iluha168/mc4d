@@ -12,6 +12,7 @@ import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
+import com.iluha168.mc4d.api.net.neoforged.neoforge.common.extensions.ILivingEntityExtension4;
 import com.iluha168.mc4d.math.MathHelpers;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -39,10 +40,12 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -50,8 +53,14 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.List;
+
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends EntityMixin implements LivingEntity4 {
+	@Shadow
+	@Final
+	private static int HEAD_LERP_STEPS;
+
 	@Shadow public float yBodyRot;
 	@Unique public float wBodyRot;
 	@Shadow public float yBodyRotO;
@@ -81,10 +90,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		return this.wBodyRot;
 	}
 
-	@ModifyConstant(method = "<init>", constant = @Constant(floatValue = Mth.TWO_PI))
-	float init_setYRot(float twoPi) { // Fixes MC-310503
-		return 360.0F;
-	}
 	@Inject(method = "<init>", at = @At("TAIL"))
 	void init_wRotVRot(CallbackInfo ci) {
 		this.setWRot(RotationVec.randomWRotDeg(this.random));
@@ -96,7 +101,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	@Definition(id = "getZ", method = "Lnet/minecraft/world/entity/LivingEntity;getZ()D")
 	@Expression("z = this.getZ()")
 	@Inject(method = "checkFallDamage", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void checkFallDamage_w(double ya, boolean onGround, BlockState onState, BlockPos pos, CallbackInfo ci, @Share("w") LocalDoubleRef w) {
+	void checkFallDamage_w(boolean onGround, BlockState onState, BlockPos pos, CallbackInfo ci, @Share("w") LocalDoubleRef w) {
 		w.set(this.getW());
 	}
 	@Definition(id = "getZ", method = "Lnet/minecraft/core/BlockPos;getZ()I")
@@ -140,7 +145,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		this.wBodyRotO = this.wBodyRot;
 	}
 
-	@Redirect(method = "onEquipItem", at = @At(
+	@Redirect(method = "lambda$onEquipItem$0", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/Level;playSeededSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V"
 	))
@@ -297,12 +302,20 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		return new Vec4(x, y, z, 0);
 	}
 
+	@Redirect(method = "goDownInWater", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/entity/LivingEntity;addDeltaMovement(DDD)V"
+	))
+	void goDownInWater(LivingEntity instance, double xd, double yd, double zd) {
+		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
+	}
+
 	@Redirect(method = "jumpInLiquid", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
+		target = "Lnet/minecraft/world/entity/LivingEntity;jumpInLiquid(Ljava/util/List;DDD)V"
 	))
-	Vec3 jumpInLiquid(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
+	void jumpInLiquid(LivingEntity instance, List<Holder<Fluid>> fluidTypes, double xd, double yd, double zd) {
+		((ILivingEntityExtension4) instance).jumpInLiquid(fluidTypes, xd, yd, zd, zd);
 	}
 
 	@Redirect(method = "travelInAir", at = @At(
@@ -350,10 +363,10 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	}
 	@Redirect(method = "travelInLava", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
+		target = "Lnet/minecraft/world/entity/LivingEntity;addDeltaMovement(DDD)V"
 	))
-	Vec3 travelInLava_add(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
+	void travelInLava_addDeltaMovement(LivingEntity instance, double xd, double yd, double zd) {
+		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
 	}
 
 	@Redirect(method = "jumpOutOfFluid", at = @At(
@@ -373,10 +386,10 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 
 	@Redirect(method = "floatInLiquidWhileRidden", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
+		target = "Lnet/minecraft/world/entity/LivingEntity;addDeltaMovement(DDD)V"
 	))
-	Vec3 floatInLiquidWhileRidden(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
+	void floatInLiquidWhileRidden(LivingEntity instance, double xd, double yd, double zd) {
+		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
 	}
 
 	// TODO updateFallFlyingMovement
@@ -410,7 +423,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
 	Vec3 handleOnClimbable(double x, double y, double z, @Local(argsOnly = true, name = "delta") Vec3 delta) {
-		return new Vec4(x, y, z, Mth.clamp(((Vec4) delta).w, -0.15F, 0.15F));
+		return new Vec4(x, y, z, Math.clamp(((Vec4) delta).w, -0.15F, 0.15F));
 	}
 
 	@Redirect(method = "causeExtraKnockback", at = @At(
@@ -501,14 +514,14 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	@SuppressWarnings({"deprecation", "RedundantMethodOverride"})
 	@Overwrite
 	@Deprecated
-	public void lerpHeadTo(float yRot, int steps) {
+	public void lerpHeadTo(float yRot) {
 		throw Err4.rotation("Entity4#lerpHeadTo");
 	}
 	@Override
-	public void lerpHeadTo(float yHeadRot, float wHeadRot, int steps) {
+	public void lerpHeadTo(float yHeadRot, float wHeadRot) {
 		this.lerpYHeadRot = yHeadRot;
 		this.lerpWHeadRot = wHeadRot;
-		this.lerpHeadSteps = steps;
+		this.lerpHeadSteps = HEAD_LERP_STEPS;
 	}
 
 	// TODO hasLineOfSight

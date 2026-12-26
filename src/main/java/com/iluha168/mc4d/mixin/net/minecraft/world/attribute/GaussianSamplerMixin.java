@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Overwrite;
 class GaussianSamplerMixin {
 	@Overwrite
 	@Deprecated
-	public static <V> void sample(Vec3 position, GaussianSampler.Sampler<V> sampler, GaussianSampler.Accumulator<V> accumulator) {
+	public static void sample(Vec3 position, GaussianSampler.Accumulator accumulator) {
 		throw Err4.arguments3("GaussianSampler4#sample");
 	}
 }

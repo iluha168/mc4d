@@ -47,24 +47,24 @@ class RespawnAnchorBlockMixin {
 	}
 	@Redirect(method = "useWithoutItem", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
+		target = "Lnet/minecraft/server/level/ServerLevel;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
 	))
 	void useWithoutItem_playSound(
-		ServerLevel instance, Entity entity, double x, double y, double z, SoundEvent soundEvent, SoundSource soundSource, float volume, float pitch,
+		ServerLevel instance, Entity entity, double x, double y, double z, SoundEvent soundEvent, SoundSource soundSource,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		((Level4) instance).playSound(entity, x, y, z, Vec4i.getW(pos) + 0.5, soundEvent, soundSource, volume, pitch);
+		((Level4) instance).playSound(entity, x, y, z, Vec4i.getW(pos) + 0.5, soundEvent, soundSource);
 	}
 
 	@Redirect(method = "charge", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
+		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
 	))
 	private static void charge(
-		Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch,
+		Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		((Level4) instance).playSound(except, x, y, z, Vec4i.getW(pos) + 0.5, sound, source, volume, pitch);
+		((Level4) instance).playSound(except, x, y, z, Vec4i.getW(pos) + 0.5, sound, source);
 	}
 
 	@Redirect(method = "animateTick", at = @At(

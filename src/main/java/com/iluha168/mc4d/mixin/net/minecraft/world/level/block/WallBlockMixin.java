@@ -10,6 +10,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WallBlock;
@@ -47,10 +48,9 @@ abstract class WallBlockMixin {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
-	@ModifyArg(method = "<clinit>", at = @At(
-		value = "INVOKE",
-		target = "Lcom/google/common/collect/Maps;newEnumMap(Ljava/util/Map;)Ljava/util/EnumMap;"
-	))
+	@Definition(id = "PROPERTY_BY_DIRECTION", field = "Lnet/minecraft/world/level/block/WallBlock;PROPERTY_BY_DIRECTION:Ljava/util/Map;")
+	@Expression("PROPERTY_BY_DIRECTION = @(?)")
+	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static Map<Direction, EnumProperty<WallSide>> PROPERTY_BY_DIRECTION(Map<Direction, EnumProperty<WallSide>> map) {
 		final Map<Direction, EnumProperty<WallSide>> newMap = new HashMap<>(map);
 		newMap.put(Direction4.ANA, BlockStateProperties4.ANA_WALL);
@@ -140,7 +140,10 @@ abstract class WallBlockMixin {
 		LevelReader level, BlockState state, BlockPos topPos, BlockState topNeighbour,
 		boolean north, boolean east, boolean south, boolean west, boolean ana, boolean kata
 	) {
-		final VoxelShape aboveShape = topNeighbour.getCollisionShape(level, topPos).getFaceShape(Direction.DOWN);
+		final VoxelShape aboveShape = (topNeighbour.is(BlockTags.WALL_SIDE_SHAPE_OVERRIDE)
+			? topNeighbour.getShape(level, topPos)
+			: topNeighbour.getCollisionShape(level, topPos)
+		).getFaceShape(Direction.DOWN);
 		final BlockState sidesUpdatedState = this.updateSides(state, north, east, south, west, ana, kata, aboveShape);
 		return sidesUpdatedState.setValue(WallBlock.UP, this.shouldRaisePost(sidesUpdatedState, topNeighbour, aboveShape));
 	}

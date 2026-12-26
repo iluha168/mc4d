@@ -18,6 +18,23 @@ public interface ChunkTrackingView4 {
 		return this.contains(x, z, w, true);
 	}
 
+	default boolean containsChunkAround(int chunkX, int chunkZ, int chunkW, int radius) {
+		return this.containsChunkAround(chunkX, chunkZ, chunkW, radius, radius, radius, radius, radius, radius);
+	}
+	default boolean containsChunkAround(
+		int chunkX, int chunkZ, int chunkW,
+		int negativeXOffset, int xOffset,
+		int negativeZOffset, int zOffset,
+		int negativeWOffset, int wOffset
+	) {
+		for (int dx = -negativeXOffset; dx <= xOffset; dx++)
+			for (int dz = -negativeZOffset; dz <= zOffset; dz++)
+				for (int dw = -negativeWOffset; dw <= wOffset; dw++)
+					if (this.contains(chunkX + dx, chunkZ + dz, chunkW + dw))
+						return true;
+		return false;
+	}
+
 	boolean contains(int chunkX, int chunkZ, int chunkW, boolean includeNeighbors);
 
 	default boolean isInViewDistance(int chunkX, int chunkZ, int chunkW) {

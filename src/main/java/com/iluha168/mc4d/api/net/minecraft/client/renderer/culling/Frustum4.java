@@ -12,4 +12,6 @@ public interface Frustum4 {
 	);
 
 	boolean pointInFrustum(double x, double y, double z, double minW, double maxW);
+
+	double getCamW();
 }

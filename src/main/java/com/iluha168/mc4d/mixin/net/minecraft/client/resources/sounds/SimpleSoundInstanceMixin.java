@@ -26,11 +26,20 @@ class SimpleSoundInstanceMixin extends AbstractSoundInstanceMixin implements Sim
 		this.setW(Vec4i.getW(pos) + 0.5);
 	}
 
-	@ModifyExpressionValue(method = "forUI(Lnet/minecraft/sounds/SoundEvent;FF)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;", at = @At(
+	@ModifyExpressionValue(method = "forUI(Lnet/minecraft/core/Holder;FF)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;", at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/sounds/SoundSource;FFLnet/minecraft/util/RandomSource;ZILnet/minecraft/client/resources/sounds/SoundInstance$Attenuation;DDDZ)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;"
 	))
 	private static SimpleSoundInstance forUI(SimpleSoundInstance original) {
+		((SoundInstance4) original).setW(0.0);
+		return original;
+	}
+
+	@ModifyExpressionValue(method = "forPreview(Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;F)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;", at = @At(
+		value = "NEW",
+		target = "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/sounds/SoundSource;FFLnet/minecraft/util/RandomSource;ZILnet/minecraft/client/resources/sounds/SoundInstance$Attenuation;DDDZ)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;"
+	))
+	private static SimpleSoundInstance forPreview(SimpleSoundInstance original) {
 		((SoundInstance4) original).setW(0.0);
 		return original;
 	}

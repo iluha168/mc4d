@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.DebugLevelSource;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -82,7 +81,7 @@ public final class StatesTestFunctions {
 	}
 
 	/**
-	 * Places every {@link DebugLevelSource#ALL_BLOCKS every blockstate in the game} matching {@code predicate},
+	 * Places every {@link Block#BLOCK_STATE_REGISTRY every blockstate in the game} matching {@code predicate},
 	 * in the middle of the volume without any side effects, and runs {@code tick} on it {@value #TICK_ATTEMPTS} times.
 	 */
 	private static void statesTest(GameTestHelper helper, Predicate<BlockState> predicate, StateTick tick) {
@@ -94,7 +93,7 @@ public final class StatesTestFunctions {
 
 		final BlockPos4.MutableBlockPos mutablePos4 = (BlockPos4.MutableBlockPos) new BlockPos.MutableBlockPos();
 
-		for (final BlockState state : DebugLevelSource.ALL_BLOCKS) {
+		for (final BlockState state : Block.BLOCK_STATE_REGISTRY) {
 			if (!predicate.test(state)) continue;
 			// Ticking
 			try {

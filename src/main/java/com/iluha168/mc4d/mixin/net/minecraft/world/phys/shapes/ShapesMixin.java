@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.phys.shapes;
 
-import com.google.common.collect.Maps;
 import com.iluha168.mc4d.api.com.mojang.math.OctahedralGroup4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
@@ -27,6 +26,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.EnumMap;
 import java.util.Map;
 
 @Mixin(Shapes.class)
@@ -201,7 +201,7 @@ public class ShapesMixin {
 
 	@Overwrite
 	public static Map<Direction.Axis, VoxelShape> rotateHorizontalAxis(VoxelShape zAxis, Vec3 rotationCenter) {
-		return Maps.newEnumMap(Map.of(
+		return new EnumMap<>(Map.of(
 			Direction.Axis.Z , zAxis,
 			Direction.Axis.X , Shapes.rotate(zAxis, OctahedralGroup4.BLOCK_ROT_YW_90, rotationCenter), // east
 			Direction4.Axis.W, Shapes.rotate(zAxis, OctahedralGroup4.BLOCK_ROT_XY_90, rotationCenter) // ana
@@ -214,7 +214,7 @@ public class ShapesMixin {
 	 */
 	@Overwrite
 	public static Map<Direction.Axis, VoxelShape> rotateAllAxis(VoxelShape north, Vec3 rotationCenter) {
-		return Maps.newEnumMap(
+		return new EnumMap<>(
 			Map.of(
 				Direction.Axis.Z,
 				north, // Z+
@@ -234,7 +234,7 @@ public class ShapesMixin {
 	 */
 	@Overwrite
 	public static Map<Direction, VoxelShape> rotateHorizontal(VoxelShape north, OctahedralGroup initial, Vec3 rotationCenter) {
-		return Maps.newEnumMap(
+		return new EnumMap<>(
 			Map.of(
 				Direction.NORTH,
 				Shapes.rotate(north, initial),
@@ -258,7 +258,7 @@ public class ShapesMixin {
 	 */
 	@Overwrite
 	public static Map<Direction, VoxelShape> rotateAll(VoxelShape north, OctahedralGroup initial, Vec3 rotationCenter) {
-		return Maps.newEnumMap(
+		return new EnumMap<>(
 			Map.of(
 				Direction.NORTH,
 				Shapes.rotate(north, initial),

@@ -8,12 +8,23 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(GameTestEntityBuilder.class)
 class GameTestEntityBuilderMixin {
 	// TODO rotation
 
+	@Inject(method = "spawn()Lnet/minecraft/world/entity/Entity;", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/entity/Entity;setYRot(F)V"
+	))
+	void spawn_setYRot(CallbackInfoReturnable<Entity> cir, @Local(name = "entity") Entity entity) {
+		final Entity4 entity4 = (Entity4) entity;
+		entity4.setWRot(0.0F);
+		entity4.setVRot(0.0F);
+	}
 	@Redirect(method = "spawn()Lnet/minecraft/world/entity/Entity;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"

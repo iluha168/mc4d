@@ -14,7 +14,7 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.WaterCurrentDownParticle;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.particles.WaterCurrentDownParticleOptions;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
@@ -26,6 +26,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(WaterCurrentDownParticle.class)
 abstract class WaterCurrentDownParticleMixin extends SingleQuadParticleMixin {
+	@Shadow
+	@Final
+	private float radius;
+
 	// Normal perpendicular vectors U and V that define the random bubbles spin plane.
 	@Unique private float spinUx, spinUz, spinUw, spinVz, spinVw; // Vx == 0
 
@@ -67,7 +71,7 @@ abstract class WaterCurrentDownParticleMixin extends SingleQuadParticleMixin {
 	))
 	float tick_zd(float sinAngle, @Share("cosAngle") LocalFloatRef cosAngleRef) {
 		final float cosAngle = cosAngleRef.get();
-		this.wd = this.wd + 0.6F * (cosAngle * this.spinUw + sinAngle * this.spinVw);
+		this.wd = this.wd + this.radius * (cosAngle * this.spinUw + sinAngle * this.spinVw);
 		return cosAngle * this.spinUz + sinAngle * this.spinVz;
 	}
 	@Redirect(method = "tick", at = @At(
@@ -87,7 +91,7 @@ abstract class WaterCurrentDownParticleMixin extends SingleQuadParticleMixin {
 	}
 
 	@Mixin(WaterCurrentDownParticle.Provider.class)
-	static class ProviderMixin implements ParticleProvider4<SimpleParticleType> {
+	static class ProviderMixin implements ParticleProvider4<WaterCurrentDownParticleOptions> {
 		@Shadow
 		@Final
 		private SpriteSet sprite;
@@ -95,13 +99,13 @@ abstract class WaterCurrentDownParticleMixin extends SingleQuadParticleMixin {
 		@Overwrite
 		@Deprecated
 		public Particle createParticle(
-			SimpleParticleType options, ClientLevel level, double x, double y, double z, double xAux, double yAux, double zAux, RandomSource random
+			WaterCurrentDownParticleOptions options, ClientLevel level, double x, double y, double z, double xAux, double yAux, double zAux, RandomSource random
 		) {
 			throw Err4.arguments3("ParticleProvider4#createParticle");
 		}
 		@Override
-		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
-			final WaterCurrentDownParticle particle = new WaterCurrentDownParticle(level, x, y, z, this.sprite.get(random));
+		public @Nullable Particle createParticle(WaterCurrentDownParticleOptions options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
+			final WaterCurrentDownParticle particle = new WaterCurrentDownParticle(level, x, y, z, this.sprite.get(random), options.radius());
 			((Particle4) particle).init_finish(w);
 			return particle;
 		}

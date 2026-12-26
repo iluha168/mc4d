@@ -236,8 +236,8 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		if (!(location instanceof Vec4 location4)) {
 			throw Err4.container3();
 		}
-		final int thisW = ((Vec4i) this).getW();
-		final double w = Mth.clamp(location4.w, thisW + Mth.EPSILON, thisW + 1 - Mth.EPSILON);
+		final double thisW = ((Vec4i) this).getW();
+		final double w = Math.clamp(location4.w, thisW + Mth.EPSILON, thisW + 1.0 - Mth.EPSILON);
 		return new Vec4(x, y, z, w);
 	}
 
@@ -374,6 +374,21 @@ public abstract class BlockPosMixin implements BlockPos4 {
 	@Overwrite
 	public static Iterable<BlockPos> neighborColumn(int startX, int startY, int startZ, int endY) {
 		throw Err4.arguments3("BlockPos4#neighborColumn");
+	}
+
+	@Mixin(targets = "net/minecraft/core/BlockPos$6")
+	static class HorizontalRaysIteratorMixin {
+		@Redirect(method = "computeNext()Lnet/minecraft/core/BlockPos;", at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;setWithOffset(Lnet/minecraft/core/Vec3i;III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
+		))
+		BlockPos.MutableBlockPos computeNext(
+			BlockPos.MutableBlockPos cursor, Vec3i pos, int x, int y, int z,
+			@Local(name = "direction") Direction direction,
+			@Local(name = "distance") int distance
+		) {
+			return ((BlockPos4.MutableBlockPos) cursor).setWithOffset(pos, x, y, z, Direction4.as(direction).getStepW() * distance);
+		}
 	}
 
 	@Overwrite
@@ -531,7 +546,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		void clamp_W(Direction.Axis axis, int minimum, int maximum, CallbackInfoReturnable<BlockPos.MutableBlockPos> cir) {
 			if (axis == Direction4.Axis.W) {
 				BlockPos.MutableBlockPos This = (BlockPos.MutableBlockPos) (Object) this;
-				this.set(This.getX(), This.getY(), This.getZ(), Mth.clamp(Vec4i.getW(This), minimum, maximum));
+				this.set(This.getX(), This.getY(), This.getZ(), Math.clamp(Vec4i.getW(This), minimum, maximum));
 				cir.cancel();
 			}
 		}

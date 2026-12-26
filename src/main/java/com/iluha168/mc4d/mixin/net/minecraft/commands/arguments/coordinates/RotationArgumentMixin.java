@@ -9,13 +9,12 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.commands.arguments.coordinates.RotationArgument;
 import net.minecraft.commands.arguments.coordinates.WorldCoordinate;
 import net.minecraft.commands.arguments.coordinates.WorldCoordinates;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
-import java.util.Arrays;
 import java.util.List;
 
 @Mixin(RotationArgument.class)
@@ -24,19 +23,20 @@ class RotationArgumentMixin {
 	@Final
 	public static SimpleCommandExceptionType ERROR_NOT_COMPLETE;
 
-	@Redirect(method = "<clinit>", at = @At(
+	@ModifyExpressionValue(method = "<clinit>", at = @At(
 		value = "INVOKE",
-		target = "Ljava/util/Arrays;asList([Ljava/lang/Object;)Ljava/util/List;"
+		target = "Ljava/util/List;of(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;"
 	))
-	private static <T> List<String> EXAMPLES(T[] a) {
-		return Arrays.asList("0 0 0 0", "~ ~ ~ ~", "~-5 ~5 ~ ~");
+	private static List<String> EXAMPLES(List<String> original) {
+		return List.of("0 0 0 0", "~ ~ ~ ~", "~-5 ~5 ~ ~");
 	}
 
 	// TODO ERROR_NOT_COMPLETE
 
 	@ModifyExpressionValue(method = "parse(Lcom/mojang/brigadier/StringReader;)Lnet/minecraft/commands/arguments/coordinates/Coordinates;", at = @At(
-		value = "NEW",
-		target = "(ZD)Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;"
+		value = "FIELD",
+		target = "Lnet/minecraft/commands/arguments/coordinates/WorldCoordinates;UNUSED:Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;",
+		opcode = Opcodes.GETSTATIC
 	))
 	private WorldCoordinate parse_wRot(
 		WorldCoordinate original,

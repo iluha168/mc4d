@@ -22,14 +22,14 @@ class MushroomBlockMixin {
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
-	private BlockPos canSpread_offset(BlockPos pos, int x, int y, int z) {
+	private static BlockPos canSpread_offset(BlockPos pos, int x, int y, int z) {
 		return ((BlockPos4) pos).offset(x, y, z, z);
 	}
 	@ModifyArg(method = "canSpread", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/blockscan/BlockMatcher;atMostMatched(I)Z"
 	))
-	private int canSpread_max(int max) {
+	private static int canSpread_max(int max) {
 		return (max + 1) * 9 - 1; // Preserve vanilla's density (9x3x9 -> 9x3x9x9).
 	}
 }

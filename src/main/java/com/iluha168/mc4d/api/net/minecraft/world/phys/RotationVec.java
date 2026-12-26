@@ -6,6 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec2;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -67,7 +68,7 @@ public class RotationVec extends Vec2 {
 	}
 
 	@Override
-	public boolean equals(@NonNull Object rhs) {
+	public boolean equals(@Nullable Object rhs) {
 		if (this == rhs) return true;
 		if (!(rhs instanceof Vec2)) return false;
 		if (!(rhs instanceof RotationVec o)) throw Err4.container3();

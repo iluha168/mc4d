@@ -127,15 +127,15 @@ abstract class StructureBlockEditScreenMixin extends Screen {
 	}
 
 	@Definition(id = "posZEdit", field = "Lnet/minecraft/client/gui/screens/inventory/StructureBlockEditScreen;posZEdit:Lnet/minecraft/client/gui/components/EditBox;")
-	@Expression("this.posZEdit.?(?, ?, ?, ?)")
+	@Expression("this.posZEdit.?(?)")
 	@Inject(method = "extractRenderState", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
-	void extractRenderState_posW(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-		this.posWEdit.extractRenderState(graphics, mouseX, mouseY, a);
+	void extractRenderState_posW(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+		this.posWEdit.extractRenderState(graphics);
 	}
 	@Definition(id = "sizeZEdit", field = "Lnet/minecraft/client/gui/screens/inventory/StructureBlockEditScreen;sizeZEdit:Lnet/minecraft/client/gui/components/EditBox;")
-	@Expression("this.sizeZEdit.?(?, ?, ?, ?)")
+	@Expression("this.sizeZEdit.?(?)")
 	@Inject(method = "extractRenderState", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
-	void extractRenderState_sizeW(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-		this.sizeWEdit.extractRenderState(graphics, mouseX, mouseY, a);
+	void extractRenderState_sizeW(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+		this.sizeWEdit.extractRenderState(graphics);
 	}
 }

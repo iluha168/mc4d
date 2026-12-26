@@ -189,10 +189,10 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	@Override
 	public Vec4 clampVec4ToBound(double x, double y, double z, double w) {
 		return new Vec4(
-			Mth.clamp(x, this.getMinX(), this.getMaxX() - Mth.EPSILON),
+			Math.clamp(x, this.getMinX(), this.getMaxX() - Mth.EPSILON),
 			y,
-			Mth.clamp(z, this.getMinZ(), this.getMaxZ() - Mth.EPSILON),
-			Mth.clamp(w, this.getMinW(), this.getMaxW() - Mth.EPSILON)
+			Math.clamp(z, this.getMinZ(), this.getMaxZ() - Mth.EPSILON),
+			Math.clamp(w, this.getMinW(), this.getMaxW() - Mth.EPSILON)
 		);
 	}
 
@@ -223,20 +223,24 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		return Math.min(min, fromAna);
 	}
 
-	@Redirect(method = "isInsideCloseToBorder", at = @At(
+	@Redirect(method = "isInsideCloseToBorder(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Z", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/util/Mth;absMax(DD)D"
+		target = "Lnet/minecraft/world/level/border/WorldBorder;isInsideCloseToBorder(DDLnet/minecraft/world/phys/AABB;)Z"
 	))
-	double isInsideCloseToBorder(double a, double b, @Local(argsOnly = true, name = "boundingBox") AABB boundingBox) {
-		if (!(boundingBox instanceof AABB4 bb4)) throw Err4.container3();
-		return MathHelpers.absMax(a, b, bb4.getWsize());
+	boolean isInsideCloseToBorder(WorldBorder instance, double x, double z, AABB boundingBox, @Local(argsOnly = true, name = "source") Entity source) {
+		return ((WorldBorder4) instance).isInsideCloseToBorder(x, z, ((Entity4) source).getW(), boundingBox);
 	}
-	@Redirect(method = "isInsideCloseToBorder", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(DDD)Z"
-	))
-	boolean isInsideCloseToBorder(WorldBorder instance, double x, double z, double margin, @Local(argsOnly = true, name = "source") Entity source) {
-		return ((WorldBorder4) instance).isWithinBounds4(x, z, ((Entity4) source).getW(), margin);
+
+	@Overwrite
+	@Deprecated
+	public boolean isInsideCloseToBorder(double x, double z, AABB boundingBox) {
+		throw Err4.arguments2("WorldBorder4#isInsideCloseToBorder");
+	}
+	@Override
+	public boolean isInsideCloseToBorder(double x, double z, double w, AABB boundingBox) {
+		if (!(boundingBox instanceof AABB4 bb4)) throw Err4.container3();
+		final double bbMax = Math.max(MathHelpers.absMax(boundingBox.getXsize(), boundingBox.getZsize(), bb4.getWsize()), 1.0);
+		return this.getDistanceToBorder(x, z, w) < bbMax * 2.0 && this.isWithinBounds4(x, z, w, bbMax);
 	}
 
 	@Override
@@ -293,7 +297,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 
 		@Override
 		public double getMinW(float deltaPartialTick) {
-			return Mth.clamp(
+			return Math.clamp(
 				((WorldBorder4) this.this$0).getCenterW() - Mth.lerp(deltaPartialTick, this.getPreviousSize(), this.getSize()) / 2.0,
 				-this$0.absoluteMaxSize,
 				this$0.absoluteMaxSize
@@ -301,7 +305,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		}
 		@Override
 		public double getMaxW(float deltaPartialTick) {
-			return Mth.clamp(
+			return Math.clamp(
 				((WorldBorder4) this.this$0).getCenterW() + Mth.lerp(deltaPartialTick, this.getPreviousSize(), this.getSize()) / 2.0,
 				-this$0.absoluteMaxSize,
 				this$0.absoluteMaxSize
@@ -406,10 +410,10 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		))
 		VoxelShape updateBox(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
 			WorldBorder4 border = (WorldBorder4) this.this$0;
-			this.minW = Mth.clamp(
+			this.minW = Math.clamp(
 				border.getCenterW() - this.size / 2.0, -this$0.absoluteMaxSize, this$0.absoluteMaxSize
 			);
-			this.maxW = Mth.clamp(
+			this.maxW = Math.clamp(
 				border.getCenterW() + this.size / 2.0, -this$0.absoluteMaxSize, this$0.absoluteMaxSize
 			);
 			return Shapes4.box(

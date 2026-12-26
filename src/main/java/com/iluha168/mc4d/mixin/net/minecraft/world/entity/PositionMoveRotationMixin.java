@@ -20,7 +20,6 @@ import com.mojang.datafixers.util.Function4;
 import net.minecraft.core.PositionAndRotation;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.PositionMoveRotation;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.level.portal.TeleportTransition;
@@ -157,7 +156,7 @@ public abstract class PositionMoveRotationMixin implements PositionMoveRotation4
 		final PositionMoveRotation4 change4 = PositionMoveRotation4.as(change);
 		final float offsetWRot = relatives.contains(Relative4.W_ROT) ? source4.wRot() : 0.0F;
 		final float offsetVRot = relatives.contains(Relative4.V_ROT) ? source4.vRot() : 0.0F;
-		absoluteWRot.set(Mth.clamp(offsetWRot + change4.wRot(), -90.0F, 90.0F));
+		absoluteWRot.set(Math.clamp(offsetWRot + change4.wRot(), -90.0F, 90.0F));
 		absoluteVRot.set(offsetVRot + change4.vRot());
 	}
 	@Redirect(method = "calculateAbsolute", at = @At(

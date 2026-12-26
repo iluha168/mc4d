@@ -3,6 +3,7 @@ package com.iluha168.mc4d.api.net.minecraft.world.level.border;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.border.WorldBorder;
+import net.minecraft.world.phys.AABB;
 
 /**
  * Implemented by {@link net.minecraft.world.level.border.WorldBorder}.
@@ -18,6 +19,8 @@ public interface WorldBorder4 {
 	Vec4 clampVec4ToBound(double x, double y, double z, double w);
 
 	double getDistanceToBorder(double x, double z, double w);
+
+	boolean isInsideCloseToBorder(double x, double z, double w, AABB boundingBox);
 
 	default double getMinW() {
 		return this.getMinW(0.0F);

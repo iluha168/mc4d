@@ -2,13 +2,14 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.extract;
 
 import com.iluha168.mc4d.api.net.minecraft.client.SectionUpdateTracker4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRegion4;
+import com.iluha168.mc4d.api.net.minecraft.client.renderer.culling.Frustum4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
+import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
 import com.iluha168.mc4d.util.Err4;
@@ -25,7 +26,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.SectionUpdateTracker;
 import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.chunk.RenderSectionRegion;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -34,14 +34,13 @@ import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -169,21 +168,15 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		return ((VoxelShape4) shape).sliceW(((Vec4) cameraPos).w - Vec4i.getW(pos)).isEmpty();
 	}
 
-	@ModifyConstant(method = "getViewBlockingStateAndPos", constant = @Constant(intValue = 1<<3))
-	private static int getViewBlockingStateAndPos_attempts(int attempts) {
-		return attempts << 1;
-	}
 	@Redirect(method = "getViewBlockingStateAndPos", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(DDD)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
+		target = "Lnet/minecraft/world/phys/AABB;move(DDD)Lnet/minecraft/world/phys/AABB;"
 	))
-	private static BlockPos.MutableBlockPos getViewBlockingStateAndPos_set(
-		BlockPos.MutableBlockPos testPos, double x, double y, double z,
-		@Local(argsOnly = true, name = "player") LocalPlayer player,
-		@Local(name = "i") int i
+	private static AABB getViewBlockingStateAndPos(
+		AABB nearPlaneBounds, double xa, double ya, double za,
+		@Local(argsOnly = true, name = "frustum") Frustum frustum
 	) {
-		final double w = ((Entity4) player).getW() + ((i >> 3) % 2 - 0.5F) * player.getBbWidth() * 0.8F;
-		return ((BlockPos4.MutableBlockPos) testPos).set(x, y, z, w);
+		return ((AABB4) nearPlaneBounds).move(xa, ya, za, ((Frustum4) frustum).getCamW());
 	}
 
 	@Redirect(method = "setBlockDirty(Lnet/minecraft/core/BlockPos;Z)V", at = @At(

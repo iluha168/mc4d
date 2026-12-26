@@ -83,13 +83,13 @@ abstract class ProtoChunkMixin extends ChunkAccessMixin implements ChunkAccess4 
 	@SuppressWarnings({"deprecation", "RedundantMethodOverride"})
 	@Overwrite
 	@Deprecated
-	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
-		throw Err4.arguments3("BiomeResolver4#getNoiseBiome");
+	public Holder<Biome> getBiome(int x, int y, int z) {
+		throw Err4.arguments3("BiomeResolver4#getBiome");
 	}
 	@Override
-	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, int quartW) {
+	public Holder<Biome> getBiome(int x, int y, int z, int w) {
 		if (((ChunkAccess) (Object) this).getHighestGeneratedStatus().isOrAfter(ChunkStatus.BIOMES)) {
-			return super.getNoiseBiome(quartX, quartY, quartZ, quartW);
+			return super.getBiome(x, y, z, w);
 		} else {
 			throw new IllegalStateException("Asking for biomes before we have biomes");
 		}

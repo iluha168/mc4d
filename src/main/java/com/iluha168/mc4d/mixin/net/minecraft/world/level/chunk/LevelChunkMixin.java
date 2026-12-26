@@ -6,7 +6,6 @@ import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunk4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.DebugLevelSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.lighting.ChunkSkyLightSources4;
 import com.iluha168.mc4d.util.Err4;
@@ -17,6 +16,8 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
+import net.minecraft.CrashReportDetail;
+import net.minecraft.CrashReportUtil;
 import net.minecraft.ReportedException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -42,13 +43,14 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Map;
 
 @Mixin(LevelChunk.class)
-class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
+abstract class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
 	@Shadow
 	@Final
 	private static Logger LOGGER;
@@ -61,17 +63,17 @@ class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
 	}
 	@Redirect(method = "getBlockState", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/DebugLevelSource;getBlockStateFor(II)Lnet/minecraft/world/level/block/state/BlockState;"
-	))
-	BlockState getBlockState_DebugLevelSource(int worldX, int worldZ, @Share("w") LocalIntRef w) {
-		return DebugLevelSource4.getBlockStateFor(worldX, worldZ, w.get());
-	}
-	@Redirect(method = "getBlockState", at = @At(
-		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/chunk/LevelChunkSection;getBlockState(III)Lnet/minecraft/world/level/block/state/BlockState;"
 	))
 	BlockState getBlockState(LevelChunkSection currentSection, int sectionX, int sectionY, int sectionZ, @Share("w") LocalIntRef w) {
 		return ((LevelChunkSection4) currentSection).getBlockState(sectionX, sectionY, sectionZ, SectionPos.sectionRelative(w.get()));
+	}
+	@ModifyArg(method = "getBlockState", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/CrashReportCategory;setDetail(Ljava/lang/String;Lnet/minecraft/CrashReportDetail;)Lnet/minecraft/CrashReportCategory;"
+	))
+	CrashReportDetail<String> getBlockState_formatLocation(CrashReportDetail<String> callback, @Local(argsOnly = true, name = "pos") BlockPos pos) {
+		return () -> CrashReportUtil.formatLocation((LevelChunk) (Object) this, pos);
 	}
 
 	@Overwrite
@@ -99,7 +101,7 @@ class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
 		} catch (Throwable var7) {
 			CrashReport report = CrashReport.forThrowable(var7, "Getting fluid state");
 			CrashReportCategory category = report.addCategory("Block being got");
-			category.setDetail("Location", () -> CrashReportCategory.formatLocation(This, x, y, z)); // TODO formatLocation w
+			category.setDetail("Location", () -> CrashReportUtil.formatLocation(This, pos));
 			throw new ReportedException(report);
 		}
 	}

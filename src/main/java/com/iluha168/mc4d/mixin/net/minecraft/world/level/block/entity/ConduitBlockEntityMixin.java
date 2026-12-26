@@ -141,13 +141,13 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 
 	@Redirect(method = "updateAndAttackTarget", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
+		target = "Lnet/minecraft/server/level/ServerLevel;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
 	))
 	private static void updateAndAttackTarget(
-		ServerLevel level, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch,
+		ServerLevel level, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source,
 		@Local(name = "targetEntity") LivingEntity targetEntity
 	) {
-		((Level4) level).playSound(except, x, y, z, ((Entity4) targetEntity).getW(), sound, source, volume, pitch);
+		((Level4) level).playSound(except, x, y, z, ((Entity4) targetEntity).getW(), sound, source);
 	}
 
 	@Redirect(method = "getDestroyRangeAABB", at = @At(

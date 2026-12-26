@@ -1,6 +1,6 @@
 package com.iluha168.mc4d.util;
 
-import net.minecraft.util.Util;
+import net.minecraft.util.DevUtil;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -8,7 +8,7 @@ public final class Err4 {
 	private Err4() {}
 
 	private static @NonNull RuntimeException err(@NonNull String description) {
-		return Util.pauseInIde(new IllegalArgumentException("Detected an attempt to use 3D-only features. " + description));
+		return DevUtil.pauseInIde(new IllegalArgumentException("Detected an attempt to use 3D-only features. " + description));
 	}
 
 	public static @NonNull RuntimeException return3(@Nullable String replacementMethod) {

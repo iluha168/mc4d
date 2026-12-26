@@ -16,17 +16,17 @@ public interface SteppedInterpolationHandler4 {
 	interface InterpolationData extends PositionAndRotation4.Mutable {
 		void setStartingPoint(@NonNull Vec3 position, float yRot, float xRot, float wRot, float vRot);
 
-		void addStep(@NonNull Vec3 position, float yRot, float xRot, float wRot, float vRot, int interpolationSteps);
+		void addStep(@NonNull Vec3 position, float yRot, float xRot, float wRot, float vRot, int weight);
 
-		void addSteps(@NonNull PositionPath position, float yRot, float xRot, float wRot, float vRot, int interpolationSteps);
+		void addSteps(@NonNull PositionPath position, float yRot, float xRot, float wRot, float vRot, int weight);
 	}
 
 	/**
 	 * Implemented by {@link SteppedInterpolationHandler.Step}.
 	 */
 	interface Step extends PositionAndRotation4.Mutable {
-		static SteppedInterpolationHandler.Step of(@NonNull Vec3 position, float yRot, float xRot, float wRot, float vRot, int tickOffset) {
-			final SteppedInterpolationHandler.Step step = new SteppedInterpolationHandler.Step(position, yRot, xRot, tickOffset);
+		static SteppedInterpolationHandler.Step of(@NonNull Vec3 position, float yRot, float xRot, float wRot, float vRot, int weight) {
+			final SteppedInterpolationHandler.Step step = new SteppedInterpolationHandler.Step(position, yRot, xRot, weight);
 			//noinspection DataFlowIssue
 			((PositionAndRotation4.Mutable) step).set(position, yRot, xRot, wRot, vRot);
 			return step;

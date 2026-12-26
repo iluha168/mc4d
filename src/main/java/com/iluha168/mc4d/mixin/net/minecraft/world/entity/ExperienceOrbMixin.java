@@ -8,6 +8,7 @@ import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
@@ -16,6 +17,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,6 +31,10 @@ import java.util.Optional;
 abstract class ExperienceOrbMixin extends EntityMixin {
 	@Shadow
 	private @Nullable Player followingPlayer;
+
+	@Shadow
+	@Final
+	private RandomSource synchronizedRandom;
 
 	@Inject(method = "<init>(Lnet/minecraft/world/level/Level;DDDI)V", at = @At("HEAD"))
 	private static void init_ban(Level level, double x, double y, double z, int value, CallbackInfo ci) {
@@ -88,7 +94,7 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 		target = "Lnet/minecraft/world/entity/ExperienceOrb;setDeltaMovement(DDD)V"
 	))
 	void tick_setDeltaMovement(ExperienceOrb instance, double xd, double yd, double zd) {
-		instance.setDeltaMovement(new Vec4(xd, yd, zd, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F));
+		instance.setDeltaMovement(new Vec4(xd, yd, zd, (this.synchronizedRandom.nextFloat() - this.synchronizedRandom.nextFloat()) * 0.2F));
 	}
 	@Redirect(method = "tick", at = @At(
 		value = "INVOKE",

@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -14,14 +13,10 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -37,8 +32,8 @@ class FlatLevelSourceMixin {
 	@Expression("z = @(0)")
 	@Inject(method = "buildTerrain", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void buildTerrain_w(
-		ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager, BiomeManager biomeManager,
-		@Nullable WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes, CallbackInfoReturnable<CompletableFuture<ChunkAccess>> cir,
+		ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager,
+		WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes, CallbackInfoReturnable<CompletableFuture<ChunkAccess>> cir,
 		@Share("w") LocalIntRef w
 	) {
 		w.set(0); // Do not really have to do that but whatever
@@ -59,13 +54,6 @@ class FlatLevelSourceMixin {
 	))
 	BlockPos.MutableBlockPos buildTerrain_set(BlockPos.MutableBlockPos blockPos, int x, int y, int z, @Share("w") LocalIntRef w) {
 		return ((BlockPos4.MutableBlockPos) blockPos).set(x, y, z, w.get());
-	}
-	@Redirect(method = "buildTerrain", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/Heightmap;update(IIILnet/minecraft/world/level/block/state/BlockState;)Z"
-	))
-	boolean buildTerrain_heightmaps(Heightmap heightmap, int localX, int localY, int localZ, BlockState state, @Share("w") LocalIntRef w) {
-		return ((Heightmap4) heightmap).update(localX, localY, localZ, w.get(), state);
 	}
 
 	// TODO the rest

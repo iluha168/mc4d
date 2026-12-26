@@ -115,6 +115,18 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 
 	@Overwrite
 	@Deprecated
+	default boolean containsChunkAround(int chunkX, int chunkZ, int radius) {
+		throw Err4.arguments2("ChunkTrackingView4#containsChunkAround");
+	}
+
+	@Overwrite
+	@Deprecated
+	default boolean containsChunkAround(int chunkX, int chunkZ, int negativeXOffset, int xOffset, int negativeZOffset, int zOffset) {
+		throw Err4.arguments2("ChunkTrackingView4#containsChunkAround");
+	}
+
+	@Overwrite
+	@Deprecated
 	default boolean isInViewDistance(int chunkX, int chunkZ) {
 		throw Err4.arguments2("ChunkTrackingView4#isInViewDistance");
 	}

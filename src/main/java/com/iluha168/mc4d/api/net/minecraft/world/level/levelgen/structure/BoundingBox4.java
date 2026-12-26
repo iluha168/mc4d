@@ -2,7 +2,7 @@ package com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Util;
+import net.minecraft.util.DevUtil;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
@@ -11,7 +11,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 public interface BoundingBox4 {
 	static BoundingBox from(int minX, int minY, int minZ, int minW, int maxX, int maxY, int maxZ, int maxW) {
 		if (maxW < minW) {
-			Util.logAndPauseIfInIde("Invalid bounding box data, inverted bounds");
+			DevUtil.logAndPauseIfInIde("Invalid bounding box data, inverted bounds");
 			int tmp = minW;
 			minW = maxW;
 			maxW = tmp;

@@ -22,6 +22,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -148,7 +149,12 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 	}
 	@Override
 	public int getFirstFreeHeight(int x, int z, int w, Heightmap.Types type, LevelHeightAccessor heightAccessor, RandomState randomState) {
-		return this.getBaseHeight(x, z, w, type, heightAccessor, randomState);
+		final NoiseColumn baseColumn = this.getBaseColumn(x, z, w, heightAccessor, randomState);
+
+		return switch (type) {
+			case WORLD_SURFACE, WORLD_SURFACE_WG -> baseColumn.topBlockY() + 1;
+			default -> baseColumn.findTopSolidBlockY() + 1;
+		};
 	}
 
 	@Overwrite
@@ -158,6 +164,6 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 	}
 	@Override
 	public int getFirstOccupiedHeight(int x, int z, int w, Heightmap.Types type, LevelHeightAccessor heightAccessor, RandomState randomState) {
-		return this.getBaseHeight(x, z, w, type, heightAccessor, randomState) - 1;
+		return this.getFirstFreeHeight(x, z, w, type, heightAccessor, randomState) - 1;
 	}
 }

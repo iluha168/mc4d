@@ -82,7 +82,7 @@ class LocationPredicateMixin implements LocationPredicate4 {
 		if (this.biomes.isPresent() && (unloaded || !this.biomes.get().contains(level.getBiome(pos)))) {
 			return false;
 		}
-		if (this.structures.isPresent() && (unloaded || !level.structureManager().getStructureWithPieceAt(pos, this.structures.get()).isValid())) {
+		if (this.structures.isPresent() && (unloaded || level.structureManager().getStructureWithPieceAt(pos, this.structures.get()) == null)) {
 			return false;
 		}
 		if (this.smokey.isPresent() && (unloaded || this.smokey.get() != CampfireBlock.isSmokeyPos(level, pos))) {
