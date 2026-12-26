@@ -259,6 +259,7 @@
     "net.minecraft.world.level.block.IronBarsBlockMixin",
     "net.minecraft.world.level.block.LeverBlockMixin",
     "net.minecraft.world.level.block.LightningRodBlockMixin",
+    "net.minecraft.world.level.block.LiquidBlockMixin",
     "net.minecraft.world.level.block.MushroomBlockMixin",
     "net.minecraft.world.level.block.MyceliumBlockMixin",
     "net.minecraft.world.level.block.NetherPortalBlockMixin",
