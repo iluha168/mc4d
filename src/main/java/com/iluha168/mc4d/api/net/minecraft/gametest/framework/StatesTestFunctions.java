@@ -4,7 +4,7 @@ import com.iluha168.mc4d.MC4D;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -29,8 +29,8 @@ import java.util.function.Predicate;
 public final class StatesTestFunctions {
 	private static final int TICK_ATTEMPTS = 100;
 
-	public static final DeferredRegister<Consumer<GameTestHelper>> DEFERRED_REGISTER = DeferredRegister.create(BuiltInRegistries.TEST_FUNCTION, MC4D.MODID);
-	private static final int PLACE_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_ALL_SIDEEFFECTS;
+	public static final DeferredRegister<Consumer<GameTestHelper>> DEFERRED_REGISTER = DeferredRegister.create(Registries.TEST_FUNCTION, MC4D.MODID);
+	private static final @Block.UpdateFlags int PLACE_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_ALL_SIDEEFFECTS;
 	private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
 	static {
@@ -109,10 +109,10 @@ public final class StatesTestFunctions {
 			level.getFluidTicks().clearArea(bounds);
 			helper.killAllEntities();
 
-			for (int x = bounds.minX(); x < bounds.maxX(); x++)
-				for (int y = bounds.minY(); y < bounds.maxY(); y++)
-					for (int z = bounds.minZ(); z < bounds.maxZ(); z++)
-						for (int w = bounds4.minW(); w < bounds4.maxW(); w++)
+			for (int x = bounds.minX(); x <= bounds.maxX(); x++)
+				for (int y = bounds.minY(); y <= bounds.maxY(); y++)
+					for (int z = bounds.minZ(); z <= bounds.maxZ(); z++)
+						for (int w = bounds4.minW(); w <= bounds4.maxW(); w++)
 							level.setBlock(mutablePos4.set(x, y, z, w), AIR, PLACE_FLAGS);
 		}
 
