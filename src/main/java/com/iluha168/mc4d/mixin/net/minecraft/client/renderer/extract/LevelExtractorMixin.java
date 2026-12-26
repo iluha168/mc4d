@@ -5,6 +5,7 @@ import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRe
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.culling.Frustum4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
+import com.iluha168.mc4d.api.net.minecraft.client.renderer.state.level.BlockBreakingRenderState4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
@@ -30,6 +31,7 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.chunk.RenderSectionRegion;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.extract.LevelExtractor;
+import net.minecraft.client.renderer.state.level.BlockBreakingRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -166,6 +168,14 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		// Right now we just check for intersections with the camera slice.
 		final VoxelShape shape = this.level.getBlockState(pos).getShape(this.level, pos);
 		return ((VoxelShape4) shape).sliceW(((Vec4) cameraPos).w - Vec4i.getW(pos)).isEmpty();
+	}
+	@ModifyExpressionValue(method = "extractBlockDestroyAnimation", at = @At(
+		value = "NEW",
+		target = "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;ILnet/neoforged/neoforge/model/data/ModelData;)Lnet/minecraft/client/renderer/state/level/BlockBreakingRenderState;"
+	))
+	BlockBreakingRenderState extractBlockDestroyAnimation_cameraW(BlockBreakingRenderState state, @Local(name = "cameraPos") Vec3 cameraPos) {
+		BlockBreakingRenderState4.as(state).setCameraW(((Vec4) cameraPos).w);
+		return state;
 	}
 
 	@Redirect(method = "getViewBlockingStateAndPos", at = @At(

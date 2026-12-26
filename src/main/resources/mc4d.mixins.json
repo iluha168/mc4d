@@ -703,6 +703,7 @@
     "net.minecraft.client.renderer.extract.LevelExtractorMixin",
     "net.minecraft.client.renderer.feature.BlockModelFeatureRendererMixin",
     "net.minecraft.client.renderer.feature.ShapeOutlineFeatureRendererMixin",
+    "net.minecraft.client.renderer.state.level.BlockBreakingRenderStateMixin",
     "net.minecraft.client.renderer.state.level.QuadParticleRenderStateMixin",
     "net.minecraft.client.renderer.state.level.QuadParticleRenderStateMixin$StorageMixin",
     "net.minecraft.client.resources.model.BlockStateModelLoaderMixin",
