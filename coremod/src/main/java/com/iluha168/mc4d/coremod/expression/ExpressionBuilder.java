@@ -1,9 +1,12 @@
 package com.iluha168.mc4d.coremod.expression;
 
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.*;
 
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Building blocks, syntax sugar, for making and reusing {@link Expression}s.
@@ -55,10 +58,60 @@ public final class ExpressionBuilder {
 		);
 	}
 
-	public static Expression constant(Object value) {
+	public static Expression constant(@Nullable Object value) {
+		if (value == null) return opcode(Opcodes.ACONST_NULL);
 		return Expression.single(
-			node -> node instanceof LdcInsnNode load && load.cst.equals(value),
+			node -> value.equals(getConstant(node)),
 			() -> new LdcInsnNode(value)
+		);
+	}
+
+	/** {@return constant pushed by the instruction} */
+	private static @Nullable Object getConstant(AbstractInsnNode node) {
+		final int opcode = node.getOpcode();
+		return switch (opcode) {
+			case Opcodes.ICONST_M1, Opcodes.ICONST_0, Opcodes.ICONST_1, Opcodes.ICONST_2,
+				Opcodes.ICONST_3, Opcodes.ICONST_4, Opcodes.ICONST_5 -> opcode - Opcodes.ICONST_0;
+			case Opcodes.LCONST_0, Opcodes.LCONST_1 -> (long) (opcode - Opcodes.LCONST_0);
+			case Opcodes.FCONST_0, Opcodes.FCONST_1, Opcodes.FCONST_2 -> (float) (opcode - Opcodes.FCONST_0);
+			case Opcodes.DCONST_0, Opcodes.DCONST_1 -> (double) (opcode - Opcodes.DCONST_0);
+			case Opcodes.BIPUSH, Opcodes.SIPUSH -> ((IntInsnNode) node).operand;
+			case Opcodes.LDC -> ((LdcInsnNode) node).cst;
+			default -> null;
+		};
+	}
+
+	/**
+	 * Creates an expression, that matches any constant. Emits the constant it matched.
+	 * <p>
+	 * Stateful! Create a new one for every constant.
+	 */
+	public static Expression constant() {
+		final AtomicReference<AbstractInsnNode> constant = new AtomicReference<>();
+		return Expression.single(
+			node -> {
+				if (node.getOpcode() < Opcodes.ACONST_NULL || node.getOpcode() > Opcodes.LDC) return false;
+				constant.set(node);
+				return true;
+			},
+			() -> constant.get().clone(Map.of())
+		);
+	}
+
+	/**
+	 * Creates an expression, that matches any non-null constant, which has to be the same one everywhere the created expression is used.
+	 * Emits the constant it matched.
+	 * <p>
+	 * Stateful! Create a new anchor for every constant.
+	 */
+	public static Expression anchorConstant() {
+		final AtomicReference<@Nullable Object> constant = new AtomicReference<>();
+		return Expression.single(
+			node -> {
+				final Object value = getConstant(node);
+				return value != null && (constant.compareAndSet(null, value) || value.equals(constant.get()));
+			},
+			() -> new LdcInsnNode(constant.get())
 		);
 	}
 

@@ -127,12 +127,6 @@ public class PatchesMC4D {
 	private static Expression nextGaussian(Expression random) {
 		return sequence(random, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextGaussian", "()D"));
 	}
-	private static Expression nextGaussian_0_02(Expression random) {
-		return sequence(nextGaussian(random), constant(0.02), opcode(Opcodes.DMUL));
-	}
-	private static Expression nextGaussian_0_005(Expression random) {
-		return sequence(nextGaussian(random), constant(0.005), opcode(Opcodes.DMUL));
-	}
 
 	/** Arguments that should be added without a doubt, always, everywhere. */
 	private static final ImmutableList<Supplier<Expression>> ALWAYS_4D_PATTERNS = ImmutableList.of(
@@ -173,10 +167,11 @@ public class PatchesMC4D {
 		compose(random -> sequence(nextFloat_minus1to1(random), nextFloat_minus1to1(random), nextFloat_minus1to1(random), insert(nextFloat_minus1to1(random))), ExpressionBuilder::anchor),
 		// random.nextGaussian(), random.nextGaussian(), random.nextGaussian()
 		compose(random -> sequence(nextGaussian(random), nextGaussian(random), nextGaussian(random), insert(nextGaussian(random))), ExpressionBuilder::anchor),
-		// random.nextGaussian() * 0.02, random.nextGaussian() * 0.02, random.nextGaussian() * 0.02
-		compose(random -> sequence(nextGaussian_0_02(random), nextGaussian_0_02(random), nextGaussian_0_02(random), insert(nextGaussian_0_02(random))), ExpressionBuilder::anchor),
-		// random.nextGaussian() * 0.005, random.nextGaussian() * 0.005, random.nextGaussian() * 0.005
-		compose(random -> sequence(nextGaussian_0_005(random), nextGaussian_0_005(random), nextGaussian_0_005(random), insert(nextGaussian_0_005(random))), ExpressionBuilder::anchor)
+		// random.nextGaussian() * scale, random.nextGaussian() * scale, random.nextGaussian() * scale
+		() -> {
+			final Expression gaussian = sequence(nextGaussian(anchor()), anchorConstant(), opcode(Opcodes.DMUL));
+			return sequence(gaussian, gaussian, gaussian, insert(gaussian));
+		}
 	);
 
 	/**
