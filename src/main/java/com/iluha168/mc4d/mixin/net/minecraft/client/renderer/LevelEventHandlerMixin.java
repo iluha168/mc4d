@@ -5,8 +5,6 @@ import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.util.BlockUtil4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -23,8 +21,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -33,17 +29,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LevelEventHandler.class)
 class LevelEventHandlerMixin {
-	@Redirect(method = "globalLevelEvent", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientLevel;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"
-	))
-	void globalLevelEvent(
-		ClientLevel instance, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay,
-		@Local(name = "soundPos") Vec3 soundPos
-	) {
-		((Level4) instance).playLocalSound(x, y, z, ((Vec4) soundPos).w, sound, source, volume, pitch, distanceDelay);
-	}
-
 	// TODO levelEvent
 
 	@Definition(id = "addParticle", method = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V")
@@ -158,12 +143,4 @@ class LevelEventHandlerMixin {
 	}
 
 	// TODO potionSplashParticles
-
-	@Redirect(method = "notifyNearbyEntities", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB notifyNearbyEntities(BlockPos pos) {
-		return new AABB4(pos);
-	}
 }

@@ -34,8 +34,7 @@ base {
     archivesName = mod_id
 }
 
-// Mojang ships Java 25 to end users in 26.4.1, so mods should target Java 25.
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(project.java_version)
 
 neoForge {
     // Specify the version of NeoForge to use.
@@ -99,6 +98,11 @@ neoForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
         }
+        coremod {
+            // Because of the source set reference. https://github.com/neoforged/NeoForge/blob/26.4.x/projects/neoforge/build.gradle
+            evaluationDependsOn(":coremod")
+            sourceSet(project(":coremod").sourceSets.main)
+        }
     }
 }
 
@@ -111,6 +115,9 @@ configurations {
 }
 
 dependencies {
+    // Coremod is a separate jar in jar because it needs to run before the game.
+    implementation(jarJar(project(":coremod")))
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

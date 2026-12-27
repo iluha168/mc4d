@@ -226,14 +226,6 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 	// TODO getHurtDir (yaw-only hurt direction, no W sibling; this is the field LivingEntity.getHurtDir stubs out)
 	// TODO animateHurt (stores that yaw into hurtDir; same screen-shake family as LivingEntity.indicateDamage)
 
-	@Redirect(method = "isWithinBlockInteractionRange", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB isWithinBlockInteractionRange(BlockPos pos) {
-		return new AABB4(pos);
-	}
-
 	@WrapOperation(method = "debugInfoBuilder", at = @At(
 		value = "INVOKE",
 		target = "Ljava/lang/String;format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"

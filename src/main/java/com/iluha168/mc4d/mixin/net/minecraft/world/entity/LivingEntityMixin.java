@@ -203,14 +203,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		((LivingEntity4) instance).knockback(power, xd, zd, ((Entity4) defender).getW() - this.getW(), source, damage);
 	}
 
-	@Redirect(method = "breakItem", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"
-	))
-	void breakItem(Level level, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay) {
-		((Level4) level).playLocalSound(x, y, z, this.getW(), sound, source, volume, pitch, distanceDelay);
-	}
-
 	@Redirect(method = { "createWitherRose", "createItemStackToDrop" }, at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"

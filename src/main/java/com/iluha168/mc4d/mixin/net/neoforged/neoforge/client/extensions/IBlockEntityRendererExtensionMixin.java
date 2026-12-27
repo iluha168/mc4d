@@ -44,11 +44,4 @@ interface IBlockEntityRendererExtensionMixin {
 	default BlockPos getRenderBoundingBox_offset(BlockPos instance, int x, int y, int z) {
 		return ((BlockPos4) instance).offset(x, y, z, z);
 	}
-	@Redirect(method = "getRenderBoundingBox", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
-	))
-	default AABB getRenderBoundingBox_block(BlockPos pos) {
-		return new AABB4(pos);
-	}
 }

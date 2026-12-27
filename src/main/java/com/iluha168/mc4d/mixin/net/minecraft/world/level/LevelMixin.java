@@ -206,14 +206,6 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 		this.playSeededSound(except, x, y, z, w, sound, source, volume, pitch, this.soundSeedGenerator.nextLong());
 	}
 
-	@Redirect(method = "playLocalSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"
-	))
-	void playLocalSound_blockPos(Level instance, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		this.playLocalSound(x, y, z, Vec4i.getW(pos) + 0.5, sound, source, volume, pitch, distanceDelay);
-	}
-
 	@Overwrite
 	@Deprecated
 	public void playLocalSound(double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay) {

@@ -1,14 +1,11 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.AbstractCandleBlock;
@@ -39,16 +36,6 @@ class AbstractCandleBlockMixin {
 		@Local(argsOnly = true, name = "pos") Vec3 pos
 	) {
 		((LevelAccessor4) level).addParticle(particle, x, y, z, ((Vec4) pos).w, xd, yd, zd, zd);
-	}
-	@Redirect(method = "addParticlesAndSound", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"
-	))
-	private static void addParticlesAndSound_playLocalSound(
-		Level level, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay,
-		@Local(argsOnly = true, name = "pos") Vec3 pos
-	) {
-		((Level4) level).playLocalSound(x, y, z, ((Vec4) pos).w + 0.5, sound, source, volume, pitch, distanceDelay);
 	}
 
 	@Redirect(method = "lambda$extinguish$0", at = @At(

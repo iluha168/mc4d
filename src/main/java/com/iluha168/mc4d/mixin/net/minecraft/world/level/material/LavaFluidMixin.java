@@ -35,25 +35,13 @@ class LavaFluidMixin extends FlowingFluidMixin {
 	}
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V",
-		ordinal = 0
+		target = "Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"
 	))
 	void animateTick_playLocalSound(
 		Level instance, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay,
 		@Share("ww") LocalDoubleRef ww
 	) {
 		((Level4) instance).playLocalSound(x, y, z, ww.get(), sound, source, volume, pitch, distanceDelay);
-	}
-	@Redirect(method = "animateTick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V",
-		ordinal = 1
-	))
-	void animateTick_playLocalSound(
-		Level instance, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay,
-		@Local(argsOnly = true, name = "pos") BlockPos pos
-	) {
-		((Level4) instance).playLocalSound(x, y, z, Vec4i.getW(pos), sound, source, volume, pitch, distanceDelay);
 	}
 
 	@Redirect(method = "randomTick", at = @At(

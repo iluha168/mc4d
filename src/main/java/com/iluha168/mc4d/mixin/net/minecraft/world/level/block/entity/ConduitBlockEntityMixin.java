@@ -145,14 +145,6 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		((Level4) level).playSound(except, x, y, z, ((Entity4) targetEntity).getW(), sound, source);
 	}
 
-	@Redirect(method = "getDestroyRangeAABB", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB getDestroyRangeAABB(BlockPos pos) {
-		return new AABB4(pos);
-	}
-
 	@Redirect(method = "animationTick", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;",

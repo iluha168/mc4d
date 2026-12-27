@@ -97,13 +97,6 @@ class BeaconBlockEntityMixin {
 	}
 
 	@Redirect(method = "applyEffects", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB applyEffects_AABB(BlockPos pos) {
-		return new AABB4(pos);
-	}
-	@Redirect(method = "applyEffects", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;expandTowards(DDD)Lnet/minecraft/world/phys/AABB;"
 	))

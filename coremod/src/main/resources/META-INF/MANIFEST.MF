@@ -1,0 +1,3 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: mc4d.coremod
+FMLModType: LIBRARY

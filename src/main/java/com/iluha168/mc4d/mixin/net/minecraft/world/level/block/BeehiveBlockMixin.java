@@ -31,13 +31,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(BeehiveBlock.class)
 class BeehiveBlockMixin {
 	@Redirect(method = "angerNearbyBees", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB angerNearbyBees_init(BlockPos pos) {
-		return new AABB4(pos);
-	}
-	@Redirect(method = "angerNearbyBees", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;inflate(DDD)Lnet/minecraft/world/phys/AABB;"
 	))
