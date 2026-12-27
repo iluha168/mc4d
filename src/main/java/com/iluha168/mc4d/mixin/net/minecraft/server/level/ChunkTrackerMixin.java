@@ -47,7 +47,7 @@ class ChunkTrackerMixin {
 		return 1;
 	}
 
-	@Redirect(method = "checkNeighborsAfterUpdate", at = @At(
+	@Redirect(method = { "checkNeighborsAfterUpdate", "getComputedLevel" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
 	))
@@ -87,17 +87,5 @@ class ChunkTrackerMixin {
 		if (offsetW.get() <= 1) return 0;
 		offsetW.set(-1);
 		return 1;
-	}
-
-	@Redirect(method = "getComputedLevel", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
-	))
-	long getComputedLevel_pack(
-		int x, int z,
-		@Share("w") LocalIntRef w,
-		@Share("offsetW") LocalIntRef offsetW
-	) {
-		return ChunkPos4.pack(x, z, w.get() + offsetW.get());
 	}
 }

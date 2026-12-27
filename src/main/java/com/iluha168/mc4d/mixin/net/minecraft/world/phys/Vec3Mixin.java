@@ -41,7 +41,7 @@ class Vec3Mixin {
 		throw Err4.arguments3("Vec4#atLowerCornerWithOffset");
 	}
 
-	@Redirect(method = "atCenterOf", at = @At(
+	@Redirect(method = { "atCenterOf", "atBottomCenterOf", "upFromBottomCenterOf" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/Vec3;atLowerCornerWithOffset(Lnet/minecraft/core/Vec3i;DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
@@ -55,22 +55,6 @@ class Vec3Mixin {
 	))
 	private static Vec3 atCenterOfWithY(double x, double y, double z, @Local(argsOnly = true, name = "pos") Vec3i pos) {
 		return new Vec4(x, y, z, Vec4i.getW(pos) + 0.5);
-	}
-
-	@Redirect(method = "atBottomCenterOf", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;atLowerCornerWithOffset(Lnet/minecraft/core/Vec3i;DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 atBottomCenterOf(Vec3i pos, double x, double y, double z) {
-		return Vec4.atLowerCornerWithOffset(pos, x, y, z, z);
-	}
-
-	@Redirect(method = "upFromBottomCenterOf", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;atLowerCornerWithOffset(Lnet/minecraft/core/Vec3i;DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 upFromBottomCenterOf(Vec3i pos, double x, double y, double z) {
-		return Vec4.atLowerCornerWithOffset(pos, x, y, z, z);
 	}
 
 	@Inject(method = "<init>(Lnet/minecraft/core/Vec3i;)V", at = @At("HEAD"))

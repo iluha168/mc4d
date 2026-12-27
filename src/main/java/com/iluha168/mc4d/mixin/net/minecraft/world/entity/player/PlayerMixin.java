@@ -82,7 +82,7 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 		instance.setPos(new Vec4(x, y, z, nw.get()));
 	}
 
-	@Redirect(method = "playSound", at = @At(
+	@Redirect(method = { "playSound", "giveExperienceLevels" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
 	))
@@ -115,7 +115,7 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 		instance.setDeltaMovement(new Vec4(x, y, z, 0.0));
 	}
 
-	@Redirect(method = "maybeBackOffFromEdge", at = @At(
+	@Redirect(method = { "maybeBackOffFromEdge", "isAboveGround" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/player/Player;canFallAtLeast(DDD)Z"
 	))
@@ -169,15 +169,6 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 		return new Vec4(x, y, z, deltaW);
 	}
 
-	@Redirect(method = "isAboveGround", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/player/Player;canFallAtLeast(DDD)Z"
-	))
-	boolean isAboveGround(Player instance, double deltaX, double deltaZ, double minHeight) {
-		assert (Object) this == instance;
-		return this.canFallAtLeast(deltaX, deltaZ, 0, minHeight);
-	}
-
 	@Overwrite
 	@Deprecated
 	private boolean canFallAtLeast(double deltaX, double deltaZ, double minHeight) {
@@ -203,19 +194,11 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 		);
 	}
 
-	@Redirect(method = "playServerSideSound", at = @At(
+	@Redirect(method = { "playServerSideSound", "deflectProjectile" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
 	))
 	void playServerSideSound(Level level, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source) {
-		((Level4) level).playSound(except, x, y, z, this.getW(), sound, source);
-	}
-
-	@Redirect(method = "deflectProjectile", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
-	))
-	void deflectProjectile(Level level, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source) {
 		((Level4) level).playSound(except, x, y, z, this.getW(), sound, source);
 	}
 
@@ -237,14 +220,6 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 	))
 	void travel_addDeltaMovement(Player instance, double xd, double yd, double zd) {
 		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
-	}
-
-	@Redirect(method = "giveExperienceLevels", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
-	))
-	void giveExperienceLevels(Level level, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch) {
-		((Level4) level).playSound(except, x, y, z, this.getW(), sound, source, volume, pitch);
 	}
 
 	// TODO getRopeHoldPosition

@@ -84,8 +84,8 @@ abstract class CachedChunkBiomeResolverMixin implements BiomeResolver4 {
 	int init_size(int original) {
 		return original * SIZE; // Another dimension!
 	}
-	@ModifyConstant(method = "<init>", constant = @Constant(intValue = 3))
-	int init_axisCount(int axisCount) {
+	@ModifyConstant(method = { "<init>", "getFiddleIndex" }, constant = @Constant(intValue = 3))
+	private static int init_axisCount(int axisCount) {
 		return axisCount + 1;
 	}
 	@Inject(method = "<init>", at = @At(
@@ -147,11 +147,6 @@ abstract class CachedChunkBiomeResolverMixin implements BiomeResolver4 {
 	) {
 		fiddleSeed = BiomeManager.nextFiddleSeed(seed, fiddleSeed);
 		this.fiddle[fiddleIndex + 3] = BiomeManager.getFiddle(fiddleSeed);
-	}
-
-	@ModifyConstant(method = "getFiddleIndex", constant = @Constant(intValue = 3))
-	private static int getFiddleIndex_axisCount(int axisCount) {
-		return axisCount + 1;
 	}
 
 	@Overwrite

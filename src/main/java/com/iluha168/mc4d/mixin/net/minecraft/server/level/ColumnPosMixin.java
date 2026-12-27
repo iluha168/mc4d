@@ -63,7 +63,7 @@ class ColumnPosMixin implements ColumnPos4 {
 		throw Err4.arguments2("ColumnPos4#asLong");
 	}
 
-	@ModifyConstant(method = "getX", constant = @Constant(longValue = 4294967295L))
+	@ModifyConstant(method = { "getX", "getZ" }, constant = @Constant(longValue = 4294967295L))
 	private static long getX_mask(long constant) {
 		return ColumnPos4.COORD_MASK;
 	}
@@ -71,10 +71,6 @@ class ColumnPosMixin implements ColumnPos4 {
 	@ModifyConstant(method = "getZ", constant = @Constant(intValue = 32))
 	private static int getZ_bits(int constant) {
 		return ColumnPos4.COORD_BITS;
-	}
-	@ModifyConstant(method = "getZ", constant = @Constant(longValue = 4294967295L))
-	private static long getZ_mask(long constant) {
-		return ColumnPos4.COORD_MASK;
 	}
 
 	@Definition(id = "z", field = "Lnet/minecraft/server/level/ColumnPos;z:I")

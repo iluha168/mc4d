@@ -83,7 +83,7 @@ abstract class PoplarFoliagePlacerMixin implements FoliagePlacer4 {
 		final int absDw = Mth.abs(dw.get());
 		return absDw == 0 && original || absDx == 0 && absDz == 0 && currentRadius - absDw >= 4;
 	}
-	@Redirect(method = "replaceLeavesWithLog", at = @At(
+	@Redirect(method = { "replaceLeavesWithLog", "placeLeavesRow" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;setWithOffset(Lnet/minecraft/core/Vec3i;III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
@@ -129,13 +129,6 @@ abstract class PoplarFoliagePlacerMixin implements FoliagePlacer4 {
 		@Share("dw") LocalIntRef dw
 	) {
 		return this.shouldSkipLocation(random, dx, y, dz, dw.get(), currentRadius, foliageHeight, flipRhombusShape);
-	}
-	@Redirect(method = "placeLeavesRow", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;setWithOffset(Lnet/minecraft/core/Vec3i;III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-	))
-	private BlockPos.MutableBlockPos placeLeavesRow_setWithOffset(BlockPos.MutableBlockPos instance, Vec3i pos, int x, int y, int z, @Share("dw") LocalIntRef dw) {
-		return ((BlockPos4.MutableBlockPos) instance).setWithOffset(pos, x, y, z, dw.get());
 	}
 
 	@Overwrite

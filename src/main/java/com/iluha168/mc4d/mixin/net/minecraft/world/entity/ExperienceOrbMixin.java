@@ -58,18 +58,18 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 	}
 
 
-	@Redirect(method = "unstuckIfPossible", at = @At(
+	@Redirect(method = { "unstuckIfPossible", "lambda$unstuckIfPossible$0" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
 	Vec3 unstuckIfPossible_add(Vec3 position, double x, double y, double z) {
 		return ((Vec4) position).add(x, y, z, z);
 	}
-	@Redirect(method = "unstuckIfPossible", at = @At(
+	@Redirect(method = { "unstuckIfPossible", "tryMergeToExisting" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
 	))
-	AABB unstuckIfPossible_ofSize(Vec3 center, double sizeX, double sizeY, double sizeZ) {
+	private static AABB unstuckIfPossible_ofSize(Vec3 center, double sizeX, double sizeY, double sizeZ) {
 		return AABB4.ofSize((Vec4) center, sizeX, sizeY, sizeZ, sizeZ);
 	}
 	@Redirect(method = "unstuckIfPossible", at = @At(
@@ -80,13 +80,6 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 		Level instance, Entity source, VoxelShape allowedCenters, Vec3 preferredCenter, double sizeX, double sizeY, double sizeZ
 	) {
 		return ((CollisionGetter4) instance).findFreePosition(source, allowedCenters, preferredCenter, sizeX, sizeY, sizeZ, sizeZ);
-	}
-	@Redirect(method = "lambda$unstuckIfPossible$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 unstuckIfPossible_lambda_add(Vec3 position, double x, double y, double z) {
-		return ((Vec4) position).add(x, y, z, z);
 	}
 
 	@Redirect(method = "tick", at = @At(
@@ -118,14 +111,6 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 	Vec3 followNearbyPlayer(Vec3 original) {
 		//noinspection DataFlowIssue
 		return new Vec4(original.x, original.y, original.z, ((Entity4) this.followingPlayer).getW() - this.getW());
-	}
-
-	@Redirect(method = "tryMergeToExisting", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB tryMergeToExisting(Vec3 center, double sizeX, double sizeY, double sizeZ) {
-		return AABB4.ofSize((Vec4) center, sizeX, sizeY, sizeZ, sizeZ);
 	}
 
 	@Redirect(method = "setUnderwaterMovement", at = @At(

@@ -39,13 +39,8 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	@Unique
 	private static final int MIN_KILL_SIZE = 80;
 
-	@ModifyConstant(method = "serverTick", constant = @Constant(intValue = 42))
+	@ModifyConstant(method = { "serverTick", "updateHunting" }, constant = @Constant(intValue = 42))
 	private static int serverTick(int minKillSize) {
-		return MIN_KILL_SIZE;
-	}
-
-	@ModifyConstant(method = "updateHunting", constant = @Constant(intValue = 42))
-	private static int updateHunting(int minKillSize) {
 		return MIN_KILL_SIZE;
 	}
 

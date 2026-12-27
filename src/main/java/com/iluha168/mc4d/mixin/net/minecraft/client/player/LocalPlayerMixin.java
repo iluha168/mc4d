@@ -202,7 +202,7 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		);
 	}
 
-	@Redirect(method = "playSound", at = @At(
+	@Redirect(method = { "playSound", "updateIsUnderwater" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"
 	))
@@ -465,14 +465,6 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 	@ModifyExpressionValue(method = "isHorizontalCollisionMinor", at = @At("MIXINEXTRAS:EXPRESSION"))
 	double isHorizontalCollisionMinor_dotProduct(double original, @Local(argsOnly = true, name = "movement") Vec3 movement) {
 		return original + this.wwa * ((Vec4) movement).w;
-	}
-
-	@Redirect(method = "updateIsUnderwater", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"
-	))
-	void updateIsUnderwater(Level level, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay) {
-		((Level4) level).playLocalSound(x, y, z, this.getW(), sound, source, volume, pitch, distanceDelay);
 	}
 
 	// TODO getRopeHoldPosition?

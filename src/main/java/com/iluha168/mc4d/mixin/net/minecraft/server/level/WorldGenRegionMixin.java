@@ -155,7 +155,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		return distance < this.generatingStep.directDependencies().size();
 	}
 
-	@Redirect(method = "getBlockState", at = @At(
+	@Redirect(method = { "getBlockState", "getFluidState" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/WorldGenRegion;warnIfReadOutsideWriteZone(II)V"
 	))
@@ -167,31 +167,11 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		chunkW.set(SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
 		this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW.get());
 	}
-	@Redirect(method = "getBlockState", at = @At(
+	@Redirect(method = { "getBlockState", "getFluidState" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/WorldGenRegion;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
 	))
 	ChunkAccess getBlockState_getChunk(WorldGenRegion instance, int chunkX, int chunkZ, @Share("chunkW") LocalIntRef chunkW) {
-		return this.getChunk(chunkX, chunkZ, chunkW.get());
-	}
-
-	@Redirect(method = "getFluidState", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/WorldGenRegion;warnIfReadOutsideWriteZone(II)V"
-	))
-	void getFluidState_warnIfReadOutsideWriteZone(
-		WorldGenRegion instance, int chunkX, int chunkZ,
-		@Local(argsOnly = true, name = "pos") BlockPos pos,
-		@Share("chunkW") LocalIntRef chunkW
-	) {
-		chunkW.set(SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
-		this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW.get());
-	}
-	@Redirect(method = "getFluidState", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/WorldGenRegion;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
-	))
-	ChunkAccess getFluidState_getChunk(WorldGenRegion instance, int chunkX, int chunkZ, @Share("chunkW") LocalIntRef chunkW) {
 		return this.getChunk(chunkX, chunkZ, chunkW.get());
 	}
 

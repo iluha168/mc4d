@@ -28,26 +28,11 @@ import java.util.function.Function;
 
 @Mixin(BlockGetter.class)
 public interface BlockGetterMixin {
-	@Redirect(method = "lambda$isBlockInLine$0", at = @At(
+	@Redirect(method = { "lambda$isBlockInLine$0", "lambda$isBlockInLine$1", "lambda$clip$1" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/Direction;getApproximateNearest(DDD)Lnet/minecraft/core/Direction;"
 	))
 	private static Direction isBlockInLine$0(double dx, double dy, double dz, @Local(name = "delta") Vec3 delta) {
-		return Direction4.getApproximateNearest(dx, dy, dz, ((Vec4) delta).w);
-	}
-	@Redirect(method = "lambda$isBlockInLine$1", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/Direction;getApproximateNearest(DDD)Lnet/minecraft/core/Direction;"
-	))
-	private static Direction isBlockInLine$1(double dx, double dy, double dz, @Local(name = "delta") Vec3 delta) {
-		return Direction4.getApproximateNearest(dx, dy, dz, ((Vec4) delta).w);
-	}
-
-	@Redirect(method = "lambda$clip$1", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/Direction;getApproximateNearest(DDD)Lnet/minecraft/core/Direction;"
-	))
-	private static Direction clip(double dx, double dy, double dz, @Local(name = "delta") Vec3 delta) {
 		return Direction4.getApproximateNearest(dx, dy, dz, ((Vec4) delta).w);
 	}
 

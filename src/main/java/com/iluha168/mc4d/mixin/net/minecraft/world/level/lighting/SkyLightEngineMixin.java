@@ -270,18 +270,18 @@ class SkyLightEngineMixin {
 
 	@Definition(id = "getChunkSources", method = "Lnet/minecraft/world/level/lighting/SkyLightEngine;getChunkSources(II)Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;")
 	@Expression("this.getChunkSources(?, ?)")
-	@Redirect(method = "setLightEnabled", at = @At("MIXINEXTRAS:EXPRESSION"))
+	@Redirect(method = { "setLightEnabled", "propagateLightSources" }, at = @At("MIXINEXTRAS:EXPRESSION"))
 	ChunkSkyLightSources setLightEnabled_getChunkSources(SkyLightEngine This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		return this.getChunkSources(chunkX, chunkZ, ChunkPos4.as(pos).w());
 	}
-	@Redirect(method = "setLightEnabled", at = @At(
+	@Redirect(method = { "setLightEnabled", "propagateLightSources" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/SectionPos;getZeroNode(II)J"
 	))
 	long setLightEnabled_getZeroNode(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		return SectionPos4.getZeroNode(x, z, ChunkPos4.as(pos).w());
 	}
-	@Redirect(method = "setLightEnabled", at = @At(
+	@Redirect(method = { "setLightEnabled", "propagateLightSources" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
 	))
@@ -289,19 +289,6 @@ class SkyLightEngineMixin {
 		return SectionPos4.asLong(x, y, z, ChunkPos4.as(pos).w());
 	}
 
-	@Redirect(method = "propagateLightSources", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;getZeroNode(II)J"
-	))
-	long propagateLightSources_getZeroNode(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return SectionPos4.getZeroNode(x, z, ChunkPos4.as(pos).w());
-	}
-	@Definition(id = "getChunkSources", method = "Lnet/minecraft/world/level/lighting/SkyLightEngine;getChunkSources(II)Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;")
-	@Expression("this.getChunkSources(?, ?)")
-	@Redirect(method = "propagateLightSources", at = @At("MIXINEXTRAS:EXPRESSION"))
-	ChunkSkyLightSources propagateLightSources_getChunkSources(SkyLightEngine This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return this.getChunkSources(chunkX, chunkZ, ChunkPos4.as(pos).w());
-	}
 	@Definition(id = "eastSources", local = @Local(type = ChunkSkyLightSources.class, name = "eastSources"))
 	@Expression("eastSources = @(?)")
 	@Inject(method = "propagateLightSources", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -319,13 +306,6 @@ class SkyLightEngineMixin {
 	@Inject(method = "propagateLightSources", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void propagateLightSources_sectionMinW(ChunkPos pos, CallbackInfo ci, @Share("sectionMinW") LocalIntRef sectionMinW) {
 		sectionMinW.set(SectionPos.sectionToBlockCoord(ChunkPos4.as(pos).w()));
-	}
-	@Redirect(method = "propagateLightSources", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
-	))
-	long propagateLightSources_asLong(int x, int y, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return SectionPos4.asLong(x, y, z, ChunkPos4.as(pos).w());
 	}
 	@Definition(id = "x", local = @Local(type = int.class, name = "x"))
 	@Expression("x = @(0)")

@@ -94,7 +94,7 @@ class FlowingFluidMixin extends FluidMixin {
 			this.holeCache = new Int2BooleanOpenHashMap();
 		}
 
-		@Redirect(method = "getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;", at = @At(
+		@Redirect(method = { "getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;", "isHole" }, at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/material/FlowingFluid$SpreadContext;getCacheKey(Lnet/minecraft/core/BlockPos;)S"
 		))
@@ -119,13 +119,6 @@ class FlowingFluidMixin extends FluidMixin {
 			return this.stateCache.computeIfAbsent(key, _ -> this.level.getBlockState(pos));
 		}
 
-		@Redirect(method = "isHole", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/material/FlowingFluid$SpreadContext;getCacheKey(Lnet/minecraft/core/BlockPos;)S"
-		))
-		short isHole_getCacheKey(FlowingFluid.SpreadContext instance, BlockPos pos) {
-			return 0;
-		}
 		@Redirect(method = "isHole", at = @At(
 			value = "INVOKE",
 			target = "Lit/unimi/dsi/fastutil/shorts/Short2BooleanMap;computeIfAbsent(SLit/unimi/dsi/fastutil/shorts/Short2BooleanFunction;)Z"

@@ -101,7 +101,7 @@ class LayerLightSectionStorageMixin {
 		@Unique private static final byte NEIGHBOR_COUNT_MASK = 0b0111_1111;
 		@Unique private static final byte HAS_DATA_BIT = (byte) 0b1000_0000;
 
-		@ModifyConstant(method = "hasData(BZ)B", constant = @Constant(intValue = 32))
+		@ModifyConstant(method = { "hasData(BZ)B", "hasData(B)Z" }, constant = @Constant(intValue = 32))
 		private static int hasData$0(int constant) {
 			return HAS_DATA_BIT;
 		}
@@ -118,7 +118,7 @@ class LayerLightSectionStorageMixin {
 		private static int neighborCount$1(int constant) {
 			return ~NEIGHBOR_COUNT_MASK;
 		}
-		@ModifyConstant(method = "neighborCount(BI)B", constant = @Constant(intValue = 31))
+		@ModifyConstant(method = { "neighborCount(BI)B", "neighborCount(B)I" }, constant = @Constant(intValue = 31))
 		private static int neighborCount$2(int constant) {
 			return NEIGHBOR_COUNT_MASK;
 		}
@@ -127,16 +127,6 @@ class LayerLightSectionStorageMixin {
 		@ModifyArg(method = "neighborCount(BI)B", at = @At("MIXINEXTRAS:EXPRESSION"))
 		private static String neighborCount_message(String message) {
 			return message.replace(Integer.toString(3*3*3 - 1), Integer.toString(MAX_NEIGHBORS));
-		}
-
-		@ModifyConstant(method = "hasData(B)Z", constant = @Constant(intValue = 32))
-		private static int hasData$2(int constant) {
-			return HAS_DATA_BIT;
-		}
-
-		@ModifyConstant(method = "neighborCount(B)I", constant = @Constant(intValue = 31))
-		private static int neighborCount$3(int constant) {
-			return NEIGHBOR_COUNT_MASK;
 		}
 	}
 }

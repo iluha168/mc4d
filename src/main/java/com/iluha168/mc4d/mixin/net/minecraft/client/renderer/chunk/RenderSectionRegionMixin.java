@@ -60,27 +60,11 @@ class RenderSectionRegionMixin implements RenderSectionRegion4 {
 		this.minSectionWNotSet = true;
 	}
 
-	@Redirect(method = "getBlockState", at = @At(
+	@Redirect(method = { "getBlockState", "getFluidState", "getBlockEntity" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;getSection(III)Lnet/minecraft/client/renderer/chunk/SectionCopy;"
 	))
 	private SectionCopy getBlockState(RenderSectionRegion self, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.getSection(sectionX, sectionY, sectionZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
-	}
-
-	@Redirect(method = "getFluidState", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;getSection(III)Lnet/minecraft/client/renderer/chunk/SectionCopy;"
-	))
-	private SectionCopy getFluidState(RenderSectionRegion self, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.getSection(sectionX, sectionY, sectionZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
-	}
-
-	@Redirect(method = "getBlockEntity", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;getSection(III)Lnet/minecraft/client/renderer/chunk/SectionCopy;"
-	))
-	private SectionCopy getBlockEntity(RenderSectionRegion self, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		return this.getSection(sectionX, sectionY, sectionZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
 	}
 

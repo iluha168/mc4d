@@ -122,7 +122,7 @@ public enum DirectionMixin implements Direction4 {
 	// TODO getClockWise
 	// TODO getCounterClockWise
 
-	@WrapMethod(method = "getClockWise()Lnet/minecraft/core/Direction;")
+	@WrapMethod(method = { "getClockWise()Lnet/minecraft/core/Direction;", "getCounterClockWise()Lnet/minecraft/core/Direction;" })
 	Direction getClockWiseYW(Operation<Direction> original) {
 		// TODO ban for getHorizontalPerpendiculars
 		Direction This = (Direction) (Object) this;
@@ -146,13 +146,6 @@ public enum DirectionMixin implements Direction4 {
 	// TODO getCounterClockWiseX
 	// TODO getClockWiseZ
 	// TODO getCounterClockWiseZ
-
-	@WrapMethod(method = "getCounterClockWise()Lnet/minecraft/core/Direction;")
-	Direction getCounterClockWiseYW(Operation<Direction> original) {
-		// TODO ban for getHorizontalPerpendiculars
-		Direction This = (Direction) (Object) this;
-		return This == Direction4.KATA || This == Direction4.ANA ? This : original.call();
-	}
 
 	@Override
 	public int getStepW() {

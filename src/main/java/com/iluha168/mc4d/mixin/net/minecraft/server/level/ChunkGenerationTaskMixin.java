@@ -80,7 +80,7 @@ public class ChunkGenerationTaskMixin {
 		return ChunkPos4.as(instance).getChessboardDistance(x, z, w.get());
 	}
 
-	@Redirect(method = "canLoadWithoutGeneration", at = @At(
+	@Redirect(method = { "canLoadWithoutGeneration", "scheduleLayer" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/util/StaticCache2D;get(II)Ljava/lang/Object;"
 	))
@@ -114,13 +114,5 @@ public class ChunkGenerationTaskMixin {
 		if (w.get() <= posW + radius) return 0;
 		w.set(posW - radius);
 		return 1;
-	}
-
-	@Redirect(method = "scheduleLayer", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/util/StaticCache2D;get(II)Ljava/lang/Object;"
-	))
-	<T> T scheduleLayer_get(StaticCache2D<T> cache, int x, int z, @Share("w") LocalIntRef w) {
-		return ((StaticCache3D<T>) cache).get(x, z, w.get());
 	}
 }

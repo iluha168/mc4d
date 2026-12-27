@@ -31,7 +31,7 @@ class PotentSulfurBlockEntityMixin extends BlockEntityMixin {
 		((Level4) instance).playLocalSound(x, y, z, Vec4i.getW(sourceBlock) + 0.5, sound, source, volume, pitch, distanceDelay);
 	}
 
-	@Redirect(method = "lambda$static$5", at = @At(
+	@Redirect(method = { "lambda$static$5", "getNearbyLivingEntities" }, at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
 	))
@@ -53,13 +53,6 @@ class PotentSulfurBlockEntityMixin extends BlockEntityMixin {
 		return new Vec4(x, y, z, z);
 	}
 
-	@Redirect(method = "getNearbyLivingEntities", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB getNearbyLivingEntities_AABB(BlockPos pos) {
-		return new AABB4(pos);
-	}
 	@Redirect(method = "getNearbyLivingEntities", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;inflate(DDD)Lnet/minecraft/world/phys/AABB;"

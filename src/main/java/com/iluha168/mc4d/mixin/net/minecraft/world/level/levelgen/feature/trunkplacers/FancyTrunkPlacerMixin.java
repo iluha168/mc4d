@@ -66,7 +66,7 @@ class FancyTrunkPlacerMixin {
 		final int dw = Vec4i.getW(origin) - Vec4i.getW(checkStart);
 		return dist3d + dw * dw;
 	}
-	@ModifyExpressionValue(method = "placeTrunk", at = @At(
+	@ModifyExpressionValue(method = { "placeTrunk", "makeBranches" }, at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
@@ -120,14 +120,5 @@ class FancyTrunkPlacerMixin {
 	))
 	Direction.Axis getLogAxis_else(Direction.Axis Z, @Local(name = "zdiff") int zdiff, @Local(name = "maxdiff") int maxdiff) {
 		return zdiff == maxdiff ? Z : Direction4.Axis.W;
-	}
-
-	@ModifyExpressionValue(method = "makeBranches", at = @At(
-		value = "NEW",
-		target = "(III)Lnet/minecraft/core/BlockPos;"
-	))
-	private BlockPos makeBranches(BlockPos original, @Local(argsOnly = true, name = "origin") BlockPos origin) {
-		Vec4i.setW(original, Vec4i.getW(origin));
-		return original;
 	}
 }

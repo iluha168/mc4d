@@ -270,27 +270,11 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 			}
 		}
 
-		@Redirect(method = "onChunkRemoved", at = @At(
+		@Redirect(method = { "onChunkRemoved", "onChunkAdded", "refreshEmptySections" }, at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
 		))
 		long onChunkRemoved(int x, int y, int z, @Local(name = "chunkPos") ChunkPos chunkPos) {
-			return SectionPos4.asLong(x, y, z, ChunkPos4.as(chunkPos).w());
-		}
-
-		@Redirect(method = "onChunkAdded", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
-		))
-		long onChunkAdded(int x, int y, int z, @Local(name = "chunkPos") ChunkPos chunkPos) {
-			return SectionPos4.asLong(x, y, z, ChunkPos4.as(chunkPos).w());
-		}
-
-		@Redirect(method = "refreshEmptySections", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
-		))
-		long refreshEmptySections(int x, int y, int z, @Local(name = "chunkPos") ChunkPos chunkPos) {
 			return SectionPos4.asLong(x, y, z, ChunkPos4.as(chunkPos).w());
 		}
 

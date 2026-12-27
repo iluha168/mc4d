@@ -8,12 +8,8 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 @Mixin(DedicatedServerProperties.class)
 class DedicatedServerPropertiesMixin {
-	@ModifyConstant(method = "<init>", constant = @Constant(intValue = 29999984))
+	@ModifyConstant(method = { "<init>", "lambda$new$0" }, constant = @Constant(intValue = 29999984))
 	private static int maxWorldSize(int constant) {
-		return Level4.MAX_LEVEL_SIZE - 16;
-	}
-	@ModifyConstant(method = "lambda$new$0", constant = @Constant(intValue = 29999984))
-	private static int maxWorldSize_lambda(int constant) {
 		return Level4.MAX_LEVEL_SIZE - 16;
 	}
 }

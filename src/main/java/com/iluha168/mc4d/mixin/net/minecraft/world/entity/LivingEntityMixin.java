@@ -7,6 +7,7 @@ import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.LivingEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
+import com.iluha168.mc4d.api.net.minecraft.world.level.CollisionGetter4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
@@ -21,6 +22,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
@@ -43,17 +45,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
+import java.util.Optional;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends EntityMixin implements LivingEntity4 {
@@ -63,11 +65,9 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 
 	@Shadow public float yBodyRot;
 	@Unique public float wBodyRot;
-	@Shadow public float yBodyRotO;
 	@Unique public float wBodyRotO;
 	@Shadow public float yHeadRot;
 	@Unique public float wHeadRot;
-	@Shadow public float yHeadRotO;
 	@Unique public float wHeadRotO;
 	@Unique protected float wwa;
 	@Shadow protected double lerpYHeadRot;
@@ -153,8 +153,14 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		((Level4) level).playSeededSound(except, x, y, z, this.getW(), sound, source, volume, pitch, seed);
 	}
 
-	// TODO addAdditionalSaveData
-	// TODO readAdditionalSaveData
+	@Redirect(method = { "addAdditionalSaveData", "readAdditionalSaveData" }, at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/world/phys/Vec3;CODEC:Lcom/mojang/serialization/Codec;",
+		opcode = Opcodes.GETSTATIC
+	))
+	Codec<Vec4> addAdditionalSaveData() {
+		return Vec4.CODEC;
+	}
 
 	@Redirect(method = "tickEffects", at = @At(
 		value = "INVOKE",
@@ -189,7 +195,13 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		((Level4) level).playSound(except, x, y, z, this.getW(), sound, source);
 	}
 
-	// TODO blockedByItem
+	@Redirect(method = "blockedByItem", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDDLnet/minecraft/world/damagesource/DamageSource;F)V"
+	))
+	void blockedByItem(LivingEntity instance, double power, double xd, double zd, DamageSource source, float damage, @Local(argsOnly = true, name = "defender") LivingEntity defender) {
+		((LivingEntity4) instance).knockback(power, xd, zd, ((Entity4) defender).getW() - this.getW(), source, damage);
+	}
 
 	@Redirect(method = "breakItem", at = @At(
 		value = "INVOKE",
@@ -199,7 +211,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		((Level4) level).playLocalSound(x, y, z, this.getW(), sound, source, volume, pitch, distanceDelay);
 	}
 
-	@Redirect(method = "createWitherRose", at = @At(
+	@Redirect(method = { "createWitherRose", "createItemStackToDrop" }, at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"
 	))
@@ -275,7 +287,14 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, wa);
 	}
 
-	// TODO makePoofParticles
+	@Redirect(method = "makePoofParticles", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
+	))
+	void makePoofParticles(Level level, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, @Local(name = "dd") double dd) {
+		final double wa = this.random.nextGaussian() * 0.02;
+		((LevelAccessor4) level).addParticle(particle, x, y, z, this.getRandomW(1.0) - wa * dd, xd, yd, zd, wa);
+	}
 
 	@Redirect(method = "makeDrownParticles", at = @At(
 		value = "INVOKE",
@@ -285,9 +304,36 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		((LevelAccessor4) level).addParticle(particle, x, y, z, this.getW() + this.random.triangle(0.0, 1.0), xd, yd, zd, ((Vec4) movement).w);
 	}
 
-	// TODO dismountVehicle
+	@Redirect(method = "dismountVehicle", at = @At(
+		value = "NEW",
+		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
+	))
+	Vec3 dismountVehicle_teleportTarget(double x, double y, double z) {
+		return new Vec4(x, y, z, this.getW());
+	}
+	@Redirect(method = { "dismountVehicle", "lambda$dismountVehicle$0" }, at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
+	))
+	private static Vec3 dismountVehicle_add(Vec3 instance, double x, double y, double z) {
+		return ((Vec4) instance).add(x, y, z, z);
+	}
+	@Redirect(method = "dismountVehicle", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
+	))
+	AABB dismountVehicle_ofSize(Vec3 center, double sizeX, double sizeY, double sizeZ) {
+		return AABB4.ofSize((Vec4) center, sizeX, sizeY, sizeZ, sizeZ);
+	}
+	@Redirect(method = "dismountVehicle", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/world/level/Level;findFreePosition(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/Vec3;DDD)Ljava/util/Optional;"
+	))
+	Optional<Vec3> dismountVehicle_findFreePosition(Level level, Entity source, VoxelShape allowedCenters, Vec3 preferredCenter, double sizeX, double sizeY, double sizeZ) {
+		return ((CollisionGetter4) level).findFreePosition(source, allowedCenters, preferredCenter, sizeX, sizeY, sizeZ, sizeZ);
+	}
 
-	@Redirect(method = "jumpFromGround", at = @At(
+	@Redirect(method = { "jumpFromGround", "jumpOutOfFluid" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V"
 	))
@@ -302,7 +348,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		return new Vec4(x, y, z, 0);
 	}
 
-	@Redirect(method = "goDownInWater", at = @At(
+	@Redirect(method = { "goDownInWater", "travelInLava", "floatInLiquidWhileRidden" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/LivingEntity;addDeltaMovement(DDD)V"
 	))
@@ -339,34 +385,19 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		instance.setDeltaMovement(new Vec4(dx, dy, dz, ((Vec4) movement).w * friction));
 	}
 
-	@Redirect(method = "travelInWater", at = @At(
+	@Redirect(method = { "travelInWater", "handleRelativeFrictionAndCalculateMovement" }, at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
 	Vec3 travelInWater_climb(double x, double y, double z, @Local(name = "movement") Vec3 movement) {
 		return new Vec4(x, y, z, ((Vec4) movement).w);
 	}
-	@Redirect(method = "travelInWater", at = @At(
+	@Redirect(method = { "travelInWater", "travelInLava", "causeExtraKnockback" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
 	Vec3 travelInWater_multiply(Vec3 instance, double xScale, double yScale, double zScale) {
 		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
-	}
-
-	@Redirect(method = "travelInLava", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 travelInLava_multiply(Vec3 instance, double xScale, double yScale, double zScale) {
-		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
-	}
-	@Redirect(method = "travelInLava", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;addDeltaMovement(DDD)V"
-	))
-	void travelInLava_addDeltaMovement(LivingEntity instance, double xd, double yd, double zd) {
-		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
 	}
 
 	@Redirect(method = "jumpOutOfFluid", at = @At(
@@ -375,21 +406,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	))
 	boolean jumpOutOfFluid_isFree(LivingEntity instance, double x, double y, double z, @Local(name = "movement") Vec3 movement) {
 		return ((Entity4) instance).isFree(x, y, z, ((Vec4) movement).w);
-	}
-	@Redirect(method = "jumpOutOfFluid", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V"
-	))
-	void jumpOutOfFluid_setDeltaMovement(LivingEntity instance, double x, double y, double z, @Local(name = "movement") Vec3 movement) {
-		instance.setDeltaMovement(new Vec4(x, y, z, ((Vec4) movement).w));
-	}
-
-	@Redirect(method = "floatInLiquidWhileRidden", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;addDeltaMovement(DDD)V"
-	))
-	void floatInLiquidWhileRidden(LivingEntity instance, double xd, double yd, double zd) {
-		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
 	}
 
 	// TODO updateFallFlyingMovement
@@ -400,14 +416,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	))
 	double calculateEntityAnimation(double x, double y, double z) {
 		return MathHelpers.length(x, y, z, this.getW() - this.wo);
-	}
-
-	@Redirect(method = "handleRelativeFrictionAndCalculateMovement", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 handleRelativeFrictionAndCalculateMovement(double x, double y, double z, @Local(name = "movement") Vec3 movement) {
-		return new Vec4(x, y, z, ((Vec4) movement).w);
 	}
 
 	@Redirect(method = "getFluidFallingAdjustedMovement", at = @At(
@@ -434,13 +442,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		float wr = this.getWRot() * Mth.DEG_TO_RAD;
 		float wCos = Mth.cos(wr);
 		((LivingEntity4) target).knockback(power, xd * wCos, zd * wCos, -Mth.sin(wr), source, damage, comesFromEffect);
-	}
-	@Redirect(method = "causeExtraKnockback", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 causeExtraKnockback_multiply(Vec3 instance, double xScale, double yScale, double zScale) {
-		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
 	}
 
 	// TODO tick
@@ -562,13 +563,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 
 	// TODO resetForwardDirectionOfRelativePortalPosition
 
-	@Redirect(method = "createItemStackToDrop", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"
-	))
-	ItemEntity createItemStackToDrop_itemEntity(Level level, double x, double y, double z, ItemStack itemStack) {
-		return ItemEntity4.from(level, x, y, z, this.getW(), itemStack);
-	}
 	@Redirect(method = "createItemStackToDrop", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/item/ItemEntity;setDeltaMovement(DDD)V",

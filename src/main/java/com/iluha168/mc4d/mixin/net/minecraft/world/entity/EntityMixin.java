@@ -569,7 +569,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.setDeltaMovement(movementAfterBounce);
 	}
 
-	@Redirect(method = "playEntityOnFireExtinguishedSound", at = @At(
+	@Redirect(method = { "playEntityOnFireExtinguishedSound", "playSound(Lnet/minecraft/sounds/SoundEvent;FF)V" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
 	))
@@ -681,14 +681,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	))
 	void applyGravity(Entity instance, double xd, double yd, double zd) {
 		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
-	}
-
-	@Redirect(method = "playSound(Lnet/minecraft/sounds/SoundEvent;FF)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
-	))
-	void playSound(Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch) {
-		((Level4) instance).playSound(except, x, y, z, this.getW(), sound, source, volume, pitch);
 	}
 
 	@Redirect(method = "isInRain", at = @At(
@@ -1043,7 +1035,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return Entity4.calculateViewVector(xRot - 90.0F, yRot, wRot);
 	}
 
-	@Redirect(method = "getEyePosition()Lnet/minecraft/world/phys/Vec3;", at = @At(
+	@Redirect(method = { "getEyePosition()Lnet/minecraft/world/phys/Vec3;", "getDismountLocationForPassenger" }, at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
@@ -1097,7 +1089,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return this.shouldRenderAtSqrDistance(distance);
 	}
 
-	@Redirect(method = "saveWithoutId", at = @At(
+	@Redirect(method = { "saveWithoutId", "load" }, at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/phys/Vec3;CODEC:Lcom/mojang/serialization/Codec;",
 		opcode = Opcodes.GETSTATIC
@@ -1113,7 +1105,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		assert this.vehicle != null;
 		return new Vec4(x, y, z, ((Entity4) this.vehicle).getW());
 	}
-	@Redirect(method = "saveWithoutId", at = @At(
+	@Redirect(method = { "saveWithoutId", "load" }, at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/phys/Vec2;CODEC:Lcom/mojang/serialization/Codec;",
 		opcode = Opcodes.GETSTATIC
@@ -1121,7 +1113,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	Codec<RotationVec> saveWithoutId_Rotation_CODEC() {
 		return RotationVec.CODEC;
 	}
-	@Redirect(method = "saveWithoutId", at = @At(
+	@Redirect(method = { "saveWithoutId", "getRotationVector" }, at = @At(
 		value = "NEW",
 		target = "(FF)Lnet/minecraft/world/phys/Vec2;"
 	))
@@ -1129,22 +1121,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return new RotationVec(x, y, this.getWRot(), this.getVRot());
 	}
 
-	@Redirect(method = "load", at = @At(
-		value = "FIELD",
-		target = "Lnet/minecraft/world/phys/Vec3;CODEC:Lcom/mojang/serialization/Codec;",
-		opcode = Opcodes.GETSTATIC
-	))
-	Codec<Vec4> load_PosAndMotion_CODEC(){
-		return Vec4.CODEC;
-	}
-	@Redirect(method = "load", at = @At(
-		value = "FIELD",
-		target = "Lnet/minecraft/world/phys/Vec2;CODEC:Lcom/mojang/serialization/Codec;",
-		opcode = Opcodes.GETSTATIC
-	))
-	Codec<RotationVec> load_Rotation_CODEC() {
-		return RotationVec.CODEC;
-	}
 	@Redirect(method = "load", at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/phys/Vec2;ZERO:Lnet/minecraft/world/phys/Vec2;",
@@ -1329,15 +1305,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 			.subtract(Vec4.leftFromRotation     (rotation).scale(Mth.sin(armOffset)));
 	}
 
-	@Redirect(method = "getRotationVector", at = @At(
-		value = "NEW",
-		target = "(FF)Lnet/minecraft/world/phys/Vec2;"
-	))
-	Vec2 getRotationVector(float x, float y) {
-		return new RotationVec(x, y, this.getWRot(), this.getVRot());
-	}
-
-	@Redirect(method = "handleOnAboveBubbleColumn", at = @At(
+	@Redirect(method = { "handleOnAboveBubbleColumn", "handleOnInsideBubbleColumn" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(DDD)V"
 	))
@@ -1356,14 +1324,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	) {
 		final double w = Vec4i.getW(pos) + random.nextDouble();
 		return ((ServerLevel4) instance).sendParticles(particle, x, y, z, w, count, xDist, yDist, zDist, zDist, speed);
-	}
-
-	@Redirect(method = "handleOnInsideBubbleColumn", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(DDD)V"
-	))
-	private static void handleOnInsideBubbleColumn(Entity instance, double xd, double yd, double zd, @Local(name = "movement") Vec3 movement) {
-		instance.setDeltaMovement(new Vec4(xd, yd, zd, ((Vec4) movement).w));
 	}
 
 	@Overwrite
@@ -1625,14 +1585,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Deprecated
 	protected static Vec3 getCollisionHorizontalEscapeVector(double colliderWidth, double collidingWidth, float directionDegrees) {
 		throw Err4.rotation("Entity4#getCollisionHorizontalEscapeVector");
-	}
-
-	@Redirect(method = "getDismountLocationForPassenger", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 getDismountLocationForPassenger(double x, double y, double z) {
-		return new Vec4(x, y, z, this.getW());
 	}
 
 	@Overwrite // I am lazy, can be made with proper injections later

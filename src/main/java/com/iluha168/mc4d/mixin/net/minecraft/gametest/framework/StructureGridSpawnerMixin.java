@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(StructureGridSpawner.class)
 class StructureGridSpawnerMixin {
-	@Redirect(method = "onBatchStart", at = @At(
+	@Redirect(method = { "onBatchStart", "spawnStructure" }, at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
 	))
@@ -34,13 +34,6 @@ class StructureGridSpawnerMixin {
 	))
 	BlockPos.MutableBlockPos spawnStructure_nextRow(BlockPos.MutableBlockPos instance, int x, int y, int z) {
 		return ((BlockPos4.MutableBlockPos) instance).move(x, y, z, x);
-	}
-	@Redirect(method = "spawnStructure", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB spawnStructure_rowBounds(BlockPos pos) {
-		return new AABB4(pos);
 	}
 
 	@Mixin(targets = "net.minecraft.gametest.framework.StructureGridSpawner$DimensionGridState")

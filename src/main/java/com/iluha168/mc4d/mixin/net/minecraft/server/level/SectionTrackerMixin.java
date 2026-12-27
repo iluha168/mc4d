@@ -33,7 +33,7 @@ class SectionTrackerMixin {
 		offsetW.set(-1);
 		return 1;
 	}
-	@Redirect(method = "checkNeighborsAfterUpdate", at = @At(
+	@Redirect(method = { "checkNeighborsAfterUpdate", "getComputedLevel" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/SectionPos;offset(JIII)J"
 	))
@@ -56,12 +56,5 @@ class SectionTrackerMixin {
 		if (offsetW.get() <= 1) return 0;
 		offsetW.set(-1);
 		return 1;
-	}
-	@Redirect(method = "getComputedLevel", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;offset(JIII)J"
-	))
-	long getComputedLevel_offset(long sectionNode, int stepX, int stepY, int stepZ, @Share("offsetW") LocalIntRef offsetW) {
-		return SectionPos4.offset(sectionNode, stepX, stepY, stepZ, offsetW.get());
 	}
 }

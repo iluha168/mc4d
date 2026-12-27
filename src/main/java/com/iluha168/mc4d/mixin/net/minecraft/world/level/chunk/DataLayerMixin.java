@@ -25,7 +25,7 @@ class DataLayerMixin implements DataLayer4 {
 	@Shadow
 	protected abstract void set(int index, int val);
 
-	@ModifyConstant(method = "<init>([B)V", constant = @Constant(intValue = DataLayer4.LAYER_SIZE))
+	@ModifyConstant(method = { "<init>([B)V", "getData" }, constant = @Constant(intValue = DataLayer4.LAYER_SIZE))
 	int SIZE(int constant) {
 		return DataLayer4.SIZE;
 	}
@@ -65,11 +65,6 @@ class DataLayerMixin implements DataLayer4 {
 	@Unique
 	private static int getIndex(int x, int y, int z, int w) {
 		return w << (3 * DataLayer4.NIBBLE_SIZE) | y << (2 * DataLayer4.NIBBLE_SIZE) | z << DataLayer4.NIBBLE_SIZE | x;
-	}
-
-	@ModifyConstant(method = "getData", constant = @Constant(intValue = DataLayer4.LAYER_SIZE))
-	int getData(int constant) {
-		return DataLayer4.SIZE;
 	}
 
 	@ModifyConstant(method = "toString", constant = @Constant(intValue = DataLayer4.NIBBLES_PER_BYTE * DataLayer4.LAYER_SIZE))

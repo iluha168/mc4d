@@ -36,19 +36,11 @@ class TestInstanceBlockEntityMixin {
 		return original;
 	}
 
-	@Redirect(method = "getStructureBoundingBox", at = @At(
+	@Redirect(method = { "getStructureBoundingBox", "getStructurePos()Lnet/minecraft/core/BlockPos;", "processStructureBoundary" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos getStructureBoundingBox(BlockPos instance, int x, int y, int z) {
-		return ((BlockPos4) instance).offset(x, y, z, z);
-	}
-
-	@Redirect(method = "getStructurePos()Lnet/minecraft/core/BlockPos;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos getStructurePos(BlockPos instance, int x, int y, int z) {
 		return ((BlockPos4) instance).offset(x, y, z, z);
 	}
 
@@ -106,13 +98,6 @@ class TestInstanceBlockEntityMixin {
 	))
 	BlockPos processStructureBoundary_high_containing(double x, double y, double z, @Local(name = "bounds") AABB bounds) {
 		return BlockPos4.containing(x, y, z, ((AABB4) bounds).maxW);
-	}
-	@Redirect(method = "processStructureBoundary", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos processStructureBoundary_low_offset(BlockPos instance, int x, int y, int z) {
-		return ((BlockPos4) instance).offset(x, y, z, z);
 	}
 	@Expression("? == ?")
 	@ModifyExpressionValue(method = "lambda$processStructureBoundary$1", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))

@@ -38,7 +38,7 @@ public abstract class ItemEntityMixin extends EntityMixin implements ItemEntity4
 	void initWithoutMovement_setPos(ItemEntity instance, double x, double y, double z) {
 		this.initIncomplete = 1;
 	}
-	@Redirect(method = "<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V", at = @At(
+	@Redirect(method = { "<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V", "<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;DDD)V" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/item/ItemEntity;setDeltaMovement(DDD)V"
 	))
@@ -73,11 +73,6 @@ public abstract class ItemEntityMixin extends EntityMixin implements ItemEntity4
 	void initWithMovement_setPos(ItemEntity instance, double x, double y, double z) {
 		this.initIncomplete = 2;
 	}
-	@Redirect(method = "<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;DDD)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/item/ItemEntity;setDeltaMovement(DDD)V"
-	))
-	void initWithMovement_setDeltaMovement(ItemEntity instance, double x, double y, double z) {}
 	@Override
 	public void init_finish(double x, double y, double z, double w, double deltaX, double deltaY, double deltaZ, double deltaW) {
 		if (this.initIncomplete == 0) {

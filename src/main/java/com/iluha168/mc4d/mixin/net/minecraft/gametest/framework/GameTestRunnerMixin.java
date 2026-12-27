@@ -10,19 +10,11 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(targets = "net/minecraft/gametest/framework/GameTestRunner$1")
 class GameTestRunnerMixin {
-	@Redirect(method = "lambda$testCompleted$1", at = @At(
+	@Redirect(method = { "lambda$testCompleted$1", "lambda$testFailed$0" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/ServerLevel;setChunkForced(IIZ)Z"
 	))
 	private static boolean testCompleted(ServerLevel instance, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "pos") long pos) {
-		return ((ServerLevel4) instance).setChunkForced(chunkX, chunkZ, ChunkPos4.getW(pos), forced);
-	}
-
-	@Redirect(method = "lambda$testFailed$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;setChunkForced(IIZ)Z"
-	))
-	private static boolean testFailed(ServerLevel instance, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "pos") long pos) {
 		return ((ServerLevel4) instance).setChunkForced(chunkX, chunkZ, ChunkPos4.getW(pos), forced);
 	}
 }

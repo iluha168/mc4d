@@ -69,26 +69,8 @@ class VariantMixin implements Variant4 {
 			);
 		}
 
-		@ModifyReturnValue(method = "withX", at = @At("RETURN"))
+		@ModifyReturnValue(method = { "withX", "withY", "withZ", "withUvLock" }, at = @At("RETURN"))
 		Variant.SimpleModelState withX(Variant.SimpleModelState result) {
-			((SimpleModelStateMixin) (Object) result).wRangeModels = this.wRangeModels;
-			return result;
-		}
-
-		@ModifyReturnValue(method = "withY", at = @At("RETURN"))
-		Variant.SimpleModelState withY(Variant.SimpleModelState result) {
-			((SimpleModelStateMixin) (Object) result).wRangeModels = this.wRangeModels;
-			return result;
-		}
-
-		@ModifyReturnValue(method = "withZ", at = @At("RETURN"))
-		Variant.SimpleModelState withZ(Variant.SimpleModelState result) {
-			((SimpleModelStateMixin) (Object) result).wRangeModels = this.wRangeModels;
-			return result;
-		}
-
-		@ModifyReturnValue(method = "withUvLock", at = @At("RETURN"))
-		Variant.SimpleModelState withUvLock(Variant.SimpleModelState result) {
 			((SimpleModelStateMixin) (Object) result).wRangeModels = this.wRangeModels;
 			return result;
 		}

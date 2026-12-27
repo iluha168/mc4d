@@ -74,19 +74,11 @@ class LightEngineMixin implements LightEngine4 {
 		return chunk;
 	}
 
-	@Redirect(method = "retainData", at = @At(
+	@Redirect(method = { "retainData", "setLightEnabled" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/SectionPos;getZeroNode(II)J"
 	))
 	long retainData(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return SectionPos4.getZeroNode(x, z, ChunkPos4.as(pos).w());
-	}
-
-	@Redirect(method = "setLightEnabled", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;getZeroNode(II)J"
-	))
-	long setLightEnabled(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		return SectionPos4.getZeroNode(x, z, ChunkPos4.as(pos).w());
 	}
 
@@ -103,40 +95,17 @@ class LightEngineMixin implements LightEngine4 {
 		// Vanilla: 2048L
 		@Unique private static final long FLAG_INCREASE_FROM_EMISSION = 1L << (FROM_LEVEL_BITS + DIRECTION_BITS + 1);
 
-		@ModifyConstant(method = "decreaseSkipOneDirection", constant = @Constant(longValue = 1008L))
+		@ModifyConstant(method = { "decreaseSkipOneDirection", "decreaseAllDirections", "increaseLightFromEmission", "increaseSkipOneDirection" }, constant = @Constant(longValue = 1008L))
 		private static long decreaseSkipOneDirection(long constant) {
 			return DIRECTIONS_MASK;
 		}
 
-		@ModifyConstant(method = "decreaseAllDirections", constant = @Constant(longValue = 1008L))
-		private static long decreaseAllDirections(long constant) {
-			return DIRECTIONS_MASK;
-		}
-
-		@ModifyConstant(method = "increaseLightFromEmission", constant = @Constant(longValue = 1008L))
-		private static long increaseLightFromEmission_mask(long constant) {
-			return DIRECTIONS_MASK;
-		}
-		@ModifyConstant(method = "increaseLightFromEmission", constant = @Constant(longValue = 2048L))
+		@ModifyConstant(method = { "increaseLightFromEmission", "isIncreaseFromEmission" }, constant = @Constant(longValue = 2048L))
 		private static long increaseLightFromEmission_emission(long constant) {
 			return FLAG_INCREASE_FROM_EMISSION;
 		}
-		@ModifyConstant(method = "increaseLightFromEmission", constant = @Constant(longValue = 1024L))
+		@ModifyConstant(method = { "increaseLightFromEmission", "increaseSkipOneDirection", "increaseOnlyOneDirection", "isFromEmptyShape" }, constant = @Constant(longValue = 1024L))
 		private static long increaseLightFromEmission_emptyShape(long constant) {
-			return FLAG_FROM_EMPTY_SHAPE;
-		}
-
-		@ModifyConstant(method = "increaseSkipOneDirection", constant = @Constant(longValue = 1008L))
-		private static long increaseSkipOneDirection_mask(long constant) {
-			return DIRECTIONS_MASK;
-		}
-		@ModifyConstant(method = "increaseSkipOneDirection", constant = @Constant(longValue = 1024L))
-		private static long increaseSkipOneDirection_emptyShape(long constant) {
-			return FLAG_FROM_EMPTY_SHAPE;
-		}
-
-		@ModifyConstant(method = "increaseOnlyOneDirection", constant = @Constant(longValue = 1024L))
-		private static long increaseOnlyOneDirection(long constant) {
 			return FLAG_FROM_EMPTY_SHAPE;
 		}
 
@@ -144,16 +113,6 @@ class LightEngineMixin implements LightEngine4 {
 		@Deprecated
 		public static long increaseSkySourceInDirections(boolean down, boolean north, boolean south, boolean west, boolean east) {
 			throw Err4.arguments3("LightEngine4.QueueEntry#increaseSkySourceInDirections");
-		}
-
-		@ModifyConstant(method = "isFromEmptyShape", constant = @Constant(longValue = 1024L))
-		private static long isFromEmptyShape(long constant) {
-			return FLAG_FROM_EMPTY_SHAPE;
-		}
-
-		@ModifyConstant(method = "isIncreaseFromEmission", constant = @Constant(longValue = 2048L))
-		private static long isIncreaseFromEmission(long constant) {
-			return FLAG_INCREASE_FROM_EMISSION;
 		}
 	}
 }

@@ -108,7 +108,7 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 
 	@Definition(id = "getChunk", method = "Lnet/minecraft/world/level/Level;getChunk(II)Lnet/minecraft/world/level/chunk/LevelChunk;")
 	@Expression("this.getChunk(?, ?)")
-	@Redirect(method = "getChunkAt", at = @At("MIXINEXTRAS:EXPRESSION"))
+	@Redirect(method = { "getChunkAt", "getBlockState" }, at = @At("MIXINEXTRAS:EXPRESSION"))
 	LevelChunk getChunkAt(Level This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		return this.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
 	}
@@ -156,13 +156,6 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 				.getHeight(type, SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w)) + 1;
 		}
 		return ((LevelReader) this).getMinY();
-	}
-
-	@Definition(id = "getChunk", method = "Lnet/minecraft/world/level/Level;getChunk(II)Lnet/minecraft/world/level/chunk/LevelChunk;")
-	@Expression("this.getChunk(?, ?)")
-	@Redirect(method = "getBlockState", at = @At("MIXINEXTRAS:EXPRESSION"))
-	LevelChunk getBlockState(Level This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
 	}
 
 	@Redirect(method = "playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V", at = @At(
