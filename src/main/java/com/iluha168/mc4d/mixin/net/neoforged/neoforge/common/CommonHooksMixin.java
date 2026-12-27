@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.neoforged.neoforge.common;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
@@ -23,13 +22,6 @@ class CommonHooksMixin {
 	// TODO onLivingKnockBack
 	// TODO isLivingOnLadder
 
-	@Redirect(method = "onLivingBreathe", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	private static BlockPos onLivingBreathe_containing(double x, double y, double z, @Local(argsOnly = true, name = "entity") LivingEntity entity) {
-		return BlockPos4.containing(x, y, z, ((Entity4) entity).getW());
-	}
 	@Redirect(method = "onLivingBreathe", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"

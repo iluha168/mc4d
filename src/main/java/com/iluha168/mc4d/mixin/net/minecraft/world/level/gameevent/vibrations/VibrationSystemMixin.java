@@ -50,17 +50,6 @@ interface VibrationSystemMixin {
 
 	@Mixin(VibrationSystem.Ticker.class)
 	interface TickerMixin {
-		@Redirect(method = "lambda$trySelectAndScheduleVibration$0", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/server/level/ServerLevel;sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"
-		))
-		private static <T extends ParticleOptions> int trySelectAndScheduleVibration(
-			ServerLevel instance, T particle, double x, double y, double z, int count, double xDist, double yDist, double zDist, double speed,
-			@Local(name = "origin") Vec3 origin
-		) {
-			return ((ServerLevel4) instance).sendParticles(particle, x, y, z, ((Vec4) origin).w, count, xDist, yDist, zDist, zDist, speed);
-		}
-
 		@Redirect(method = "tryReloadVibrationParticle", at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/server/level/ServerLevel;sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"

@@ -47,14 +47,6 @@ class ContainersMixin implements Containers4 {
 		}
 	}
 
-	@Redirect(method = "lambda$dropContents$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/Containers;dropItemStack(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V"
-	))
-	private static void dropContents_list(Level level, double x, double y, double z, ItemStack itemStack, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		Containers4.dropItemStack(level, x, y, z, Vec4i.getW(pos), itemStack);
-	}
-
 	@Overwrite
 	@Deprecated
 	public static void dropItemStack(Level level, double x, double y, double z, ItemStack itemStack) {

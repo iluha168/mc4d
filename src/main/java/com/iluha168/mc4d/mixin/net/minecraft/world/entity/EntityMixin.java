@@ -13,7 +13,6 @@ import com.iluha168.mc4d.api.net.minecraft.world.entity.PositionMoveRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Relative4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.portal.TeleportTransition4;
@@ -41,8 +40,6 @@ import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.protocol.game.VecDeltaCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.DevUtil;
@@ -336,14 +333,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.vRotO = vRotO;
 	}
 
-	@Redirect(method = "<clinit>", at = @At(
-		value = "NEW",
-		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB INITIAL_AABB(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-		return new AABB4(minX, minY, minZ, minZ, maxX, maxY, maxZ, maxZ);
-	}
-
 	@Redirect(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setPos(DDD)V"))
 	void init_setPos(Entity instance, double x, double y, double z){
 		instance.setPos(new Vec4(x, y, z, z));
@@ -434,14 +423,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		if (this.vehicle != null) {
 			this.vehicle.onPassengerTurned((Entity) (Object) this);
 		}
-	}
-
-	@Redirect(method = "lavaHurt", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
-	))
-	void lavaHurt(ServerLevel instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch) {
-		((Level4) instance).playSound(except, x, y, z, this.getW(), sound, source, volume, pitch);
 	}
 
 	@Overwrite
@@ -567,14 +548,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		}
 
 		this.setDeltaMovement(movementAfterBounce);
-	}
-
-	@Redirect(method = { "playEntityOnFireExtinguishedSound", "playSound(Lnet/minecraft/sounds/SoundEvent;FF)V" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
-	))
-	void playEntityOnFireExtinguishedSound(Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch) {
-		((Level4) instance).playSound(except, x, y, z, this.getW(), sound, source, volume, pitch);
 	}
 
 	@Redirect(method = "getOnPos(F)Lnet/minecraft/core/BlockPos;", at = @At(
@@ -746,13 +719,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	))
 	boolean getLightLevelDependentMagicValue_hasChunkAt(Level level, int x, int z) {
 		return ((LevelReader4) level).hasChunk(x, z, this.getBlockW());
-	}
-	@Redirect(method = "getLightLevelDependentMagicValue", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos getLightLevelDependentMagicValue_containing(double x, double y, double z) {
-		return BlockPos4.containing(x, y, z, this.getW());
 	}
 
 	@Overwrite
@@ -1035,11 +1001,11 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return Entity4.calculateViewVector(xRot - 90.0F, yRot, wRot);
 	}
 
-	@Redirect(method = { "getEyePosition()Lnet/minecraft/world/phys/Vec3;", "getDismountLocationForPassenger" }, at = @At(
+	@Redirect(method = "getDismountLocationForPassenger", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 getEyePosition(double x, double y, double z) {
+	Vec3 getDismountLocationForPassenger(double x, double y, double z) {
 		return new Vec4(x, y, z, this.getW());
 	}
 

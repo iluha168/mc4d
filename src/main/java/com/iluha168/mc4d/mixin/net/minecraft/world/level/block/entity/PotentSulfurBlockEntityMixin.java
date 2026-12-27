@@ -50,15 +50,4 @@ class PotentSulfurBlockEntityMixin extends BlockEntityMixin {
 	) {
 		((LevelAccessor4) instance).addParticle(particle, x, y, z, Vec4i.getW(sourcePos) + 0.5, xd, yd, zd, zd);
 	}
-
-	@Redirect(method = "spawnNoxiousGasCloudParticle", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
-	))
-	private static void spawnNoxiousGasCloudParticle(
-		Level instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
-		@Local(argsOnly = true, name = "pos") Vec3 pos
-	) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, ((Vec4) pos).w, xd, yd, zd, zd);
-	}
 }

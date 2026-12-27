@@ -8,6 +8,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
+ * Describes a pattern in a method's arguments (basically simplest mixinextras expression, but for bytecode),
+ * and what argument to add after it.
+ *
  * @param pattern Instructions that calculate the arguments, looked for in bytecode.
  * @param addition New instructions which will calculate the additional argument.
  */

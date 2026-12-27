@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.phys.shapes;
 
 import com.iluha168.mc4d.api.com.mojang.math.OctahedralGroup4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.ArrayVoxelShape4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape4;
@@ -14,7 +13,6 @@ import com.mojang.math.OctahedralGroup;
 import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
 import it.unimi.dsi.fastutil.doubles.DoubleList;
 import net.minecraft.core.Direction;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -88,24 +86,6 @@ public class ShapesMixin {
 	@Overwrite
 	public static VoxelShape create(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
 		throw Err4.arguments3("Shapes4#create");
-	}
-
-	@Redirect(method = "create(Lnet/minecraft/world/phys/AABB;)Lnet/minecraft/world/phys/shapes/VoxelShape;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/shapes/Shapes;create(DDDDDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
-	))
-	private static VoxelShape create(
-		double minX, double minY, double minZ,
-		double maxX, double maxY, double maxZ,
-		@Local(name = "aabb", argsOnly = true) AABB aabb
-	) {
-		if (!(aabb instanceof AABB4 aabb4)) {
-			throw Err4.container3();
-		}
-		return Shapes4.create(
-			minX, minY, minZ, aabb4.minW,
-			maxX, maxY, maxZ, aabb4.maxW
-		);
 	}
 
 	@Inject(method = "joinUnoptimized", cancellable = true, at = @At(

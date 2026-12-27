@@ -291,24 +291,6 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		throw Err4.arguments3("BlockPos4#manhattanOrdered");
 	}
 
-	@Definition(id = "containing", method = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;")
-	@Definition(id = "minZ", field = "Lnet/minecraft/world/phys/AABB;minZ:D")
-	@Expression("containing(?, ?, ?.minZ)")
-	@Redirect(method = "betweenClosed(Lnet/minecraft/world/phys/AABB;)Ljava/lang/Iterable;", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static BlockPos betweenClosed_containingMin(double x, double y, double z, @Local(argsOnly = true, name = "box") AABB box) {
-		if (!(box instanceof AABB4 box4)) {
-			throw Err4.container3();
-		}
-		return BlockPos4.containing(x, y, z, box4.minW);
-	}
-	@Definition(id = "containing", method = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;")
-	@Definition(id = "maxZ", field = "Lnet/minecraft/world/phys/AABB;maxZ:D")
-	@Expression("containing(?, ?, ?.maxZ)")
-	@Redirect(method = "betweenClosed(Lnet/minecraft/world/phys/AABB;)Ljava/lang/Iterable;", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static BlockPos betweenClosed_containingMax(double x, double y, double z, @Local(argsOnly = true, name = "box") AABB box) {
-		return BlockPos4.containing(x, y, z, ((AABB4) box).maxW);
-	}
-
 	@Redirect(method = "betweenClosed(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;betweenClosed(IIIIII)Ljava/lang/Iterable;"

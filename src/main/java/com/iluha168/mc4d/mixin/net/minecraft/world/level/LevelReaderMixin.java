@@ -27,20 +27,15 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(LevelReader.class)
 interface LevelReaderMixin extends LevelReader4 {
 	@Shadow
 	int getMinY();
-
-	@Redirect(method = "getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;Lnet/minecraft/core/BlockPos;)I", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/LevelReader;getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I"
-	))
-	private static int getHeight_BlockPos(LevelReader instance, Heightmap.Types types, int x, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((LevelReader4) instance).getHeight(types, x, z, Vec4i.getW(pos));
-	}
 
 	@Overwrite
 	@Deprecated
@@ -64,13 +59,6 @@ interface LevelReaderMixin extends LevelReader4 {
 		throw Err4.arguments3("BiomeResolver4#getBiome");
 	}
 
-	@Redirect(method = "getHeightmapPos", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/LevelReader;getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I"
-	))
-	default int getHeightmapPos_getHeight(LevelReader This, Heightmap.Types types, int x, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((LevelReader4) This).getHeight(types, x, z, Vec4i.getW(pos));
-	}
 	@Redirect(method = "getHeightmapPos", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/BlockPos;"

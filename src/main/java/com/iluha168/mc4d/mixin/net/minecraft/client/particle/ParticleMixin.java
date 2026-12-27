@@ -100,13 +100,6 @@ abstract class ParticleMixin implements Particle4 {
 	@Shadow
 	protected abstract int getLightCoords(float a);
 
-	@Redirect(method = "<clinit>", at = @At(
-		value = "NEW",
-		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB INITIAL_AABB(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-		return new AABB4(minX, minY, minZ, 0, maxX, maxY, maxZ, 0);
-	}
 	@Definition(id = "MAXIMUM_COLLISION_VELOCITY_SQUARED", field = "Lnet/minecraft/client/particle/Particle;MAXIMUM_COLLISION_VELOCITY_SQUARED:D")
 	@Expression("MAXIMUM_COLLISION_VELOCITY_SQUARED = @(?)")
 	@Redirect(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))

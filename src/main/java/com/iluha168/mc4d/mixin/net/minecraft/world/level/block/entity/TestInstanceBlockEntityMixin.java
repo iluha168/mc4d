@@ -4,8 +4,6 @@ import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
-import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -15,7 +13,6 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.TestInstanceBlockEntity;
-import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -82,23 +79,6 @@ class TestInstanceBlockEntityMixin {
 		return ((BlockPos4) instance).offset(x, y, z, 0);
 	}
 
-	@Redirect(method = "processStructureBoundary", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;",
-		ordinal = 0
-	))
-	BlockPos processStructureBoundary_low_containing(double x, double y, double z, @Local(name = "bounds") AABB bounds) {
-		if (!(bounds instanceof AABB4 bounds4)) throw Err4.container3();
-		return BlockPos4.containing(x, y, z, bounds4.minW);
-	}
-	@Redirect(method = "processStructureBoundary", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;",
-		ordinal = 1
-	))
-	BlockPos processStructureBoundary_high_containing(double x, double y, double z, @Local(name = "bounds") AABB bounds) {
-		return BlockPos4.containing(x, y, z, ((AABB4) bounds).maxW);
-	}
 	@Expression("? == ?")
 	@ModifyExpressionValue(method = "lambda$processStructureBoundary$1", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
 	private static boolean processStructureBoundary_isNonCeilingEdge(

@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.google.common.collect.ImmutableList;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -13,11 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RespawnAnchorBlock;
 import net.minecraft.world.level.storage.LevelData;
@@ -44,27 +39,6 @@ class RespawnAnchorBlockMixin {
 	))
 	LevelData.RespawnData useWithoutItem_respawnData(ResourceKey<Level> dimension, BlockPos pos, float yaw, float pitch) {
 		return LevelData4.RespawnData.of(dimension, pos, yaw, pitch, pitch, yaw);
-	}
-	@Redirect(method = "useWithoutItem", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
-	))
-	void useWithoutItem_playSound(
-		ServerLevel instance, Entity entity, double x, double y, double z, SoundEvent soundEvent, SoundSource soundSource,
-		@Local(argsOnly = true, name = "pos") BlockPos pos
-	) {
-		((Level4) instance).playSound(entity, x, y, z, Vec4i.getW(pos) + 0.5, soundEvent, soundSource);
-	}
-
-	@Redirect(method = "charge", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
-	))
-	private static void charge(
-		Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source,
-		@Local(argsOnly = true, name = "pos") BlockPos pos
-	) {
-		((Level4) instance).playSound(except, x, y, z, Vec4i.getW(pos) + 0.5, sound, source);
 	}
 
 	@Redirect(method = "animateTick", at = @At(

@@ -5,7 +5,6 @@ import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.EntityType4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.EntityGetter4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -93,17 +92,6 @@ class BaseSpawnerMixin {
 	))
 	private static void serverTick_snapTo(Entity e, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "spawnPos") Vec3 spawnPos) {
 		e.snapTo(new Vec4(x, y, z, ((Vec4) spawnPos).w), yRot, xRot);
-	}
-	@Redirect(method = "serverTick", at = @At(
-		value = "NEW",
-		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB serverTick_getEntities(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, @Local(name = "pos", argsOnly = true) BlockPos pos) {
-		final int posW = Vec4i.getW(pos);
-		return new AABB4(
-			minX, minY, minZ, posW,
-			maxX, maxY, maxZ, posW + 1
-		);
 	}
 	@Redirect(method = "serverTick", at = @At(
 		value = "INVOKE",

@@ -2,21 +2,15 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BeehiveBlock;
@@ -36,17 +30,6 @@ class BeehiveBlockMixin {
 	))
 	AABB angerNearbyBees_inflate(AABB instance, double xAdd, double yAdd, double zAdd) {
 		return ((AABB4) instance).inflate(xAdd, yAdd, zAdd, zAdd);
-	}
-
-	@Redirect(method = "useItemOn", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
-	))
-	void useItemOn(
-		Level instance, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source,
-		@Local(argsOnly = true, name = "player") Player player
-	) {
-		((Level4) instance).playSound(except, x, y, z, ((Entity4) player).getW(), sound, source);
 	}
 
 	@Redirect(method = "spawnParticle", at = @At(

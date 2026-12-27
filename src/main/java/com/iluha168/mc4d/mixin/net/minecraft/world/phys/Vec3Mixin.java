@@ -27,14 +27,6 @@ class Vec3Mixin {
 		return new Vec4(original.x, original.y, original.z, 0.0);
 	}
 
-	@Redirect(method = "atLowerCornerOf", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 atLowerCornerOf(double x, double y, double z, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-		return new Vec4(x, y, z, Vec4i.getW(pos));
-	}
-
 	@Overwrite
 	@Deprecated
 	public static Vec3 atLowerCornerWithOffset(Vec3i pos, double x, double y, double z) {

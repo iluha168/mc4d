@@ -47,7 +47,6 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.levelgen.Heightmap;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -148,14 +147,6 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Redirect(method = "tickThunder", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void tickThunder_moveHorse(SkeletonHorse instance, double x, double y, double z, @Local(name = "pos") BlockPos pos) {
 		instance.setPos(new Vec4(x, y, z, Vec4i.getW(pos)));
-	}
-
-	@Redirect(method = "lambda$findLightningRod$1", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I"
-	))
-	int findLightningRod(ServerLevel instance, Heightmap.Types types, int x, int z, @Local(argsOnly = true, name = "lightningRodPos") BlockPos lightningRodPos) {
-		return ((LevelReader4) instance).getHeight(types, x, z, Vec4i.getW(lightningRodPos));
 	}
 
 	@Redirect(method = "getCurrentDifficultyAt", at = @At(

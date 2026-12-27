@@ -2,8 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -17,12 +15,8 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.ConduitBlockEntity;
 import net.minecraft.world.phys.AABB;
@@ -134,17 +128,6 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		return ((AABB4) instance).expandTowards(xa, ya, za, za);
 	}
 
-	@Redirect(method = "updateAndAttackTarget", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
-	))
-	private static void updateAndAttackTarget(
-		ServerLevel level, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source,
-		@Local(name = "targetEntity") LivingEntity targetEntity
-	) {
-		((Level4) level).playSound(except, x, y, z, ((Entity4) targetEntity).getW(), sound, source);
-	}
-
 	@Redirect(method = "animationTick", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;",
@@ -158,8 +141,7 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	}
 	@Redirect(method = "animationTick", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V",
-		ordinal = 0
+		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
 	))
 	private static void animationTick_effectBlocks(
 		Level level, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
@@ -175,14 +157,6 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;",
 		ordinal = 1
 	))
-	private static Vec3 animationTick_targetPosition(double x, double y, double z, @Local(argsOnly = true, name = "destroyTarget") Entity destroyTarget) {
-		return new Vec4(x, y, z, ((Entity4) destroyTarget).getW());
-	}
-	@Redirect(method = "animationTick", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;",
-		ordinal = 2
-	))
 	private static Vec3 animationTick_velocity(
 		double x, double y, double z,
 	    @Local(argsOnly = true, name = "destroyTarget") Entity destroyTarget,
@@ -190,17 +164,5 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	) {
 		final float randw = (-0.5F + random.nextFloat()) * (3.0F + destroyTarget.getBbWidth());
 		return new Vec4(x, y, z, randw);
-	}
-	@Redirect(method = "animationTick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V",
-		ordinal = 1
-	))
-	private static void animationTick_destroyTarget(
-		Level level, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
-		@Local(name = "targetPosition") Vec3 targetPosition,
-		@Local(name = "velocity") Vec3 velocity
-	) {
-		((LevelAccessor4) level).addParticle(particle, x, y, z, ((Vec4) targetPosition).w, xd, yd, zd, ((Vec4) velocity).w);
 	}
 }

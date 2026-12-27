@@ -6,7 +6,6 @@ import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.AbstractCandleBlock;
 import net.minecraft.world.phys.Vec3;
@@ -25,17 +24,6 @@ class AbstractCandleBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
 		return ((Vec4) particlePos).add(x, y, z, Vec4i.getW(pos));
-	}
-
-	@Redirect(method = "addParticlesAndSound", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
-	))
-	private static void addParticlesAndSound_addParticle(
-		Level level, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
-		@Local(argsOnly = true, name = "pos") Vec3 pos
-	) {
-		((LevelAccessor4) level).addParticle(particle, x, y, z, ((Vec4) pos).w, xd, yd, zd, zd);
 	}
 
 	@Redirect(method = "lambda$extinguish$0", at = @At(

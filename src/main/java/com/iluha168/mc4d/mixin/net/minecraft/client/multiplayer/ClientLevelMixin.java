@@ -15,7 +15,6 @@ import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ColorResolver4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -62,7 +61,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -437,14 +435,6 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		return this.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
 	}
 
-	@Redirect(method = "calculateBlockTint", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/ColorResolver;getColor(Lnet/minecraft/world/level/biome/Biome;DD)I",
-		ordinal = 0
-	))
-	int calculateBlockTint_dist0(ColorResolver resolver, Biome biome, double x, double z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((ColorResolver4) resolver).getColor(biome, x, z, Vec4i.getW(pos));
-	}
 	@ModifyVariable(method = "calculateBlockTint", at = @At("STORE"), name = "count")
 	int calculateBlockTint_count(int count, @Local(name = "dist") int dist) {
 		return count * (dist * 2 + 1);
@@ -463,14 +453,6 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	))
 	BlockPos.MutableBlockPos calculateBlockTint_set(BlockPos.MutableBlockPos nextPos, int x, int y, int z, @Local(name = "cursor") Cursor3D cursor) {
 		return ((BlockPos4.MutableBlockPos) nextPos).set(x, y, z, ((Cursor4D) cursor).nextW());
-	}
-	@Redirect(method = "calculateBlockTint", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/ColorResolver;getColor(Lnet/minecraft/world/level/biome/Biome;DD)I",
-		ordinal = 1
-	))
-	int calculateBlockTint_colorBlended(ColorResolver resolver, Biome biome, double x, double z, @Local(name = "nextPos") BlockPos.MutableBlockPos nextPos) {
-		return ((ColorResolver4) resolver).getColor(biome, x, z, Vec4i.getW(nextPos));
 	}
 
 	@Redirect(method = "addDestroyBlockEffect", at = @At(
