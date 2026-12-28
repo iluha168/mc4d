@@ -1,6 +1,7 @@
 package com.iluha168.mc4d.coremod;
 
 import com.iluha168.mc4d.coremod.expression.Redirect;
+import com.iluha168.mc4d.coremod.util.BytecodeReader;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodInsnNode;
@@ -16,6 +17,11 @@ import static com.iluha168.mc4d.coremod.patches.PatchesMC4D.REDIRECTIONS;
 public class RedirectMethodProcessor extends BaseGlobalClassProcessor {
 	public RedirectMethodProcessor() {
 		super("redirect_method_processor");
+	}
+
+	@Override
+	public void link(LinkContext context) {
+		BytecodeReader.link(context.bytecodeProvider());
 	}
 
 	@Override

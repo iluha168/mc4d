@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.coremod.expression;
 
+import com.iluha168.mc4d.coremod.util.BytecodeReader;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
@@ -27,9 +28,10 @@ public record Redirect(
 	/** {@return whether the call was changed} */
 	public boolean apply(ClassNode classNode, MethodNode method, MethodInsnNode call) throws AnalyzerException {
 		if (!(call.getOpcode() == this.from.getOpcode()
-			&& call.owner.equals(this.from.owner)
 			&& call.name.equals(this.from.name)
-			&& call.desc.equals(this.from.desc))
+			&& call.desc.equals(this.from.desc)
+			&& (call.owner.equals(this.from.owner)
+				|| !call.name.equals("<init>") && BytecodeReader.instanceOf(call.owner, this.from.owner)))
 		) {
 			// Wrong call, does not match.
 			return false;

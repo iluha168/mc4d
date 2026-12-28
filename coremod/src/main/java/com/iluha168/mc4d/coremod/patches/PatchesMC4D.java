@@ -23,6 +23,7 @@ public class PatchesMC4D {
 	private static final String API_BlockPos4 = API + "core/BlockPos4";
 	private static final String API_Containers4 = API + "world/Containers4";
 	private static final String API_Shapes4 = API + "world/phys/shapes/Shapes4";
+	private static final String API_ClientboundSoundPacket4 = API + "network/protocol/game/ClientboundSoundPacket4";
 	private static final String API_ColorResolver4 = API + "world/level/ColorResolver4";
 
 	private static Expression offset_int_to_double(Expression offset) {
@@ -118,6 +119,19 @@ public class PatchesMC4D {
 		return sequence(box, cast(API_AABB4), getField(API_AABB4, "maxW", "D"));
 	}
 
+	private static Expression ClientboundSoundPacket_getX(Expression packet) {
+		return sequence(packet, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/network/protocol/game/ClientboundSoundPacket", "getX", "()D"));
+	}
+	private static Expression ClientboundSoundPacket_getY(Expression packet) {
+		return sequence(packet, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/network/protocol/game/ClientboundSoundPacket", "getY", "()D"));
+	}
+	private static Expression ClientboundSoundPacket_getZ(Expression packet) {
+		return sequence(packet, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/network/protocol/game/ClientboundSoundPacket", "getZ", "()D"));
+	}
+	private static Expression ClientboundSoundPacket4_getW(Expression packet) {
+		return sequence(packet, cast(API_ClientboundSoundPacket4), invoke(Opcodes.INVOKEINTERFACE, API_ClientboundSoundPacket4, "getW", "()D"));
+	}
+
 	private static Expression RandomSource_nextDouble(Expression random) {
 		return sequence(random, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextDouble", "()D"));
 	}
@@ -150,6 +164,11 @@ public class PatchesMC4D {
 		},
 		// mob.getX(), mob.getY/getEyeY(), mob.getZ()
 		compose(mob -> sequence(Entity_getX(mob), or(Entity_getY(mob), Entity_getEyeY(mob)), Entity_getZ(mob), insert(Entity_getW(mob))), ExpressionBuilder::anchor),
+		// packet.getX(), packet.getY(), packet.getZ()
+		compose(packet -> sequence(
+			ClientboundSoundPacket_getX(packet), ClientboundSoundPacket_getY(packet), ClientboundSoundPacket_getZ(packet),
+			insert(ClientboundSoundPacket4_getW(packet))
+		), ExpressionBuilder::anchor),
 		// constant size, any Y, constant size
 		compose(size -> sequence(size, argument(), size, insert(size)), ExpressionBuilder::anchorConstant),
 		// random.nextDouble(), random.nextDouble(), random.nextDouble()
@@ -331,11 +350,6 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "playLocalSound", "(DDDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"),
 			Map.of(0, SOMETIMES_4D_PATTERNS)
 		),
-		new Redirect(
-			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/multiplayer/ClientLevel", "playLocalSound", "(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"),
-			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/multiplayer/ClientLevel", "playLocalSound", "(DDDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"),
-			Map.of(0, SOMETIMES_4D_PATTERNS)
-		),
 		// playSound(except, x, y, z, ...) -> playSound(except, x, y, z, w, ...)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "playSound", "(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"),
@@ -348,13 +362,14 @@ public class PatchesMC4D {
 			Map.of(1, SOMETIMES_4D_PATTERNS)
 		),
 		new Redirect(
-			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "playSound", "(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"),
-			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "playSound", "(Lnet/minecraft/world/entity/Entity;DDDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "playSound", "(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FF)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "playSound", "(Lnet/minecraft/world/entity/Entity;DDDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FF)V"),
 			Map.of(1, SOMETIMES_4D_PATTERNS)
 		),
+		// playSeededSound(except, x, y, z, ...) -> playSeededSound(except, x, y, z, w, ...)
 		new Redirect(
-			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "playSound", "(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"),
-			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "playSound", "(Lnet/minecraft/world/entity/Entity;DDDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "playSeededSound", "(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "playSeededSound", "(Lnet/minecraft/world/entity/Entity;DDDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V"),
 			Map.of(1, SOMETIMES_4D_PATTERNS)
 		),
 		// addParticle(particle, x, y, z, xd, yd, zd) -> addParticle(particle, x, y, z, w, xd, yd, zd, wd)
@@ -396,11 +411,6 @@ public class PatchesMC4D {
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "getHeight", "(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I"),
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "getHeight", "(Lnet/minecraft/world/level/levelgen/Heightmap$Types;III)I"),
-			Map.of(1, HORIZONTAL_PATTERNS)
-		),
-		new Redirect(
-			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "getHeight", "(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I"),
-			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "getHeight", "(Lnet/minecraft/world/level/levelgen/Heightmap$Types;III)I"),
 			Map.of(1, HORIZONTAL_PATTERNS)
 		),
 		// colorResolver.getColor(biome, x, z) -> colorResolver.getColor(biome, x, z, w)

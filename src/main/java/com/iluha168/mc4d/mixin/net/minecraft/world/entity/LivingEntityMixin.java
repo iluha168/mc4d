@@ -145,14 +145,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		this.wBodyRotO = this.wBodyRot;
 	}
 
-	@Redirect(method = "lambda$onEquipItem$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;playSeededSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V"
-	))
-	void onEquipItem(Level level, Entity except, double x, double y, double z, Holder<SoundEvent> sound, SoundSource source, float volume, float pitch, long seed) {
-		((Level4) level).playSeededSound(except, x, y, z, this.getW(), sound, source, volume, pitch, seed);
-	}
-
 	@Redirect(method = { "addAdditionalSaveData", "readAdditionalSaveData" }, at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/phys/Vec3;CODEC:Lcom/mojang/serialization/Codec;",
