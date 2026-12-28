@@ -1,13 +1,16 @@
 package com.iluha168.mc4d.coremod.expression;
 
 import org.jspecify.annotations.Nullable;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.*;
 import org.objectweb.asm.tree.analysis.*;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
-import java.util.stream.Stream;
 
 /**
  * @param from The call, looked for in bytecode.
@@ -50,10 +53,7 @@ public record Redirect(
 
 			for (final Supplier<Expression> pattern : entry.getValue()) {
 				// Check that the expression matches
-				final Iterator<AbstractInsnNode> cursor = Stream
-					.iterate(beginArgumentList, Objects::nonNull, AbstractInsnNode::getNext)
-					.filter(Redirect::isNodeFunctional)
-					.iterator();
+				final AbstractInsnNodeIterator cursor = new AbstractInsnNodeIterator(beginArgumentList);
 				final Expression expression = pattern.get();
 				if (!expression.consume(cursor)) continue;
 
@@ -91,8 +91,14 @@ public record Redirect(
 			// ... arguments ...
 			// INVOKESPECIAL Class.<init>  <- modified after this `if`
 			final AbstractInsnNode dup = stack.getStack(firstArgumentStackIndex - 1).insns.iterator().next();
-			if (dup.getPrevious() instanceof TypeInsnNode New) {
-				New.desc = this.to.owner; // Change the "Class" to match the one in invoke
+			if (dup.getOpcode() == Opcodes.DUP && dup.getPrevious() instanceof TypeInsnNode New) {
+				if (this.to.name.equals("<init>")) {
+					New.desc = this.to.owner; // Change the "Class" to match the one in invoke
+				} else {
+					// Redirecting a `new` to a regular call, stripping the special markers
+					method.instructions.remove(New);
+					method.instructions.remove(dup);
+				}
 			} else {
 				return false; // super(...) and this(...) have no NEW
 			}

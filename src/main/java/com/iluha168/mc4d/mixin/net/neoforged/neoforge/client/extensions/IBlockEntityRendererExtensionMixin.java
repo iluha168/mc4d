@@ -1,9 +1,7 @@
 package com.iluha168.mc4d.mixin.net.neoforged.neoforge.client.extensions;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.extensions.IBlockEntityRendererExtension;
@@ -14,21 +12,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(IBlockEntityRendererExtension.class)
 interface IBlockEntityRendererExtensionMixin {
-	@Redirect(method = "getRenderBoundingBox", at = @At(
-		value = "NEW",
-		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	default AABB getRenderBoundingBox_box(
-		double minX, double minY, double minZ, double maxX, double maxY, double maxZ,
-		@Local(name = "pos") BlockPos pos
-	) {
-		// Basically swapping pos.getZ() for pos.getW() in the existing expression. All horizontal dimensions seem to have the same coefficients.
-		final int swapZW = Vec4i.getW(pos) - pos.getZ();
-		return new AABB4(
-			minX, minY, minZ, minZ + swapZW,
-			maxX, maxY, maxZ, maxZ + swapZW
-		);
-	}
 	@Redirect(method = "getRenderBoundingBox", at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/phys/AABB;INFINITE:Lnet/minecraft/world/phys/AABB;",

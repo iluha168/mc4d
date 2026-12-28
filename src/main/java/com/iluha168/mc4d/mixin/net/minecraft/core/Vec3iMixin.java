@@ -19,7 +19,9 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Util;
 import org.joml.Vector3i;
-import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -29,10 +31,6 @@ import java.util.stream.IntStream;
 
 @Mixin(Vec3i.class)
 public abstract class Vec3iMixin implements Vec4i {
-	@Shadow
-	@Final
-	public static Vec3i ZERO;
-
 	@Definition(id = "CODEC", field = "Lnet/minecraft/core/Vec3i;CODEC:Lcom/mojang/serialization/Codec;")
 	@Expression("CODEC = @(?)")
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -58,11 +56,6 @@ public abstract class Vec3iMixin implements Vec4i {
 			ByteBufCodecs.VAR_INT, Vec4i::getW,
 			Vec4i::from
 		);
-	}
-
-	@Inject(method = "<clinit>", at = @At("TAIL"))
-	private static void ZERO(CallbackInfo ci) {
-		Vec4i.setW(ZERO, 0);
 	}
 
 	@Unique	private int w;

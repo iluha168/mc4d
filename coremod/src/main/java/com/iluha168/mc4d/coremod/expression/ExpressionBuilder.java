@@ -34,6 +34,36 @@ public final class ExpressionBuilder {
 	}
 
 	/**
+	 * Creates an expression, which has to be the same one everywhere the created expression is used, like {@link #anchor()}
+	 * But every use of the instance must match the same provided expression, out of many provided expressions (short-circuiting OR).
+	 * Emits that same expression it matched.
+	 * <p>
+	 * Stateful! Create a new one if you do not want the anchoring behavior.
+	 */
+	public static Expression or(final Expression... alternatives) {
+		final AtomicReference<@Nullable Expression> matched = new AtomicReference<>();
+		return Expression.of(
+			cursor -> {
+				final Expression chosen = matched.get();
+				if (chosen != null) return chosen.consume(cursor);
+				for (final Expression alternative : alternatives) {
+					final AbstractInsnNodeIterator attempt = cursor.copy();
+					if (!alternative.consume(attempt)) continue;
+					cursor.set(attempt);
+					matched.set(alternative);
+					return true;
+				}
+				return false;
+			},
+			output -> {
+				Expression chosen = matched.get();
+				assert chosen != null;
+				chosen.emit(output);
+			}
+		);
+	}
+
+	/**
 	 * Creates an expression, that matches a variable, which has to be the same one everywhere the created expression is used.
 	 * Emits the variable it matched.
 	 * <p>
@@ -51,15 +81,29 @@ public final class ExpressionBuilder {
 	}
 
 	/** Zero operand instruction. */
-	public static Expression opcode(int opcode) {
+	private static Expression opcode(int opcode) {
 		return Expression.single(
 			node -> node.getOpcode() == opcode,
 			() -> new InsnNode(opcode)
 		);
 	}
+	public static final Expression opcodeNull = opcode(Opcodes.ACONST_NULL);
+	public static final Expression opcodeDouble0 = opcode(Opcodes.DCONST_0);
+	public static final Expression opcodeAddInt = opcode(Opcodes.IADD);
+	public static final Expression opcodeSubInt = opcode(Opcodes.ISUB);
+	public static final Expression opcodeAddDouble = opcode(Opcodes.DADD);
+	public static final Expression opcodeAddFloat = opcode(Opcodes.FADD);
+	public static final Expression opcodeSubFloat = opcode(Opcodes.FSUB);
+	public static final Expression opcodeSubDouble = opcode(Opcodes.DSUB);
+	public static final Expression opcodeMulFloat = opcode(Opcodes.FMUL);
+	public static final Expression opcodeMulDouble = opcode(Opcodes.DMUL);
+	public static final Expression opcodeDivFloat = opcode(Opcodes.FDIV);
+	public static final Expression opcodeDivDouble = opcode(Opcodes.DDIV);
+	public static final Expression opcodeCastIntToDouble = opcode(Opcodes.I2D);
+	public static final Expression opcodeCastFloatToDouble = opcode(Opcodes.F2D);
 
 	public static Expression constant(@Nullable Object value) {
-		if (value == null) return opcode(Opcodes.ACONST_NULL);
+		if (value == null) return opcodeNull;
 		return Expression.single(
 			node -> value.equals(getConstant(node)),
 			() -> new LdcInsnNode(value)

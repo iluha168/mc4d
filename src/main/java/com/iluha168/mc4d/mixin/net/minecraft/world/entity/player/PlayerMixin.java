@@ -20,7 +20,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -87,14 +86,6 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 	))
 	void aiStep_wHeadRot(CallbackInfo ci) {
 		this.wHeadRot = this.getWRot();
-	}
-	@Redirect(method = "aiStep", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;inflate(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB aiStep_pickupArea(AABB instance, double xAdd, double yAdd, double zAdd) {
-		assert xAdd == zAdd;
-		return ((AABB4) instance).inflate(xAdd, yAdd, zAdd, xAdd);
 	}
 
 	@Redirect(method = "die", at = @At(

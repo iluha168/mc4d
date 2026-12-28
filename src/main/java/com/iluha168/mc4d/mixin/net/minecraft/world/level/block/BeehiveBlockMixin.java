@@ -4,7 +4,6 @@ import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -14,7 +13,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BeehiveBlock;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -24,14 +22,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BeehiveBlock.class)
 class BeehiveBlockMixin {
-	@Redirect(method = "angerNearbyBees", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;inflate(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB angerNearbyBees_inflate(AABB instance, double xAdd, double yAdd, double zAdd) {
-		return ((AABB4) instance).inflate(xAdd, yAdd, zAdd, zAdd);
-	}
-
 	@Redirect(method = "spawnParticle", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/block/BeehiveBlock;spawnFluidParticle(Lnet/minecraft/world/level/Level;DDDDD)V"

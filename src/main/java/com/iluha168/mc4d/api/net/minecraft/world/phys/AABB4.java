@@ -240,6 +240,18 @@ public class AABB4 extends AABB {
 		return new AABB4(minX, minY, minZ, minW, maxX, maxY, maxZ, maxW);
 	}
 
+	/**
+	 * DO NOT CALL! This is for the ASM rewrites to redirect to.
+	 * At ASM level we cannot know if a box is rendering-related and must stay 3D, or a logical 4D box.
+	 * So this is where we check at runtime.
+	 */
+	@Deprecated
+	public static @NonNull AABB inflate(AABB box, double xAdd, double yAdd, double zAdd, double wAdd) {
+		return box instanceof AABB4 box4 // Preserve the amount of dimensions
+			? box4.inflate(xAdd, yAdd, zAdd, wAdd)
+			: box.inflate(xAdd, yAdd, zAdd);
+	}
+
 	@Override
 	public @NonNull AABB4 inflate(double amountToAddInAllDirections) {
 		return this.inflate(amountToAddInAllDirections, amountToAddInAllDirections, amountToAddInAllDirections, amountToAddInAllDirections);

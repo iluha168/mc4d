@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.entity.item;
 
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.entity.EntityMixin;
@@ -13,7 +12,6 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -128,13 +126,6 @@ public abstract class ItemEntityMixin extends EntityMixin implements ItemEntity4
 	))
 	void setFluidMovement(ItemEntity instance, double x, double y, double z, @Local(name = "movement") Vec3 movement, @Local(argsOnly = true, name = "multiplier") double multiplier) {
 		instance.setDeltaMovement(new Vec4(x, y, z, ((Vec4) movement).w * multiplier));
-	}
-	@Redirect(method = "mergeWithNeighbours", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;inflate(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB mergeWithNeighbours(AABB instance, double xAdd, double yAdd, double zAdd) {
-		return ((AABB4) instance).inflate(xAdd, yAdd, zAdd, zAdd);
 	}
 
 	// TODO getVisualRotationYInDegrees (yaw-only heading, no W sibling; see the note in EntityMixin)

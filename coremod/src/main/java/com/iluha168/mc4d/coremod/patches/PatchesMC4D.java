@@ -19,15 +19,18 @@ public class PatchesMC4D {
 	private static final String API = "com/iluha168/mc4d/api/net/minecraft/";
 	private static final String API_Vec4 = API + "world/phys/Vec4";
 	private static final String API_AABB4 = API + "world/phys/AABB4";
+	private static final String API_Vec4i = API + "core/Vec4i";
 	private static final String API_BlockPos4 = API + "core/BlockPos4";
 	private static final String API_Containers4 = API + "world/Containers4";
 	private static final String API_Shapes4 = API + "world/phys/shapes/Shapes4";
 	private static final String API_ColorResolver4 = API + "world/level/ColorResolver4";
 
-	private static final Expression cast_double = opcode(Opcodes.I2D);
-	private static final Expression zero = opcode(Opcodes.DCONST_0);
-	private static final Expression add_half = sequence(constant(0.5), opcode(Opcodes.DADD));
-	private static final Expression add_one_int = sequence(opcode(Opcodes.ICONST_1), opcode(Opcodes.IADD));
+	private static Expression offset_int_to_double(Expression offset) {
+		return or(
+			sequence(opcodeCastIntToDouble, offset, or(opcodeAddDouble, opcodeSubDouble)), // (double) ? +- offset
+			sequence(offset, or(opcodeAddInt, opcodeSubInt), opcodeCastIntToDouble) // (double) (? +- offset)
+		);
+	}
 
 	private static Expression Vec3i_getX(Expression pos) {
 		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Vec3i", "getX", "()I"));
@@ -40,6 +43,14 @@ public class PatchesMC4D {
 	}
 	private static Expression Vec3i_getW(Expression pos) {
 		return sequence(pos, cast("net/minecraft/core/Vec3i"), invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Vec3i", "getW", "()I"));
+	}
+
+	private static Expression Vec3i_arbitraryY(Expression pos) {
+		return or(
+			sequence(Vec3i_getY(pos), offset_int_to_double(constant())), // pos.getY() +- offsetY
+			sequence(Vec3i_getY(pos), opcodeCastIntToDouble), // pos.getY()
+			constant()
+		);
 	}
 
 	private static Expression Entity_getX(Expression entity) {
@@ -107,71 +118,71 @@ public class PatchesMC4D {
 		return sequence(box, cast(API_AABB4), getField(API_AABB4, "maxW", "D"));
 	}
 
-	private static Expression nextDouble(Expression random) {
+	private static Expression RandomSource_nextDouble(Expression random) {
 		return sequence(random, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextDouble", "()D"));
 	}
-	private static Expression nextDouble_minus_half(Expression random) {
-		return sequence(nextDouble(random), constant(0.5), opcode(Opcodes.DSUB));
+	private static Expression RandomSource_nextFloat(Expression random) {
+		return sequence(random, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextFloat", "()F"));
 	}
-	private static Expression nextDouble_plus_one(Expression random) {
-		return sequence(nextDouble(random), opcode(Opcodes.DCONST_1), opcode(Opcodes.DADD));
-	}
-
-	private static Expression nextFloat_minus1to1(Expression random) {
-		return sequence(
-			random, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextFloat", "()F"),
-			opcode(Opcodes.FCONST_2), opcode(Opcodes.FMUL), opcode(Opcodes.FCONST_1), opcode(Opcodes.FSUB), opcode(Opcodes.F2D)
-		);
-	}
-
-	private static Expression nextGaussian(Expression random) {
+	private static Expression RandomSource_nextGaussian(Expression random) {
 		return sequence(random, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextGaussian", "()D"));
 	}
 
 	/** Arguments that should be added without a doubt, always, everywhere. */
 	private static final ImmutableList<Supplier<Expression>> ALWAYS_4D_PATTERNS = ImmutableList.of(
-		// pos.getX(), pos.getY(), pos.getZ()
+		// pos.getX(), any Y, pos.getZ()
 		compose(pos -> sequence(
-			Vec3i_getX(pos), cast_double,
-			Vec3i_getY(pos), cast_double,
-			Vec3i_getZ(pos), cast_double,
-			insert(Vec3i_getW(pos), cast_double)
+			Vec3i_getX(pos), opcodeCastIntToDouble,
+			Vec3i_arbitraryY(pos),
+			Vec3i_getZ(pos), opcodeCastIntToDouble,
+			insert(Vec3i_getW(pos), opcodeCastIntToDouble)
 		), ExpressionBuilder::anchor),
-		// pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5
-		compose(pos -> sequence(
-			Vec3i_getX(pos), cast_double, add_half,
-			Vec3i_getY(pos), cast_double, add_half,
-			Vec3i_getZ(pos), cast_double, add_half,
-			insert(Vec3i_getW(pos), cast_double, add_half)
-		), ExpressionBuilder::anchor),
-		// pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1
-		compose(pos -> sequence(
-			Vec3i_getX(pos), add_one_int, cast_double,
-			Vec3i_getY(pos), add_one_int, cast_double,
-			Vec3i_getZ(pos), add_one_int, cast_double,
-			insert(Vec3i_getW(pos), add_one_int, cast_double)
-		), ExpressionBuilder::anchor),
-		// mob.getX(), mob.getY(), mob.getZ()
-		compose(mob -> sequence(Entity_getX(mob), Entity_getY(mob), Entity_getZ(mob), insert(Entity_getW(mob))), ExpressionBuilder::anchor),
-		// mob.getX(), mob.getEyeY(), mob.getZ()
-		compose(mob -> sequence(Entity_getX(mob), Entity_getEyeY(mob), Entity_getZ(mob), insert(Entity_getW(mob))), ExpressionBuilder::anchor),
-		// 0.0, 0.0, 0.0
-		() -> sequence(zero, zero, zero, insert(zero)),
-		// random.nextDouble(), random.nextDouble(), random.nextDouble()
-		compose(random -> sequence(nextDouble(random), nextDouble(random), nextDouble(random), insert(nextDouble(random))), ExpressionBuilder::anchor),
-		// random.nextDouble() - 0.5, random.nextDouble() - 0.5, random.nextDouble() - 0.5
-		compose(random -> sequence(nextDouble_minus_half(random), nextDouble_minus_half(random), nextDouble_minus_half(random), insert(nextDouble_minus_half(random))), ExpressionBuilder::anchor),
-		// random.nextDouble() - 0.5, random.nextDouble() + 1.0, random.nextDouble() - 0.5
-		compose(random -> sequence(nextDouble_minus_half(random), nextDouble_plus_one(random), nextDouble_minus_half(random), insert(nextDouble_minus_half(random))), ExpressionBuilder::anchor),
-		// random.nextFloat() * 2.0F - 1.0F, random.nextFloat() * 2.0F - 1.0F, random.nextFloat() * 2.0F - 1.0F
-		compose(random -> sequence(nextFloat_minus1to1(random), nextFloat_minus1to1(random), nextFloat_minus1to1(random), insert(nextFloat_minus1to1(random))), ExpressionBuilder::anchor),
-		// random.nextGaussian(), random.nextGaussian(), random.nextGaussian()
-		compose(random -> sequence(nextGaussian(random), nextGaussian(random), nextGaussian(random), insert(nextGaussian(random))), ExpressionBuilder::anchor),
-		// random.nextGaussian() * scale, random.nextGaussian() * scale, random.nextGaussian() * scale
+		// pos.getX() +- offset, any Y, pos.getZ() +- offset
 		() -> {
-			final Expression gaussian = sequence(nextGaussian(anchor()), anchorConstant(), opcode(Opcodes.DMUL));
+			final Expression pos = anchor();
+			final Expression offset = offset_int_to_double(anchorConstant());
+			return sequence(
+				Vec3i_getX(pos), offset,
+				Vec3i_arbitraryY(pos),
+				Vec3i_getZ(pos), offset,
+				insert(Vec3i_getW(pos), offset)
+			);
+		},
+		// mob.getX(), mob.getY/getEyeY(), mob.getZ()
+		compose(mob -> sequence(Entity_getX(mob), or(Entity_getY(mob), Entity_getEyeY(mob)), Entity_getZ(mob), insert(Entity_getW(mob))), ExpressionBuilder::anchor),
+		// 0.0, 0.0, 0.0
+		() -> sequence(opcodeDouble0, opcodeDouble0, opcodeDouble0, insert(opcodeDouble0)),
+		// random.nextDouble(), random.nextDouble(), random.nextDouble()
+		compose(random -> sequence(RandomSource_nextDouble(random), RandomSource_nextDouble(random), RandomSource_nextDouble(random), insert(RandomSource_nextDouble(random))), ExpressionBuilder::anchor),
+		// random.nextDouble() +- offset, random.nextDouble() +- offsetY, random.nextDouble() +- offset
+		() -> {
+			final Expression randomNextDouble = RandomSource_nextDouble(anchor());
+			final Expression horizontal = sequence(randomNextDouble, anchorConstant(), or(opcodeAddDouble, opcodeSubDouble));
+			return sequence(horizontal, randomNextDouble, constant(), or(opcodeAddDouble, opcodeSubDouble), horizontal, insert(horizontal));
+		},
+		// random.nextFloat() */ scale +- offset, random.nextFloat() */ scale +- offset, random.nextFloat() */ scale +- offset
+		() -> {
+			final Expression scaled = sequence(
+				RandomSource_nextFloat(anchor()),
+				anchorConstant(), or(opcodeMulFloat, opcodeDivFloat),
+				anchorConstant(), or(opcodeAddFloat, opcodeSubFloat),
+				opcodeCastFloatToDouble
+			);
+			return sequence(scaled, scaled, scaled, insert(scaled));
+		},
+		// random.nextGaussian(), random.nextGaussian(), random.nextGaussian()
+		compose(random -> sequence(RandomSource_nextGaussian(random), RandomSource_nextGaussian(random), RandomSource_nextGaussian(random), insert(RandomSource_nextGaussian(random))), ExpressionBuilder::anchor),
+		// random.nextGaussian() */ scale, random.nextGaussian() */ scale, random.nextGaussian() */ scale
+		() -> {
+			final Expression gaussian = sequence(RandomSource_nextGaussian(anchor()), anchorConstant(), or(opcodeMulDouble, opcodeDivDouble));
 			return sequence(gaussian, gaussian, gaussian, insert(gaussian));
 		}
+	);
+
+	/** These are the safest option to rewrite. */
+	private static final ImmutableList<Supplier<Expression>> CONSTANT_PATTERNS = ImmutableList.of(
+		// constant size, constant Y, constant size
+		compose(size -> sequence(size, constant(), size, insert(size)), ExpressionBuilder::anchorConstant)
 	);
 
 	/**
@@ -181,19 +192,25 @@ public class PatchesMC4D {
 	private static final ImmutableList<Supplier<Expression>> SOMETIMES_4D_PATTERNS = concat(ALWAYS_4D_PATTERNS, ImmutableList.of(
 		// pos.x, pos.y, pos.z
 		compose(pos -> sequence(Vec3_x(pos), Vec3_y(pos), Vec3_z(pos), insert(Vec4_w(pos))), ExpressionBuilder::anchor),
-		// pos.x + 0.5, pos.y + 0.5, pos.z + 0.5
-		compose(pos -> sequence(
-			Vec3_x(pos), add_half,
-			Vec3_y(pos), add_half,
-			Vec3_z(pos), add_half,
-			insert(Vec4_w(pos), add_half)
-		), ExpressionBuilder::anchor),
+		// pos.x + offset, pos.y + offsetY, pos.z + offset
+		() -> {
+			final Expression pos = anchor();
+			final Expression offset = sequence(anchorConstant(), opcodeAddDouble);
+			return sequence(
+				Vec3_x(pos), offset,
+				Vec3_y(pos), constant(), opcodeAddDouble,
+				Vec3_z(pos), offset,
+				insert(Vec4_w(pos), offset)
+			);
+		},
 		// pos.x(), pos.y(), pos.z()
 		compose(pos -> sequence(Vec3_X(pos), Vec3_Y(pos), Vec3_Z(pos), insert(Vec4_w(pos))), ExpressionBuilder::anchor),
 		// box.minX, box.minY, box.minZ
 		compose(box -> sequence(AABB_minX(box), AABB_minY(box), AABB_minZ(box), insert(AABB4_minW(box))), ExpressionBuilder::anchor),
 		// box.maxX, box.maxY, box.maxZ
-		compose(box -> sequence(AABB_maxX(box), AABB_maxY(box), AABB_maxZ(box), insert(AABB4_maxW(box))), ExpressionBuilder::anchor)
+		compose(box -> sequence(AABB_maxX(box), AABB_maxY(box), AABB_maxZ(box), insert(AABB4_maxW(box))), ExpressionBuilder::anchor),
+		// size, any constant Y, size
+		compose(size -> sequence(size, constant(), size, insert(size)), ExpressionBuilder::anchorConstant)
 	));
 
 	/** For when the method accepts horizontal dimensions only. */
@@ -202,9 +219,9 @@ public class PatchesMC4D {
 		compose(pos -> sequence(Vec3i_getX(pos), Vec3i_getZ(pos), insert(Vec3i_getW(pos))), ExpressionBuilder::anchor),
 		// (double) pos.getX(), (double) pos.getZ()
 		compose(pos -> sequence(
-			Vec3i_getX(pos), cast_double,
-			Vec3i_getZ(pos), cast_double,
-			insert(Vec3i_getW(pos), cast_double)
+			Vec3i_getX(pos), opcodeCastIntToDouble,
+			Vec3i_getZ(pos), opcodeCastIntToDouble,
+			insert(Vec3i_getW(pos), opcodeCastIntToDouble)
 		), ExpressionBuilder::anchor)
 	);
 
@@ -226,11 +243,23 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKESPECIAL, API_AABB4, "<init>", "(DDDDDDDD)V"),
 			Map.of(0, ALWAYS_4D_PATTERNS, 3, ALWAYS_4D_PATTERNS)
 		),
+		// box.inflate(x, y, z) -> AABB4.inflate(box, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/AABB", "inflate", "(DDD)Lnet/minecraft/world/phys/AABB;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_AABB4, "inflate", "(Lnet/minecraft/world/phys/AABB;DDDD)Lnet/minecraft/world/phys/AABB;"),
+			Map.of(0, SOMETIMES_4D_PATTERNS)
+		),
 		// new Vec3(x, y, z) -> new Vec4(x, y, z, w)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKESPECIAL, "net/minecraft/world/phys/Vec3", "<init>", "(DDD)V"),
 			new MethodInsnNode(Opcodes.INVOKESPECIAL, API_Vec4, "<init>", "(DDDD)V"),
 			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// new Vec3i(x, y, z) -> Vec4i.from(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESPECIAL, "net/minecraft/core/Vec3i", "<init>", "(III)V"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_Vec4i, "from", "(IIII)Lnet/minecraft/core/Vec3i;", true),
+			Map.of(0, SOMETIMES_4D_PATTERNS)
 		),
 		// BlockPos.containing(x, y, z) -> BlockPos4.containing(x, y, z, w)
 		new Redirect(

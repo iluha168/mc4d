@@ -63,13 +63,6 @@ class BeaconBlockEntityMixin {
 			maxX, maxY, maxZ, w.get()
 		);
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;inflate(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB tick_inflate(AABB instance, double xAdd, double yAdd, double zAdd) {
-		return ((AABB4) instance).inflate(xAdd, yAdd, zAdd, zAdd);
-	}
 
 	@Overwrite
 	@Deprecated

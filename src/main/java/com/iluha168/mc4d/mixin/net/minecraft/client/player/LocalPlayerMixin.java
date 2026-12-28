@@ -470,13 +470,6 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		final double w = ((Vec4) direction).w * maxDistance;
 		return ((Vec4) from).add(x, y, z, w);
 	}
-	@Redirect(method = "pick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;inflate(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB pick_boxInflate(AABB instance, double xAdd, double yAdd, double zAdd) {
-		return ((AABB4) instance).inflate(xAdd, yAdd, zAdd, zAdd);
-	}
 
 	@Redirect(method = "filterHitResult", at = @At(
 		value = "INVOKE",

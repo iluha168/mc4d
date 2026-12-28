@@ -1,13 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.PotentSulfurBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -30,24 +24,5 @@ class PotentSulfurBlockEntityMixin extends BlockEntityMixin {
 	))
 	private static Vec3 LAUNCH_ENTITY_TICKER_addDeltaMovement(double x, double y, double z) {
 		return new Vec4(x, y, z, z);
-	}
-
-	@Redirect(method = "getNearbyLivingEntities", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;inflate(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB getNearbyLivingEntities_inflate(AABB instance, double xAdd, double yAdd, double zAdd) {
-		return ((AABB4) instance).inflate(xAdd, yAdd, zAdd, zAdd);
-	}
-
-	@Redirect(method = "spawnGeyserParticle", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
-	))
-	private static void spawnGeyserParticle(
-		Level instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
-		@Local(argsOnly = true, name = "sourcePos") BlockPos sourcePos
-	) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, Vec4i.getW(sourcePos) + 0.5, xd, yd, zd, zd);
 	}
 }

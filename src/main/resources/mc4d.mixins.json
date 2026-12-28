@@ -46,7 +46,6 @@
     "net.minecraft.core.particles.TrailParticleOptionMixin",
     "net.minecraft.gametest.framework.GameTestEntityBuilderMixin",
     "net.minecraft.gametest.framework.GameTestHelperMixin",
-    "net.minecraft.gametest.framework.GameTestInfoMixin",
     "net.minecraft.gametest.framework.GameTestRunnerMixin",
     "net.minecraft.gametest.framework.GameTestServerMixin",
     "net.minecraft.gametest.framework.StructureGridSpawnerMixin",

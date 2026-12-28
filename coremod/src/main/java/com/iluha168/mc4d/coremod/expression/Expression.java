@@ -3,7 +3,6 @@ package com.iluha168.mc4d.coremod.expression;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.InsnList;
 
-import java.util.Iterator;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -18,7 +17,7 @@ public interface Expression {
 	 * The implementer must move the cursor past the instructions this expression recognizes.
 	 * @return whether the instructions matched.
 	 */
-	boolean consume(Iterator<AbstractInsnNode> cursor);
+	boolean consume(AbstractInsnNodeIterator cursor);
 
 	/**
 	 * What to write instead of the consumed part.
@@ -26,10 +25,10 @@ public interface Expression {
 	void emit(InsnList output);
 
 	/** Allows to write both methods as lambdas. The most low-level you can possibly be. */
-	static Expression of(Predicate<Iterator<AbstractInsnNode>> consumer, Consumer<InsnList> emitter) {
+	static Expression of(Predicate<AbstractInsnNodeIterator> consumer, Consumer<InsnList> emitter) {
 		return new Expression() {
 			@Override
-			public boolean consume(Iterator<AbstractInsnNode> cursor) {
+			public boolean consume(AbstractInsnNodeIterator cursor) {
 				return consumer.test(cursor);
 			}
 

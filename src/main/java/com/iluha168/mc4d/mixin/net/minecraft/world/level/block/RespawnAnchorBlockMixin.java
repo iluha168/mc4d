@@ -28,6 +28,7 @@ class RespawnAnchorBlockMixin {
 	private static ImmutableList<Vec3i> RESPAWN_HORIZONTAL_OFFSETS(ImmutableList<Vec3i> offsets3d) {
 		return new ImmutableList.Builder<Vec3i>()
 			.addAll(offsets3d.stream().map(v -> Vec4i.from(v.getX(), v.getY(), v.getZ(), +0)).iterator())
+			.add(Vec4i.from(0, 0, 0, -1), Vec4i.from(0, 0, 0, +1))
 			.addAll(offsets3d.stream().map(v -> Vec4i.from(v.getX(), v.getY(), v.getZ(), -1)).iterator())
 			.addAll(offsets3d.stream().map(v -> Vec4i.from(v.getX(), v.getY(), v.getZ(), +1)).iterator())
 			.build();
