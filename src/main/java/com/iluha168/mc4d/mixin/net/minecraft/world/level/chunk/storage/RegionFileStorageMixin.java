@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(RegionFileStorage.class)
 public class RegionFileStorageMixin {
@@ -23,14 +22,6 @@ public class RegionFileStorageMixin {
 	@ModifyExpressionValue(method = "regionPath", at = @At("MIXINEXTRAS:EXPRESSION"))
 	String regionPath(String suffix, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		return "." + ChunkPos4.as(pos).getRegionW() + suffix;
-	}
-
-	@Redirect(method = "getRegionFile", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
-	))
-	long getRegionFile(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ChunkPos4.pack(x, z, ChunkPos4.as(pos).getRegionW());
 	}
 
 	@ModifyConstant(method = "cache", constant = @Constant(intValue = 16*16))

@@ -21,8 +21,6 @@ class HappyGhastMixin {
 	// TODO tickRidden
 	// TODO getQuadLeashHolderOffsets
 	// TODO scanPlayerAboveGhast
-	// TODO getDismountLocationForPassenger
-
 	// TODO HappyGhastBodyRotationControl
 	// TODO HappyGhastLookControl
 }

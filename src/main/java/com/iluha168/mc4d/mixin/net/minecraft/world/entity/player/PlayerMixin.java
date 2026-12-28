@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity.player;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -15,7 +14,6 @@ import com.llamalad7.mixinextras.lib.apache.commons.ArrayUtils;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -179,21 +177,6 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 	// TODO causeExtraKnockback
 	// TODO doSweepAttack
 	// TODO doSweepAttack
-
-	@Redirect(method = "travel", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos travel_containing(double x, double y, double z) {
-		return BlockPos4.containing(x, y, z, this.getW());
-	}
-	@Redirect(method = "travel", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/player/Player;addDeltaMovement(DDD)V"
-	))
-	void travel_addDeltaMovement(Player instance, double xd, double yd, double zd) {
-		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
-	}
 
 	// TODO getRopeHoldPosition
 	// TODO getHurtDir (yaw-only hurt direction, no W sibling; this is the field LivingEntity.getHurtDir stubs out)

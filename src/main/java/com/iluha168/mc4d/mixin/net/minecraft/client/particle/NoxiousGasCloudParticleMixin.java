@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -10,7 +9,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.NoxiousGasCloudParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
@@ -23,14 +21,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(NoxiousGasCloudParticle.class)
 abstract class NoxiousGasCloudParticleMixin extends ParticleMixin {
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos tick(double x, double y, double z) {
-		return BlockPos4.containing(x, y, z, this.w());
-	}
-
 	@Redirect(method = "pickRandomParticleSpawnPoint", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"

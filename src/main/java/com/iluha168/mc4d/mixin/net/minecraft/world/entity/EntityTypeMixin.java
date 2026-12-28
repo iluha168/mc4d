@@ -37,13 +37,6 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 
 	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/PostSpawnProcessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;setPos(DDD)V"
-	))
-	void create_setPos(Entity entity, double x, double y, double z, @Local(argsOnly = true, name = "spawnPos") BlockPos spawnPos) {
-		entity.setPos(new Vec4(x, y, z, Vec4i.getW(spawnPos) + 0.5));
-	}
-	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/PostSpawnProcessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
-		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"
 	))
 	void create_snapTo(

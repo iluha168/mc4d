@@ -122,17 +122,6 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	}
 
 	@Redirect(method = "animationTick", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;",
-		ordinal = 0
-	))
-	private static Vec3 animationTick_particleEnd(
-		double x, double y, double z,
-		@Local(argsOnly = true, name = "worldPosition") BlockPos worldPosition
-	) {
-		return new Vec4(x, y, z, Vec4i.getW(worldPosition) + 0.5);
-	}
-	@Redirect(method = "animationTick", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
 	))
@@ -147,8 +136,7 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	}
 	@Redirect(method = "animationTick", at = @At(
 		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;",
-		ordinal = 1
+		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
 	private static Vec3 animationTick_velocity(
 		double x, double y, double z,

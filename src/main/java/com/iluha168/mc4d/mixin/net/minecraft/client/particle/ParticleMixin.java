@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -11,12 +10,10 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.*;
@@ -329,21 +326,5 @@ abstract class ParticleMixin implements Particle4 {
 		if (!(aabb instanceof AABB4 aabb4)) throw Err4.container3();
 		if (this.initIncomplete != 0) throw Err4.field4missing("w");
 		this.w = (aabb4.minW + aabb4.maxW) / 2.0;
-	}
-
-	@Redirect(method = "getLightCoords", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos getLightCoords(double x, double y, double z) {
-		return BlockPos4.containing(x, y, z, this.w());
-	}
-
-	@Redirect(method = "getPos", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 getPos(double x, double y, double z) {
-		return new Vec4(x, y, z, this.w());
 	}
 }

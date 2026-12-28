@@ -289,13 +289,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	}
 
 	@Redirect(method = "dismountVehicle", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 dismountVehicle_teleportTarget(double x, double y, double z) {
-		return new Vec4(x, y, z, this.getW());
-	}
-	@Redirect(method = "dismountVehicle", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
 	))
@@ -310,13 +303,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		return ((CollisionGetter4) level).findFreePosition(source, allowedCenters, preferredCenter, sizeX, sizeY, sizeZ, sizeZ);
 	}
 
-	@Redirect(method = { "jumpFromGround", "jumpOutOfFluid" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V"
-	))
-	void jumpFromGround_setDeltaMovement(LivingEntity This, double x, double y, double z, @Local(name = "movement") Vec3 movement) {
-		This.setDeltaMovement(new Vec4(x, y, z, ((Vec4) movement).w));
-	}
 	@Redirect(method = "jumpFromGround", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
@@ -325,41 +311,12 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		return new Vec4(x, y, z, 0);
 	}
 
-	@Redirect(method = { "goDownInWater", "travelInLava", "floatInLiquidWhileRidden" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;addDeltaMovement(DDD)V"
-	))
-	void goDownInWater(LivingEntity instance, double xd, double yd, double zd) {
-		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
-	}
-
 	@Redirect(method = "jumpInLiquid", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/LivingEntity;jumpInLiquid(Ljava/util/List;DDD)V"
 	))
 	void jumpInLiquid(LivingEntity instance, List<Holder<Fluid>> fluidTypes, double xd, double yd, double zd) {
 		((ILivingEntityExtension4) instance).jumpInLiquid(fluidTypes, xd, yd, zd, zd);
-	}
-
-	@Redirect(method = "travelInAir", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V",
-		ordinal = 0
-	))
-	void travelInAir_noFriction(LivingEntity instance, double dx, double dy, double dz, @Local(name = "movement") Vec3 movement) {
-		instance.setDeltaMovement(new Vec4(dx, dy, dz, ((Vec4) movement).w));
-	}
-	@Redirect(method = "travelInAir", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V",
-		ordinal = 1
-	))
-	void travelInAir_friction(
-		LivingEntity instance, double dx, double dy, double dz,
-		@Local(name = "movement") Vec3 movement,
-		@Local(name = "friction") float friction
-	) {
-		instance.setDeltaMovement(new Vec4(dx, dy, dz, ((Vec4) movement).w * friction));
 	}
 
 	@Redirect(method = { "travelInWater", "handleRelativeFrictionAndCalculateMovement" }, at = @At(
@@ -502,8 +459,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		this.lerpHeadSteps = HEAD_LERP_STEPS;
 	}
 
-	// TODO hasLineOfSight
-
 	@Override
 	public float getViewWRot(float a) {
 		return a == 1.0F ? this.wHeadRot : Mth.lerp(a, this.wHeadRotO, this.wHeadRot);
@@ -600,14 +555,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	))
 	AABB getLocalBoundsForPose(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
 		return new AABB4(minX, minY, minZ, minZ, maxX, maxY, maxZ, maxZ);
-	}
-
-	@Redirect(method = "setPosToBed(DLnet/minecraft/core/BlockPos;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;setPos(DDD)V"
-	))
-	void setPosToBed(LivingEntity instance, double x, double y, double z, @Local(argsOnly = true, name = "bedPosition") BlockPos bedPosition) {
-		instance.setPos(new Vec4(x, y, z, Vec4i.getW(bedPosition) + 0.5));
 	}
 
 	// TODO stopSleeping

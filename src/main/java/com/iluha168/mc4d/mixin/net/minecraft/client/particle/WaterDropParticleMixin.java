@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
 import com.iluha168.mc4d.util.Err4;
@@ -69,13 +68,6 @@ abstract class WaterDropParticleMixin extends SingleQuadParticleMixin {
 	))
 	void tick_onGround(CallbackInfo ci) {
 		this.wd *= 0.699999988079071;
-	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos tick_containing(double x, double y, double z) {
-		return BlockPos4.containing(x, y, z, this.w);
 	}
 	@Redirect(method = "tick", at = @At(
 		value = "INVOKE",

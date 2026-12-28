@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.phys;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -31,14 +30,6 @@ class Vec3Mixin {
 	@Deprecated
 	public static Vec3 atLowerCornerWithOffset(Vec3i pos, double x, double y, double z) {
 		throw Err4.arguments3("Vec4#atLowerCornerWithOffset");
-	}
-
-	@Redirect(method = "atCenterOfWithY", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 atCenterOfWithY(double x, double y, double z, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-		return new Vec4(x, y, z, Vec4i.getW(pos) + 0.5);
 	}
 
 	@Inject(method = "<init>(Lnet/minecraft/core/Vec3i;)V", at = @At("HEAD"))

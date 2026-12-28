@@ -42,7 +42,7 @@ public abstract class FallingBlockEntityMixin extends EntityMixin implements Fal
 		}
 		this.initIncomplete = 0;
 		try {
-			this.setPos(new Vec4(x, y, z, w));
+			this.setPos(x, y, z, w);
 			this.wo = w;
 			this.setStartPos(this.blockPosition());
 		} catch (Throwable e) {

@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -13,7 +12,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.WaterCurrentDownParticle;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.WaterCurrentDownParticleOptions;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -81,13 +79,6 @@ abstract class WaterCurrentDownParticleMixin extends SingleQuadParticleMixin {
 	void tick_move(WaterCurrentDownParticle instance, double xa, double ya, double za) {
 		this.wd *= 0.07;
 		((Particle4) instance).move(xa, ya, za, this.wd);
-	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos tick_containing(double x, double y, double z) {
-		return BlockPos4.containing(x, y, z, this.w);
 	}
 
 	@Mixin(WaterCurrentDownParticle.Provider.class)

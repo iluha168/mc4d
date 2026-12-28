@@ -19,13 +19,6 @@ class SectionRenderDispatcherMixin {
 	@Mixin(SectionRenderDispatcher.RenderSection.class)
 	static class RenderSectionMixin {
 		@Redirect(method = "<init>", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
-		))
-		long init_asLong(int x, int y, int z) {
-			return SectionPos4.asLong(x, y, z, z);
-		}
-		@Redirect(method = "<init>", at = @At(
 			value = "NEW",
 			target = "(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 		))

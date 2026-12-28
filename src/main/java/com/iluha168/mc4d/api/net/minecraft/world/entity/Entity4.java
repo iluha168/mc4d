@@ -40,6 +40,8 @@ public interface Entity4 {
 
 	void setRot(float yRot, float xRot, float wRot, float vRot);
 
+	void setPos(double x, double y, double z, double w);
+
 	void turn(double xo, double yo, double wo, double vo);
 
 	boolean isFree(double xa, double ya, double za, double wa);
@@ -117,6 +119,9 @@ public interface Entity4 {
 		final float scale = Math.max(Math.max(Math.abs(directionX), Math.abs(directionZ)), Math.abs(directionW));
 		return new Vec4(directionX * distance / scale, 0.0, directionZ * distance / scale, directionW * distance / scale);
 	}
+
+	void setDeltaMovement(double xd, double yd, double zd, double wd);
+	void addDeltaMovement(double xd, double yd, double zd, double wd);
 
 	int getBlockW();
 	double getW();

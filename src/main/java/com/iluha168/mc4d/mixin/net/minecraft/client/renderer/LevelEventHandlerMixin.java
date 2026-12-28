@@ -3,7 +3,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.util.BlockUtil4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -15,10 +14,7 @@ import net.minecraft.client.renderer.LevelEventHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ShriekParticleOption;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.spongepowered.asm.mixin.Mixin;
@@ -69,27 +65,6 @@ class LevelEventHandlerMixin {
 		return BlockUtil4.unpackDifferenceInPosition(pos, packedDiff, xRadius, yRadius, zRadius, zRadius);
 	}
 	// TODO levelEvent 2018
-
-	@Definition(id = "addParticle", method = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V")
-	@Definition(id = "ShriekParticleOption", type = ShriekParticleOption.class)
-	@Expression("?.addParticle(new ShriekParticleOption(?), ?, ?, ?, ?, ?, ?)")
-	@Redirect(method = "levelEvent", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void levelEvent_3007_addParticle(
-		ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
-		@Local(argsOnly = true, name = "pos") BlockPos pos
-	) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, Vec4i.getW(pos) + 0.5, xd, yd, zd, zd);
-	}
-	@Definition(id = "playLocalSound", method = "Lnet/minecraft/client/multiplayer/ClientLevel;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V")
-	@Definition(id = "SCULK_SHRIEKER_SHRIEK", field = "Lnet/minecraft/sounds/SoundEvents;SCULK_SHRIEKER_SHRIEK:Lnet/minecraft/sounds/SoundEvent;")
-	@Expression("?.playLocalSound(?, ?, ?, SCULK_SHRIEKER_SHRIEK, ?, ?, ?, ?)")
-	@Redirect(method = "levelEvent", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void levelEvent_3007_playLocalSound(
-		ClientLevel instance, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay,
-		@Local(argsOnly = true, name = "pos") BlockPos pos
-	) {
-		((Level4) instance).playLocalSound(x, y, z, Vec4i.getW(pos) + 0.5, sound, source, volume, pitch, distanceDelay);
-	}
 
 	// TODO levelEvent
 

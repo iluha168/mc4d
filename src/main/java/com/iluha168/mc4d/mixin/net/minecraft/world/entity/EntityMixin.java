@@ -38,6 +38,7 @@ import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.protocol.game.VecDeltaCodec;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -129,11 +130,24 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Shadow	public float yRotO, xRotO;
 	@Unique	public float wRotO, vRotO;
 
-	@Unique
-	public double wOld;
+	@Shadow	public double xOld, yOld, zOld;
+	@Unique public double wOld;
+
+	@Shadow
+	public int tickCount;
+
+	@Shadow
+	@Final
+	protected SynchedEntityData entityData;
 
 	@Shadow
 	public abstract void setDeltaMovement(Vec3 deltaMovement);
+
+	@Shadow
+	public abstract void addDeltaMovement(Vec3 momentum);
+
+	@Shadow
+	public abstract void setPos(Vec3 pos);
 
 	@Shadow
 	public boolean horizontalCollision;
@@ -333,10 +347,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.vRotO = vRotO;
 	}
 
-	@Redirect(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setPos(DDD)V"))
-	void init_setPos(Entity instance, double x, double y, double z){
-		instance.setPos(new Vec4(x, y, z, z));
-	}
 	@Definition(id = "pistonDeltas", field = "Lnet/minecraft/world/entity/Entity;pistonDeltas:[D")
 	@Expression("this.pistonDeltas = @(?)")
 	@ModifyExpressionValue(method = "<init>", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -379,11 +389,11 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Overwrite
 	@Deprecated
 	public void setPos(double x, double y, double z) {
-		throw Err4.arguments3("Entity#setPos(Vec4)");
+		throw Err4.arguments3("Entity4#setPos");
 	}
-	@Overwrite
-	public final void setPos(Vec3 pos) {
-		this.setPosRaw(pos.x, pos.y, pos.z, ((Vec4) pos).w);
+	@Override
+	public void setPos(double x, double y, double z, double w) {
+		this.setPosRaw(x, y, z, w);
 		this.setBoundingBox(this.makeBoundingBox());
 	}
 
@@ -458,14 +468,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return ((AABB4) testArea).move(xa, ya, za, -((Vec4) movement).w);
 	}
 
-	@Redirect(method = "move", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;setPos(DDD)V"
-	))
-	void moveNoPhysics(Entity This, double x, double y, double z, @Local(argsOnly = true, name = "delta") Vec3 delta) {
-		double w = this.getW() + ((Vec4) delta).w;
-		This.setPos(new Vec4(x, y, z, w));
-	}
 	@Definition(id = "zCollision", local = @Local(type = boolean.class, name = "zCollision"))
 	@Expression("zCollision = ?")
 	@Inject(method = "move", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -628,22 +630,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return lengthSquared + w * w * 0.2F;
 	}
 
-	@Redirect(method = "applyGravity", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;addDeltaMovement(DDD)V"
-	))
-	void applyGravity(Entity instance, double xd, double yd, double zd) {
-		instance.addDeltaMovement(new Vec4(xd, yd, zd, zd));
-	}
-
-	@Redirect(method = "isInRain", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos isInRain(double x, double y, double z, @Local(name = "pos") BlockPos pos) {
-		return BlockPos4.containing(x, y, z, Vec4i.getW(pos));
-	}
-
 	@ModifyArg(method = "doWaterSplashEffect", at = @At(
 		value = "INVOKE",
 		target = "Ljava/lang/Math;sqrt(D)D"
@@ -743,7 +729,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.yo = y;
 		this.zo = cz;
 		this.wo = cw;
-		this.setPos(new Vec4(cx, y, cz, cw));
+		this.setPos(cx, y, cz, cw);
 	}
 
 	@Redirect(method = "snapTo(Lnet/minecraft/world/phys/Vec3;)V", at = @At(
@@ -979,14 +965,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Unique
 	private static Vec4 calculateUpVector(float xRot, float yRot, float wRot) {
 		return Entity4.calculateViewVector(xRot - 90.0F, yRot, wRot);
-	}
-
-	@Redirect(method = "getDismountLocationForPassenger", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 getDismountLocationForPassenger(double x, double y, double z) {
-		return new Vec4(x, y, z, this.getW());
 	}
 
 	@Redirect(method = "getEyePosition(F)Lnet/minecraft/world/phys/Vec3;", at = @At(
@@ -1241,14 +1219,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		final RotationVec rotation = new RotationVec(xRot, this.getYRot(), this.getWRot(), this.getVRot());
 		return        Vec4.directionFromRotation(rotation).scale(Mth.cos(armOffset))
 			.subtract(Vec4.leftFromRotation     (rotation).scale(Mth.sin(armOffset)));
-	}
-
-	@Redirect(method = { "handleOnAboveBubbleColumn", "handleOnInsideBubbleColumn" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(DDD)V"
-	))
-	private static void handleOnAboveBubbleColumn(Entity instance, double xd, double yd, double zd, @Local(name = "movement") Vec3 movement) {
-		instance.setDeltaMovement(new Vec4(xd, yd, zd, ((Vec4) movement).w));
 	}
 
 	@Redirect(method = "sendBubbleColumnParticles", at = @At(
@@ -1550,13 +1520,21 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Overwrite
 	@Deprecated
 	public void setDeltaMovement(double xd, double yd, double zd) {
-		throw Err4.arguments3("Entity#setDeltaMovement(Vec4)");
+		throw Err4.arguments3("Entity4#setDeltaMovement");
+	}
+	@Override
+	public void setDeltaMovement(double xd, double yd, double zd, double wd) {
+		this.setDeltaMovement(new Vec4(xd, yd, zd, wd));
 	}
 
 	@Overwrite
 	@Deprecated
 	public void addDeltaMovement(double xd, double yd, double zd) {
-		throw Err4.arguments3("Entity#addDeltaMovement(Vec4)");
+		throw Err4.arguments3("Entity4#addDeltaMovement");
+	}
+	@Override
+	public void addDeltaMovement(double xd, double yd, double zd, double wd) {
+		this.addDeltaMovement(new Vec4(xd, yd, zd, wd));
 	}
 
 	@Override

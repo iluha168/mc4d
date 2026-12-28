@@ -7,7 +7,6 @@ import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -103,13 +102,5 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 	Vec3 followNearbyPlayer(Vec3 original) {
 		//noinspection DataFlowIssue
 		return new Vec4(original.x, original.y, original.z, ((Entity4) this.followingPlayer).getW() - this.getW());
-	}
-
-	@Redirect(method = "setUnderwaterMovement", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/ExperienceOrb;setDeltaMovement(DDD)V"
-	))
-	void setUnderwaterMovement(ExperienceOrb instance, double xd, double yd, double zd, @Local(name = "movement") Vec3 movement) {
-		instance.setDeltaMovement(new Vec4(xd, yd, zd, ((Vec4) movement).w * 0.99F));
 	}
 }

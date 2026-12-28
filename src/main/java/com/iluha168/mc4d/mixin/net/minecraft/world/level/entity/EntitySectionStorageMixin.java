@@ -90,12 +90,4 @@ class EntitySectionStorageMixin {
 		long highestAbsoluteSectionKey = SectionPos4.asLong(x, -1, z, w);
 		return this.sectionIds.subSet(lowestAbsoluteSectionKey, highestAbsoluteSectionKey + 1L);
 	}
-
-	@Redirect(method = "getChunkKeyFromSectionKey", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
-	))
-	private static long getChunkKeyFromSectionKey(int x, int z, @Local(argsOnly = true, name = "sectionPos") long sectionPos) {
-		return ChunkPos4.pack(x, z, SectionPos4.w(sectionPos));
-	}
 }

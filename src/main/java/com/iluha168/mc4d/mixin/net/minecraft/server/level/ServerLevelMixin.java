@@ -35,7 +35,6 @@ import net.minecraft.server.players.PlayerList;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.equine.SkeletonHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockEventData;
 import net.minecraft.world.level.ChunkPos;
@@ -140,13 +139,6 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Redirect(method = "tickThunder", at = @At("MIXINEXTRAS:EXPRESSION"))
 	BlockPos tickThunder_getBlockRandomPos(ServerLevel instance, int x, int y, int z, int yMask, @Share("minW") LocalIntRef minW) {
 		return ((Level4) instance).getBlockRandomPos(x, y, z, minW.get(), yMask);
-	}
-	@Definition(id = "horse", local = @Local(type = SkeletonHorse.class, name = "horse"))
-	@Definition(id = "setPos", method = "Lnet/minecraft/world/entity/animal/equine/SkeletonHorse;setPos(DDD)V")
-	@Expression("horse.setPos(?, ?, ?)")
-	@Redirect(method = "tickThunder", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void tickThunder_moveHorse(SkeletonHorse instance, double x, double y, double z, @Local(name = "pos") BlockPos pos) {
-		instance.setPos(new Vec4(x, y, z, Vec4i.getW(pos)));
 	}
 
 	@Redirect(method = "getCurrentDifficultyAt", at = @At(

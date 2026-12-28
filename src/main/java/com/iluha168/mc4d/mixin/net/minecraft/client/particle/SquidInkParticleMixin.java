@@ -2,18 +2,14 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SquidInkParticle;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(SquidInkParticle.class)
 abstract class SquidInkParticleMixin extends SingleQuadParticleMixin {
@@ -21,14 +17,6 @@ abstract class SquidInkParticleMixin extends SingleQuadParticleMixin {
 	public void init_finish(double w, double xa, double ya, double za, double wa) {
 		super.init_finish(w);
 		this.wd = wa;
-	}
-
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos tick(double x, double y, double z) {
-		return BlockPos4.containing(x, y, z, this.w());
 	}
 
 	@Mixin({

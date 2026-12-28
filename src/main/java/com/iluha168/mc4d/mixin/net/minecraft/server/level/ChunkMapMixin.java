@@ -136,13 +136,6 @@ class ChunkMapMixin implements ChunkMap4 {
 		args.set(1, args.get(1) + ",%d");
 		args.set(2, ArrayUtils.addAll((Object[]) args.get(2), ChunkPos4.as(pos).w()));
 	}
-	@Redirect(method = "applyStep", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
-	))
-	long applyStep_reportPositionHash(int x, int z, @Local(name = "pos") ChunkPos pos) {
-		return ChunkPos4.pack(x, z, ChunkPos4.as(pos).w());
-	}
 
 	@ModifyConstant(method = "setServerViewDistance", constant = @Constant(intValue = ChunkMap.MAX_VIEW_DISTANCE))
 	int setServerViewDistance(int maxViewDistance) {

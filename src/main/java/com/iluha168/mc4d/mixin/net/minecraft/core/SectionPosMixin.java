@@ -134,14 +134,6 @@ class SectionPosMixin implements SectionPos4 {
 		return SectionPos.sectionToBlockCoord(this.w(), SectionPos.SECTION_MAX_INDEX);
 	}
 
-	@Redirect(method = "blockToSection", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
-	))
-	private static long blockToSection(int x, int y, int z, @Local(argsOnly = true, name = "blockNode") long blockNode) {
-		return SectionPos4.asLong(x, y, z, SectionPos.blockToSectionCoord(BlockPos4.getW(blockNode)));
-	}
-
 	@Overwrite
 	public static long getZeroNode(int x, int z) {
 		throw Err4.arguments2("SectionPos4#getZeroNode");
@@ -150,14 +142,6 @@ class SectionPosMixin implements SectionPos4 {
 	@ModifyConstant(method = "getZeroNode(J)J", constant = @Constant(longValue = -1048576L))
 	private static long getZeroNode(long constant) {
 		return ~SectionPos4.PACKED_Y_MASK; // Sets Y bits to zero.
-	}
-
-	@Redirect(method = "sectionToChunk", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
-	))
-	private static long sectionToChunk(int x, int z, @Local(argsOnly = true, name = "sectionNode") long sectionNode) {
-		return ChunkPos4.pack(x, z, SectionPos4.w(sectionNode));
 	}
 
 	@WrapMethod(method = "origin")
@@ -174,25 +158,9 @@ class SectionPosMixin implements SectionPos4 {
 		return pos;
 	}
 
-	@Redirect(method = "asLong(Lnet/minecraft/core/BlockPos;)J", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
-	))
-	private static long asLong(int x, int y, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return SectionPos4.asLong(x, y, z, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
-	}
-
 	@Overwrite
 	public static long asLong(int x, int y, int z) {
 		throw Err4.arguments3("SectionPos4#asLong");
-	}
-
-	@Redirect(method = "asLong()J", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
-	))
-	long asLong_this(int x, int y, int z) {
-		return SectionPos4.asLong(x, y, z, this.w());
 	}
 
 	@Overwrite

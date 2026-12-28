@@ -32,7 +32,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(FlowingFluid.class)
-class FlowingFluidMixin extends FluidMixin {
+class FlowingFluidMixin {
 	@Inject(method = "getFlow", at = @At("HEAD"))
 	void getFlow_flowW(BlockGetter level, BlockPos pos, FluidState fluidState, CallbackInfoReturnable<Vec3> cir, @Share("flowW") LocalDoubleRef flowW) {
 		flowW.set(0.0);

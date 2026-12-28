@@ -281,13 +281,6 @@ class SkyLightEngineMixin {
 	long setLightEnabled_getZeroNode(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		return SectionPos4.getZeroNode(x, z, ChunkPos4.as(pos).w());
 	}
-	@Redirect(method = { "setLightEnabled", "propagateLightSources" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
-	))
-	long setLightEnabled_asLong(int x, int y, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return SectionPos4.asLong(x, y, z, ChunkPos4.as(pos).w());
-	}
 
 	@Definition(id = "eastSources", local = @Local(type = ChunkSkyLightSources.class, name = "eastSources"))
 	@Expression("eastSources = @(?)")

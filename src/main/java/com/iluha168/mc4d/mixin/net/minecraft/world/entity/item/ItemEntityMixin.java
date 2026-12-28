@@ -9,7 +9,6 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.Vec3;
@@ -51,7 +50,7 @@ public abstract class ItemEntityMixin extends EntityMixin implements ItemEntity4
 		}
 		this.initIncomplete = 0;
 		try {
-			this.setPos(new Vec4(x, y, z, w));
+			this.setPos(x, y, z, w);
 			this.setDeltaMovement(new Vec4(
 				this.random.nextDouble() * 0.2 - 0.1,
 				0.2,
@@ -81,7 +80,7 @@ public abstract class ItemEntityMixin extends EntityMixin implements ItemEntity4
 		}
 		this.initIncomplete = 0;
 		try {
-			this.setPos(new Vec4(x, y, z, w));
+			this.setPos(x, y, z, w);
 			this.setDeltaMovement(new Vec4(deltaX, deltaY, deltaZ, deltaW));
 		} catch (Throwable e) {
 			this.initIncomplete = 2;
@@ -118,14 +117,6 @@ public abstract class ItemEntityMixin extends EntityMixin implements ItemEntity4
 	@ModifyExpressionValue(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean tick_moved(boolean original) {
 		return original || Mth.floor(this.wo) != Mth.floor(this.getW());
-	}
-
-	@Redirect(method = "setFluidMovement", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/item/ItemEntity;setDeltaMovement(DDD)V"
-	))
-	void setFluidMovement(ItemEntity instance, double x, double y, double z, @Local(name = "movement") Vec3 movement, @Local(argsOnly = true, name = "multiplier") double multiplier) {
-		instance.setDeltaMovement(new Vec4(x, y, z, ((Vec4) movement).w * multiplier));
 	}
 
 	// TODO getVisualRotationYInDegrees (yaw-only heading, no W sibling; see the note in EntityMixin)

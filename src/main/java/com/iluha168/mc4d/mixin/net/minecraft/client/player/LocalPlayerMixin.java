@@ -182,22 +182,6 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		}
 	}
 
-	@Redirect(method = "suffocatesAt", at = @At(
-		value = "NEW",
-		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB suffocatesAt(
-		double minX, double minY, double minZ,
-		double maxX, double maxY, double maxZ,
-		@Local(argsOnly = true, name = "pos") BlockPos pos
-	) {
-		double minW = Vec4i.getW(pos);
-		return new AABB4(
-			minX, minY, minZ, minW,
-			maxX, maxY, maxZ, minW + 1
-		);
-	}
-
 	@Definition(id = "zza", field = "Lnet/minecraft/client/player/LocalPlayer;zza:F")
 	@Expression("this.zza = @(?)")
 	@Inject(method = "applyInput", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -247,14 +231,6 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 
 	@Redirect(method = "resetPos", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/client/player/LocalPlayer;setPos(DDD)V"
-	))
-	void resetPos(LocalPlayer player, double x, double y, double z) {
-		player.setPos(new Vec4(x, y, z, this.getW()));
-	}
-
-	@Redirect(method = "resetPos", at = @At(
-		value = "INVOKE",
 		target = "Lnet/minecraft/client/player/LocalPlayer;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V"
 	))
 	void resetPos_resetDeltaMovement(LocalPlayer This, Vec3 vec3) {
@@ -271,13 +247,6 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		final double wMinus = w - This.getBbWidth() * 0.35;
 		this.moveTowardsClosestSpace(This, x, z, wPlus);
 		this.moveTowardsClosestSpace(This, x, z, wMinus);
-	}
-	@Redirect(method = "aiStep", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/player/LocalPlayer;addDeltaMovement(DDD)V"
-	))
-	void aiStep_flyingUpDown(LocalPlayer This, double xd, double yd, double zd) {
-		This.addDeltaMovement(new Vec4(xd, yd, zd, zd));
 	}
 
 	@Inject(method = "rideTick", at = @At(

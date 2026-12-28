@@ -113,11 +113,12 @@ public final class ExpressionBuilder {
 	 * Do not even suggest making this match method calls (e.g. `?.pos().x, ?.pos().y, ?.pos().z`), it is impossible to prove they are pure and thread-safe.
 	 */
 	public static Expression anchor() {
-		final Queue<Integer> variable = new ArrayDeque<>();
+		final Queue<VarInsnNode> variable = new ArrayDeque<>();
 		return Expression.single(
-			node -> node instanceof VarInsnNode load && load.getOpcode() == Opcodes.ALOAD
-				&& (variable.isEmpty() || variable.element() == load.var) && variable.add(load.var),
-			() -> new VarInsnNode(Opcodes.ALOAD, variable.element()),
+			node -> node instanceof VarInsnNode load && load.getOpcode() >= Opcodes.ILOAD && load.getOpcode() <= Opcodes.ALOAD
+				&& (variable.isEmpty() || variable.element().getOpcode() == load.getOpcode() && variable.element().var == load.var)
+				&& variable.add(load),
+			() -> new VarInsnNode(variable.element().getOpcode(), variable.element().var),
 			variable::remove
 		);
 	}
@@ -208,20 +209,25 @@ public final class ExpressionBuilder {
 		return Expression.single(
 			node -> node instanceof FieldInsnNode access
 				&& access.getOpcode() == Opcodes.GETFIELD
-				&& access.owner.equals(owner)
-				&& access.name.equals(name),
+				&& access.name.equals(name)
+				&& access.desc.equals(desc)
+				&& BytecodeReader.instanceOf(access.owner, owner),
 			() -> new FieldInsnNode(Opcodes.GETFIELD, owner, name, desc)
 		);
 	}
 
 	public static Expression invoke(int opcode, String owner, String name, String desc) {
+		return invoke(opcode, owner, name, desc, opcode == Opcodes.INVOKEINTERFACE);
+	}
+
+	public static Expression invoke(int opcode, String owner, String name, String desc, boolean isInterface) {
 		return Expression.single(
 			node -> node instanceof MethodInsnNode call
 				&& call.getOpcode() == opcode
 				&& call.name.equals(name)
 				&& call.desc.equals(desc)
 				&& BytecodeReader.instanceOf(call.owner, owner),
-			() -> new MethodInsnNode(opcode, owner, name, desc)
+			() -> new MethodInsnNode(opcode, owner, name, desc, isInterface)
 		);
 	}
 

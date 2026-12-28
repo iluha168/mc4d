@@ -270,14 +270,6 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 			}
 		}
 
-		@Redirect(method = { "onChunkRemoved", "onChunkAdded", "refreshEmptySections" }, at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/SectionPos;asLong(III)J"
-		))
-		long onChunkRemoved(int x, int y, int z, @Local(name = "chunkPos") ChunkPos chunkPos) {
-			return SectionPos4.asLong(x, y, z, ChunkPos4.as(chunkPos).w());
-		}
-
 		@Overwrite
 		private boolean inRange(int chunkX, int chunkZ) {
 			throw Err4.arguments2("ClientChunkCache4.Storage#inRange");

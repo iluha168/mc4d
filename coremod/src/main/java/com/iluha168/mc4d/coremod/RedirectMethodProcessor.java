@@ -6,6 +6,9 @@ import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.analysis.Analyzer;
+import org.objectweb.asm.tree.analysis.AnalyzerException;
+import org.objectweb.asm.tree.analysis.BasicInterpreter;
 
 import static com.iluha168.mc4d.coremod.patches.PatchesMC4D.REDIRECTIONS;
 
@@ -42,6 +45,17 @@ public class RedirectMethodProcessor extends BaseGlobalClassProcessor {
 				}
 				flags = ComputeFlags.COMPUTE_FRAMES;
 				break;
+			}
+		}
+		if (flags != ComputeFlags.NO_REWRITE) {
+			try {
+				new Analyzer<>(new BasicInterpreter()).analyzeAndComputeMaxs(classNode.name, method);
+			} catch (AnalyzerException error) {
+				throw new RuntimeException(
+					"Hi from MC4D! Please open an issue on our tracker. " +
+						"We modified method " + classNode.name + "." + method.name + method.desc + " and produced invalid bytecode",
+					error
+				);
 			}
 		}
 		return flags;
