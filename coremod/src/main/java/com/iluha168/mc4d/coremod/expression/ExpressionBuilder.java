@@ -4,6 +4,7 @@ import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.*;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -64,6 +65,26 @@ public final class ExpressionBuilder {
 	}
 
 	/**
+	 * Wildcard for skipping an argument. Just re-emits it back.
+	 * <p>
+	 * Stateful! Create a new one for every argument.
+	 */
+	public static Expression argument() {
+		final AtomicReference<List<AbstractInsnNode>> argument = new AtomicReference<>(List.of());
+		return Expression.of(
+			cursor -> {
+				argument.set(cursor.nextArgument());
+				return !argument.get().isEmpty();
+			},
+			output -> {
+				final MethodNode copy = new MethodNode();
+				for (final AbstractInsnNode node : argument.get()) node.accept(copy);
+				output.add(copy.instructions);
+			}
+		);
+	}
+
+	/**
 	 * Creates an expression, that matches a variable, which has to be the same one everywhere the created expression is used.
 	 * Emits the variable it matched.
 	 * <p>
@@ -88,7 +109,6 @@ public final class ExpressionBuilder {
 		);
 	}
 	public static final Expression opcodeNull = opcode(Opcodes.ACONST_NULL);
-	public static final Expression opcodeDouble0 = opcode(Opcodes.DCONST_0);
 	public static final Expression opcodeAddInt = opcode(Opcodes.IADD);
 	public static final Expression opcodeSubInt = opcode(Opcodes.ISUB);
 	public static final Expression opcodeAddDouble = opcode(Opcodes.DADD);

@@ -70,17 +70,6 @@ class PistonMovingBlockEntityMixin extends BlockEntityMixin implements PistonMov
 		return new Vec4(x, y, z, delta * Direction4.as(movement).getStepW());
 	}
 
-	@Redirect(method = "moveStuckEntities", at = @At(
-		value = "NEW",
-		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB moveStuckEntities(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-		return new AABB4(
-			minX, minY, minZ, minZ,
-			maxX, maxY, maxZ, maxZ
-		);
-	}
-
 	@Definition(id = "getZ", method = "Lnet/minecraft/world/entity/Entity;getZ()D")
 	@Definition(id = "maxZ", field = "Lnet/minecraft/world/phys/AABB;maxZ:D")
 	@Expression("?.getZ() <= ?.maxZ")

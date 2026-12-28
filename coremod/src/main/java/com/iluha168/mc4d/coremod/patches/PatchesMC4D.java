@@ -150,8 +150,8 @@ public class PatchesMC4D {
 		},
 		// mob.getX(), mob.getY/getEyeY(), mob.getZ()
 		compose(mob -> sequence(Entity_getX(mob), or(Entity_getY(mob), Entity_getEyeY(mob)), Entity_getZ(mob), insert(Entity_getW(mob))), ExpressionBuilder::anchor),
-		// 0.0, 0.0, 0.0
-		() -> sequence(opcodeDouble0, opcodeDouble0, opcodeDouble0, insert(opcodeDouble0)),
+		// constant size, any Y, constant size
+		compose(size -> sequence(size, argument(), size, insert(size)), ExpressionBuilder::anchorConstant),
 		// random.nextDouble(), random.nextDouble(), random.nextDouble()
 		compose(random -> sequence(RandomSource_nextDouble(random), RandomSource_nextDouble(random), RandomSource_nextDouble(random), insert(RandomSource_nextDouble(random))), ExpressionBuilder::anchor),
 		// random.nextDouble() +- offset, random.nextDouble() +- offsetY, random.nextDouble() +- offset
@@ -179,12 +179,6 @@ public class PatchesMC4D {
 		}
 	);
 
-	/** These are the safest option to rewrite. */
-	private static final ImmutableList<Supplier<Expression>> CONSTANT_PATTERNS = ImmutableList.of(
-		// constant size, constant Y, constant size
-		compose(size -> sequence(size, constant(), size, insert(size)), ExpressionBuilder::anchorConstant)
-	);
-
 	/**
 	 * {@link #ALWAYS_4D_PATTERNS} plus arguments where the receiver is sometimes 3D.
 	 * This is basically only Vec3/Vec4 and AABB/AABB4, 3D counterparts of which are used in rendering.
@@ -208,9 +202,7 @@ public class PatchesMC4D {
 		// box.minX, box.minY, box.minZ
 		compose(box -> sequence(AABB_minX(box), AABB_minY(box), AABB_minZ(box), insert(AABB4_minW(box))), ExpressionBuilder::anchor),
 		// box.maxX, box.maxY, box.maxZ
-		compose(box -> sequence(AABB_maxX(box), AABB_maxY(box), AABB_maxZ(box), insert(AABB4_maxW(box))), ExpressionBuilder::anchor),
-		// size, any constant Y, size
-		compose(size -> sequence(size, constant(), size, insert(size)), ExpressionBuilder::anchorConstant)
+		compose(box -> sequence(AABB_maxX(box), AABB_maxY(box), AABB_maxZ(box), insert(AABB4_maxW(box))), ExpressionBuilder::anchor)
 	));
 
 	/** For when the method accepts horizontal dimensions only. */
@@ -243,16 +235,76 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKESPECIAL, API_AABB4, "<init>", "(DDDDDDDD)V"),
 			Map.of(0, ALWAYS_4D_PATTERNS, 3, ALWAYS_4D_PATTERNS)
 		),
+		// box.contract(x, y, z) -> AABB4.contract(box, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/AABB", "contract", "(DDD)Lnet/minecraft/world/phys/AABB;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_AABB4, "contract", "(Lnet/minecraft/world/phys/AABB;DDDD)Lnet/minecraft/world/phys/AABB;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// box.expandTowards(x, y, z) -> AABB4.expandTowards(box, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/AABB", "expandTowards", "(DDD)Lnet/minecraft/world/phys/AABB;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_AABB4, "expandTowards", "(Lnet/minecraft/world/phys/AABB;DDDD)Lnet/minecraft/world/phys/AABB;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
 		// box.inflate(x, y, z) -> AABB4.inflate(box, x, y, z, w)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/AABB", "inflate", "(DDD)Lnet/minecraft/world/phys/AABB;"),
 			new MethodInsnNode(Opcodes.INVOKESTATIC, API_AABB4, "inflate", "(Lnet/minecraft/world/phys/AABB;DDDD)Lnet/minecraft/world/phys/AABB;"),
 			Map.of(0, SOMETIMES_4D_PATTERNS)
 		),
+		// box.move(x, y, z) -> AABB4.move(box, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/AABB", "move", "(DDD)Lnet/minecraft/world/phys/AABB;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_AABB4, "move", "(Lnet/minecraft/world/phys/AABB;DDDD)Lnet/minecraft/world/phys/AABB;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// box.contains(x, y, z) -> AABB4.contains(box, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/AABB", "contains", "(DDD)Z"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_AABB4, "contains", "(Lnet/minecraft/world/phys/AABB;DDDD)Z"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// box.deflate(x, y, z) -> AABB4.deflate(box, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/AABB", "deflate", "(DDD)Lnet/minecraft/world/phys/AABB;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_AABB4, "deflate", "(Lnet/minecraft/world/phys/AABB;DDDD)Lnet/minecraft/world/phys/AABB;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// AABB.ofSize(center, x, y, z) -> AABB4.ofSize(center, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/phys/AABB", "ofSize", "(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_AABB4, "ofSize", "(Lnet/minecraft/world/phys/Vec3;DDDD)Lnet/minecraft/world/phys/AABB;"),
+			Map.of(1, SOMETIMES_4D_PATTERNS)
+		),
 		// new Vec3(x, y, z) -> new Vec4(x, y, z, w)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKESPECIAL, "net/minecraft/world/phys/Vec3", "<init>", "(DDD)V"),
 			new MethodInsnNode(Opcodes.INVOKESPECIAL, API_Vec4, "<init>", "(DDDD)V"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// Vec3.atLowerCornerWithOffset(pos, x, y, z) -> Vec4.atLowerCornerWithOffset(pos, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/phys/Vec3", "atLowerCornerWithOffset", "(Lnet/minecraft/core/Vec3i;DDD)Lnet/minecraft/world/phys/Vec3;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_Vec4, "atLowerCornerWithOffset", "(Lnet/minecraft/core/Vec3i;DDDD)Lcom/iluha168/mc4d/api/net/minecraft/world/phys/Vec4;"),
+			Map.of(1, SOMETIMES_4D_PATTERNS)
+		),
+		// vec.subtract(x, y, z) -> Vec4.subtract(vec, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/Vec3", "subtract", "(DDD)Lnet/minecraft/world/phys/Vec3;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_Vec4, "subtract", "(Lnet/minecraft/world/phys/Vec3;DDDD)Lnet/minecraft/world/phys/Vec3;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// vec.add(x, y, z) -> Vec4.add(vec, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/Vec3", "add", "(DDD)Lnet/minecraft/world/phys/Vec3;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_Vec4, "add", "(Lnet/minecraft/world/phys/Vec3;DDDD)Lnet/minecraft/world/phys/Vec3;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// vec.multiply(x, y, z) -> Vec4.multiply(vec, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/phys/Vec3", "multiply", "(DDD)Lnet/minecraft/world/phys/Vec3;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_Vec4, "multiply", "(Lnet/minecraft/world/phys/Vec3;DDDD)Lnet/minecraft/world/phys/Vec3;"),
 			Map.of(0, ALWAYS_4D_PATTERNS)
 		),
 		// new Vec3i(x, y, z) -> Vec4i.from(x, y, z, w)

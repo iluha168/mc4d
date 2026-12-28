@@ -589,13 +589,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	) {
 		return original || ((Vec4) movement).w != ((Vec4) movementStep).w;
 	}
-	@Redirect(method = "collide", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;move(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB collide_groundedAABB(AABB instance, double xa, double ya, double za) {
-		return ((AABB4) instance).move(xa, ya, za, za);
-	}
 	@Definition(id = "expandTowards", method = "Lnet/minecraft/world/phys/AABB;expandTowards(DDD)Lnet/minecraft/world/phys/AABB;")
 	@Definition(id = "movement", local = @Local(type = Vec3.class, name = "movement", argsOnly = true))
 	@Definition(id = "z", field = "Lnet/minecraft/world/phys/Vec3;z:D")
@@ -607,12 +600,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	) {
 		return ((AABB4) instance).expandTowards(xa, ya, za, ((Vec4) movement).w);
 	}
-	@Definition(id = "expandTowards", method = "Lnet/minecraft/world/phys/AABB;expandTowards(DDD)Lnet/minecraft/world/phys/AABB;")
-	@Expression("?.expandTowards(0.0, ?, 0.0)")
-	@Redirect(method = "collide", at = @At("MIXINEXTRAS:EXPRESSION"))
-	AABB collide_expandVertically(AABB instance, double xa, double ya, double za) {
-		return ((AABB4) instance).expandTowards(xa, ya, za, za);
-	}
 	@Redirect(method = "collide", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
@@ -622,13 +609,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		@Local(argsOnly = true, name = "movement") Vec3 movement
 	) {
 		return new Vec4(x, y, z, ((Vec4) movement).w);
-	}
-	@Redirect(method = "collide", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;subtract(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 collide_stepFromGround(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).subtract(x, y, z, z);
 	}
 
 	@Redirect(method = "lambda$checkInsideBlocks$0", at = @At(
@@ -1156,14 +1136,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return ItemEntity4.from(level, x, y, z, this.getW() + ((Vec4) offset).w, itemStack);
 	}
 
-	@Redirect(method = "spawnAtLocation(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/item/ItemEntity;", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 spawnAtLocation(double x, double y, double z) {
-		return new Vec4(x, y, z, z);
-	}
-
 	@Redirect(method = "isInWall", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
@@ -1508,15 +1480,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.teleportTo(this.getX() + dx, this.getY() + dy, this.getZ() + dz, this.getW() + dw);
 	}
 
-	@Redirect(method = "fudgePositionAfterSizeChange", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 fudgePositionAfterSizeChange(Vec3 instance, double x, double y, double z) {
-		assert x == z;
-		return ((Vec4) instance).add(x, y, z, z);
-	}
-
 	@Redirect(method = "getDirection", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/Direction;fromYRot(D)Lnet/minecraft/core/Direction;"
@@ -1659,14 +1622,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 				SectionPos.blockToSectionCoord(w)
 			);
 		}
-	}
-
-	@Redirect(method = "getRopeHoldPosition", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 getRopeHoldPosition(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
 	}
 
 	@Redirect(method = "recreateFromPacket", at = @At(

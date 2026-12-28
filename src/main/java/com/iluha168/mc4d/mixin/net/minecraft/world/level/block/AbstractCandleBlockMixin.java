@@ -15,17 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(AbstractCandleBlock.class)
 class AbstractCandleBlockMixin {
-	@Redirect(method = "lambda$animateTick$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 animateTick(
-		Vec3 particlePos, double x, double y, double z,
-		@Local(argsOnly = true, name = "pos") BlockPos pos
-	) {
-		return ((Vec4) particlePos).add(x, y, z, Vec4i.getW(pos));
-	}
-
 	@Redirect(method = "lambda$extinguish$0", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/LevelAccessor;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"

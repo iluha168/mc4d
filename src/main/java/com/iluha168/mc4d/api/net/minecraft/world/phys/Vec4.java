@@ -117,16 +117,19 @@ public class Vec4 extends Vec3 {
 	@Override
 	@Deprecated
 	public @NonNull Vec4 subtract(double x, double y, double z) {
-		if (x == 0 && z == 0) {
-			// Call site intends to modify only the Y axis
-			// Do not rely on this hack while writing mixins - redirect the calls anyway
-			return this.subtract(x, y, z, z);
-		}
 		throw Err4.arguments3("Vec4#subtract");
 	}
 
 	public @NonNull Vec4 subtract(double x, double y, double z, double w) {
 		return this.add(-x, -y, -z, -w);
+	}
+
+	/** DO NOT CALL! See {@link AABB4#inflate(net.minecraft.world.phys.AABB, double, double, double, double)}. */
+	@Deprecated
+	public static @NonNull Vec3 subtract(Vec3 vec, double x, double y, double z, double w) {
+		return vec instanceof Vec4 vec4
+			? vec4.subtract(x, y, z, w)
+			: vec.subtract(x, y, z);
 	}
 
 	@Override
@@ -142,16 +145,19 @@ public class Vec4 extends Vec3 {
 	@Override
 	@Deprecated
 	public @NonNull Vec4 add(double x, double y, double z) {
-		if (x == 0 && z == 0) {
-			// Call site intends to modify only the Y axis
-			// Do not rely on this hack while writing mixins - redirect the calls anyway
-			return this.add(x, y, z, z);
-		}
 		throw Err4.arguments3("Vec4#add");
 	}
 
 	public @NonNull Vec4 add(double x, double y, double z, double w) {
 		return new Vec4(this.x + x, this.y + y, this.z + z, this.w + w);
+	}
+
+	/** DO NOT CALL! See {@link AABB4#inflate(net.minecraft.world.phys.AABB, double, double, double, double)}. */
+	@Deprecated
+	public static @NonNull Vec3 add(Vec3 vec, double x, double y, double z, double w) {
+		return vec instanceof Vec4 vec4
+			? vec4.add(x, y, z, w)
+			: vec.add(x, y, z);
 	}
 
 	@Override
@@ -219,6 +225,14 @@ public class Vec4 extends Vec3 {
 
 	public @NonNull Vec4 multiply(double xScale, double yScale, double zScale, double wScale) {
 		return new Vec4(this.x * xScale, this.y * yScale, this.z * zScale, this.w * wScale);
+	}
+
+	/** DO NOT CALL! See {@link AABB4#inflate(net.minecraft.world.phys.AABB, double, double, double, double)}. */
+	@Deprecated
+	public static @NonNull Vec3 multiply(Vec3 vec, double xScale, double yScale, double zScale, double wScale) {
+		return vec instanceof Vec4 vec4
+			? vec4.multiply(xScale, yScale, zScale, wScale)
+			: vec.multiply(xScale, yScale, zScale);
 	}
 
 	@Override

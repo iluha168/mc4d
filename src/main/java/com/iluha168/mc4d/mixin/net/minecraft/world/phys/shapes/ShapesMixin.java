@@ -51,11 +51,6 @@ public class ShapesMixin {
 		cir.setReturnValue(new CubeVoxelShape(shape));
 	}
 
-	@Redirect(method = "<clinit>", at = @At(value = "NEW", target = "(DDD)Lnet/minecraft/world/phys/Vec3;"))
-	private static Vec3 BLOCK_CENTER(double x, double y, double z) {
-		return new Vec4(x, y, z, 0.5);
-	}
-
 	@Redirect(method = "<clinit>", at = @At(value = "NEW", target = "(III)Lnet/minecraft/world/phys/shapes/BitSetDiscreteVoxelShape;", ordinal = 0))
 	private static BitSetDiscreteVoxelShape EMPTY(int xSize, int ySize, int zSize) {
 		return BitSetDiscreteVoxelShape4.__unsafe_new3D(xSize, ySize, zSize);

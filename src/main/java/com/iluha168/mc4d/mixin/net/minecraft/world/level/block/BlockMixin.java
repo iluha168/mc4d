@@ -5,7 +5,6 @@ import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.Block4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -18,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -36,13 +34,6 @@ public class BlockMixin implements Block4 {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
-	@Redirect(method = "pushEntitiesUp", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;move(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB pushEntitiesUp_move(AABB instance, double xa, double ya, double za) {
-		return ((AABB4) instance).move(xa, ya, za, za);
-	}
 	@Redirect(method = "pushEntitiesUp", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;teleportRelative(DDD)V"

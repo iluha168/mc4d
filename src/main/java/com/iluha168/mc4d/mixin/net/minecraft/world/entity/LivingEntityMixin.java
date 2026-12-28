@@ -303,13 +303,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	Vec3 dismountVehicle_teleportTarget(double x, double y, double z) {
 		return new Vec4(x, y, z, this.getW());
 	}
-	@Redirect(method = { "dismountVehicle", "lambda$dismountVehicle$0" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 dismountVehicle_add(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
-	}
 	@Redirect(method = "dismountVehicle", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
@@ -384,7 +377,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	Vec3 travelInWater_climb(double x, double y, double z, @Local(name = "movement") Vec3 movement) {
 		return new Vec4(x, y, z, ((Vec4) movement).w);
 	}
-	@Redirect(method = { "travelInWater", "travelInLava", "causeExtraKnockback" }, at = @At(
+	@Redirect(method = { "travelInWater", "travelInLava" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))

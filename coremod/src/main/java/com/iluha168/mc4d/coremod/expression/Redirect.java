@@ -53,14 +53,14 @@ public record Redirect(
 
 			for (final Supplier<Expression> pattern : entry.getValue()) {
 				// Check that the expression matches
-				final AbstractInsnNodeIterator cursor = new AbstractInsnNodeIterator(beginArgumentList);
+				final AbstractInsnNodeIterator cursor = new AbstractInsnNodeIterator(beginArgumentList, boundaries);
 				final Expression expression = pattern.get();
 				if (!expression.consume(cursor)) continue;
 
 				// Check that the cursor did not just stop in the middle of an argument after parsing. Pun not intended
 				// e.g. selector for ABCD matched in [AB][CDE] without consuming E.
 				final AbstractInsnNode end = cursor.next();
-				if (end != call && !boundaries.contains(end)) continue;
+				if (!boundaries.contains(end)) continue;
 
 				final AbstractInsnNode last = end.getPrevious();
 				replacements.add(() -> {
@@ -111,33 +111,34 @@ public record Redirect(
 	}
 
 	/**
-	 * {@return a list for every argument, the start of its instructions.
+	 * {@return a list for every argument, the start of its instructions. The last element is the call, the boundary of the last argument.
 	 * An element is null if the argument has no instruction of its own, e.g. when DUP2 pushes two arguments at once}
 	 */
 	private static List<@Nullable AbstractInsnNode> findArgumentBoundaries(InsnList instructions, @Nullable Frame<SourceValue>[] frames, MethodInsnNode call, int firstArgumentStackIndex) {
-		final int argumentCount = Type.getArgumentCount(call.desc);
-		final @Nullable AbstractInsnNode[] boundaries = new AbstractInsnNode[argumentCount];
-
-		// Where to start iterating for each argument. We iterate backwards, starting with the last argument, and its end is right before the beginning of the call.
+		// Scan backwards, begin at the last argument index.
 		// [ A ] [ B ] INVOKE
 		//          <-| here
-		int end = instructions.indexOf(call);
-		for (int argumentI = argumentCount - 1; argumentI >= 0; argumentI--) {
-			// How we detect argument boundaries: an argument starts, when the stack contains exactly the amount of values, as the amount of arguments that go before it
-			for (int i = end - 1; i >= 0; i--) {
-				final Frame<SourceValue> frame = frames[i];
-				if (frame == null) continue;
-				final int amountOfArguments = frame.getStackSize();
-				if (firstArgumentStackIndex + argumentI < amountOfArguments) continue;
-				if (firstArgumentStackIndex + argumentI == amountOfArguments) {
-					boundaries[argumentI] = instructions.get(i);
-					// We have found the boundary of this argument, the previous argument ends where this one starts.
-					// [ A ] [ B ] INVOKE
-					//    <-| here
-					end = i;
-				}
-				break;
-			}
+		int argumentIndex = Type.getArgumentCount(call.desc);
+
+		final @Nullable AbstractInsnNode[] boundaries = new AbstractInsnNode[argumentIndex + 1];
+		boundaries[argumentIndex] = call; // := INVOKE
+
+		// An argument starts at the first instruction that runs when only the arguments before it are on the stack.
+		for (int i = instructions.indexOf(call) - 1; argumentIndex > 0; i--) {
+			Frame<SourceValue> frame = frames[i];
+			if (frame == null) continue;
+			// For ternaries this finds the last branch instead of the condition.
+			// [ A ] [ condition ? B1 : B2 FrameNode ] INVOKE
+			//         ^ actual start   ^ found instead, because we meet it first
+			// But this is fine, since AbstractInsnNodeIterator skips FrameNodes. Therefore, the engine as a whole cannot rewrite ternaries.
+			final int argumentsBefore = frame.getStackSize() - firstArgumentStackIndex;
+			if (argumentsBefore >= argumentIndex) continue;
+			if (argumentsBefore < 0) break;
+			// We have found the boundary of this argument, the previous argument ends where this one starts.
+			// [ A ] [ B ] INVOKE
+			//    <-| here
+			argumentIndex = argumentsBefore;
+			boundaries[argumentIndex] = instructions.get(i);
 		}
 		return Arrays.asList(boundaries);
 	}

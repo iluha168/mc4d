@@ -14,14 +14,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(ShulkerBoxBlockEntity.class)
 class ShulkerBoxBlockEntityMixin {
-	@Redirect(method = "getBoundingBox", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 getBoundingBox(double x, double y, double z) {
-		return new Vec4(x, y, z, z);
-	}
-
 	@Redirect(method = "moveCollidedEntities", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"

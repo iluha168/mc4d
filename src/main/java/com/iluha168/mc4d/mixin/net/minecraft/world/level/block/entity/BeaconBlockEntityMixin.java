@@ -88,12 +88,4 @@ class BeaconBlockEntityMixin {
 
 		return levels;
 	}
-
-	@Redirect(method = "applyEffects", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;expandTowards(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB applyEffects_expandTowards(AABB instance, double xa, double ya, double za) {
-		return ((AABB4) instance).expandTowards(xa, ya, za, za);
-	}
 }

@@ -118,13 +118,6 @@ class ParticleUtilsMixin {
 
 	@Redirect(method = "spawnSmashAttackParticles", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 spawnSmashAttackParticles_add(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
-	}
-	@Redirect(method = "spawnSmashAttackParticles", at = @At(
-		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/LevelAccessor;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V",
 		ordinal = 0
 	))

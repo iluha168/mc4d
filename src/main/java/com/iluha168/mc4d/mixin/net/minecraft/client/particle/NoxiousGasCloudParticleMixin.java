@@ -38,13 +38,6 @@ abstract class NoxiousGasCloudParticleMixin extends ParticleMixin {
 	private static Vec3 pickRandomParticleSpawnPoint_horizontalDirection(double x, double y, double z, @Local(name = "random") RandomSource random) {
 		return new Vec4(x, y, z, random.nextFloat() - 0.5F);
 	}
-	@Redirect(method = "pickRandomParticleSpawnPoint", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;subtract(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 pickRandomParticleSpawnPoint_subtract(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).subtract(x, y, z, z);
-	}
 
 	@Redirect(method = "spawnNoxiousGasParticle", at = @At(
 		value = "INVOKE",

@@ -169,6 +169,14 @@ public class AABB4 extends AABB {
 		return new AABB4(minX, minY, minZ, minW, maxX, maxY, maxZ, maxW);
 	}
 
+	/** DO NOT CALL! See {@link #inflate(AABB, double, double, double, double)}. */
+	@Deprecated
+	public static @NonNull AABB contract(AABB box, double xa, double ya, double za, double wa) {
+		return box instanceof AABB4 box4
+			? box4.contract(xa, ya, za, wa)
+			: box.contract(xa, ya, za);
+	}
+
 	@Override
 	public @NonNull AABB4 expandTowards(Vec3 delta) {
 		return this.expandTowards(delta.x, delta.y, delta.z, ((Vec4) delta).w);
@@ -177,10 +185,6 @@ public class AABB4 extends AABB {
 	@Override
 	@Deprecated
 	public @NonNull AABB4 expandTowards(double xa, double ya, double za) {
-		if (xa == 0 && za == 0) {
-			// Call site intends to modify only the Y axis
-			return this.expandTowards(xa, ya, za, za);
-		}
 		throw Err4.arguments3("AABB4#expandTowards");
 	}
 
@@ -218,13 +222,17 @@ public class AABB4 extends AABB {
 		return new AABB4(minX, minY, minZ, minW, maxX, maxY, maxZ, maxW);
 	}
 
+	/** DO NOT CALL! See {@link #inflate(AABB, double, double, double, double)}. */
+	@Deprecated
+	public static @NonNull AABB expandTowards(AABB box, double xa, double ya, double za, double wa) {
+		return box instanceof AABB4 box4
+			? box4.expandTowards(xa, ya, za, wa)
+			: box.expandTowards(xa, ya, za);
+	}
+
 	@Override
 	@Deprecated
 	public @NonNull AABB4 inflate(double xAdd, double yAdd, double zAdd) {
-		if (xAdd == 0 && zAdd == 0) {
-			// Y-only
-			return this.inflate(xAdd, yAdd, zAdd, zAdd);
-		}
 		throw Err4.arguments3("AABB4#inflate");
 	}
 
@@ -286,10 +294,6 @@ public class AABB4 extends AABB {
 	@Override
 	@Deprecated
 	public @NonNull AABB4 move(double xa, double ya, double za) {
-		if (xa == 0 && za == 0) {
-			// Call site intends to modify only the Y axis
-			return this.move(xa, ya, za, za);
-		}
 		throw Err4.arguments3("AABB4#move");
 	}
 
@@ -298,6 +302,14 @@ public class AABB4 extends AABB {
 			this.minX + xa, this.minY + ya, this.minZ + za, this.minW + wa,
 			this.maxX + xa, this.maxY + ya, this.maxZ + za, this.maxW + wa
 		);
+	}
+
+	/** DO NOT CALL! See {@link #inflate(AABB, double, double, double, double)}. */
+	@Deprecated
+	public static @NonNull AABB move(AABB box, double xa, double ya, double za, double wa) {
+		return box instanceof AABB4 box4
+			? box4.move(xa, ya, za, wa)
+			: box.move(xa, ya, za);
 	}
 
 	@Override
@@ -374,6 +386,14 @@ public class AABB4 extends AABB {
 		return x >= this.minX && x < this.maxX && y >= this.minY && y < this.maxY && z >= this.minZ && z < this.maxZ && w >= this.minW && w < this.maxW;
 	}
 
+	/** DO NOT CALL! See {@link #inflate(AABB, double, double, double, double)}. */
+	@Deprecated
+	public static boolean contains(AABB box, double x, double y, double z, double w) {
+		return box instanceof AABB4 box4
+			? box4.contains(x, y, z, w)
+			: box.contains(x, y, z);
+	}
+
 	@Override
 	public double getSize() {
 		double xs = this.getXsize();
@@ -396,6 +416,14 @@ public class AABB4 extends AABB {
 
 	public @NonNull AABB4 deflate(double xSubtract, double ySubtract, double zSubtract, double wSubtract) {
 		return this.inflate(-xSubtract, -ySubtract, -zSubtract, -wSubtract);
+	}
+
+	/** DO NOT CALL! See {@link #inflate(AABB, double, double, double, double)}. */
+	@Deprecated
+	public static @NonNull AABB deflate(AABB box, double xSubtract, double ySubtract, double zSubtract, double wSubtract) {
+		return box instanceof AABB4 box4
+			? box4.deflate(xSubtract, ySubtract, zSubtract, wSubtract)
+			: box.deflate(xSubtract, ySubtract, zSubtract);
 	}
 
 	@Override
@@ -602,6 +630,14 @@ public class AABB4 extends AABB {
 
 	public static AABB4 ofSize(Vec4 center, double sizeX, double sizeY, double sizeZ, double sizeW) {
 		return ofRadius(center, sizeX / 2.0, sizeY / 2.0, sizeZ / 2.0, sizeW / 2.0);
+	}
+
+	/** DO NOT CALL! See {@link #inflate(AABB, double, double, double, double)}. */
+	@Deprecated
+	public static @NonNull AABB ofSize(Vec3 center, double sizeX, double sizeY, double sizeZ, double sizeW) {
+		return center instanceof Vec4 center4
+			? ofSize(center4, sizeX, sizeY, sizeZ, sizeW)
+			: AABB.ofSize(center, sizeX, sizeY, sizeZ);
 	}
 
 	public static AABB4 ofRadius(Vec4 center, double xAdd, double yAdd, double zAdd, double wAdd) {

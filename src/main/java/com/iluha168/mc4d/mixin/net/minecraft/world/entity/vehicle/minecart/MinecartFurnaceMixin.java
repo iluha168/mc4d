@@ -36,14 +36,6 @@ abstract class MinecartFurnaceMixin extends EntityMixin {
 		((LevelAccessor4) instance).addParticle(particle, x, y, z, this.getW(), xd, yd, zd, zd);
 	}
 
-	@Redirect(method = "applyNaturalSlowdown", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 applyNaturalSlowdown(Vec3 instance, double xScale, double yScale, double zScale) {
-		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
-	}
-
 	@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
 	void addAdditionalSaveData(ValueOutput output, CallbackInfo ci) {
 		output.putDouble("PushW", ((Vec4) this.push).w);

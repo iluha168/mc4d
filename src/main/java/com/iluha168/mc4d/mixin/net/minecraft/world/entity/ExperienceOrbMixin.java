@@ -57,15 +57,7 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 		return new Vec4(original.x, original.y, original.z, (this.random.nextDouble() * 0.2 - 0.1) * 2.0);
 	}
 
-
-	@Redirect(method = { "unstuckIfPossible", "lambda$unstuckIfPossible$0" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 unstuckIfPossible_add(Vec3 position, double x, double y, double z) {
-		return ((Vec4) position).add(x, y, z, z);
-	}
-	@Redirect(method = { "unstuckIfPossible", "tryMergeToExisting" }, at = @At(
+	@Redirect(method = "unstuckIfPossible", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
 	))

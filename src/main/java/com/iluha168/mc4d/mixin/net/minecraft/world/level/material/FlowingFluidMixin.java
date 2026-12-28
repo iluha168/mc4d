@@ -55,13 +55,6 @@ class FlowingFluidMixin extends FluidMixin {
 	Vec3 getFlow_flow(double x, double y, double z, @Share("flowW") LocalDoubleRef flowW) {
 		return new Vec4(x, y, z, flowW.get());
 	}
-	@Redirect(method = "getFlow", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 getFlow_add(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
-	}
 
 	@Redirect(method = "lambda$getShape$0", at = @At(
 		value = "INVOKE",

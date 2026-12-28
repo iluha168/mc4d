@@ -72,14 +72,6 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 		mob4.setYBodyRot(yBodyRot, mob4.getWRot());
 	}
 
-	@Redirect(method = "getYOffset", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;expandTowards(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB getYOffset(AABB aabb, double xa, double ya, double za) {
-		return ((AABB4) aabb).expandTowards(xa, ya, za, za);
-	}
-
 	@Redirect(method = "getSpawnAABB(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/AABB;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/EntityType;getSpawnAABB(DDD)Lnet/minecraft/world/phys/AABB;"

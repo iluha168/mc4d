@@ -66,13 +66,6 @@ public abstract class FallingBlockEntityMixin extends EntityMixin implements Fal
 	Vec3 tick_clip(double x, double y, double z) {
 		return new Vec4(x, y, z, this.wo);
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 tick_multiply(Vec3 instance, double xScale, double yScale, double zScale) {
-		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
-	}
 
 	@Redirect(method = "recreateFromPacket", at = @At(
 		value = "INVOKE",

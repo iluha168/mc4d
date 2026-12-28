@@ -15,13 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 class JukeboxSongPlayerMixin {
 	@Redirect(method = "spawnMusicParticles", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 spawnMusicParticles_add(Vec3 instance, double x, double y, double z) {
-		return ((Vec4) instance).add(x, y, z, z);
-	}
-	@Redirect(method = "spawnMusicParticles", at = @At(
-		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/ServerLevel;sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"
 	))
 	int spawnMusicParticles_sendParticles(

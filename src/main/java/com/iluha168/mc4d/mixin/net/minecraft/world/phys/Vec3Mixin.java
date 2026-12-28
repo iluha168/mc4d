@@ -33,14 +33,6 @@ class Vec3Mixin {
 		throw Err4.arguments3("Vec4#atLowerCornerWithOffset");
 	}
 
-	@Redirect(method = { "atCenterOf", "atBottomCenterOf", "upFromBottomCenterOf" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;atLowerCornerWithOffset(Lnet/minecraft/core/Vec3i;DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 atCenterOf(Vec3i pos, double x, double y, double z) {
-		return Vec4.atLowerCornerWithOffset(pos, x, y, z, z);
-	}
-
 	@Redirect(method = "atCenterOfWithY", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
