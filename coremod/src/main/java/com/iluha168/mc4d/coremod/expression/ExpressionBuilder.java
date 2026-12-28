@@ -16,6 +16,9 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class ExpressionBuilder {
 	private ExpressionBuilder() {}
 
+	/** Matches always, consumes 0 bytecode, writes nothing. */
+	public static final Expression NOOP = Expression.of(_ -> true, _ -> {});
+
 	/** Simply runs the provided {@link Expression}s one after another. */
 	public static Expression sequence(final Expression... parts) {
 		return Expression.of(
@@ -28,6 +31,16 @@ public final class ExpressionBuilder {
 				for (final Expression part : parts) part.emit(output);
 			}
 		);
+	}
+
+	/**
+	 * Creates an expression, which attempts to match the given expression,
+	 * and if it does not, consumes nothing and emits nothing.
+	 * <p>
+	 * Stateful! The choice must be the same every time.
+	 */
+	public static Expression optional(final Expression expression) {
+		return or(expression, NOOP);
 	}
 
 	/** Matches always, consumes 0 bytecode. Writes new instructions at its position. */
@@ -116,6 +129,8 @@ public final class ExpressionBuilder {
 	public static final Expression opcodeAddFloat = opcode(Opcodes.FADD);
 	public static final Expression opcodeSubFloat = opcode(Opcodes.FSUB);
 	public static final Expression opcodeSubDouble = opcode(Opcodes.DSUB);
+	public static final Expression opcodeMulInt = opcode(Opcodes.IMUL);
+	public static final Expression opcodeNegInt = opcode(Opcodes.INEG);
 	public static final Expression opcodeMulFloat = opcode(Opcodes.FMUL);
 	public static final Expression opcodeMulDouble = opcode(Opcodes.DMUL);
 	public static final Expression opcodeDivFloat = opcode(Opcodes.FDIV);

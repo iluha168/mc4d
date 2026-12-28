@@ -75,16 +75,7 @@ class FancyTrunkPlacerMixin {
 		return original;
 	}
 
-	@Definition(id = "offset", method = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;")
-	@Definition(id = "endPos", local = @Local(type = BlockPos.class, name = "endPos", argsOnly = true))
-	@Expression("endPos.offset(?, ?, ?)")
-	@Redirect(method = "makeLimb", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private BlockPos makeLimb_offset(
-		BlockPos endPos, int x, int y, int z,
-		@Local(argsOnly = true, name = "startPos") BlockPos startPos
-	) {
-		return ((BlockPos4) endPos).offset(x, y, z, -Vec4i.getW(startPos));
-	}
+
 	@Definition(id = "offset", method = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;")
 	@Definition(id = "startPos", local = @Local(type = BlockPos.class, name = "startPos", argsOnly = true))
 	@Expression("startPos.offset(?, ?, ?)")

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.state.properties.BlockStateProperties4;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -21,7 +20,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(VineBlock.class)
@@ -88,14 +86,6 @@ public class VineBlockMixin extends BlockMixin {
 	@ModifyReturnValue(method = "hasHorizontalConnection", at = @At("RETURN"))
 	boolean hasHorizontalConnection(boolean original, @Local(argsOnly = true, name = "state") BlockState state) {
 		return original || state.getValue(BlockStateProperties4.ANA) || state.getValue(BlockStateProperties4.KATA);
-	}
-
-	@Redirect(method = "canSpread", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos canSpread(BlockPos pos, int x, int y, int z) {
-		return ((BlockPos4) pos).offset(x, y, z, z);
 	}
 
 	@Inject(method = "createBlockStateDefinition", at = @At("TAIL"))

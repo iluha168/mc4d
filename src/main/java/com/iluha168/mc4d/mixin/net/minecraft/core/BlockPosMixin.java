@@ -146,22 +146,6 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		throw Err4.arguments3("BlockPos4#offset");
 	}
 
-	@Redirect(method = "offset(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/core/BlockPos;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos offset(BlockPos This, int x, int y, int z, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-		return ((BlockPos4) This).offset(x, y, z, Vec4i.getW(vec));
-	}
-
-	@Redirect(method = "subtract(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/core/BlockPos;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos subtract(BlockPos This, int x, int y, int z, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-		return ((BlockPos4) This).offset(x, y, z, -Vec4i.getW(vec));
-	}
-
 	@Redirect(method = "multiply(I)Lnet/minecraft/core/BlockPos;", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/BlockPos;"

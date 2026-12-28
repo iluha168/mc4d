@@ -167,14 +167,6 @@ class SectionPosMixin implements SectionPos4 {
 		return pos;
 	}
 
-	@Redirect(method = "center", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos center(BlockPos origin, int x, int y, int z) {
-		return ((BlockPos4) origin).offset(x, y, z, z);
-	}
-
 	@WrapMethod(method = "chunk")
 	ChunkPos chunk(Operation<ChunkPos> original) {
 		ChunkPos pos = original.call();

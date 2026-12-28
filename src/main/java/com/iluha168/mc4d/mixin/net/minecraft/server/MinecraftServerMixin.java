@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.server.MinecraftServer4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
@@ -61,13 +60,6 @@ class MinecraftServerMixin implements MinecraftServer4 {
 	))
 	private static LevelData.RespawnData setInitialSpawn_of(ResourceKey<Level> dimension, BlockPos pos, float yaw, float pitch) {
 		return LevelData4.RespawnData.of(dimension, pos, yaw, pitch, pitch, yaw);
-	}
-	@Redirect(method = "setInitialSpawn", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	private static BlockPos setInitialSpawn_offset(BlockPos worldPosition, int x, int y, int z) {
-		return ((BlockPos4) worldPosition).offset(x, y, z, z);
 	}
 	@ModifyArg(method = "setInitialSpawn", index = 1, at = @At(
 		value = "INVOKE",

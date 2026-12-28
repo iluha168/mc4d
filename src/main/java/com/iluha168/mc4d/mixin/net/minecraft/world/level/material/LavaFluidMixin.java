@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.material;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
@@ -42,13 +41,5 @@ class LavaFluidMixin extends FlowingFluidMixin {
 		@Share("ww") LocalDoubleRef ww
 	) {
 		((Level4) instance).playLocalSound(x, y, z, ww.get(), sound, source, volume, pitch, distanceDelay);
-	}
-
-	@Redirect(method = "randomTick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos randomTick(BlockPos instance, int x, int y, int z, @Local(argsOnly = true, name = "random") RandomSource random) {
-		return ((BlockPos4) instance).offset(x, y, z, random.nextInt(3) - 1);
 	}
 }

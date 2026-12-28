@@ -46,14 +46,6 @@ class TreeGrowerMixin implements TreeGrower4 {
 		throw Err4.arguments2("TreeGrower4#getSurroundingBlockStates");
 	}
 
-	@Redirect(method = "hasFlowers", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	private BlockPos hasFlowers(BlockPos pos, int x, int y, int z) {
-		return ((BlockPos4) pos).offset(x, y, z, z);
-	}
-
 	@Definition(id = "dz", local = @Local(type = int.class, name = "dz"))
 	@Expression("dz = @(0)")
 	@Inject(method = "findTwoByTwoSaplingPos", at = @At("MIXINEXTRAS:EXPRESSION"))

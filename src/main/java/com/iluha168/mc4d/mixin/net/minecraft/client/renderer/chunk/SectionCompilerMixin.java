@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(SectionCompiler.class)
 class SectionCompilerMixin {
@@ -45,13 +45,14 @@ class SectionCompilerMixin {
 		// Makes vanilla cover -1 slice over too.
 		return ((BlockPos4) origin).offset(0, 0, 0, SectionPos.sectionRelative(((RenderSectionRegion4) region).renderRangeW().blockW()) - 1);
 	}
-	@Redirect(method = "compile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Ljava/util/List;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;", at = @At(
+	@SuppressWarnings({"MixinAnnotationTarget", "UnresolvedMixinReference"}) // Mixin after coremod
+	@ModifyArg(method = "compile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Ljava/util/List;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;", index = 3, at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
+		target = "Lnet/minecraft/core/BlockPos;offset(IIII)Lnet/minecraft/core/BlockPos;"
 	))
-	private BlockPos compile_offset(BlockPos minPos, int x, int y, int z) {
+	private int compile_offset(int w) {
 		// Makes vanilla cover +1 slice over too.
-		return ((BlockPos4) minPos).offset(x, y, z, 2);
+		return 2;
 	}
 	@WrapOperation(method = "compile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Ljava/util/List;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;", at = @At(
 		value = "INVOKE",

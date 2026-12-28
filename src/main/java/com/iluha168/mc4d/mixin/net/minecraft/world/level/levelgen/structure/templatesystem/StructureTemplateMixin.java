@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.structure.templatesystem;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
@@ -62,13 +61,6 @@ class StructureTemplateMixin implements StructureTemplate4 {
 	@ModifyExpressionValue(method = "fillFromWorld", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean fillFromWorld_sizeCheck(boolean original, @Local(argsOnly = true, name = "size") Vec3i size) {
 		return original && Vec4i.getW(size) >= 1;
-	}
-	@Redirect(method = "fillFromWorld", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos fillFromWorld_offset(BlockPos instance, int x, int y, int z) {
-		return ((BlockPos4) instance).offset(x, y, z, z);
 	}
 	@ModifyVariable(method = "fillFromWorld", name = "minCorner", at = @At("STORE"))
 	BlockPos fillFromWorld_minCorner(BlockPos minCorner, @Local(argsOnly = true, name = "position") BlockPos position, @Local(name = "corner2") BlockPos corner2) {

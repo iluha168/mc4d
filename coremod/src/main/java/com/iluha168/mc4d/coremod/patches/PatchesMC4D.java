@@ -20,6 +20,7 @@ public class PatchesMC4D {
 	private static final String API_Vec4 = API + "world/phys/Vec4";
 	private static final String API_AABB4 = API + "world/phys/AABB4";
 	private static final String API_Vec4i = API + "core/Vec4i";
+	private static final String API_Direction4 = API + "core/Direction4";
 	private static final String API_BlockPos4 = API + "core/BlockPos4";
 	private static final String API_Containers4 = API + "world/Containers4";
 	private static final String API_Shapes4 = API + "world/phys/shapes/Shapes4";
@@ -132,6 +133,19 @@ public class PatchesMC4D {
 		return sequence(packet, cast(API_ClientboundSoundPacket4), invoke(Opcodes.INVOKEINTERFACE, API_ClientboundSoundPacket4, "getW", "()D"));
 	}
 
+	private static Expression Direction_getStepX(Expression direction) {
+		return sequence(direction, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Direction", "getStepX", "()I"));
+	}
+	private static Expression Direction_getStepZ(Expression direction) {
+		return sequence(direction, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Direction", "getStepZ", "()I"));
+	}
+	private static Expression Direction4_getStepW(Expression direction) {
+		return sequence(direction, cast(API_Direction4), invoke(Opcodes.INVOKEINTERFACE, API_Direction4, "getStepW", "()I"));
+	}
+
+	private static Expression RandomSource_nextInt(Expression random, Expression bound) {
+		return sequence(random, bound, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextInt", "(I)I"));
+	}
 	private static Expression RandomSource_nextDouble(Expression random) {
 		return sequence(random, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextDouble", "()D"));
 	}
@@ -162,6 +176,23 @@ public class PatchesMC4D {
 				insert(Vec3i_getW(pos), offset)
 			);
 		},
+		// +-pos.getX(), any Y, +-pos.getZ()
+		() -> {
+			final Expression pos = anchor();
+			final Expression sign = optional(opcodeNegInt);
+			return sequence(Vec3i_getX(pos), sign, argument(), Vec3i_getZ(pos), sign, insert(Vec3i_getW(pos), sign));
+		},
+		// direction.getStepX() * scale, any Y, direction.getStepZ() * scale
+		() -> {
+			final Expression direction = anchor();
+			final Expression scale = optional(sequence(anchorConstant(), opcodeMulInt));
+			return sequence(
+				Direction_getStepX(direction), scale,
+				argument(),
+				Direction_getStepZ(direction), scale,
+				insert(Direction4_getStepW(direction), scale)
+			);
+		},
 		// mob.getX(), mob.getY/getEyeY(), mob.getZ()
 		compose(mob -> sequence(Entity_getX(mob), or(Entity_getY(mob), Entity_getEyeY(mob)), Entity_getZ(mob), insert(Entity_getW(mob))), ExpressionBuilder::anchor),
 		// packet.getX(), packet.getY(), packet.getZ()
@@ -171,6 +202,17 @@ public class PatchesMC4D {
 		), ExpressionBuilder::anchor),
 		// constant size, any Y, constant size
 		compose(size -> sequence(size, argument(), size, insert(size)), ExpressionBuilder::anchorConstant),
+		// random.nextInt(bound) +- offset, any Y, random.nextInt(bound) +- offset
+		() -> {
+			final Expression horizontal = sequence(RandomSource_nextInt(anchor(), anchorConstant()), anchorConstant(), or(opcodeAddInt, opcodeSubInt));
+			return sequence(horizontal, argument(), horizontal, insert(horizontal));
+		},
+		// random.nextInt(bound) - random.nextInt(bound), any Y, random.nextInt(bound) - random.nextInt(bound)
+		() -> {
+			final Expression nextInt = RandomSource_nextInt(anchor(), anchorConstant());
+			final Expression horizontal = sequence(nextInt, nextInt, opcodeSubInt);
+			return sequence(horizontal, argument(), horizontal, insert(horizontal));
+		},
 		// random.nextDouble(), random.nextDouble(), random.nextDouble()
 		compose(random -> sequence(RandomSource_nextDouble(random), RandomSource_nextDouble(random), RandomSource_nextDouble(random), insert(RandomSource_nextDouble(random))), ExpressionBuilder::anchor),
 		// random.nextDouble() +- offset, random.nextDouble() +- offsetY, random.nextDouble() +- offset
@@ -331,6 +373,12 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKESPECIAL, "net/minecraft/core/Vec3i", "<init>", "(III)V"),
 			new MethodInsnNode(Opcodes.INVOKESTATIC, API_Vec4i, "from", "(IIII)Lnet/minecraft/core/Vec3i;", true),
 			Map.of(0, SOMETIMES_4D_PATTERNS)
+		),
+		// pos.offset(x, y, z) -> pos.offset(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/BlockPos", "offset", "(III)Lnet/minecraft/core/BlockPos;"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/BlockPos", "offset", "(IIII)Lnet/minecraft/core/BlockPos;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
 		),
 		// BlockPos.containing(x, y, z) -> BlockPos4.containing(x, y, z, w)
 		new Redirect(

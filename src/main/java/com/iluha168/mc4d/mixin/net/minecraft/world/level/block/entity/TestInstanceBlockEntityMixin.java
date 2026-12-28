@@ -33,7 +33,7 @@ class TestInstanceBlockEntityMixin {
 		return original;
 	}
 
-	@Redirect(method = { "getStructureBoundingBox", "getStructurePos()Lnet/minecraft/core/BlockPos;", "processStructureBoundary" }, at = @At(
+	@Redirect(method = "getStructurePos()Lnet/minecraft/core/BlockPos;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
