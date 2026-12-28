@@ -11,19 +11,18 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
 
 /**
  * @param from The call, looked for in bytecode.
  * @param to The call to replace with.
  * @param additions How to modify the arguments for the new signature.
  *                  All Map entries must match at once (AND).
- *                  A key is the index of the first argument of its available patterns (OR).
+ *                  A key is the index of the first argument of its pattern.
  */
 public record Redirect(
 	MethodInsnNode from,
 	MethodInsnNode to,
-	Map<Integer, List<Supplier<Expression>>> additions
+	Map<Integer, Expression> additions
 ) {
 	/** {@return whether the call was changed} */
 	public boolean apply(ClassNode classNode, MethodNode method, MethodInsnNode call) throws AnalyzerException {
@@ -53,38 +52,35 @@ public record Redirect(
 			final AbstractInsnNode beginArgumentList = boundaries.get(entry.getKey());
 			if (beginArgumentList == null) return false;
 
-			for (final Supplier<Expression> pattern : entry.getValue()) {
-				// Check that the expression matches
-				final AbstractInsnNodeIterator cursor = new AbstractInsnNodeIterator(beginArgumentList, boundaries);
-				final Expression expression = pattern.get();
-				if (!expression.consume(cursor)) continue;
-
-				// Check that the cursor did not just stop in the middle of an argument after parsing. Pun not intended
-				// e.g. selector for ABCD matched in [AB][CDE] without consuming E.
-				final AbstractInsnNode end = cursor.next();
-				if (!boundaries.contains(end)) continue;
-
-				final AbstractInsnNode last = end.getPrevious();
-				replacements.add(() -> {
-					// Write new bytecode
-					final InsnList replacement = new InsnList();
-					expression.emit(replacement);
-					method.instructions.insertBefore(beginArgumentList, replacement);
-					// Remove the bytecode that matched
-					final AbstractInsnNode afterLast = last.getNext();
-					AbstractInsnNode node = beginArgumentList;
-					while (node != afterLast) {
-						final AbstractInsnNode next = node.getNext();
-						if (isNodeFunctional(node)) method.instructions.remove(node);
-						node = next;
-					}
-				});
-				break;
+			final Expression expression = entry.getValue();
+			final AbstractInsnNodeIterator cursor = new AbstractInsnNodeIterator(beginArgumentList, boundaries);
+			final AbstractInsnNode end;
+			final InsnList replacement = new InsnList();
+			synchronized (Redirect.class) { // Classes are loaded by multiple threads, and Expression is stateful.
+				// AND. Must match all Map entries at once.
+				if (!expression.consume(cursor)) return false;
+				end = cursor.next();
+				expression.emit(replacement);
+				expression.reset();
 			}
-		}
 
-		// AND. Must match all Map entries at once.
-		if (replacements.size() != this.additions.size()) return false;
+			// Check that the cursor did not just stop in the middle of an argument after parsing. Pun not intended
+			// e.g. selector for ABCD matched in [AB][CDE] without consuming E.
+			if (!boundaries.contains(end)) return false;
+
+			final AbstractInsnNode last = end.getPrevious();
+			replacements.add(() -> {
+				method.instructions.insertBefore(beginArgumentList, replacement);
+				// Remove the bytecode that matched
+				final AbstractInsnNode afterLast = last.getNext();
+				AbstractInsnNode node = beginArgumentList;
+				while (node != afterLast) {
+					final AbstractInsnNode next = node.getNext();
+					if (isNodeFunctional(node)) method.instructions.remove(node);
+					node = next;
+				}
+			});
+		}
 
 		if (call.name.equals("<init>")) {
 			// `new Class(...)` in bytecode is:

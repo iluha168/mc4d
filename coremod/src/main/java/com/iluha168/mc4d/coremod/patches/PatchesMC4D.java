@@ -1,19 +1,14 @@
 package com.iluha168.mc4d.coremod.patches;
 
-import com.google.common.collect.ImmutableList;
 import com.iluha168.mc4d.coremod.expression.Expression;
-import com.iluha168.mc4d.coremod.expression.ExpressionBuilder;
 import com.iluha168.mc4d.coremod.expression.Redirect;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.MethodInsnNode;
 
 import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
 
-import static com.google.common.base.Suppliers.compose;
 import static com.iluha168.mc4d.coremod.expression.ExpressionBuilder.*;
-import static com.iluha168.mc4d.coremod.util.Lists.concat;
 
 public class PatchesMC4D {
 	private static final String API = "com/iluha168/mc4d/api/net/minecraft/";
@@ -27,10 +22,11 @@ public class PatchesMC4D {
 	private static final String API_ClientboundSoundPacket4 = API + "network/protocol/game/ClientboundSoundPacket4";
 	private static final String API_ColorResolver4 = API + "world/level/ColorResolver4";
 
-	private static Expression offset_int_to_double(Expression offset) {
+	private static Expression optional_offset_int_to_double(Expression offset) {
 		return or(
 			sequence(opcodeCastIntToDouble, offset, or(opcodeAddDouble, opcodeSubDouble)), // (double) ? +- offset
-			sequence(offset, or(opcodeAddInt, opcodeSubInt), opcodeCastIntToDouble) // (double) (? +- offset)
+			sequence(offset, or(opcodeAddInt, opcodeSubInt), opcodeCastIntToDouble), // (double) (? +- offset)
+			opcodeCastIntToDouble // (double) ?
 		);
 	}
 
@@ -49,8 +45,7 @@ public class PatchesMC4D {
 
 	private static Expression Vec3i_arbitraryY(Expression pos) {
 		return or(
-			sequence(Vec3i_getY(pos), offset_int_to_double(constant())), // pos.getY() +- offsetY
-			sequence(Vec3i_getY(pos), opcodeCastIntToDouble), // pos.getY()
+			sequence(Vec3i_getY(pos), optional_offset_int_to_double(constant())), // pos.getY() [+- offsetY]
 			constant()
 		);
 	}
@@ -157,126 +152,116 @@ public class PatchesMC4D {
 	}
 
 	/** Arguments that should be added without a doubt, always, everywhere. */
-	private static final ImmutableList<Supplier<Expression>> ALWAYS_4D_PATTERNS = ImmutableList.of(
-		// pos.getX(), any Y, pos.getZ()
-		compose(pos -> sequence(
-			Vec3i_getX(pos), opcodeCastIntToDouble,
-			Vec3i_arbitraryY(pos),
-			Vec3i_getZ(pos), opcodeCastIntToDouble,
-			insert(Vec3i_getW(pos), opcodeCastIntToDouble)
-		), ExpressionBuilder::anchor),
-		// pos.getX() +- offset, any Y, pos.getZ() +- offset
-		() -> {
-			final Expression pos = anchor();
-			final Expression offset = offset_int_to_double(anchorConstant());
-			return sequence(
-				Vec3i_getX(pos), offset,
-				Vec3i_arbitraryY(pos),
-				Vec3i_getZ(pos), offset,
-				insert(Vec3i_getW(pos), offset)
-			);
-		},
-		// +-pos.getX(), any Y, +-pos.getZ()
-		() -> {
-			final Expression pos = anchor();
-			final Expression sign = optional(opcodeNegInt);
-			return sequence(Vec3i_getX(pos), sign, argument(), Vec3i_getZ(pos), sign, insert(Vec3i_getW(pos), sign));
-		},
-		// direction.getStepX() * scale, any Y, direction.getStepZ() * scale
-		() -> {
-			final Expression direction = anchor();
-			final Expression scale = optional(sequence(anchorConstant(), opcodeMulInt));
-			return sequence(
-				Direction_getStepX(direction), scale,
-				argument(),
-				Direction_getStepZ(direction), scale,
-				insert(Direction4_getStepW(direction), scale)
-			);
-		},
-		// mob.getX(), mob.getY/getEyeY(), mob.getZ()
-		compose(mob -> sequence(Entity_getX(mob), or(Entity_getY(mob), Entity_getEyeY(mob)), Entity_getZ(mob), insert(Entity_getW(mob))), ExpressionBuilder::anchor),
-		// packet.getX(), packet.getY(), packet.getZ()
-		compose(packet -> sequence(
-			ClientboundSoundPacket_getX(packet), ClientboundSoundPacket_getY(packet), ClientboundSoundPacket_getZ(packet),
-			insert(ClientboundSoundPacket4_getW(packet))
-		), ExpressionBuilder::anchor),
-		// constant size, any Y, constant size
-		compose(size -> sequence(size, argument(), size, insert(size)), ExpressionBuilder::anchorConstant),
-		// random.nextInt(bound) +- offset, any Y, random.nextInt(bound) +- offset
-		() -> {
-			final Expression horizontal = sequence(RandomSource_nextInt(anchor(), anchorConstant()), anchorConstant(), or(opcodeAddInt, opcodeSubInt));
-			return sequence(horizontal, argument(), horizontal, insert(horizontal));
-		},
-		// random.nextInt(bound) - random.nextInt(bound), any Y, random.nextInt(bound) - random.nextInt(bound)
-		() -> {
-			final Expression nextInt = RandomSource_nextInt(anchor(), anchorConstant());
-			final Expression horizontal = sequence(nextInt, nextInt, opcodeSubInt);
-			return sequence(horizontal, argument(), horizontal, insert(horizontal));
-		},
-		// random.nextDouble(), random.nextDouble(), random.nextDouble()
-		compose(random -> sequence(RandomSource_nextDouble(random), RandomSource_nextDouble(random), RandomSource_nextDouble(random), insert(RandomSource_nextDouble(random))), ExpressionBuilder::anchor),
-		// random.nextDouble() +- offset, random.nextDouble() +- offsetY, random.nextDouble() +- offset
-		() -> {
-			final Expression randomNextDouble = RandomSource_nextDouble(anchor());
-			final Expression horizontal = sequence(randomNextDouble, anchorConstant(), or(opcodeAddDouble, opcodeSubDouble));
-			return sequence(horizontal, randomNextDouble, constant(), or(opcodeAddDouble, opcodeSubDouble), horizontal, insert(horizontal));
-		},
-		// random.nextFloat() */ scale +- offset, random.nextFloat() */ scale +- offset, random.nextFloat() */ scale +- offset
-		() -> {
-			final Expression scaled = sequence(
-				RandomSource_nextFloat(anchor()),
-				anchorConstant(), or(opcodeMulFloat, opcodeDivFloat),
-				anchorConstant(), or(opcodeAddFloat, opcodeSubFloat),
-				opcodeCastFloatToDouble
-			);
-			return sequence(scaled, scaled, scaled, insert(scaled));
-		},
-		// random.nextGaussian(), random.nextGaussian(), random.nextGaussian()
-		compose(random -> sequence(RandomSource_nextGaussian(random), RandomSource_nextGaussian(random), RandomSource_nextGaussian(random), insert(RandomSource_nextGaussian(random))), ExpressionBuilder::anchor),
-		// random.nextGaussian() */ scale, random.nextGaussian() */ scale, random.nextGaussian() */ scale
-		() -> {
-			final Expression gaussian = sequence(RandomSource_nextGaussian(anchor()), anchorConstant(), or(opcodeMulDouble, opcodeDivDouble));
-			return sequence(gaussian, gaussian, gaussian, insert(gaussian));
-		}
-	);
+	private static final Expression ALWAYS_4D_PATTERNS;
 
 	/**
 	 * {@link #ALWAYS_4D_PATTERNS} plus arguments where the receiver is sometimes 3D.
 	 * This is basically only Vec3/Vec4 and AABB/AABB4, 3D counterparts of which are used in rendering.
 	 */
-	private static final ImmutableList<Supplier<Expression>> SOMETIMES_4D_PATTERNS = concat(ALWAYS_4D_PATTERNS, ImmutableList.of(
-		// pos.x, pos.y, pos.z
-		compose(pos -> sequence(Vec3_x(pos), Vec3_y(pos), Vec3_z(pos), insert(Vec4_w(pos))), ExpressionBuilder::anchor),
-		// pos.x + offset, pos.y + offsetY, pos.z + offset
-		() -> {
-			final Expression pos = anchor();
-			final Expression offset = sequence(anchorConstant(), opcodeAddDouble);
-			return sequence(
-				Vec3_x(pos), offset,
-				Vec3_y(pos), constant(), opcodeAddDouble,
-				Vec3_z(pos), offset,
-				insert(Vec4_w(pos), offset)
-			);
-		},
-		// pos.x(), pos.y(), pos.z()
-		compose(pos -> sequence(Vec3_X(pos), Vec3_Y(pos), Vec3_Z(pos), insert(Vec4_w(pos))), ExpressionBuilder::anchor),
-		// box.minX, box.minY, box.minZ
-		compose(box -> sequence(AABB_minX(box), AABB_minY(box), AABB_minZ(box), insert(AABB4_minW(box))), ExpressionBuilder::anchor),
-		// box.maxX, box.maxY, box.maxZ
-		compose(box -> sequence(AABB_maxX(box), AABB_maxY(box), AABB_maxZ(box), insert(AABB4_maxW(box))), ExpressionBuilder::anchor)
-	));
+	private static final Expression SOMETIMES_4D_PATTERNS;
 
 	/** For when the method accepts horizontal dimensions only. */
-	private static final ImmutableList<Supplier<Expression>> HORIZONTAL_PATTERNS = ImmutableList.of(
-		// pos.getX(), pos.getZ()
-		compose(pos -> sequence(Vec3i_getX(pos), Vec3i_getZ(pos), insert(Vec3i_getW(pos))), ExpressionBuilder::anchor),
-		// (double) pos.getX(), (double) pos.getZ()
-		compose(pos -> sequence(
-			Vec3i_getX(pos), opcodeCastIntToDouble,
-			Vec3i_getZ(pos), opcodeCastIntToDouble,
-			insert(Vec3i_getW(pos), opcodeCastIntToDouble)
-		), ExpressionBuilder::anchor)
-	);
+	private static final Expression HORIZONTAL_PATTERNS;
+
+	static {
+		// These anchors must match the same bytecode in any variant.
+		final Expression anchor1 = anchor();
+		final Expression anchorC1 = anchorConstant();
+		final Expression anchorC2 = anchorConstant();
+
+		final Expression intToDoubleWithConstantOffset = optional_offset_int_to_double(anchorC1);
+		final Expression intToDoubleOptional = optional(opcodeCastIntToDouble);
+		final Expression posSign = optional(opcodeNegInt);
+		final Expression directionScale = optional(sequence(anchorC1, opcodeMulInt));
+		final Expression nextIntOffset = sequence(RandomSource_nextInt(anchor1, anchorC1), anchorC2, or(opcodeAddInt, opcodeSubInt));
+		final Expression nextIntDifference = sequence(RandomSource_nextInt(anchor1, anchorC1), RandomSource_nextInt(anchor1, anchorC1), opcodeSubInt);
+		final Expression nextDouble = RandomSource_nextDouble(anchor1);
+		final Expression nextDoubleOffset = sequence(nextDouble, anchorC1, or(opcodeAddDouble, opcodeSubDouble));
+		final Expression nextFloatScaled = sequence(
+			RandomSource_nextFloat(anchor1),
+			anchorC1, or(opcodeMulFloat, opcodeDivFloat),
+			anchorC2, or(opcodeAddFloat, opcodeSubFloat),
+			opcodeCastFloatToDouble
+		);
+		final Expression nextGaussianScaled = sequence(
+			RandomSource_nextGaussian(anchor1),
+			optional(sequence(anchorC1, or(opcodeMulDouble, opcodeDivDouble)))
+		);
+
+		final Expression sameHorizontal = or(
+			anchorC1, // constant size
+			nextIntOffset, // random.nextInt(bound) +- offset
+			nextIntDifference // random.nextInt(bound) - random.nextInt(bound)
+		);
+		final Expression sameEverywhere = or(
+			nextDouble, // random.nextDouble()
+			nextFloatScaled, // random.nextFloat() */ scale +- offset
+			nextGaussianScaled // random.nextGaussian() [*/ scale]
+		);
+
+		ALWAYS_4D_PATTERNS = or(
+			// pos.getX() [+- offset], pos.getY() [+- offsetY] or constant, pos.getZ() [+- offset]
+			sequence(
+				Vec3i_getX(anchor1), intToDoubleWithConstantOffset,
+				Vec3i_arbitraryY(anchor1),
+				Vec3i_getZ(anchor1), intToDoubleWithConstantOffset,
+				insert(Vec3i_getW(anchor1), intToDoubleWithConstantOffset)
+			),
+			// +-pos.getX(), any Y, +-pos.getZ()
+			sequence(Vec3i_getX(anchor1), posSign, argument(), Vec3i_getZ(anchor1), posSign, insert(Vec3i_getW(anchor1), posSign)),
+			// direction.getStepX() * scale, any Y, direction.getStepZ() * scale
+			sequence(
+				Direction_getStepX(anchor1), directionScale,
+				argument(),
+				Direction_getStepZ(anchor1), directionScale,
+				insert(Direction4_getStepW(anchor1), directionScale)
+			),
+			// mob.getX(), mob.getY/getEyeY(), mob.getZ()
+			sequence(Entity_getX(anchor1), or(Entity_getY(anchor1), Entity_getEyeY(anchor1)), Entity_getZ(anchor1), insert(Entity_getW(anchor1))),
+			// packet.getX(), packet.getY(), packet.getZ()
+			sequence(
+				ClientboundSoundPacket_getX(anchor1), ClientboundSoundPacket_getY(anchor1), ClientboundSoundPacket_getZ(anchor1),
+				insert(ClientboundSoundPacket4_getW(anchor1))
+			),
+			// same, any Y, same
+			sequence(sameHorizontal, argument(), sameHorizontal, insert(sameHorizontal)),
+			// same, same, same
+			sequence(sameEverywhere, sameEverywhere, sameEverywhere, insert(sameEverywhere)),
+			// random.nextDouble() +- offset, random.nextDouble() +- offsetY, random.nextDouble() +- offset
+			sequence(
+				nextDoubleOffset,
+				nextDouble, constant(), or(opcodeAddDouble, opcodeSubDouble),
+				nextDoubleOffset,
+				insert(nextDoubleOffset)
+			)
+		);
+
+		SOMETIMES_4D_PATTERNS = or(
+			ALWAYS_4D_PATTERNS,
+			// pos.x, pos.y, pos.z
+			sequence(Vec3_x(anchor1), Vec3_y(anchor1), Vec3_z(anchor1), insert(Vec4_w(anchor1))),
+			// pos.x + offset, pos.y + offsetY, pos.z + offset
+			sequence(
+				Vec3_x(anchor1), anchorC1, opcodeAddDouble,
+				Vec3_y(anchor1), constant(), opcodeAddDouble,
+				Vec3_z(anchor1), anchorC1, opcodeAddDouble,
+				insert(Vec4_w(anchor1), anchorC1, opcodeAddDouble)
+			),
+			// pos.x(), pos.y(), pos.z()
+			sequence(Vec3_X(anchor1), Vec3_Y(anchor1), Vec3_Z(anchor1), insert(Vec4_w(anchor1))),
+			// box.minX, box.minY, box.minZ
+			sequence(AABB_minX(anchor1), AABB_minY(anchor1), AABB_minZ(anchor1), insert(AABB4_minW(anchor1))),
+			// box.maxX, box.maxY, box.maxZ
+			sequence(AABB_maxX(anchor1), AABB_maxY(anchor1), AABB_maxZ(anchor1), insert(AABB4_maxW(anchor1)))
+		);
+
+		// [(double)] pos.getX(), [(double)] pos.getZ()
+		HORIZONTAL_PATTERNS = sequence(
+			Vec3i_getX(anchor1), intToDoubleOptional,
+			Vec3i_getZ(anchor1), intToDoubleOptional,
+			insert(Vec3i_getW(anchor1), intToDoubleOptional)
+		);
+	}
 
 	/**
 	 * Can match multiple patterns in the same invoke!

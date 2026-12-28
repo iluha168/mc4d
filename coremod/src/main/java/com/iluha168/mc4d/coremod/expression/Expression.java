@@ -14,7 +14,8 @@ import java.util.function.Supplier;
  */
 public interface Expression {
 	/**
-	 * The implementer must move the cursor past the instructions this expression recognizes.
+	 * On success, the implementer must move the cursor past the instructions this expression recognizes.
+	 * On failure, any stateful expression must leave the state as it was before the call.
 	 * @return whether the instructions matched.
 	 */
 	boolean consume(AbstractInsnNodeIterator cursor);
@@ -24,8 +25,16 @@ public interface Expression {
 	 */
 	void emit(InsnList output);
 
-	/** Allows to write both methods as lambdas. The most low-level you can possibly be. */
-	static Expression of(Predicate<AbstractInsnNodeIterator> consumer, Consumer<InsnList> emitter) {
+	/** Clear the state saved by the last successful {@link #consume}. */
+	void reset();
+
+	/** Stateless expression. */
+	static Expression of(Consumer<InsnList> emitter) {
+		return of(_ -> true, emitter, () -> {});
+	}
+
+	/** Allows to write all methods as lambdas. The most low-level you can possibly be. */
+	static Expression of(Predicate<AbstractInsnNodeIterator> consumer, Consumer<InsnList> emitter, Runnable resetter) {
 		return new Expression() {
 			@Override
 			public boolean consume(AbstractInsnNodeIterator cursor) {
@@ -36,14 +45,25 @@ public interface Expression {
 			public void emit(InsnList output) {
 				emitter.accept(output);
 			}
+
+			@Override
+			public void reset() {
+				resetter.run();
+			}
 		};
 	}
 
 	/** Consumes exactly 1 node, and emits exactly 1 node. */
 	static Expression single(Predicate<AbstractInsnNode> consumer, Supplier<AbstractInsnNode> emitter) {
+		return single(consumer, emitter, () -> {});
+	}
+
+	/** Consumes exactly 1 node, and emits exactly 1 node. */
+	static Expression single(Predicate<AbstractInsnNode> consumer, Supplier<AbstractInsnNode> emitter, Runnable resetter) {
 		return of(
 			cursor -> consumer.test(cursor.next()),
-			output -> output.add(emitter.get())
+			output -> output.add(emitter.get()),
+			resetter
 		);
 	}
 }

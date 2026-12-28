@@ -5,9 +5,10 @@ import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.*;
 
+import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.Queue;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -17,18 +18,24 @@ public final class ExpressionBuilder {
 	private ExpressionBuilder() {}
 
 	/** Matches always, consumes 0 bytecode, writes nothing. */
-	public static final Expression NOOP = Expression.of(_ -> true, _ -> {});
+	public static final Expression NOOP = Expression.of(_ -> {});
 
 	/** Simply runs the provided {@link Expression}s one after another. */
 	public static Expression sequence(final Expression... parts) {
 		return Expression.of(
 			cursor -> {
-				for (final Expression part : parts)
-					if (!part.consume(cursor)) return false;
+				for (int i = 0; i < parts.length; i++) {
+					if (parts[i].consume(cursor)) continue;
+					while (--i >= 0) parts[i].reset();
+					return false;
+				}
 				return true;
 			},
 			output -> {
 				for (final Expression part : parts) part.emit(output);
+			},
+			() -> {
+				for (final Expression part : parts) part.reset();
 			}
 		);
 	}
@@ -45,7 +52,7 @@ public final class ExpressionBuilder {
 
 	/** Matches always, consumes 0 bytecode. Writes new instructions at its position. */
 	public static Expression insert(Expression... parts) {
-		return Expression.of(_ -> true, sequence(parts)::emit);
+		return Expression.of(sequence(parts)::emit);
 	}
 
 	/**
@@ -56,25 +63,23 @@ public final class ExpressionBuilder {
 	 * Stateful! Create a new one if you do not want the anchoring behavior.
 	 */
 	public static Expression or(final Expression... alternatives) {
-		final AtomicReference<@Nullable Expression> matched = new AtomicReference<>();
+		final Queue<Expression> matched = new ArrayDeque<>();
 		return Expression.of(
 			cursor -> {
-				final Expression chosen = matched.get();
-				if (chosen != null) return chosen.consume(cursor);
+				final Expression chosen = matched.peek();
+				if (chosen != null) {
+					return chosen.consume(cursor) && matched.add(chosen);
+				}
 				for (final Expression alternative : alternatives) {
 					final AbstractInsnNodeIterator attempt = cursor.copy();
 					if (!alternative.consume(attempt)) continue;
 					cursor.set(attempt);
-					matched.set(alternative);
-					return true;
+					return matched.add(alternative);
 				}
 				return false;
 			},
-			output -> {
-				Expression chosen = matched.get();
-				assert chosen != null;
-				chosen.emit(output);
-			}
+			output -> matched.element().emit(output),
+			() -> matched.remove().reset()
 		);
 	}
 
@@ -94,7 +99,8 @@ public final class ExpressionBuilder {
 				final MethodNode copy = new MethodNode();
 				for (final AbstractInsnNode node : argument.get()) node.accept(copy);
 				output.add(copy.instructions);
-			}
+			},
+			() -> argument.set(List.of())
 		);
 	}
 
@@ -107,11 +113,12 @@ public final class ExpressionBuilder {
 	 * Do not even suggest making this match method calls (e.g. `?.pos().x, ?.pos().y, ?.pos().z`), it is impossible to prove they are pure and thread-safe.
 	 */
 	public static Expression anchor() {
-		final AtomicInteger variable = new AtomicInteger(-1);
+		final Queue<Integer> variable = new ArrayDeque<>();
 		return Expression.single(
 			node -> node instanceof VarInsnNode load && load.getOpcode() == Opcodes.ALOAD
-				&& (variable.compareAndSet(-1, load.var) || variable.get() == load.var),
-			() -> new VarInsnNode(Opcodes.ALOAD, variable.get())
+				&& (variable.isEmpty() || variable.element() == load.var) && variable.add(load.var),
+			() -> new VarInsnNode(Opcodes.ALOAD, variable.element()),
+			variable::remove
 		);
 	}
 
@@ -174,7 +181,8 @@ public final class ExpressionBuilder {
 				constant.set(node);
 				return true;
 			},
-			() -> constant.get().clone(Map.of())
+			() -> constant.get().clone(Map.of()),
+			() -> constant.set(null)
 		);
 	}
 
@@ -185,13 +193,14 @@ public final class ExpressionBuilder {
 	 * Stateful! Create a new anchor for every constant.
 	 */
 	public static Expression anchorConstant() {
-		final AtomicReference<@Nullable Object> constant = new AtomicReference<>();
+		final Queue<Object> constant = new ArrayDeque<>();
 		return Expression.single(
 			node -> {
 				final Object value = getConstant(node);
-				return value != null && (constant.compareAndSet(null, value) || value.equals(constant.get()));
+				return value != null && (constant.isEmpty() || constant.element().equals(value)) && constant.add(value);
 			},
-			() -> new LdcInsnNode(constant.get())
+			() -> new LdcInsnNode(constant.element()),
+			constant::remove
 		);
 	}
 
