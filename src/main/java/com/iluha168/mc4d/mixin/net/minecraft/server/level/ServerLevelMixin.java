@@ -58,11 +58,6 @@ import java.util.List;
 @Mixin(ServerLevel.class)
 class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Shadow
-	public ServerChunkCache getChunkSource() {
-		throw new UnsupportedOperationException("Implemented via mixin");
-	}
-
-	@Shadow
 	@Final
 	public static BlockPos END_SPAWN_POINT;
 

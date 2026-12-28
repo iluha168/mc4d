@@ -389,6 +389,8 @@ public interface BlockPos4 {
 			return pos;
 		}
 
+		BlockPos offset(int x, int y, int z, int w);
+
 		default BlockPos.MutableBlockPos set(int x, int y, int z, int w) {
 			BlockPos.MutableBlockPos This = (BlockPos.MutableBlockPos) this;
 			This.setX(x);

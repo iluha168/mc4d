@@ -424,6 +424,16 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		}
 
 		@Overwrite
+		public BlockPos offset(int x, int y, int z) {
+			throw Err4.arguments3("BlockPos4.MutableBlockPos#offset");
+		}
+		@Override
+		public BlockPos offset(int x, int y, int z, int w) {
+			final BlockPos This = (BlockPos) (Object) this;
+			return BlockPos4.from(This.getX() + x, This.getY() + y, This.getZ() + z, Vec4i.getW(This) + w);
+		}
+
+		@Overwrite
 		public BlockPos.MutableBlockPos set(int x, int y, int z) {
 			throw Err4.arguments3("BlockPos4.MutableBlockPos#set");
 		}
