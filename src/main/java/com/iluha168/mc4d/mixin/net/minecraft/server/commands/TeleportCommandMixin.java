@@ -36,37 +36,6 @@ import java.util.Set;
 class TeleportCommandMixin {
 	// TODO RESPONSE_TELEPORT_TO_POS
 
-	@Redirect(method = "teleportToEntity", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/commands/TeleportCommand;performTeleport(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;DDDLjava/util/Set;FFLnet/minecraft/server/commands/LookAt;)V"
-	))
-	private static void teleportToEntity(
-		CommandSourceStack source, Entity victim, ServerLevel level, double x, double y, double z, Set<Relative> relatives, float yRot, float xRot, @Nullable LookAt lookAt,
-		@Local(argsOnly = true, name = "destination") Entity destination
-	) throws CommandSyntaxException {
-		performTeleport(
-			source, victim, level,
-			x, y, z, destination.getW(),
-			relatives, yRot, xRot, destination.getWRot(), destination.getVRot(), lookAt
-		);
-	}
-
-	@Definition(id = "performTeleport", method = "Lnet/minecraft/server/commands/TeleportCommand;performTeleport(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;DDDLjava/util/Set;FFLnet/minecraft/server/commands/LookAt;)V")
-	@Definition(id = "getXRot", method = "Lnet/minecraft/world/entity/Entity;getXRot()F")
-	@Expression("performTeleport(?, ?, ?, ?, ?, ?, ?, ?, ?.getXRot(), ?)")
-	@Redirect(method = "teleportToPos", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static void teleportToPos_withoutRot(
-		CommandSourceStack source, Entity victim, ServerLevel level, double x, double y, double z, Set<Relative> relatives, float yRot, float xRot, @Nullable LookAt lookAt,
-		@Local(name = "pos") Vec3 pos
-	) throws CommandSyntaxException {
-		performTeleport(
-			source, victim, level,
-			x, y, z, ((Vec4) pos).w,
-			relatives,
-			yRot, xRot, victim.getWRot(), victim.getVRot(),
-			lookAt
-		);
-	}
 	@Definition(id = "performTeleport", method = "Lnet/minecraft/server/commands/TeleportCommand;performTeleport(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;DDDLjava/util/Set;FFLnet/minecraft/server/commands/LookAt;)V")
 	@Definition(id = "x", field = "Lnet/minecraft/world/phys/Vec2;x:F")
 	@Expression("performTeleport(?, ?, ?, ?, ?, ?, ?, ?, ?.x, ?)")

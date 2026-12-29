@@ -2,37 +2,16 @@ package com.iluha168.mc4d.mixin.net.minecraft.world;
 
 import com.iluha168.mc4d.api.net.minecraft.world.Containers4;
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(Containers.class)
 class ContainersMixin implements Containers4 {
-	@Redirect(method = "dropContents(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/Container;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/Containers;dropContents(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/Container;)V"
-	))
-	private static void dropContents_blockPos(Level level, double x, double y, double z, Container container, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		dropContents(level, x, y, z, pos.getW(), container);
-	}
-
-	@Redirect(method = "dropContents(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/Container;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/Containers;dropContents(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/Container;)V"
-	))
-	private static void dropContents_entity(Level level, double x, double y, double z, Container container, @Local(argsOnly = true, name = "entity") Entity entity) {
-		dropContents(level, x, y, z, entity.getW(), container);
-	}
-
 	@Overwrite
 	@Deprecated
 	private static void dropContents(Level level, double x, double y, double z, Container container) {

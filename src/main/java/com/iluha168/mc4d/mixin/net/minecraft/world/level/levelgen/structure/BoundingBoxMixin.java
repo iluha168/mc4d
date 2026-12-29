@@ -244,14 +244,6 @@ class BoundingBoxMixin implements BoundingBox4 {
 		return (BoundingBox) (Object) this;
 	}
 
-	@Redirect(method = "move(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;move(III)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
-	))
-	BoundingBox move(BoundingBox instance, int dx, int dy, int dz, @Local(argsOnly = true, name = "amount") Vec3i amount) {
-		return instance.move(dx, dy, dz, amount.getW());
-	}
-
 	@Overwrite
 	@Deprecated
 	public BoundingBox moved(int dx, int dy, int dz) {
@@ -276,14 +268,6 @@ class BoundingBoxMixin implements BoundingBox4 {
 			this.minX - inflateX, this.minY - inflateY, this.minZ - inflateZ, this.minW() - inflateW,
 			this.maxX + inflateX, this.maxY + inflateY, this.maxZ + inflateZ, this.maxW() + inflateW
 		);
-	}
-
-	@Redirect(method = "isInside(Lnet/minecraft/core/Vec3i;)Z", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;isInside(III)Z"
-	))
-	boolean isInside(BoundingBox instance, int x, int y, int z, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-		return instance.isInside(x, y, z, pos.getW());
 	}
 
 	@Overwrite

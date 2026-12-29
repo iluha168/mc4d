@@ -62,20 +62,6 @@ class ClientChunkCacheMixin implements ClientChunkCache4 {
 
 	@Redirect(method = "drop", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;inRange(II)Z"
-	))
-	boolean drop_inRange(ClientChunkCache.Storage storage, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return storage.inRange(chunkX, chunkZ, pos.w());
-	}
-	@Redirect(method = "drop", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;getIndex(II)I"
-	))
-	int drop_getIndex(ClientChunkCache.Storage storage, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return storage.getIndex(chunkX, chunkZ, pos.w());
-	}
-	@Redirect(method = "drop", at = @At(
-		value = "INVOKE",
 		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache;isValidChunk(Lnet/minecraft/world/level/chunk/LevelChunk;II)Z"
 	))
 	boolean drop_isValidChunk(@Nullable LevelChunk chunk, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
@@ -168,20 +154,6 @@ class ClientChunkCacheMixin implements ClientChunkCache4 {
 	ClientChunkCache.Storage updateViewRadius_viewCenterW(ClientChunkCache.Storage newStorage) {
 		newStorage.setViewCenterW(this.storage.viewCenterW());
 		return newStorage;
-	}
-	@Redirect(method = "updateViewRadius", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;inRange(II)Z"
-	))
-	boolean updateViewRadius_inRange(ClientChunkCache.Storage newStorage, int chunkX, int chunkZ, @Local(name = "pos") ChunkPos pos) {
-		return newStorage.inRange(chunkX, chunkZ, pos.w());
-	}
-	@Redirect(method = "updateViewRadius", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;getIndex(II)I"
-	))
-	int updateViewRadius_getIndex(ClientChunkCache.Storage newStorage, int chunkX, int chunkZ, @Local(name = "pos") ChunkPos pos) {
-		return newStorage.getIndex(chunkX, chunkZ, pos.w());
 	}
 
 	@Redirect(method = "onLightUpdate", at = @At(

@@ -3,17 +3,12 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.chunk;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRegion4;
 import com.iluha168.mc4d.util.Err4;
 import com.iluha168.mc4d.util.client.RenderRangeW;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.chunk.RenderSectionRegion;
 import net.minecraft.client.renderer.chunk.SectionCopy;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.SectionPos;
-import net.minecraft.world.level.ChunkPos;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RenderSectionRegion.class)
@@ -58,14 +53,6 @@ class RenderSectionRegionMixin implements RenderSectionRegion4 {
 		this.minSectionWNotSet = true;
 	}
 
-	@Redirect(method = { "getBlockState", "getFluidState", "getBlockEntity" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;getSection(III)Lnet/minecraft/client/renderer/chunk/SectionCopy;"
-	))
-	private SectionCopy getBlockState(RenderSectionRegion self, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.getSection(sectionX, sectionY, sectionZ, SectionPos.blockToSectionCoord(pos.getW()));
-	}
-
 	@Overwrite
 	@Deprecated
 	private SectionCopy getSection(int sectionX, int sectionY, int sectionZ) {
@@ -74,14 +61,6 @@ class RenderSectionRegionMixin implements RenderSectionRegion4 {
 	@Unique
 	private SectionCopy getSection(int sectionX, int sectionY, int sectionZ, int sectionW) {
 		return this.sections[RenderSectionRegion4.index(this.minSectionX, this.minSectionY, this.minSectionZ, this.minSectionW, sectionX, sectionY, sectionZ, sectionW)];
-	}
-
-	@Redirect(method = "getAuxLightManager", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;getSection(III)Lnet/minecraft/client/renderer/chunk/SectionCopy;"
-	))
-	private SectionCopy getAuxLightManager(RenderSectionRegion self, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return this.getSection(sectionX, sectionY, sectionZ, pos.w());
 	}
 
 	@Overwrite

@@ -73,13 +73,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 		return 3;
 	}
 
-	@Redirect(method = "offset(JLnet/minecraft/core/Direction;)J", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(JIII)J"
-	))
-	private static long offsetDirection(long blockNode, int stepX, int stepY, int stepZ, @Local(argsOnly = true, name = "offset") Direction offset) {
-		return BlockPos4.offset(blockNode, stepX, stepY, stepZ, offset.getStepW());
-	}
 	@Overwrite
 	public static long offset(long blockNode, int stepX, int stepY, int stepZ) {
 		throw Err4.arguments3("BlockPos4#offset");
@@ -122,10 +115,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 		return pos;
 	}
 
-	@Redirect(method = "asLong()J", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/BlockPos;asLong(III)J"))
-	long asLong_this(int x, int y, int z) {
-		return BlockPos4.asLong(x, y, z, this.getW());
-	}
 	@Overwrite
 	public static long asLong(int x, int y, int z) {
 		throw Err4.arguments3("BlockPos4#asLong");
@@ -136,14 +125,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 	@Overwrite
 	public BlockPos offset(int x, int y, int z) {
 		throw Err4.arguments3("BlockPos4#offset");
-	}
-
-	@Redirect(method = "multiply(I)Lnet/minecraft/core/BlockPos;", at = @At(
-		value = "NEW",
-		target = "(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos multiplyScalar(int x, int y, int z, @Local(argsOnly = true, name = "scale") int scale) {
-		return BlockPos4.from(x, y, z, this.getW() * scale);
 	}
 
 	@Override
@@ -163,18 +144,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 		return this.relative(Direction4.KATA, steps);
 	}
 
-	@WrapMethod(method = "relative(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos;")
-	BlockPos relative(Direction direction, Operation<BlockPos> original) {
-		BlockPos pos = original.call(direction);
-		pos.setW(this.getW() + direction.getStepW());
-		return pos;
-	}
-	@WrapMethod(method = "relative(Lnet/minecraft/core/Direction;I)Lnet/minecraft/core/BlockPos;")
-	BlockPos relative(Direction direction, int steps, Operation<BlockPos> original) {
-		BlockPos pos = original.call(direction, steps);
-		pos.setW(this.getW() + direction.getStepW() * steps);
-		return pos;
-	}
 	@WrapMethod(method = "relative(Lnet/minecraft/core/Direction$Axis;I)Lnet/minecraft/core/BlockPos;")
 	BlockPos relative(Direction.Axis axis, int steps, Operation<BlockPos> original) {
 		BlockPos pos = original.call(axis, steps);
@@ -445,58 +414,14 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 			throw Err4.arguments3("BlockPos4.MutableBlockPos#set");
 		}
 
-		@Redirect(method = "setWithOffset(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-		))
-		BlockPos.MutableBlockPos setWithOffset(
-			BlockPos.MutableBlockPos This, int x, int y, int z,
-			@Local(argsOnly = true, name = "pos") Vec3i pos,
-			@Local(argsOnly = true, name = "direction") Direction direction
-		) {
-			return This.set(x, y, z, pos.getW() + direction.getStepW());
-		}
-
 		@Overwrite
 		public BlockPos.MutableBlockPos setWithOffset(Vec3i pos, int x, int y, int z) {
 			throw Err4.arguments3("BlockPos4.MutableBlockPos#setWithOffset");
 		}
 
-		@Redirect(method = "setWithOffset(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Vec3i;)Lnet/minecraft/core/BlockPos$MutableBlockPos;", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-		))
-		BlockPos.MutableBlockPos setWithOffset(
-			BlockPos.MutableBlockPos This, int x, int y, int z,
-			@Local(argsOnly = true, name = "pos") Vec3i pos,
-			@Local(argsOnly = true, name = "offset") Vec3i offset
-		) {
-			return This.set(x, y, z, pos.getW() + offset.getW());
-		}
-
-		@Redirect(method = "move(Lnet/minecraft/core/Direction;I)Lnet/minecraft/core/BlockPos$MutableBlockPos;", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-		))
-		BlockPos.MutableBlockPos move(
-			BlockPos.MutableBlockPos This, int x, int y, int z,
-			@Local(argsOnly = true, name = "direction") Direction direction,
-			@Local(argsOnly = true, name = "steps") int steps
-		) {
-			return This.set(x, y, z, this.getW() + direction.getStepW() * steps);
-		}
-
 		@Overwrite
 		public BlockPos.MutableBlockPos move(int x, int y, int z) {
 			throw Err4.arguments3("BlockPos4.MutableBlockPos#move");
-		}
-
-		@Redirect(method = "move(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/core/BlockPos$MutableBlockPos;", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-		))
-		BlockPos.MutableBlockPos move(BlockPos.MutableBlockPos This, int x, int y, int z, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-			return This.set(x, y, z, this.getW() + pos.getW());
 		}
 
 		@Inject(method = "clamp", cancellable = true, at = @At("HEAD"))

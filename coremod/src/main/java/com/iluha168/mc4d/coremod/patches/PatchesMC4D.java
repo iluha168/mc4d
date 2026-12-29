@@ -30,6 +30,7 @@ public class PatchesMC4D {
 	private static final String API_Mth4 = API + "util/Mth4";
 	private static final String API_CrashReportUtil4 = API + "CrashReportUtil4";
 	private static final String API_RespawnData4 = API + "world/level/storage/LevelData4$RespawnData";
+	private static final String API_BlockUtil4 = API + "util/BlockUtil4";
 	private static final String API_ChunkSource4 = API + "world/level/chunk/ChunkSource4";
 
 	private static Expression optional_offset_int_to_double(Expression offset) {
@@ -121,6 +122,10 @@ public class PatchesMC4D {
 	}
 	private static Expression Vec4_w(Expression pos) {
 		return sequence(pos, cast(API_Vec4), getField(API_Vec4, "w", "D"));
+	}
+
+	private static Expression Mth_floor(Expression value) {
+		return sequence(value, invoke(Opcodes.INVOKESTATIC, "net/minecraft/util/Mth", "floor", "(D)I"));
 	}
 
 	private static Expression Vec3_X(Expression pos) {
@@ -289,6 +294,7 @@ public class PatchesMC4D {
 		// These anchors must match the same bytecode in any variant.
 		final Expression anchor1 = anchor();
 		final Expression anchor2 = anchor();
+		final Expression anchor3 = anchor();
 		final Expression anchorC1 = anchorConstant();
 		final Expression anchorC2 = anchorConstant();
 
@@ -308,6 +314,11 @@ public class PatchesMC4D {
 			RandomSource_nextGaussian(anchor1),
 			optional(sequence(anchorC1, or(opcodeMulDouble, opcodeDivDouble)))
 		);
+
+		final Expression intScale = sequence(or(anchorC1, anchor3), opcodeMulInt);
+		final Expression intScaleOptional = optional(intScale);
+		final Expression blockCenter = sequence(opcodeCastIntToDouble, anchorC1, opcodeAddDouble);
+		final Expression faceOffset = sequence(opcodeCastIntToDouble, anchorC2, opcodeMulDouble, opcodeAddDouble);
 
 		final Expression scalar = optional(or(
 			sequence(anchorC1, or(opcodeAddDouble, opcodeSubDouble, opcodeMulDouble, opcodeDivDouble)), // +-*/ constant
@@ -339,6 +350,36 @@ public class PatchesMC4D {
 				sequence(Vec3i_getX(anchor1), blockPosOffset),
 				sequence(Vec3i_getZ(anchor1), blockPosOffset),
 				sequence(Vec3i_getW(anchor1), blockPosOffset)
+			),
+			// pos.getX() + direction.getStepX() [* scale], any Y, pos.getZ() + direction.getStepZ() [* scale]
+			anyY(
+				sequence(Vec3i_getX(anchor1), Direction_getStepX(anchor2), intScaleOptional, opcodeAddInt),
+				sequence(Vec3i_getZ(anchor1), Direction_getStepZ(anchor2), intScaleOptional, opcodeAddInt),
+				sequence(Vec3i_getW(anchor1), Direction4_getStepW(anchor2), intScaleOptional, opcodeAddInt)
+			),
+			// pos.getX() + offset.getX(), any Y, pos.getZ() + offset.getZ()
+			anyY(
+				sequence(Vec3i_getX(anchor1), Vec3i_getX(anchor2), opcodeAddInt),
+				sequence(Vec3i_getZ(anchor1), Vec3i_getZ(anchor2), opcodeAddInt),
+				sequence(Vec3i_getW(anchor1), Vec3i_getW(anchor2), opcodeAddInt)
+			),
+			// pos.getX() * scale, any Y, pos.getZ() * scale
+			anyY(
+				sequence(Vec3i_getX(anchor1), intScale),
+				sequence(Vec3i_getZ(anchor1), intScale),
+				sequence(Vec3i_getW(anchor1), intScale)
+			),
+			// pos.getX() + center + direction.getStepX() * scale, any Y, pos.getZ() + center + direction.getStepZ() * scale
+			anyY(
+				sequence(Vec3i_getX(anchor1), blockCenter, Direction_getStepX(anchor2), faceOffset),
+				sequence(Vec3i_getZ(anchor1), blockCenter, Direction_getStepZ(anchor2), faceOffset),
+				sequence(Vec3i_getW(anchor1), blockCenter, Direction4_getStepW(anchor2), faceOffset)
+			),
+			// Mth.floor(pos.x) + offset, any Y, Mth.floor(pos.z) + offset
+			anyY(
+				sequence(Mth_floor(Vec3_x(anchor1)), blockCenter),
+				sequence(Mth_floor(Vec3_z(anchor1)), blockCenter),
+				sequence(Mth_floor(Vec4_w(anchor1)), blockCenter)
 			),
 			// direction.getStepX() * scale, any Y, direction.getStepZ() * scale
 			sequence(
@@ -523,6 +564,12 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKESPECIAL, API_Vec4, "<init>", "(DDDD)V"),
 			Map.of(0, ALWAYS_4D_PATTERNS)
 		),
+		// new Vec3(pos) -> new Vec4(pos)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESPECIAL, "net/minecraft/world/phys/Vec3", "<init>", "(Lnet/minecraft/core/Vec3i;)V"),
+			new MethodInsnNode(Opcodes.INVOKESPECIAL, API_Vec4, "<init>", "(Lnet/minecraft/core/Vec3i;)V"),
+			Map.of()
+		),
 		// Vec3.atLowerCornerWithOffset(pos, x, y, z) -> Vec4.atLowerCornerWithOffset(pos, x, y, z, w)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/phys/Vec3", "atLowerCornerWithOffset", "(Lnet/minecraft/core/Vec3i;DDD)Lnet/minecraft/world/phys/Vec3;"),
@@ -559,6 +606,30 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/BlockPos", "offset", "(IIII)Lnet/minecraft/core/BlockPos;"),
 			Map.of(0, ALWAYS_4D_PATTERNS)
 		),
+		// BlockPos.offset(node, x, y, z) -> BlockPos4.offset(node, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/core/BlockPos", "offset", "(JIII)J"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_BlockPos4, "offset", "(JIIII)J", true),
+			Map.of(1, ALWAYS_4D_PATTERNS)
+		),
+		// BlockPos.asLong(x, y, z) -> BlockPos4.asLong(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/core/BlockPos", "asLong", "(III)J"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_BlockPos4, "asLong", "(IIII)J", true),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// BlockPos.withinBoxByManhattanDistance(origin, x, y, z) -> BlockPos4.withinBoxByManhattanDistance(origin, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/core/BlockPos", "withinBoxByManhattanDistance", "(Lnet/minecraft/core/BlockPos;III)Ljava/lang/Iterable;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_BlockPos4, "withinBoxByManhattanDistance", "(Lnet/minecraft/core/BlockPos;IIII)Ljava/lang/Iterable;", true),
+			Map.of(1, ALWAYS_4D_PATTERNS)
+		),
+		// BlockUtil.packDifferenceInPosition(pos, testPos, x, y, z) -> BlockUtil4.packDifferenceInPosition(pos, testPos, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/util/BlockUtil", "packDifferenceInPosition", "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;III)I"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_BlockUtil4, "packDifferenceInPosition", "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;IIII)I", true),
+			Map.of(2, ALWAYS_4D_PATTERNS)
+		),
 		// BlockPos.containing(x, y, z) -> BlockPos4.containing(x, y, z, w)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/core/BlockPos", "containing", "(DDD)Lnet/minecraft/core/BlockPos;"),
@@ -588,6 +659,18 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "setDeltaMovement", "(DDD)V"),
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "setDeltaMovement", "(DDDD)V"),
 			Map.of(0, SOMETIMES_4D_PATTERNS)
+		),
+		// entity.teleportRelative(x, y, z) -> entity.teleportRelative(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "teleportRelative", "(DDD)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "teleportRelative", "(DDDD)V"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// entity.moveTowardsClosestSpace(x, y, z) -> entity.moveTowardsClosestSpace(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "moveTowardsClosestSpace", "(DDD)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "moveTowardsClosestSpace", "(DDDD)V"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
 		),
 		// entity.addDeltaMovement(x, y, z) -> entity.addDeltaMovement(x, y, z, w)
 		new Redirect(
@@ -640,6 +723,22 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "sendParticles", "(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"),
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "sendParticles", "(Lnet/minecraft/core/particles/ParticleOptions;DDDDIDDDDD)I"),
 			Map.of(1, SOMETIMES_4D_PATTERNS, 5, SOMETIMES_4D_PATTERNS)
+		),
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "sendParticles", "(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDDLnet/minecraft/network/protocol/game/ClientboundLevelParticlesPacket$RandomizationType;)I"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "sendParticles", "(Lnet/minecraft/core/particles/ParticleOptions;DDDDIDDDDDLnet/minecraft/network/protocol/game/ClientboundLevelParticlesPacket$RandomizationType;)I"),
+			Map.of(1, SOMETIMES_4D_PATTERNS, 5, SOMETIMES_4D_PATTERNS)
+		),
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "sendParticles", "(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/core/particles/ParticleOptions;ZZDDDIDDDD)Z"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "sendParticles", "(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/core/particles/ParticleOptions;ZZDDDDIDDDDD)Z"),
+			Map.of(4, SOMETIMES_4D_PATTERNS, 8, SOMETIMES_4D_PATTERNS)
+		),
+		// Containers.dropContents(level, x, y, z, container) -> Containers.dropContents(level, x, y, z, w, container)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/Containers", "dropContents", "(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/Container;)V"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/Containers", "dropContents", "(Lnet/minecraft/world/level/Level;DDDDLnet/minecraft/world/Container;)V"),
+			Map.of(1, SOMETIMES_4D_PATTERNS)
 		),
 		// Containers.dropItemStack(level, x, y, z, item) -> Containers4.dropItemStack(level, x, y, z, w, item)
 		new Redirect(
@@ -772,6 +871,24 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/levelgen/structure/BoundingBox", "inflatedBy", "(IIII)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"),
 			Map.of(0, ALWAYS_4D_PATTERNS)
 		),
+		// box.move(x, y, z) -> box.move(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/levelgen/structure/BoundingBox", "move", "(III)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/levelgen/structure/BoundingBox", "move", "(IIII)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// box.isInside(x, y, z) -> box.isInside(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/levelgen/structure/BoundingBox", "isInside", "(III)Z"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/levelgen/structure/BoundingBox", "isInside", "(IIII)Z"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// randomFactory.at(x, y, z) -> randomFactory.at(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEINTERFACE, "net/minecraft/world/level/levelgen/PositionalRandomFactory", "at", "(III)Lnet/minecraft/util/RandomSource;"),
+			new MethodInsnNode(Opcodes.INVOKEINTERFACE, "net/minecraft/world/level/levelgen/PositionalRandomFactory", "at", "(IIII)Lnet/minecraft/util/RandomSource;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
 		// entity.push(x, y, z) -> entity.push(x, y, z, w)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "push", "(DDD)V"),
@@ -790,6 +907,12 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "snapTo", "(DDDDFFFF)V"),
 			Map.of(0, SOMETIMES_4D_PATTERNS, 3, ROTATION_PATTERNS)
 		),
+		// entity.absSnapTo(x, y, z) -> entity.absSnapTo(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "absSnapTo", "(DDD)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "absSnapTo", "(DDDD)V"),
+			Map.of(0, SOMETIMES_4D_PATTERNS)
+		),
 		// entity.absSnapTo(x, y, z, yRot, xRot) -> entity.absSnapTo(x, y, z, w, yRot, xRot, wRot, vRot)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "absSnapTo", "(DDDFF)V"),
@@ -801,6 +924,12 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "setRot", "(FF)V"),
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "setRot", "(FFFF)V"),
 			Map.of(0, ROTATION_PATTERNS)
+		),
+		// performTeleport(source, victim, level, x, y, z, relatives, yRot, xRot, lookAt) -> performTeleport(source, victim, level, x, y, z, w, relatives, yRot, xRot, wRot, vRot, lookAt)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/server/commands/TeleportCommand", "performTeleport", "(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;DDDLjava/util/Set;FFLnet/minecraft/server/commands/LookAt;)V"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/server/commands/TeleportCommand", "performTeleport", "(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;DDDDLjava/util/Set;FFFFLnet/minecraft/server/commands/LookAt;)V"),
+			Map.of(3, SOMETIMES_4D_PATTERNS, 7, ROTATION_PATTERNS)
 		),
 		// connection.teleport(x, y, z, yRot, xRot) -> connection.teleport(x, y, z, w, yRot, xRot, wRot, vRot)
 		new Redirect(
@@ -877,6 +1006,17 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEINTERFACE, "net/minecraft/world/level/LevelReader", "getChunk", "(III)Lnet/minecraft/world/level/chunk/ChunkAccess;"),
 			Map.of(0, HORIZONTAL_PATTERNS)
 		),
+		// hasChunksAt(x0, y0, z0, x1, y1, z1) -> hasChunksAt(x0, y0, z0, w0, x1, y1, z1, w1)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEINTERFACE, "net/minecraft/world/level/LevelReader", "hasChunksAt", "(IIIIII)Z"),
+			new MethodInsnNode(Opcodes.INVOKEINTERFACE, "net/minecraft/world/level/LevelReader", "hasChunksAt", "(IIIIIIII)Z"),
+			Map.of(0, ALWAYS_4D_PATTERNS, 3, ALWAYS_4D_PATTERNS)
+		),
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "hasChunksAt", "(IIIIII)Z"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "hasChunksAt", "(IIIIIIII)Z"),
+			Map.of(0, ALWAYS_4D_PATTERNS, 3, ALWAYS_4D_PATTERNS)
+		),
 		// hasChunk(x, z) -> hasChunk(x, z, w)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKEINTERFACE, "net/minecraft/world/level/LevelReader", "hasChunk", "(II)Z"),
@@ -926,6 +1066,35 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEINTERFACE, API_ChunkSource4, "getChunkForLighting", "(III)Lnet/minecraft/world/level/chunk/LightChunk;"),
 			Map.of(0, HORIZONTAL_PATTERNS)
 		),
+		// storage.inRange(x, z) -> storage.inRange(x, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/multiplayer/ClientChunkCache$Storage", "inRange", "(II)Z"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/multiplayer/ClientChunkCache$Storage", "inRange", "(III)Z"),
+			Map.of(0, HORIZONTAL_PATTERNS)
+		),
+		// storage.getIndex(x, z) -> storage.getIndex(x, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/multiplayer/ClientChunkCache$Storage", "getIndex", "(II)I"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/multiplayer/ClientChunkCache$Storage", "getIndex", "(III)I"),
+			Map.of(0, HORIZONTAL_PATTERNS)
+		),
+		// region.getSection(x, y, z) -> region.getSection(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/renderer/chunk/RenderSectionRegion", "getSection", "(III)Lnet/minecraft/client/renderer/chunk/SectionCopy;"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/renderer/chunk/RenderSectionRegion", "getSection", "(IIII)Lnet/minecraft/client/renderer/chunk/SectionCopy;"),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// lightEngine.addTask(x, z, ...) -> lightEngine.addTask(x, z, w, ...)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ThreadedLevelLightEngine", "addTask", "(IILnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ThreadedLevelLightEngine", "addTask", "(IIILnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V"),
+			Map.of(0, HORIZONTAL_PATTERNS)
+		),
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ThreadedLevelLightEngine", "addTask", "(IILjava/util/function/IntSupplier;Lnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ThreadedLevelLightEngine", "addTask", "(IIILjava/util/function/IntSupplier;Lnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V"),
+			Map.of(0, HORIZONTAL_PATTERNS)
+		),
 		// level.setChunkForced(x, z, forced) -> level.setChunkForced(x, z, w, forced)
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/server/level/ServerLevel", "setChunkForced", "(IIZ)Z"),
@@ -937,6 +1106,12 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/border/WorldBorder", "isWithinBounds", "(DD)Z"),
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/border/WorldBorder", "isWithinBounds4", "(DDD)Z"),
 			Map.of(0, HORIZONTAL_PATTERNS)
+		),
+		// worldBorder.clampToBounds(x, y, z) -> worldBorder.clampToBounds(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/border/WorldBorder", "clampToBounds", "(DDD)Lnet/minecraft/core/BlockPos;"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/border/WorldBorder", "clampToBounds", "(DDDD)Lnet/minecraft/core/BlockPos;"),
+			Map.of(0, SOMETIMES_4D_PATTERNS)
 		),
 		// worldBorder.getDistanceToBorder(x, z) -> worldBorder.getDistanceToBorder(x, z, w)
 		new Redirect(

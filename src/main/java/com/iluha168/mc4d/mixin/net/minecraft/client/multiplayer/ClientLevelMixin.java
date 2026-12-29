@@ -47,7 +47,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -57,7 +56,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
@@ -92,14 +90,6 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	@Override
 	public double cameraW() {
 		return MC4DClient.cameraW();
-	}
-
-	@Redirect(method = "syncBlockState", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/player/Player;absSnapTo(DDD)V"
-	))
-	void syncBlockState(Player player, double x, double y, double z, @Local(argsOnly = true, name = "playerPos") Vec3 playerPos) {
-		player.absSnapTo(x, y, z, ((Vec4) playerPos).w);
 	}
 
 	@Redirect(method = "lambda$onChunkLoaded$0", at = @At(

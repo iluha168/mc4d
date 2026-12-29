@@ -3,20 +3,12 @@ package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ThreadedLevelLightEngine4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectList;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ChunkTaskDispatcher;
 import net.minecraft.server.level.ThreadedLevelLightEngine;
-import net.minecraft.world.level.ChunkPos;
 import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.IntSupplier;
@@ -34,46 +26,6 @@ class ThreadedLevelLightEngineMixin implements ThreadedLevelLightEngine4 {
 
 	@Shadow
 	protected abstract void runUpdate();
-
-	@Definition(id = "addTask", method = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;addTask(IILnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V")
-	@Expression("this.addTask(?, ?, ?, ?)")
-	@Redirect(method = "checkBlock", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void checkBlock(
-		ThreadedLevelLightEngine This, int chunkX, int chunkZ, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
-		@Local(name = "pos", argsOnly = true) BlockPos pos
-	) {
-		this.addTask(chunkX, chunkZ, SectionPos.blockToSectionCoord(pos.getW()), type, runnable);
-	}
-
-	@Definition(id = "addTask", method = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;addTask(IILjava/util/function/IntSupplier;Lnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V")
-	@Expression("this.addTask(?, ?, ?, ?, ?)")
-	@Redirect(method = { "updateChunkStatus", "retainData" }, at = @At("MIXINEXTRAS:EXPRESSION"))
-	void updateChunkStatus(
-		ThreadedLevelLightEngine This, int chunkX, int chunkZ, IntSupplier level, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
-		@Local(name = "pos", argsOnly = true) ChunkPos pos
-	) {
-		this.addTask(chunkX, chunkZ, pos.w(), level, type, runnable);
-	}
-
-	@Definition(id = "addTask", method = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;addTask(IILjava/util/function/IntSupplier;Lnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V")
-	@Expression("this.addTask(?, ?, ?, ?, ?)")
-	@Redirect(method = { "updateSectionStatus", "queueSectionData" }, at = @At("MIXINEXTRAS:EXPRESSION"))
-	void updateSectionStatus(
-		ThreadedLevelLightEngine This, int chunkX, int chunkZ, IntSupplier level, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
-		@Local(name = "pos", argsOnly = true) SectionPos pos
-	) {
-		this.addTask(chunkX, chunkZ, pos.w(), level, type, runnable);
-	}
-
-	@Definition(id = "addTask", method = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;addTask(IILnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V")
-	@Expression("this.addTask(?, ?, ?, ?)")
-	@Redirect(method = { "propagateLightSources", "setLightEnabled", "lambda$initializeLight$3", "lambda$lightChunk$3" }, at = @At("MIXINEXTRAS:EXPRESSION"))
-	void propagateLightSources(
-		ThreadedLevelLightEngine This, int chunkX, int chunkZ, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
-		@Local(name = "pos", argsOnly = true) ChunkPos pos
-	) {
-		this.addTask(chunkX, chunkZ, pos.w(), type, runnable);
-	}
 
 	@Shadow
 	@Final
@@ -102,16 +54,6 @@ class ThreadedLevelLightEngineMixin implements ThreadedLevelLightEngine4 {
 				this.runUpdate();
 			}
 		}, ChunkPos4.pack(chunkX, chunkZ, chunkW), level);
-	}
-
-	@Definition(id = "addTask", method = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;addTask(IILnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V")
-	@Expression("this.addTask(?, ?, ?, ?)")
-	@Redirect(method = { "initializeLight", "lightChunk" }, at = @At("MIXINEXTRAS:EXPRESSION"))
-	void initializeLight(
-		ThreadedLevelLightEngine This, int chunkX, int chunkZ, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
-		@Local(name = "pos") ChunkPos pos
-	) {
-		this.addTask(chunkX, chunkZ, pos.w(), type, runnable);
 	}
 
 	@Overwrite

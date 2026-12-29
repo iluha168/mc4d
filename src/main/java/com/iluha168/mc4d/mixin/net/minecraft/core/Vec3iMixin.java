@@ -119,29 +119,9 @@ public abstract class Vec3iMixin implements Vec4i {
 		throw Err4.arguments3("Vec4i#offset");
 	}
 
-	@Redirect(method = "multiply(I)Lnet/minecraft/core/Vec3i;", at = @At(
-		value = "NEW",
-		target = "(III)Lnet/minecraft/core/Vec3i;"
-	))
-	private Vec3i multiplyScalar(int x, int y, int z, @Local(argsOnly = true, name = "scale") int scale) {
-		return Vec4i.from(x, y, z, this.getW() * scale);
-	}
-
 	@Overwrite
 	public Vec3i multiply(int xScale, int yScale, int zScale) {
 		throw Err4.arguments3("Vec4i#multiply");
-	}
-
-	@Redirect(method = "relative(Lnet/minecraft/core/Direction;I)Lnet/minecraft/core/Vec3i;", at = @At(
-		value = "NEW",
-		target = "(III)Lnet/minecraft/core/Vec3i;"
-	))
-	Vec3i relative(
-		int x, int y, int z,
-		@Local(argsOnly = true, name = "direction") Direction direction,
-		@Local(argsOnly = true, name = "steps") int steps
-	) {
-		return Vec4i.from(x, y, z, this.getW() + direction.getStepW() * steps);
 	}
 
 	@Redirect(method = "relative(Lnet/minecraft/core/Direction$Axis;I)Lnet/minecraft/core/Vec3i;", at = @At(

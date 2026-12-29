@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
@@ -87,32 +86,10 @@ interface LevelReaderMixin extends LevelReader4 {
 		return original && w >= -Level4.MAX_LEVEL_SIZE && w < Level4.MAX_LEVEL_SIZE;
 	}
 
-	@Redirect(method = {
-		"findBlocksInBoxByManhattanDistance(Lnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/level/blockscan/OrderedBlockMatcher;",
-		"findBlocksInBoxByManhattanDistance(Lnet/minecraft/core/BlockPos;II)Lnet/minecraft/world/level/blockscan/OrderedBlockMatcher;"
-	}, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;withinBoxByManhattanDistance(Lnet/minecraft/core/BlockPos;III)Ljava/lang/Iterable;"
-	))
-	private static Iterable<BlockPos> findBlocksInBoxByManhattanDistance(BlockPos origin, int reachX, int reachY, int reachZ) {
-		return BlockPos4.withinBoxByManhattanDistance(origin, reachX, reachY, reachZ, reachZ);
-	}
-
 	@Overwrite
 	@Deprecated
 	default boolean hasChunkAt(int blockX, int blockZ) {
 		throw Err4.arguments2("LevelReader4#hasChunkAt");
-	}
-
-	@Definition(id = "hasChunksAt", method = "Lnet/minecraft/world/level/LevelReader;hasChunksAt(IIIIII)Z")
-	@Expression("this.hasChunksAt(?, ?, ?, ?, ?, ?)")
-	@Redirect(method = "hasChunksAt(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Z", at = @At("MIXINEXTRAS:EXPRESSION"))
-	default boolean hasChunksAt(
-		LevelReader This, int x0, int y0, int z0, int x1, int y1, int z1,
-		@Local(argsOnly = true, name = "pos0") BlockPos pos0,
-		@Local(argsOnly = true, name = "pos1") BlockPos pos1
-	) {
-		return this.hasChunksAt(x0, y0, z0, pos0.getW(), x1, y1, z1, pos1.getW());
 	}
 
 	@Overwrite

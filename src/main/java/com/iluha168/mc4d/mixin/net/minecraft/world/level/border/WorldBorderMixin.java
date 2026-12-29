@@ -136,22 +136,6 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 			&& w >= this.getMinW() - margin && w < this.getMaxW() + margin;
 	}
 
-	@Redirect(method = "clampToBounds(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;clampToBounds(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos clampToBounds_blockPos(WorldBorder instance, double x, double y, double z, @Local(argsOnly = true, name = "position") BlockPos position) {
-		return instance.clampToBounds(x, y, z, position.getW());
-	}
-	@Redirect(method = "clampToBounds(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/core/BlockPos;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;clampToBounds(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos clampToBounds_vec(WorldBorder instance, double x, double y, double z, @Local(argsOnly = true, name = "position") Vec3 position) {
-		if (!(position instanceof Vec4 position4)) throw Err4.container3();
-		return instance.clampToBounds(x, y, z, position4.w);
-	}
-
 	@Overwrite
 	@Deprecated
 	public BlockPos clampToBounds(double x, double y, double z) {

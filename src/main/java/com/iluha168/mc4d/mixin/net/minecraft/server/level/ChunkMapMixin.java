@@ -14,7 +14,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.SectionPos;
-import net.minecraft.core.Vec3i;
 import net.minecraft.network.protocol.game.ClientboundSetChunkCacheCenterPacket;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ChunkTrackingView;
@@ -138,14 +137,6 @@ class ChunkMapMixin implements ChunkMap4 {
 	}
 
 	// TODO dumpChunks
-
-	@Redirect(method = "anyPlayerCloseEnoughTo", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 anyPlayerCloseEnoughTo(Vec3i vec) {
-		return new Vec4(vec);
-	}
 
 	@ModifyReturnValue(method = "euclideanDistanceSquared", at = @At("RETURN"))
 	private static double euclideanDistanceSquared(

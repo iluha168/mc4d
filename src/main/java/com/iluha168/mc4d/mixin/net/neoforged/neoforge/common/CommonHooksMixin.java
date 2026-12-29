@@ -2,8 +2,6 @@ package com.iluha168.mc4d.mixin.net.neoforged.neoforge.common;
 
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -29,13 +27,5 @@ class CommonHooksMixin {
 	) {
 		final double w = entity.getW() + entity.getRandom().nextDouble() - entity.getRandom().nextDouble();
 		level.addParticle(particle, x, y, z, w, xd, yd, zd, ((Vec4) movement).w);
-	}
-
-	@Redirect(method = "dispenseUseOnContext", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	private static Vec3 dispenseUseOnContext(double x, double y, double z, @Local(name = "pos") BlockPos pos, @Local(name = "blockFace") Direction blockFace) {
-		return new Vec4(x, y, z, pos.getW() + 0.5 + blockFace.getStepW() * 0.5);
 	}
 }

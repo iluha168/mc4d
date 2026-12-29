@@ -55,13 +55,6 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 	void tick_setDeltaMovement(ExperienceOrb instance, double xd, double yd, double zd) {
 		instance.setDeltaMovement(new Vec4(xd, yd, zd, (this.synchronizedRandom.nextFloat() - this.synchronizedRandom.nextFloat()) * 0.2F));
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/ExperienceOrb;moveTowardsClosestSpace(DDD)V"
-	))
-	void tick_moveTowardsClosestSpace(ExperienceOrb instance, double x, double y, double z) {
-		this.moveTowardsClosestSpace(x, y, z, this.getW());
-	}
 	@ModifyExpressionValue(method = "tick", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"

@@ -26,26 +26,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(VibrationSystem.class)
 interface VibrationSystemMixin {
-	@Mixin(VibrationSystem.Listener.class)
-	class ListenerMixin {
-		@Redirect(method = "isOccluded", at = @At(
-			value = "NEW",
-			target = "(DDD)Lnet/minecraft/world/phys/Vec3;",
-			ordinal = 0
-		))
-		private static Vec3 isOccluded_from(double x, double y, double z, @Local(name = "origin", argsOnly = true) Vec3 origin) {
-			return new Vec4(x, y, z, Mth.floor(((Vec4) origin).w) + 0.5);
-		}
-		@Redirect(method = "isOccluded", at = @At(
-			value = "NEW",
-			target = "(DDD)Lnet/minecraft/world/phys/Vec3;",
-			ordinal = 1
-		))
-		private static Vec3 isOccluded_to(double x, double y, double z, @Local(name = "dest", argsOnly = true) Vec3 dest) {
-			return new Vec4(x, y, z, Mth.floor(((Vec4) dest).w) + 0.5);
-		}
-	}
-
 	@Mixin(VibrationSystem.Ticker.class)
 	interface TickerMixin {
 		@Redirect(method = "tryReloadVibrationParticle", at = @At(

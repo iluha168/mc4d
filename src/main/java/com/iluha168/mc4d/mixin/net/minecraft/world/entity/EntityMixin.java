@@ -595,14 +595,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return new Vec4(x, y, z, ((Vec4) movement).w);
 	}
 
-	@Redirect(method = "lambda$checkInsideBlocks$0", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 checkInsideBlocks(Vec3i vec) {
-		return new Vec4(vec);
-	}
-
 	@ModifyArg(method = "waterSwimSound", at = @At(
 		value = "INVOKE",
 		target = "Ljava/lang/Math;sqrt(D)D"

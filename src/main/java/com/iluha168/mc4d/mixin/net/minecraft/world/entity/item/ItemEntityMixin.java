@@ -94,13 +94,6 @@ public abstract class ItemEntityMixin extends EntityMixin implements ItemEntity4
 		if (this.initIncomplete != 0) throw Err4.field4missing("w");
 		this.setWO(this.getW());
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/item/ItemEntity;moveTowardsClosestSpace(DDD)V"
-	))
-	void tick_moveTowardsClosestSpace(ItemEntity instance, double x, double y, double z) {
-		instance.moveTowardsClosestSpace(x, y, z, this.getW());
-	}
 	@Definition(id = "floor", method = "Lnet/minecraft/util/Mth;floor(D)I")
 	@Definition(id = "zo", field = "Lnet/minecraft/world/entity/item/ItemEntity;zo:D")
 	@Expression("floor(this.zo) != floor(?)")

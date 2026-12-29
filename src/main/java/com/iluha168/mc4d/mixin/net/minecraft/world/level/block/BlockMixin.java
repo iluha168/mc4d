@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -29,14 +28,6 @@ public class BlockMixin implements Block4 {
 	@Shadow
 	public BlockState defaultBlockState() {
 		throw new UnsupportedOperationException("Implemented via mixin");
-	}
-
-	@Redirect(method = "pushEntitiesUp", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;teleportRelative(DDD)V"
-	))
-	private static void pushEntitiesUp_teleportRelative(Entity instance, double dx, double dy, double dz) {
-		instance.teleportRelative(dx, dy, dz, dz);
 	}
 
 	@Overwrite
