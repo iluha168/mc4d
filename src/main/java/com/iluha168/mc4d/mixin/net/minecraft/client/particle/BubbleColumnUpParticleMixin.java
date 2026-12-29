@@ -7,15 +7,12 @@ import net.minecraft.client.particle.BubbleColumnUpParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BubbleColumnUpParticle.class)
 abstract class BubbleColumnUpParticleMixin extends SingleQuadParticleMixin {
@@ -23,14 +20,6 @@ abstract class BubbleColumnUpParticleMixin extends SingleQuadParticleMixin {
 	public void init_finish(double w, double xa, double ya, double za, double wa) {
 		super.init_finish(w);
 		this.wd = wa * 0.2F + (this.random.nextFloat() * 2.0F - 1.0F) * 0.02F;
-	}
-
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientLevel;addAlwaysVisibleParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
-	))
-	void tick_addAlwaysVisibleParticle(ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd) {
-		instance.addAlwaysVisibleParticle(particle, x, y, z, this.w(), xd, yd, zd, zd);
 	}
 
 	@Mixin(BubbleColumnUpParticle.Provider.class)

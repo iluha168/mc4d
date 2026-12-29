@@ -25,17 +25,6 @@ class LevelEventHandlerMixin {
 	// TODO levelEvent
 
 	@Definition(id = "addParticle", method = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V")
-	@Definition(id = "LARGE_SMOKE", field = "Lnet/minecraft/core/particles/ParticleTypes;LARGE_SMOKE:Lnet/minecraft/core/particles/SimpleParticleType;")
-	@Expression("?.addParticle(LARGE_SMOKE, ?, ?, ?, ?, ?, ?)")
-	@Redirect(method = "levelEvent", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void levelEvent_1501(
-		ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
-		@Local(argsOnly = true, name = "pos") BlockPos pos,
-		@Local(name = "random") RandomSource random
-	) {
-		instance.addParticle(particle, x, y, z, pos.getW() + random.nextDouble(), xd, yd, zd, zd);
-	}
-	@Definition(id = "addParticle", method = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V")
 	@Definition(id = "SMOKE", field = "Lnet/minecraft/core/particles/ParticleTypes;SMOKE:Lnet/minecraft/core/particles/SimpleParticleType;")
 	@Definition(id = "x", local = @Local(type = double.class, name = "x"))
 	@Expression("?.addParticle(SMOKE, x, ?, ?, ?, ?, ?)")

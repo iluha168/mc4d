@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -23,7 +22,6 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
-import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -98,14 +96,6 @@ class FireworkParticlesMixin {
 		))
 		@Nullable Particle tick_createParticle(ParticleEngine instance, ParticleOptions options, double x, double y, double z, double xa, double ya, double za) {
 			return instance.createParticle(options, x, y, z, this.w(), xa, ya, za, za);
-		}
-
-		@Redirect(method = "isFarAwayFromCamera", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/phys/Vec3;distanceToSqr(DDD)D"
-		))
-		double isFarAwayFromCamera(Vec3 instance, double x, double y, double z) {
-			return ((Vec4) instance).distanceToSqr(x, y, z, this.w());
 		}
 
 		@Overwrite

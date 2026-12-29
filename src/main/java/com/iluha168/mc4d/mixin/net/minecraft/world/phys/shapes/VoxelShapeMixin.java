@@ -14,7 +14,6 @@ import it.unimi.dsi.fastutil.doubles.DoubleList;
 import net.minecraft.core.AxisCycle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Vec3i;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.*;
@@ -71,22 +70,6 @@ class VoxelShapeMixin implements VoxelShape4 {
 		double minW = this.min(Direction4.Axis.W);
 		double maxW = this.max(Direction4.Axis.W);
 		return Shapes4.box(minX, minY, minZ, minW, maxX, maxY, maxZ, maxW);
-	}
-
-	@Redirect(method = "move(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/shapes/VoxelShape;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/shapes/VoxelShape;move(DDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
-	))
-	VoxelShape move(VoxelShape instance, double dx, double dy, double dz, @Local(argsOnly = true, name = "delta") Vec3 delta) {
-		return instance.move(dx, dy, dz, ((Vec4) delta).w);
-	}
-
-	@Redirect(method = "move(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/shapes/VoxelShape;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/shapes/VoxelShape;move(DDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
-	))
-	VoxelShape move(VoxelShape instance, double dx, double dy, double dz, @Local(argsOnly = true, name = "delta") Vec3i delta) {
-		return instance.move(dx, dy, dz, delta.getW());
 	}
 
 	@Overwrite

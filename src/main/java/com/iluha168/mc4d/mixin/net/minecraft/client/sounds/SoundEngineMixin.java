@@ -11,7 +11,6 @@ import com.mojang.blaze3d.audio.Library;
 import com.mojang.blaze3d.audio.Listener;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.client.resources.sounds.TickableSoundInstance;
 import net.minecraft.client.sounds.ChannelAccess;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.sounds.SoundSource;
@@ -23,7 +22,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -100,27 +98,13 @@ abstract class SoundEngineMixin {
 		}
 	}
 
-	@Redirect(method = "tickInGameSound", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 tickInGameSound_position(double x, double y, double z, @Local(name = "instance") TickableSoundInstance instance) {
-		return new Vec4(x, y, z, ((SoundInstance4) instance).getW());
-	}
 	@Definition(id = "minDeleteTime", local = @Local(type = int.class, name = "minDeleteTime"))
 	@Expression("minDeleteTime = @(?)")
 	@Inject(method = "tickInGameSound", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void tickInGameSound_everyInstanceToChannel(CallbackInfo ci, @Local(name = "instance") SoundInstance instance, @Local(name = "handle") ChannelAccess.ChannelHandle handle) {
+	void tickInGameSound(CallbackInfo ci, @Local(name = "instance") SoundInstance instance, @Local(name = "handle") ChannelAccess.ChannelHandle handle) {
 		this.tickDecorrelationMode(instance, handle);
 	}
 
-	@Redirect(method = "playWithoutEvent", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 playWithoutEvent_position(double x, double y, double z, @Local(name = "instance", argsOnly = true) SoundInstance instance) {
-		return new Vec4(x, y, z, ((SoundInstance4) instance).getW());
-	}
 	@Inject(method = "playWithoutEvent", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/sounds/ChannelAccess$ChannelHandle;execute(Ljava/util/function/Consumer;)V",

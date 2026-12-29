@@ -21,7 +21,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.CollisionGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
@@ -63,14 +62,6 @@ class PlayerSpawnFinderMixin {
 	private int candidateCount;
 
 	@Shadow
-	@Final
-	private int coprime;
-
-	@Shadow
-	@Final
-	private int offset;
-
-	@Shadow
 	private static boolean noCollisionNoLiquid(CollisionGetter level, BlockPos pos) {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
@@ -81,14 +72,6 @@ class PlayerSpawnFinderMixin {
 	))
 	long setCandidateCount(long a, long b, @Local(name = "squareSide") long squareSide) {
 		return Math.min(32768L, b * squareSide);
-	}
-
-	@Redirect(method = "findSpawn", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;getDistanceToBorder(DD)D"
-	))
-	private static double findSpawn(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "spawnSuggestion") BlockPos spawnSuggestion) {
-		return instance.getDistanceToBorder(x, z, spawnSuggestion.getW());
 	}
 
 	@Definition(id = "deltaZ", local = @Local(type = int.class, name = "deltaZ"))
@@ -169,7 +152,6 @@ class PlayerSpawnFinderMixin {
 				}
 			}, this.level.getServer());
 	}
-
 
 	@Overwrite
 	protected static @Nullable BlockPos getLevelRespawnPos(ServerLevel level, int x, int z) {

@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.extract;
 
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -16,7 +15,6 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.SectionUpdateTracker;
-import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.chunk.RenderSectionRegion;
@@ -53,13 +51,6 @@ class LevelExtractorMixin implements LevelExtractor4 {
 	@Shadow
 	private @Nullable SectionUpdateTracker sectionUpdateTracker;
 
-	@Redirect(method = "lambda$extract$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache;hasChunk(II)Z"
-	))
-	boolean extract_hasChunk(ClientChunkCache chunkCache, int x, int z, @Local(argsOnly = true, name = "expectedChunk") long expectedChunk) {
-		return chunkCache.hasChunk(x, z, ChunkPos4.getW(expectedChunk));
-	}
 	@ModifyExpressionValue(method = "extract", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/SectionUpdateTracker$SectionDirtyState;isDirty()Z"

@@ -64,15 +64,6 @@ class FancyTrunkPlacerMixin {
 		final int dw = origin.getW() - checkStart.getW();
 		return dist3d + dw * dw;
 	}
-	@ModifyExpressionValue(method = { "placeTrunk", "makeBranches" }, at = @At(
-		value = "NEW",
-		target = "(III)Lnet/minecraft/core/BlockPos;"
-	))
-	private BlockPos placeTrunk_checkBranchBase(BlockPos original, @Local(argsOnly = true, name = "origin") BlockPos origin) {
-		original.setW(origin.getW());
-		return original;
-	}
-
 
 	@Definition(id = "offset", method = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;")
 	@Definition(id = "startPos", local = @Local(type = BlockPos.class, name = "startPos", argsOnly = true))

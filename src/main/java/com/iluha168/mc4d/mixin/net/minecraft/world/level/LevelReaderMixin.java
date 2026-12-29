@@ -8,12 +8,9 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -58,31 +55,6 @@ interface LevelReaderMixin extends LevelReader4 {
 		throw Err4.arguments3("BiomeResolver4#getBiome");
 	}
 
-	@Redirect(method = "getHeightmapPos", at = @At(
-		value = "NEW",
-		target = "(III)Lnet/minecraft/core/BlockPos;"
-	))
-	default BlockPos getHeightmapPos_new(int x, int y, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return BlockPos4.from(x, y, z, pos.getW());
-	}
-
-	@WrapOperation(method = "canSeeSkyFromBelowWater", at = @At(
-		value = "NEW",
-		target = "(III)Lnet/minecraft/core/BlockPos;"
-	))
-	default BlockPos canSeeSkyFromBelowWater(int x, int y, int z, Operation<BlockPos> original, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		BlockPos res = original.call(x, y, z);
-		res.setW(pos.getW());
-		return res;
-	}
-
-	@Redirect(method = "getChunk(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/chunk/ChunkAccess;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/LevelReader;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
-	))
-	default ChunkAccess getChunk_BlockPos(LevelReader instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return instance.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(pos.getW()));
-	}
 	@Overwrite
 	@Deprecated
 	default ChunkAccess getChunk(int chunkX, int chunkZ) {
@@ -130,14 +102,6 @@ interface LevelReaderMixin extends LevelReader4 {
 	@Deprecated
 	default boolean hasChunkAt(int blockX, int blockZ) {
 		throw Err4.arguments2("LevelReader4#hasChunkAt");
-	}
-
-	@Redirect(method = "hasChunkAt(Lnet/minecraft/core/BlockPos;)Z", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/LevelReader;hasChunkAt(II)Z"
-	))
-	default boolean hasChunkAt_BlockPos(LevelReader instance, int blockX, int blockZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return instance.hasChunkAt(blockX, blockZ, pos.getW());
 	}
 
 	@Definition(id = "hasChunksAt", method = "Lnet/minecraft/world/level/LevelReader;hasChunksAt(IIIIII)Z")

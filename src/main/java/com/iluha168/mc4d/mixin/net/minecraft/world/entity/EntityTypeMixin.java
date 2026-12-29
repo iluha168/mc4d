@@ -3,14 +3,12 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.EntityType4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -60,13 +58,6 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 		mob.setYBodyRot(yBodyRot, mob.getWRot());
 	}
 
-	@Redirect(method = "getSpawnAABB(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/AABB;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/EntityType;getSpawnAABB(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB getSpawnAABB(EntityType<?> instance, double x, double y, double z, @Local(argsOnly = true, name = "at") Vec3 at) {
-		return this.getSpawnAABB(x, y, z, ((Vec4) at).w);
-	}
 	@Overwrite
 	@Deprecated
 	public AABB getSpawnAABB(double x, double y, double z) {

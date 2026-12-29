@@ -15,7 +15,6 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
@@ -35,10 +34,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -129,14 +126,6 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 		return instance.getBlockRandomPos(x, y, z, minW.get(), yMask);
 	}
 
-	@Redirect(method = "getCurrentDifficultyAt", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;"
-	))
-	ChunkAccess getCurrentDifficultyAt(ServerLevel instance, int x, int z, ChunkStatus chunkStatus, boolean loadOrGenerate, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return instance.getChunk(x, z, SectionPos.blockToSectionCoord(pos.getW()), chunkStatus, loadOrGenerate);
-	}
-
 	@Definition(id = "zd", local = @Local(type = double.class, name = "zd"))
 	@Expression("zd * zd")
 	@ModifyExpressionValue(method = "destroyBlockProgress", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -163,25 +152,6 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 				this.dimension(),
 				ClientboundSoundPacket4.from(sound, source, x, y, z, w, volume, pitch, seed)
 			);
-	}
-
-	@Redirect(method = "playSeededSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/players/PlayerList;broadcast(Lnet/minecraft/world/entity/player/Player;DDDDLnet/minecraft/resources/ResourceKey;Lnet/minecraft/network/protocol/Packet;)V"
-	))
-	void playSeededSound(
-		PlayerList instance, @Nullable Player except, double x, double y, double z, double range, ResourceKey<Level> dimension, Packet<?> packet,
-		@Local(argsOnly = true, name = "sourceEntity") Entity sourceEntity
-	) {
-		instance.broadcast(except, x, y, z, sourceEntity.getW(), range, dimension, packet);
-	}
-
-	@Redirect(method = "levelEvent", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/players/PlayerList;broadcast(Lnet/minecraft/world/entity/player/Player;DDDDLnet/minecraft/resources/ResourceKey;Lnet/minecraft/network/protocol/Packet;)V"
-	))
-	void levelEvent(PlayerList instance, @Nullable Player except, double x, double y, double z, double range, ResourceKey<Level> dimension, Packet<?> packet, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		instance.broadcast(except, x, y, z, pos.getW(), range, dimension, packet);
 	}
 
 	// TODO explode

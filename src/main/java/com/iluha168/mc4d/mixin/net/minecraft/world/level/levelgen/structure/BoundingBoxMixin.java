@@ -265,14 +265,6 @@ class BoundingBoxMixin implements BoundingBox4 {
 		);
 	}
 
-	@Redirect(method = "inflatedBy(I)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;inflatedBy(III)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
-	))
-	BoundingBox inflatedBy(BoundingBox instance, int inflateX, int inflateY, int inflateZ) {
-		return instance.inflatedBy(inflateX, inflateY, inflateZ, inflateZ);
-	}
-
 	@Overwrite
 	@Deprecated
 	public BoundingBox inflatedBy(int inflateX, int inflateY, int inflateZ) {

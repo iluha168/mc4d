@@ -1,11 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.CollisionGetter4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.CollisionGetter;
 import net.minecraft.world.phys.AABB;
@@ -14,8 +10,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.Optional;
 
@@ -33,13 +27,6 @@ interface CollisionGetterMixin extends CollisionGetter4 {
 		throw Err4.arguments2("CollisionGetter4#noCollision");
 	}
 
-	@Redirect(method = "noBorderCollision(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Z", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/CollisionGetter;noBorderCollision(DDLnet/minecraft/world/phys/AABB;)Z"
-	))
-	default boolean noBorderCollision_entity(CollisionGetter instance, double x, double z, AABB aabb, @Local(argsOnly = true, name = "entity") Entity entity) {
-		return instance.noBorderCollision(x, z, entity.getW(), aabb);
-	}
 	@Overwrite
 	@Deprecated
 	default boolean noBorderCollision(double x, double z, AABB aabb) {
@@ -50,14 +37,6 @@ interface CollisionGetterMixin extends CollisionGetter4 {
 	@Deprecated
 	private @Nullable VoxelShape borderCollision(double x, double z, AABB box) {
 		throw Err4.arguments2("CollisionGetter4#borderCollision");
-	}
-
-	@Redirect(method = "clipIncludingBorder", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/Direction;getApproximateNearest(DDD)Lnet/minecraft/core/Direction;"
-	))
-	default Direction clipIncludingBorder(double dx, double dy, double dz, @Local(name = "delta") Vec3 delta) {
-		return Direction4.getApproximateNearest(dx, dy, dz, ((Vec4) delta).w);
 	}
 
 	@Overwrite

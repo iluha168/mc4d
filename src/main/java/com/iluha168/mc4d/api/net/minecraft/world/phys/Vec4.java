@@ -163,6 +163,14 @@ public class Vec4 extends Vec3 {
 		return xd * xd + yd * yd + zd * zd + wd * wd;
 	}
 
+	/** DO NOT CALL! See {@link AABB4#inflate(net.minecraft.world.phys.AABB, double, double, double, double)}. */
+	@Deprecated
+	public static double distanceToSqr(Vec3 vec, double x, double y, double z, double w) {
+		return vec instanceof Vec4 vec4
+			? vec4.distanceToSqr(x, y, z, w)
+			: vec.distanceToSqr(x, y, z);
+	}
+
 	@Override
 	public boolean closerThan(Vec3 vec, double distanceXZW, double distanceY) {
 		double dx = vec.x() - this.x;

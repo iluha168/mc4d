@@ -6,7 +6,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.LavaParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
@@ -39,14 +38,6 @@ abstract class LavaParticleMixin extends SingleQuadParticleMixin {
 		this.yd = ydLaunch;
 		this.zd *= 0.8F;
 		this.wd *= 0.8F;
-	}
-
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
-	))
-	void tick(ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd) {
-		instance.addParticle(particle, x, y, z, this.w(), xd, yd, zd, this.wd);
 	}
 
 	@Mixin(LavaParticle.Provider.class)

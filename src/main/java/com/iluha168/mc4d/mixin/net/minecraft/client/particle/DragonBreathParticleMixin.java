@@ -18,7 +18,6 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(DragonBreathParticle.class)
@@ -35,13 +34,6 @@ abstract class DragonBreathParticleMixin extends SingleQuadParticleMixin {
 	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
-	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/DragonBreathParticle;move(DDD)V"
-	))
-	void tick_move(DragonBreathParticle instance, double xa, double ya, double za) {
-		instance.move(xa, ya, za, this.wd);
 	}
 	@Inject(method = "tick", at = @At(value = "CONSTANT", ordinal = 0, args = "doubleValue=1.1"))
 	void tick_wd(CallbackInfo ci) {

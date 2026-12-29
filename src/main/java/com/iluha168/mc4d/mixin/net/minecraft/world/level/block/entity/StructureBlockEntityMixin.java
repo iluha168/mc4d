@@ -43,13 +43,6 @@ abstract class StructureBlockEntityMixin extends BlockEntityMixin {
 	@Final
 	public static int MAX_SIZE_PER_AXIS;
 
-	@Definition(id = "DEFAULT_POS", field = "Lnet/minecraft/world/level/block/entity/StructureBlockEntity;DEFAULT_POS:Lnet/minecraft/core/BlockPos;")
-	@Expression("DEFAULT_POS = @(?)")
-	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static BlockPos DEFAULT_POS(BlockPos original) {
-		original.setW(0);
-		return original;
-	}
 
 	@Inject(method = "saveAdditional", at = @At("TAIL"))
 	void saveAdditional(ValueOutput output, CallbackInfo ci) {

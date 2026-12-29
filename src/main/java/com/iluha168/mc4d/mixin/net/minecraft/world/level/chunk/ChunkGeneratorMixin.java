@@ -41,13 +41,6 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 	long applyBiomeDecoration_setDecorationSeed(WorldgenRandom instance, long seed, int chunkX, int chunkZ, @Local(name = "origin") BlockPos origin) {
 		return instance.setDecorationSeed(seed, chunkX, chunkZ, origin.getW());
 	}
-	@Redirect(method = "lambda$applyBiomeDecoration$1", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/WorldGenLevel;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
-	))
-	private static ChunkAccess applyBiomeDecoration_fillSections(WorldGenLevel level, int chunkX, int chunkZ, @Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos) {
-		return level.getChunk(chunkX, chunkZ, chunkPos.w());
-	}
 	@Definition(id = "setDetail", method = "Lnet/minecraft/CrashReportCategory;setDetail(Ljava/lang/String;Ljava/lang/Object;)Lnet/minecraft/CrashReportCategory;")
 	@Definition(id = "z", method = "Lnet/minecraft/world/level/ChunkPos;z()I")
 	@Expression("?.setDetail(?, ?.z())")

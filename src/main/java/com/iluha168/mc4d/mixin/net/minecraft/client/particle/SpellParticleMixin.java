@@ -1,14 +1,12 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpellParticle;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
@@ -51,14 +49,6 @@ abstract class SpellParticleMixin extends SingleQuadParticleMixin {
 		if (this.isCloseToScopingPlayer()) {
 			this.setAlpha(0.0F);
 		}
-	}
-
-	@Redirect(method = "isCloseToScopingPlayer", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;distanceToSqr(DDD)D"
-	))
-	double isCloseToScopingPlayer(Vec3 eyePosition, double x, double y, double z) {
-		return ((Vec4) eyePosition).distanceToSqr(x, y, z, this.w());
 	}
 
 	@Mixin(targets = {

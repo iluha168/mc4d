@@ -7,10 +7,8 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.NoxiousGasCloudParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,14 +23,6 @@ abstract class NoxiousGasCloudParticleMixin extends ParticleMixin {
 	))
 	private static Vec3 pickRandomParticleSpawnPoint_horizontalDirection(double x, double y, double z, @Local(name = "random") RandomSource random) {
 		return new Vec4(x, y, z, random.nextFloat() - 0.5F);
-	}
-
-	@Redirect(method = "spawnNoxiousGasParticle", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;addAlwaysVisibleParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
-	))
-	private static void spawnNoxiousGasParticle(Level instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, @Local(argsOnly = true, name = "pos") Vec3 pos) {
-		instance.addAlwaysVisibleParticle(particle, x, y, z, ((Vec4) pos).w, xd, yd, zd, zd);
 	}
 
 	@Mixin(NoxiousGasCloudParticle.Provider.class)

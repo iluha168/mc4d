@@ -7,7 +7,6 @@ import com.iluha168.mc4d.api.net.minecraft.client.particle.TerrainParticle4;
 import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SimpleSoundInstance4;
 import com.iluha168.mc4d.api.net.minecraft.core.Cursor4D;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.level.LevelMixin;
@@ -39,7 +38,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.BlockDestructionProgress;
 import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.sounds.SoundEvent;
@@ -58,7 +56,6 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -103,22 +100,6 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	))
 	void syncBlockState(Player player, double x, double y, double z, @Local(argsOnly = true, name = "playerPos") Vec3 playerPos) {
 		player.absSnapTo(x, y, z, ((Vec4) playerPos).w);
-	}
-
-	@ModifyExpressionValue(method = "<init>", at = @At(
-		value = "NEW",
-		target = "(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos init_respawnPos(BlockPos respawnPos) {
-		respawnPos.setW(respawnPos.getZ());
-		return respawnPos;
-	}
-	@Redirect(method = "<init>", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/storage/LevelData$RespawnData;of(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;FF)Lnet/minecraft/world/level/storage/LevelData$RespawnData;"
-	))
-	LevelData.RespawnData init_of(ResourceKey<Level> dimension, BlockPos pos, float yaw, float pitch) {
-		return LevelData4.RespawnData.of(dimension, pos, yaw, pitch, pitch, yaw);
 	}
 
 	@Redirect(method = "lambda$onChunkLoaded$0", at = @At(
@@ -249,7 +230,6 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 			0.0, 0.0, 0.0, 0.0
 		);
 	}
-
 
 	@Overwrite
 	@Deprecated
@@ -445,6 +425,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		return nextPos.set(x, y, z, ((Cursor4D) cursor).nextW());
 	}
 
+	@SuppressWarnings("ConstantValue")
 	@Redirect(method = "addDestroyBlockEffect", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/shapes/VoxelShape;forAllBoxes(Lnet/minecraft/world/phys/shapes/Shapes$DoubleLineConsumer;)V"

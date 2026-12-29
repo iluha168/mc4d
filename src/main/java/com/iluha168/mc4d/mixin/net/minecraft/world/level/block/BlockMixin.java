@@ -45,14 +45,6 @@ public class BlockMixin implements Block4 {
 		throw Err4.arguments3("Block4#box");
 	}
 
-	@Redirect(method = "cube(D)Lnet/minecraft/world/phys/shapes/VoxelShape;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/block/Block;cube(DDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
-	))
-	private static VoxelShape cube_equal(double sizeX, double sizeY, double sizeZ) {
-		return Block4.cube(sizeX, sizeY, sizeZ, sizeZ);
-	}
-
 	@Overwrite
 	@Deprecated
 	public static VoxelShape cube(double sizeX, double sizeY, double sizeZ) {

@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.commands;
 
 import com.iluha168.mc4d.api.net.minecraft.server.commands.ForceLoadCommand4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -22,14 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ForceLoadCommand.class)
 class ForceLoadCommandMixin {
-	@Redirect(method = "lambda$removeAll$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;setChunkForced(IIZ)Z"
-	))
-	private static boolean removeAll(ServerLevel level, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "chunk") long chunk) {
-		return level.setChunkForced(chunkX, chunkZ, ChunkPos4.getW(chunk), forced);
-	}
-
 	@ModifyConstant(method = "changeForceLoad", constant = @Constant(intValue = -30000000))
 	private static int changeForceLoad_minCoordinate(int value) {
 		return -Level4.MAX_LEVEL_SIZE;

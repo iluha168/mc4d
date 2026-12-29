@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.material;
 
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.Shapes4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -21,7 +20,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -52,14 +50,6 @@ class FlowingFluidMixin {
 	))
 	Vec3 getFlow_flow(double x, double y, double z, @Share("flowW") LocalDoubleRef flowW) {
 		return new Vec4(x, y, z, flowW.get());
-	}
-
-	@Redirect(method = "lambda$getShape$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/shapes/Shapes;box(DDDDDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
-	))
-	private static VoxelShape getShape(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-		return Shapes4.box(minX, minY, minZ, minZ, maxX, maxY, maxZ, maxZ);
 	}
 
 	@Mixin(FlowingFluid.SpreadContext.class)

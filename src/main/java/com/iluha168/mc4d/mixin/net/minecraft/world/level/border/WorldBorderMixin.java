@@ -16,7 +16,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.border.BorderChangeListener;
 import net.minecraft.world.level.border.WorldBorder;
@@ -72,13 +71,6 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		return 2*Level4.MAX_LEVEL_SIZE - 30;
 	}
 
-	@Redirect(method = "isWithinBounds(Lnet/minecraft/core/BlockPos;)Z", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(DD)Z"
-	))
-	boolean isWithinBounds_blockPos(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return instance.isWithinBounds4(x, z, pos.getW());
-	}
 	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/phys/Vec3;)Z", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(DD)Z"
@@ -193,13 +185,6 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		);
 	}
 
-	@Redirect(method = "getDistanceToBorder(Lnet/minecraft/world/entity/Entity;)D", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;getDistanceToBorder(DD)D"
-	))
-	double getDistanceToBorder(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "entity") Entity entity) {
-		return instance.getDistanceToBorder(x, z, entity.getW());
-	}
 	@Overwrite
 	@Deprecated
 	public double getDistanceToBorder(double x, double z) {
@@ -218,14 +203,6 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		min = Math.min(min, fromSouth);
 		min = Math.min(min, fromKata);
 		return Math.min(min, fromAna);
-	}
-
-	@Redirect(method = "isInsideCloseToBorder(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Z", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;isInsideCloseToBorder(DDLnet/minecraft/world/phys/AABB;)Z"
-	))
-	boolean isInsideCloseToBorder(WorldBorder instance, double x, double z, AABB boundingBox, @Local(argsOnly = true, name = "source") Entity source) {
-		return instance.isInsideCloseToBorder(x, z, source.getW(), boundingBox);
 	}
 
 	@Overwrite
@@ -377,7 +354,6 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 			this.centerW = worldBorder.getCenterW();
 		}
 	}
-
 
 	@Mixin(WorldBorder.StaticBorderExtent.class)
 	static class StaticBorderExtent implements WorldBorder4.BorderExtent {

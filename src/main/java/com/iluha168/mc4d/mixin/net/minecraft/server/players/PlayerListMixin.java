@@ -10,7 +10,6 @@ import net.minecraft.network.protocol.game.ClientboundSetBorderCenterPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -36,20 +35,6 @@ public class PlayerListMixin implements PlayerList4 {
 	private List<ServerPlayer> players;
 
 	// TODO placeNewPlayer
-	@Redirect(method = "placeNewPlayer", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;teleport(DDDFF)V"
-	))
-	void placeNewPlayerTeleport(
-		ServerGamePacketListenerImpl playerConnection,
-		double x, double y, double z, float yRot, float xRot,
-		@Local(argsOnly = true, name = "player") ServerPlayer player
-	) {
-		playerConnection.teleport(
-			x, y, z, player.getW(),
-			yRot, xRot, player.getWRot(), player.getVRot()
-		);
-	}
 
 	// TODO the rest
 

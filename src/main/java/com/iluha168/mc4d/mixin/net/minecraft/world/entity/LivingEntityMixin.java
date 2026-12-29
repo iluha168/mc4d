@@ -3,7 +3,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.LivingEntity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -32,13 +31,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.*;
@@ -48,7 +45,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
-import java.util.Optional;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends EntityMixin implements LivingEntity4 {
@@ -179,14 +175,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		instance.knockback(power, xd, zd, defender.getW() - this.getW(), source, damage);
 	}
 
-	@Redirect(method = { "createWitherRose", "createItemStackToDrop" }, at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"
-	))
-	ItemEntity createWitherRose(Level level, double x, double y, double z, ItemStack itemStack) {
-		return ItemEntity4.from(level, x, y, z, this.getW(), itemStack);
-	}
-
 	@Overwrite
 	@Deprecated
 	public void knockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
@@ -272,21 +260,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		level.addParticle(particle, x, y, z, this.getW() + this.random.triangle(0.0, 1.0), xd, yd, zd, ((Vec4) movement).w);
 	}
 
-	@Redirect(method = "dismountVehicle", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB dismountVehicle_ofSize(Vec3 center, double sizeX, double sizeY, double sizeZ) {
-		return AABB4.ofSize((Vec4) center, sizeX, sizeY, sizeZ, sizeZ);
-	}
-	@Redirect(method = "dismountVehicle", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;findFreePosition(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/Vec3;DDD)Ljava/util/Optional;"
-	))
-	Optional<Vec3> dismountVehicle_findFreePosition(Level level, Entity source, VoxelShape allowedCenters, Vec3 preferredCenter, double sizeX, double sizeY, double sizeZ) {
-		return level.findFreePosition(source, allowedCenters, preferredCenter, sizeX, sizeY, sizeZ, sizeZ);
-	}
-
 	@Redirect(method = "jumpFromGround", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
@@ -310,11 +283,12 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	Vec3 travelInWater_climb(double x, double y, double z, @Local(name = "movement") Vec3 movement) {
 		return new Vec4(x, y, z, ((Vec4) movement).w);
 	}
-	@Redirect(method = { "travelInWater", "travelInLava" }, at = @At(
+
+	@Redirect(method = "travelInLava", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
-	Vec3 travelInWater_multiply(Vec3 instance, double xScale, double yScale, double zScale) {
+	Vec3 travelInLava(Vec3 instance, double xScale, double yScale, double zScale) {
 		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
 	}
 

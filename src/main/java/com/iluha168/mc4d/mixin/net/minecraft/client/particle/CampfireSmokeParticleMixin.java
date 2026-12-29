@@ -13,7 +13,6 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(CampfireSmokeParticle.class)
@@ -31,13 +30,11 @@ abstract class CampfireSmokeParticleMixin extends SingleQuadParticleMixin {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/CampfireSmokeParticle;move(DDD)V"
-	))
-	void tick_move(CampfireSmokeParticle instance, double x, double y, double z) {
+	@Definition(id = "yd", field = "Lnet/minecraft/client/particle/CampfireSmokeParticle;yd:D")
+	@Expression("this.yd = @(?)")
+	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void tick_wd(CallbackInfo ci) {
 		this.wd += this.random.nextFloat() / 5000.0F * (this.random.nextBoolean() ? 1 : -1);
-		instance.move(x, y, z, this.wd);
 	}
 
 	@Mixin(targets = {

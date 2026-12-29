@@ -269,15 +269,8 @@ class SkyLightEngineMixin {
 	@Definition(id = "getChunkSources", method = "Lnet/minecraft/world/level/lighting/SkyLightEngine;getChunkSources(II)Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;")
 	@Expression("this.getChunkSources(?, ?)")
 	@Redirect(method = { "setLightEnabled", "propagateLightSources" }, at = @At("MIXINEXTRAS:EXPRESSION"))
-	ChunkSkyLightSources setLightEnabled_getChunkSources(SkyLightEngine This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
+	ChunkSkyLightSources setLightEnabled(SkyLightEngine This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		return this.getChunkSources(chunkX, chunkZ, pos.w());
-	}
-	@Redirect(method = { "setLightEnabled", "propagateLightSources" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;getZeroNode(II)J"
-	))
-	long setLightEnabled_getZeroNode(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return SectionPos4.getZeroNode(x, z, pos.w());
 	}
 
 	@Definition(id = "eastSources", local = @Local(type = ChunkSkyLightSources.class, name = "eastSources"))

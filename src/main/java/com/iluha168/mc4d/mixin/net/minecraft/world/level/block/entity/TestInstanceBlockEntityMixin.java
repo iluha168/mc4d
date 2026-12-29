@@ -6,8 +6,6 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.TestInstanceBlockEntity;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,14 +25,6 @@ class TestInstanceBlockEntityMixin {
 	private static Vec3i STRUCTURE_OFFSET(Vec3i original) {
 		original.setW(0);
 		return original;
-	}
-
-	@Redirect(method = "getStructurePos()Lnet/minecraft/core/BlockPos;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos getStructureBoundingBox(BlockPos instance, int x, int y, int z) {
-		return instance.offset(x, y, z, z);
 	}
 
 	@ModifyExpressionValue(method = "getRenderableBox", at = @At(
@@ -58,14 +48,6 @@ class TestInstanceBlockEntityMixin {
 	// TODO saveTest l10n
 	// TODO export l10n
 	// TODO runTest l10n
-
-	@Redirect(method = "lambda$forceLoadChunks$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;setChunkForced(IIZ)Z"
-	))
-	private static boolean forceLoadChunks(ServerLevel instance, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return instance.setChunkForced(chunkX, chunkZ, pos.w(), forced);
-	}
 
 	@Redirect(method = "getStartCorner", at = @At(
 		value = "INVOKE",

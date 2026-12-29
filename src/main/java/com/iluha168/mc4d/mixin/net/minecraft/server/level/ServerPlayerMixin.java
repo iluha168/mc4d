@@ -1,11 +1,9 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
 import com.iluha168.mc4d.MC4D;
-import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket4;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ServerPlayer4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -14,10 +12,7 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.serialization.Codec;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.SectionPos;
 import net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -26,8 +21,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Input;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -55,22 +48,6 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 	@Shadow
 	private @Nullable Entity camera;
 
-	@Redirect(method = "<init>", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;of(III)Lnet/minecraft/core/SectionPos;"
-	))
-	SectionPos init_lastSectionPos(int x, int y, int z) {
-		return SectionPos4.of(x, y, z, z);
-	}
-
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerPlayer;absSnapTo(DDDFF)V"
-	))
-	void tick(ServerPlayer instance, double x, double y, double z, float yRot, float xRot, @Local(name = "camera") Entity camera) {
-		instance.absSnapTo(x, y, z, camera.getW(), yRot, xRot, camera.getWRot(), camera.getVRot());
-	}
-
 	// TODO playShoulderEntityAmbientSound
 	// TODO respawnEntityOnShoulder
 	// TODO tellNeutralMobsThatIDied
@@ -90,27 +67,12 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 	}
 
 	@Redirect(method = "lambda$startSleepInBed$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/storage/LevelData$RespawnData;of(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;FF)Lnet/minecraft/world/level/storage/LevelData$RespawnData;"
-	))
-	LevelData.RespawnData startSleepInBed_respawnData(ResourceKey<Level> dimension, BlockPos pos, float yaw, float pitch) {
-		return LevelData4.RespawnData.of(dimension, pos, yaw, pitch, this.getWRot(), this.getVRot());
-	}
-	@Redirect(method = "lambda$startSleepInBed$0", at = @At(
 		value = "NEW",
 		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
 	))
 	AABB startSleepInBed_nearbyMobs(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, @Local(name = "bedCenter") Vec3 bedCenter) {
 		final double bedCenterW = ((Vec4) bedCenter).w;
 		return new AABB4(minX, minY, minZ, bedCenterW - 8.0, maxX, maxY, maxZ, bedCenterW + 8.0);
-	}
-
-	@Redirect(method = "startSleeping", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;teleport(DDDFF)V"
-	))
-	void startSleeping(ServerGamePacketListenerImpl instance, double x, double y, double z, float yRot, float xRot) {
-		instance.teleport(x, y, z, this.getW(), yRot, xRot, this.getWRot(), this.getVRot());
 	}
 
 	// TODO isReachableBedBlock

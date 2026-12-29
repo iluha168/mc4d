@@ -259,14 +259,6 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		throw Err4.arguments2("StructureTemplate4#getZeroPositionWithTransform");
 	}
 
-	@Redirect(method = "getBoundingBox(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/Vec3i;offset(III)Lnet/minecraft/core/Vec3i;"
-	))
-	private static Vec3i getBoundingBox(Vec3i instance, int x, int y, int z) {
-		return instance.offset(x, y, z, z);
-	}
-
 	@ModifyArg(method = "save", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;newIntegerList([I)Lnet/minecraft/nbt/ListTag;",

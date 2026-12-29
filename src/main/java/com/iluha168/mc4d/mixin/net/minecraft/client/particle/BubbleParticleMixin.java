@@ -17,7 +17,6 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BubbleParticle.class)
@@ -35,12 +34,10 @@ abstract class BubbleParticleMixin extends SingleQuadParticleMixin {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/BubbleParticle;move(DDD)V"
-	))
-	void tick_move(BubbleParticle instance, double x, double y, double z) {
-		instance.move(x, y, z, this.wd);
+	@Definition(id = "zd", field = "Lnet/minecraft/client/particle/BubbleParticle;zd:D")
+	@Expression("?.zd = ?.zd * ?")
+	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void tick_wd(CallbackInfo ci) {
 		this.wd *= 0.85F;
 	}
 

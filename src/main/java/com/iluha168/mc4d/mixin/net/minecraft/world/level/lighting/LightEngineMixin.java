@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.lighting;
 
-import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.lighting.LightEngine4;
@@ -8,7 +7,6 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LightChunk;
 import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.LightEngine;
@@ -71,14 +69,6 @@ class LightEngineMixin implements LightEngine4 {
 		this.lastChunkPos[0] = pos;
 		this.lastChunk[0] = chunk;
 		return chunk;
-	}
-
-	@Redirect(method = { "retainData", "setLightEnabled" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;getZeroNode(II)J"
-	))
-	long retainData(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return SectionPos4.getZeroNode(x, z, pos.w());
 	}
 
 	@Mixin(LightEngine.QueueEntry.class)

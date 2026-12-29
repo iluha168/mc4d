@@ -176,7 +176,7 @@ public enum DirectionMixin implements Direction4 {
 
 	@WrapMethod(method = "getApproximateNearest(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/core/Direction;")
 	private static Direction getApproximateNearest(Vec3 vec, Operation<Direction> original) {
-		return vec instanceof Vec4 vec4 ? Direction4.getApproximateNearest(vec4) : original.call(vec);
+		return vec instanceof Vec4 ? original.call(vec) : Direction4.getApproximateNearest(vec.x, vec.y, vec.z, 0.0);
 	}
 
 	@Overwrite

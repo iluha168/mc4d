@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.trunkplacers;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.BlockPos;
@@ -23,17 +22,6 @@ import java.util.function.BiConsumer;
 
 @Mixin(UpwardsBranchingTrunkPlacer.class)
 class UpwardsBranchingTrunkPlacerMixin {
-	@Redirect(method = "placeTrunk", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-	))
-	private BlockPos.MutableBlockPos placeTrunk(
-		BlockPos.MutableBlockPos logPos, int x, int y, int z,
-		@Local(argsOnly = true, name = "origin") BlockPos origin
-	) {
-		return logPos.set(x, y, z, origin.getW());
-	}
-
 	@Inject(method = "placeBranch", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;getX()I"

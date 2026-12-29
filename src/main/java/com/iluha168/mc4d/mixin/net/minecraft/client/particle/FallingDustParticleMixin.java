@@ -24,7 +24,6 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FallingDustParticle.class)
@@ -32,15 +31,8 @@ abstract class FallingDustParticleMixin extends SingleQuadParticleMixin {
 	@Definition(id = "zo", field = "Lnet/minecraft/client/particle/FallingDustParticle;zo:D")
 	@Expression("this.zo = @(?)")
 	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void tick_wo(CallbackInfo ci) {
+	void tick(CallbackInfo ci) {
 		this.wo = this.w();
-	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/FallingDustParticle;move(DDD)V"
-	))
-	void tick_move(FallingDustParticle instance, double x, double y, double z) {
-		instance.move(x, y, z, this.wd);
 	}
 
 	@Mixin(FallingDustParticle.Provider.class)

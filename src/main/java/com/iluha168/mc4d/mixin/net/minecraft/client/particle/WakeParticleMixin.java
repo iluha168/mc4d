@@ -2,6 +2,8 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.util.Err4;
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SpriteSet;
@@ -65,12 +67,10 @@ abstract class WakeParticleMixin extends SingleQuadParticleMixin {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/WakeParticle;move(DDD)V"
-	))
-	void tick_move(WakeParticle instance, double xa, double ya, double za) {
-		instance.move(xa, ya, za, this.wd);
+	@Definition(id = "zd", field = "Lnet/minecraft/client/particle/WakeParticle;zd:D")
+	@Expression("?.zd = ?.zd * ?")
+	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void tick_wd(CallbackInfo ci) {
 		this.wd *= 0.98F;
 	}
 

@@ -1,14 +1,12 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.state;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.util.Mth4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.lib.apache.commons.ArrayUtils;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.phys.Vec3;
@@ -27,13 +25,6 @@ class BlockBehaviourMixin {
 
 	@Mixin(BlockBehaviour.Properties.class)
 	static class PropertiesMixin {
-		@Redirect(method = {"lambda$offsetType$0", "lambda$offsetType$1"}, at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/util/Mth;getSeed(III)J"
-		))
-		private static long offsetType_seed(int x, int y, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-			return Mth4.getSeed(x, y, z, pos.getW());
-		}
 		@Redirect(method = {"lambda$offsetType$0", "lambda$offsetType$1"}, at = @At(
 			value = "NEW",
 			target = "(DDD)Lnet/minecraft/world/phys/Vec3;"

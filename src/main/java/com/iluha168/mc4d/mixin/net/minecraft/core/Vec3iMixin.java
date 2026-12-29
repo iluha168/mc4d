@@ -119,22 +119,6 @@ public abstract class Vec3iMixin implements Vec4i {
 		throw Err4.arguments3("Vec4i#offset");
 	}
 
-	@Redirect(method = "offset(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/core/Vec3i;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/Vec3i;offset(III)Lnet/minecraft/core/Vec3i;"
-	))
-	Vec3i offset(Vec3i This, int x, int y, int z, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-		return This.offset(x, y, z, vec.getW());
-	}
-
-	@Redirect(method = "subtract", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/Vec3i;offset(III)Lnet/minecraft/core/Vec3i;"
-	))
-	Vec3i subtract(Vec3i This, int x, int y, int z, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-		return This.offset(x, y, z, -vec.getW());
-	}
-
 	@Redirect(method = "multiply(I)Lnet/minecraft/core/Vec3i;", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/Vec3i;"

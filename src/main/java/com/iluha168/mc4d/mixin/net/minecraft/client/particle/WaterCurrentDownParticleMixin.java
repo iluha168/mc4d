@@ -18,7 +18,6 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(WaterCurrentDownParticle.class)
@@ -71,13 +70,11 @@ abstract class WaterCurrentDownParticleMixin extends SingleQuadParticleMixin {
 		this.wd = this.wd + this.radius * (cosAngle * this.spinUw + sinAngle * this.spinVw);
 		return cosAngle * this.spinUz + sinAngle * this.spinVz;
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/WaterCurrentDownParticle;move(DDD)V"
-	))
-	void tick_move(WaterCurrentDownParticle instance, double xa, double ya, double za) {
+	@Definition(id = "zd", field = "Lnet/minecraft/client/particle/WaterCurrentDownParticle;zd:D")
+	@Expression("?.zd = ?.zd * ?")
+	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void tick_wd(CallbackInfo ci) {
 		this.wd *= 0.07;
-		instance.move(xa, ya, za, this.wd);
 	}
 
 	@Mixin(WaterCurrentDownParticle.Provider.class)

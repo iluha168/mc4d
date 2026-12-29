@@ -15,16 +15,15 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 class SporeBlossomBlockMixin {
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V",
-		ordinal = 0
+		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
 	))
-	void animateTick_addParticleFalling(
+	void animateTick_addParticle(
 		Level instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		final double wFalling = pos.getW() + random.nextDouble();
-		instance.addParticle(particle, x, y, z, wFalling, xd, yd, zd, zd);
+		final double w = pos.getW() + random.nextDouble();
+		instance.addParticle(particle, x, y, z, w, xd, yd, zd, zd);
 	}
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",
@@ -36,17 +35,5 @@ class SporeBlossomBlockMixin {
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
 		return ambientPos.set(x, y, z, pos.getW() + Mth.nextInt(random, -10, 10));
-	}
-	@Redirect(method = "animateTick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V",
-		ordinal = 1
-	))
-	void animateTick_addParticleAmbient(
-		Level instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd,
-		@Local(name = "ambientPos") BlockPos.MutableBlockPos ambientPos,
-		@Local(argsOnly = true, name = "random") RandomSource random
-	) {
-		instance.addParticle(particle, x, y, z, ambientPos.getW() + random.nextDouble(), xd, yd, zd, zd);
 	}
 }

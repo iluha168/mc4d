@@ -3,18 +3,15 @@ package com.iluha168.mc4d.mixin.net.minecraft.server;
 import com.iluha168.mc4d.api.net.minecraft.server.MinecraftServer4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.Vec2;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
@@ -54,18 +51,11 @@ class MinecraftServerMixin implements MinecraftServer4 {
 
 	// TODO everything else
 
-	@Redirect(method = "setInitialSpawn", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/storage/LevelData$RespawnData;of(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;FF)Lnet/minecraft/world/level/storage/LevelData$RespawnData;"
-	))
-	private static LevelData.RespawnData setInitialSpawn_of(ResourceKey<Level> dimension, BlockPos pos, float yaw, float pitch) {
-		return LevelData4.RespawnData.of(dimension, pos, yaw, pitch, pitch, yaw);
-	}
 	@ModifyArg(method = "setInitialSpawn", index = 1, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/PlayerSpawnFinder;getSpawnPosInChunk(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/ChunkPos;)Lnet/minecraft/core/BlockPos;"
 	))
-	private static ChunkPos setInitialSpawn_getSpawnPosInChunk(ChunkPos chunkPos, @Local(name = "spawnChunk") ChunkPos spawnChunk) {
+	private static ChunkPos setInitialSpawn(ChunkPos chunkPos, @Local(name = "spawnChunk") ChunkPos spawnChunk) {
 		// TODO spawnChunk.w() + wChunkOffset <-- need to add W offsets
 		chunkPos.setW(spawnChunk.w());
 		return chunkPos;

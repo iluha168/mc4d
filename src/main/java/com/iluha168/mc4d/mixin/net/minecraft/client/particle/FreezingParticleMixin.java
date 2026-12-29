@@ -13,7 +13,6 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FreezingParticle.class)
@@ -34,15 +33,8 @@ abstract class FreezingParticleMixin extends SingleQuadParticleMixin {
 	@Definition(id = "z", field = "Lnet/minecraft/client/particle/FreezingParticle;z:D")
 	@Expression("this.zo = this.z")
 	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void tick_wo(CallbackInfo ci) {
+	void tick(CallbackInfo ci) {
 		this.wo = this.w();
-	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/FreezingParticle;move(DDD)V"
-	))
-	void tick_move(FreezingParticle instance, double xa, double ya, double za) {
-		instance.move(xa, ya, za, this.wd);
 	}
 
 	@Mixin(FreezingParticle.Provider.class)

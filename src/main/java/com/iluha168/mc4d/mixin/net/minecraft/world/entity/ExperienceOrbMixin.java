@@ -1,18 +1,14 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,8 +17,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.Optional;
 
 @Mixin(ExperienceOrb.class)
 abstract class ExperienceOrbMixin extends EntityMixin {
@@ -52,23 +46,6 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 	))
 	Vec3 init_randomMovement(Vec3 original) {
 		return new Vec4(original.x, original.y, original.z, (this.random.nextDouble() * 0.2 - 0.1) * 2.0);
-	}
-
-	@Redirect(method = "unstuckIfPossible", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB unstuckIfPossible_ofSize(Vec3 center, double sizeX, double sizeY, double sizeZ) {
-		return AABB4.ofSize((Vec4) center, sizeX, sizeY, sizeZ, sizeZ);
-	}
-	@Redirect(method = "unstuckIfPossible", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;findFreePosition(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/Vec3;DDD)Ljava/util/Optional;"
-	))
-	Optional<Vec3> unstuckIfPossible_findFreePosition(
-		Level instance, Entity source, VoxelShape allowedCenters, Vec3 preferredCenter, double sizeX, double sizeY, double sizeZ
-	) {
-		return instance.findFreePosition(source, allowedCenters, preferredCenter, sizeX, sizeY, sizeZ, sizeZ);
 	}
 
 	@Redirect(method = "tick", at = @At(

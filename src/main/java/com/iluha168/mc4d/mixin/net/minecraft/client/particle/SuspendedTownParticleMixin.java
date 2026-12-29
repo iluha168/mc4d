@@ -56,12 +56,10 @@ abstract class SuspendedTownParticleMixin extends SingleQuadParticleMixin {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/SuspendedTownParticle;move(DDD)V"
-	))
-	void tick_move(SuspendedTownParticle instance, double xa, double ya, double za) {
-		instance.move(xa, ya, za, this.wd);
+	@Definition(id = "zd", field = "Lnet/minecraft/client/particle/SuspendedTownParticle;zd:D")
+	@Expression("?.zd = ?.zd * ?")
+	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void tick_wd(CallbackInfo ci) {
 		this.wd *= 0.99;
 	}
 

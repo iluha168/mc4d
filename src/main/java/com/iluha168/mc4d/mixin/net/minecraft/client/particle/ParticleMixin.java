@@ -212,13 +212,6 @@ abstract class ParticleMixin implements Particle4 {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/Particle;move(DDD)V"
-	))
-	void tick_move(Particle instance, double xa, double ya, double za) {
-		instance.move(xa, ya, za, this.wd);
-	}
 	@Expression("1.1")
 	@Inject(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
 	void tick_speedUpWhenYMotionIsBlocked(CallbackInfo ci) {

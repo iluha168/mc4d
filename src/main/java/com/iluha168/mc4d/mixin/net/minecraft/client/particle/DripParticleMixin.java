@@ -7,14 +7,12 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.DripParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(DripParticle.class)
@@ -25,13 +23,6 @@ abstract class DripParticleMixin extends SingleQuadParticleMixin {
 	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
-	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/DripParticle;move(DDD)V"
-	))
-	void tick_move(DripParticle instance, double x, double y, double z) {
-		instance.move(x, y, z, this.wd);
 	}
 	@Inject(method = "tick", at = @At(
 		value = "CONSTANT",
@@ -44,14 +35,6 @@ abstract class DripParticleMixin extends SingleQuadParticleMixin {
 
 	@Mixin(targets = "net.minecraft.client.particle.DripParticle$DripHangParticle")
 	abstract static class DripHangParticleMixin extends DripParticleMixin {
-		@Redirect(method = "preMoveUpdate", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
-		))
-		void preMoveUpdate(ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd) {
-			instance.addParticle(particle, x, y, z, this.w(), xd, yd, zd, this.wd);
-		}
-
 		@Inject(method = "postMoveUpdate", at = @At("HEAD"))
 		void postMoveUpdate(CallbackInfo ci) {
 			this.wd = this.wd() * 0.02;

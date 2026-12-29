@@ -6,7 +6,6 @@ import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Relative4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.portal.TeleportTransition4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
@@ -39,8 +38,6 @@ import net.minecraft.util.DevUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -487,13 +484,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	) {
 		this.restituteMovementAfterCollisions(effectPos, effectState, xCollision, zCollision, wCollision.get(), movement);
 	}
-	@Redirect(method = "move", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 moveBlockSpeedFactor(Vec3 instance, double xScale, double yScale, double zScale) {
-		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
-	}
 
 	@Overwrite
 	@Deprecated
@@ -724,14 +714,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.setPos(cx, y, cz, cw);
 	}
 
-	@Redirect(method = "snapTo(Lnet/minecraft/world/phys/Vec3;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDD)V"
-	))
-	void snapTo4(Entity entity, double x, double y, double z, @Local(argsOnly = true, name = "pos") Vec3 pos) {
-		entity.snapTo(x, y, z, ((Vec4) pos).w);
-	}
-
 	@Overwrite
 	@Deprecated
 	public void snapTo(double x, double y, double z) {
@@ -881,14 +863,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Redirect(method = "push(Lnet/minecraft/world/entity/Entity;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void push_other(Entity instance, double xa, double ya, double za, @Share("wa") LocalDoubleRef wa) {
 		instance.push(xa, ya, za, wa.get());
-	}
-
-	@Redirect(method = "push(Lnet/minecraft/world/phys/Vec3;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;push(DDD)V"
-	))
-	void push(Entity instance, double xa, double ya, double za, @Local(argsOnly = true, name = "impulse") Vec3 impulse) {
-		instance.push(xa, ya, za, ((Vec4) impulse).w);
 	}
 
 	@Overwrite
@@ -1082,29 +1056,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	void load_setYBodyRot(Entity instance, float yBodyRot) {
 		instance.setYBodyRot(yBodyRot, this.getWRot());
 	}
-	@Redirect(method = "load", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;setRot(FF)V"
-	))
-	void load_setRot(Entity instance, float yRot, float xRot) {
-		this.setRot(yRot, xRot, this.getWRot(), this.getVRot());
-	}
-
-	@Redirect(method = "spawnAtLocation(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/entity/item/ItemEntity;", at = @At(
-		value = "NEW",
-		target = "(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"
-	))
-	ItemEntity spawnAtLocation(Level level, double x, double y, double z, ItemStack itemStack, @Local(argsOnly = true, name = "offset") Vec3 offset) {
-		return ItemEntity4.from(level, x, y, z, this.getW() + ((Vec4) offset).w, itemStack);
-	}
-
-	@Redirect(method = "isInWall", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;ofSize(Lnet/minecraft/world/phys/Vec3;DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB isInWall(Vec3 center, double sizeX, double sizeY, double sizeZ) {
-		return AABB4.ofSize((Vec4) center, sizeX, sizeY, sizeZ, sizeX);
-	}
 
 	// TODO positionRider
 	// TODO getVehicleAttachmentPoint
@@ -1205,19 +1156,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 			.subtract(Vec4.leftFromRotation     (rotation).scale(Mth.sin(armOffset)));
 	}
 
-	@Redirect(method = "sendBubbleColumnParticles", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerLevel;sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"
-	))
-	private static int sendBubbleColumnParticles(
-		ServerLevel instance, ParticleOptions particle, double x, double y, double z, int count, double xDist, double yDist, double zDist, double speed,
-		@Local(argsOnly = true, name = "pos") BlockPos pos,
-		@Local(name = "random") RandomSource random
-	) {
-		final double w = pos.getW() + random.nextDouble();
-		return instance.sendParticles(particle, x, y, z, w, count, xDist, yDist, zDist, zDist, speed);
-	}
-
 	@Overwrite
 	@Deprecated
 	protected void moveTowardsClosestSpace(double x, double y, double z) {
@@ -1291,14 +1229,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 				? ArrayUtils.add(args, args.length - 1, this.getW())
 				: ArrayUtils.add(args, this.getW())
 		);
-	}
-
-	@Redirect(method = "copyPosition", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"
-	))
-	void copyPosition(Entity This, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "target") Entity target) {
-		This.snapTo(x, y, z, target.getW(), yRot, xRot, target.getWRot(), target.getVRot());
 	}
 
 	@Redirect(method = "calculatePassengerTransition", at = @At(

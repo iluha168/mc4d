@@ -10,10 +10,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -26,14 +24,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 class BaseSpawnerMixin {
 	@Shadow
 	private int spawnRange;
-
-	@Redirect(method = "isNearPlayer", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;hasNearbyAlivePlayer(DDDD)Z"
-	))
-	boolean isNearPlayer(Level instance, double x, double y, double z, double range, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return instance.hasNearbyAlivePlayer(x, y, z, pos.getW() + 0.5, range);
-	}
 
 	@Definition(id = "zP", local = @Local(type = double.class, name = "zP"))
 	@Expression("zP = @(?)")
@@ -66,23 +56,9 @@ class BaseSpawnerMixin {
 	}
 	@Redirect(method = "serverTick", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/EntityType;getSpawnAABB(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	AABB serverTick_getSpawnAABB(EntityType<?> instance, double x, double y, double z, @Local(name = "spawnPos") Vec3 spawnPos) {
-		return instance.getSpawnAABB(x, y, z, ((Vec4) spawnPos).w);
-	}
-	@Redirect(method = "lambda$serverTick$1", at = @At(
-		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"
 	))
-	private static void serverTick_snapTo(Entity e, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "spawnPos") Vec3 spawnPos) {
-		e.snapTo(new Vec4(x, y, z, ((Vec4) spawnPos).w), yRot, xRot);
-	}
-	@Redirect(method = "serverTick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"
-	))
-	void serverTick_snapTo(Entity entity, double x, double y, double z, float yRot, float xRot) {
+	void serverTick(Entity entity, double x, double y, double z, float yRot, float xRot) {
 		entity.snapTo(new Vec4(x, y, z, entity.getW()), yRot, xRot);
 	}
 }

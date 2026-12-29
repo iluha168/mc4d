@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FallingParticle.class)
@@ -112,13 +111,11 @@ abstract class FallingParticleMixin extends SingleQuadParticleMixin {
 		wa.set(wa.get() + relativeAge * (swirlCos * this.spinUw + original * this.spinVw) * this.windBig);
 		return swirlCos * this.spinUz + original * this.spinVz;
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/FallingParticle;move(DDD)V"
-	))
-	void tick_move(FallingParticle instance, double x, double y, double z, @Share("wa") LocalDoubleRef wa) {
+	@Definition(id = "zd", field = "Lnet/minecraft/client/particle/FallingParticle;zd:D")
+	@Expression("?.zd = ?.zd + ?")
+	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void tick_wd(CallbackInfo ci, @Share("wa") LocalDoubleRef wa) {
 		this.wd += wa.get() * 0.0025F;
-		instance.move(x, y, z, this.wd);
 	}
 	@Definition(id = "zd", field = "Lnet/minecraft/client/particle/FallingParticle;zd:D")
 	@Expression("this.zd == 0.0")

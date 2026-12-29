@@ -5,8 +5,6 @@ import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -29,7 +27,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -99,13 +96,6 @@ public abstract class LevelMixin implements Level4 {
 	private static boolean isInValidBoundsHorizontal(int x, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		final int chunkW = SectionPos.blockToSectionCoord(pos.getW());
 		return ChunkPos4.isValid(x, z, chunkW);
-	}
-
-	@Definition(id = "getChunk", method = "Lnet/minecraft/world/level/Level;getChunk(II)Lnet/minecraft/world/level/chunk/LevelChunk;")
-	@Expression("this.getChunk(?, ?)")
-	@Redirect(method = { "getChunkAt", "getBlockState" }, at = @At("MIXINEXTRAS:EXPRESSION"))
-	LevelChunk getChunkAt(Level This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(pos.getW()));
 	}
 
 	@Overwrite
@@ -217,7 +207,6 @@ public abstract class LevelMixin implements Level4 {
 	@Override
 	public void addParticle(ParticleOptions particle, boolean overrideLimiter, boolean alwaysShow, double x, double y, double z, double w, double xd, double yd, double zd, double wd) {}
 
-
 	@Overwrite
 	@Deprecated
 	public void addAlwaysVisibleParticle(ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd) {
@@ -238,21 +227,6 @@ public abstract class LevelMixin implements Level4 {
 	// TODO explode
 	// TODO explode
 	// TODO explode
-
-	@Redirect(method = "isLoaded", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/chunk/ChunkSource;hasChunk(II)Z"
-	))
-	boolean isLoaded(ChunkSource instance, int x, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return instance.hasChunk(x, z, SectionPos.blockToSectionCoord(pos.getW()));
-	}
-
-	@Definition(id = "getChunk", method = "Lnet/minecraft/world/level/Level;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;")
-	@Expression("this.getChunk(?, ?, ?, ?)")
-	@Redirect(method = "loadedAndEntityCanStandOnFace", at = @At("MIXINEXTRAS:EXPRESSION"))
-	ChunkAccess loadedAndEntityCanStandOnFace(Level This, int chunkX, int chunkZ, ChunkStatus status, boolean loadOrGenerate, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(pos.getW()), status, loadOrGenerate);
-	}
 
 	@Redirect(method = "getWorldBorderAdjustedRespawnData", at = @At(
 		value = "INVOKE",

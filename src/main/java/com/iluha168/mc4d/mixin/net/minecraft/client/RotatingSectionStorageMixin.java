@@ -28,13 +28,6 @@ class RotatingSectionStorageMixin<T extends RotatingSectionStorage.Value> implem
 	@Shadow @Final private int sectionGridSizeXZ; // W too
 	@Shadow private SectionPos centerSectionPos;
 
-	@Redirect(method = "<init>", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;of(III)Lnet/minecraft/core/SectionPos;"
-	))
-	SectionPos init_centerSectionPos(int x, int y, int z) {
-		return SectionPos4.of(x, y, z, z);
-	}
 	@Definition(id = "totalSections", local = @Local(type = int.class, name = "totalSections"))
 	@Expression("totalSections = @(?)")
 	@ModifyExpressionValue(method = "<init>", at = @At("MIXINEXTRAS:EXPRESSION"))

@@ -50,12 +50,10 @@ abstract class WaterDropParticleMixin extends SingleQuadParticleMixin {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/WaterDropParticle;move(DDD)V"
-	))
-	void tick_move(WaterDropParticle instance, double x, double y, double z) {
-		instance.move(x, y, z, this.wd);
+	@Definition(id = "zd", field = "Lnet/minecraft/client/particle/WaterDropParticle;zd:D")
+	@Expression("?.zd = ?.zd * 0.9800000190734863")
+	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
+	void tick_wd(CallbackInfo ci) {
 		this.wd *= 0.98F;
 	}
 	@Inject(method = "tick", at = @At(

@@ -1,15 +1,12 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.sugar.Local;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.BlockGetter;
@@ -19,8 +16,6 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.Optional;
 import java.util.function.BiFunction;
@@ -28,14 +23,6 @@ import java.util.function.Function;
 
 @Mixin(BlockGetter.class)
 public interface BlockGetterMixin {
-	@Redirect(method = { "lambda$isBlockInLine$0", "lambda$isBlockInLine$1", "lambda$clip$1" }, at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/Direction;getApproximateNearest(DDD)Lnet/minecraft/core/Direction;"
-	))
-	private static Direction isBlockInLine$0(double dx, double dy, double dz, @Local(name = "delta") Vec3 delta) {
-		return Direction4.getApproximateNearest(dx, dy, dz, ((Vec4) delta).w);
-	}
-
 	/**
 	 * @author iluha168
 	 * @reason TODO Way too tightly coupled with 3D. Replace with a thousand mixins.

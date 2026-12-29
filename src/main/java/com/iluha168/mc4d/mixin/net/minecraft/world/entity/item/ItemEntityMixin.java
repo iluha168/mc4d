@@ -10,7 +10,6 @@ import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -101,14 +100,6 @@ public abstract class ItemEntityMixin extends EntityMixin implements ItemEntity4
 	))
 	void tick_moveTowardsClosestSpace(ItemEntity instance, double x, double y, double z) {
 		instance.moveTowardsClosestSpace(x, y, z, this.getW());
-	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 tick_multiply(Vec3 instance, double xScale, double yScale, double zScale) {
-		assert xScale == zScale;
-		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
 	}
 	@Definition(id = "floor", method = "Lnet/minecraft/util/Mth;floor(D)I")
 	@Definition(id = "zo", field = "Lnet/minecraft/world/entity/item/ItemEntity;zo:D")

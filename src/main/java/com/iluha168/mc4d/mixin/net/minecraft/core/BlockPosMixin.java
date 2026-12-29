@@ -16,6 +16,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.*;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -55,14 +56,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 	))
 	private static int[] CODEC_createStream(int[] values, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		return ArrayUtils.addAll(values, pos.getW());
-	}
-
-	@Definition(id = "ZERO", field = "Lnet/minecraft/core/BlockPos;ZERO:Lnet/minecraft/core/BlockPos;")
-	@Expression("ZERO = @(?)")
-	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private static BlockPos ZERO(BlockPos ZERO) {
-		ZERO.setW(0);
-		return ZERO;
 	}
 
 	@ModifyArg(method = "<clinit>", at = @At(
@@ -191,17 +184,16 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 	}
 
 	// TODO rotate
+	@WrapMethod(method = "rotate")
+	BlockPos rotate(Rotation rotation, Operation<BlockPos> original) {
+		BlockPos pos = original.call(rotation);
+		pos.setW(this.getW());
+		return pos;
+	}
 
 	@Overwrite
 	public BlockPos cross(Vec3i upVector) {
 		throw Err4.math("No cross product defined for 4D space");
-	}
-
-	@WrapMethod(method = "atY")
-	BlockPos atY(int y, Operation<BlockPos> original) {
-		BlockPos pos = original.call(y);
-		pos.setW(this.getW());
-		return pos;
 	}
 
 	@WrapMethod(method = "mutable")
@@ -440,14 +432,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 			throw Err4.arguments3("BlockPos4.MutableBlockPos#set");
 		}
 
-		@Redirect(method = "set(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/core/BlockPos$MutableBlockPos;", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-		))
-		BlockPos.MutableBlockPos set(BlockPos.MutableBlockPos This, int x, int y, int z, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-			return This.set(x, y, z, vec.getW());
-		}
-
 		@Redirect(method = "set(J)Lnet/minecraft/core/BlockPos$MutableBlockPos;", at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
@@ -533,15 +517,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 		public BlockPos.MutableBlockPos setW(int w) {
 			super.setW(w);
 			return (BlockPos.MutableBlockPos) (Object) this;
-		}
-
-		@ModifyExpressionValue(method = "immutable", at = @At(
-			value = "NEW",
-			target = "(III)Lnet/minecraft/core/BlockPos;"
-		))
-		BlockPos immutable(BlockPos original) {
-			original.setW(this.getW());
-			return original;
 		}
 	}
 }

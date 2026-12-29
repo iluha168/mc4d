@@ -7,7 +7,6 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.PlayerCloudParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,16 +37,9 @@ abstract class PlayerCloudParticleMixin extends SingleQuadParticleMixin {
 
 	@Redirect(method = "tick", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientLevel;getNearestPlayer(DDDDZ)Lnet/minecraft/world/entity/player/Player;"
-	))
-	@Nullable Player tick_getNearestPlayer(ClientLevel instance, double x, double y, double z, double maxDist, boolean filterOutCreative) {
-		return instance.getNearestPlayer(x, y, z, this.w(), maxDist, filterOutCreative);
-	}
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
 		target = "Lnet/minecraft/client/particle/PlayerCloudParticle;setPos(DDD)V"
 	))
-	void tick_setPos(PlayerCloudParticle instance, double x, double y, double z) {
+	void tick(PlayerCloudParticle instance, double x, double y, double z) {
 		instance.setPos(x, y, z, this.w);
 	}
 
