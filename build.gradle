@@ -37,8 +37,12 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(project.java_version)
 
 neoForge {
-    // Specify the version of NeoForge to use.
-    version = project.neo_version
+    enable {
+        // Specify the version of NeoForge to use.
+        version = project.neo_version
+        // for injected-interfaces.json to work in CI.
+        disableRecompilation = false
+    }
 
     interfaceInjectionData {
         from file('src/main/resources/META-INF/injected-interfaces.json')
