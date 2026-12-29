@@ -2,20 +2,15 @@ package com.iluha168.mc4d.api.net.minecraft.world.phys;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.util.Err4;
-import com.mojang.serialization.Codec;
-import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.EnumSet;
-import java.util.List;
 
 import static com.iluha168.mc4d.math.MathHelpers.det3;
 
@@ -25,30 +20,6 @@ import static com.iluha168.mc4d.math.MathHelpers.det3;
  * Callers should be oblivious that they work with 4D vectors.
  */
 public class Vec4 extends Vec3 {
-	public static final Codec<Vec4> CODEC = Codec.DOUBLE
-		.listOf()
-		.comapFlatMap(
-			input -> Util
-				.fixedSize(input, 4)
-				.map(doubles -> new Vec4(doubles.getFirst(), doubles.get(1), doubles.get(2), doubles.get(3))),
-			pos -> List.of(pos.x, pos.y, pos.z, pos.w)
-		);
-
-	public static final StreamCodec<ByteBuf, Vec4> STREAM_CODEC = new StreamCodec<>() {
-		@Override
-		public @NonNull Vec4 decode(ByteBuf input) {
-			return new Vec4(input.readDouble(), input.readDouble(), input.readDouble(), input.readDouble());
-		}
-
-		@Override
-		public void encode(ByteBuf output, Vec4 value) {
-			output.writeDouble(value.x);
-			output.writeDouble(value.y);
-			output.writeDouble(value.z);
-			output.writeDouble(value.w);
-		}
-	};
-
 	public static final Vec4 ZERO = new Vec4(0.0, 0.0, 0.0, 0.0);
 
 	public final double w;

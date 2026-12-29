@@ -63,15 +63,6 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 		return SectionPos4.of(x, y, z, z);
 	}
 
-	@Redirect(method = { "readAdditionalSaveData", "addAdditionalSaveData" }, at = @At(
-		value = "FIELD",
-		target = "Lnet/minecraft/world/phys/Vec3;CODEC:Lcom/mojang/serialization/Codec;",
-		opcode = Opcodes.GETSTATIC
-	))
-	Codec<Vec4> readAdditionalSaveData_CODEC() {
-		return Vec4.CODEC;
-	}
-
 	@Redirect(method = "tick", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/ServerPlayer;absSnapTo(DDDFF)V"
@@ -250,14 +241,6 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 
 	@Mixin(ServerPlayer.SavedPosition.class)
 	static class SavedPositionMixin {
-		@ModifyExpressionValue(method = "lambda$static$0", at = @At(
-			value = "FIELD",
-			target = "Lnet/minecraft/world/phys/Vec3;CODEC:Lcom/mojang/serialization/Codec;",
-			opcode = Opcodes.GETSTATIC
-		))
-		private static Codec<Vec4> CODEC_Pos(Codec<Vec3> original) {
-			return Vec4.CODEC;
-		}
 		@ModifyExpressionValue(method = "lambda$static$0", at = @At(
 			value = "FIELD",
 			target = "Lnet/minecraft/world/phys/Vec2;CODEC:Lcom/mojang/serialization/Codec;",

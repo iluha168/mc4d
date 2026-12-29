@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.core;
 
 import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -38,7 +37,7 @@ public interface PositionAndRotationMixin extends PositionAndRotation4 {
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static StreamCodec<ByteBuf, PositionAndRotation> STREAM_CODEC(StreamCodec<ByteBuf, PositionAndRotation> original) {
 		return StreamCodec.composite(
-			Vec4.STREAM_CODEC, value -> (Vec4) value.position(),
+			Vec3.STREAM_CODEC, PositionAndRotation::position,
 			ByteBufCodecs.FLOAT, PositionAndRotation::yRot,
 			ByteBufCodecs.FLOAT, PositionAndRotation::xRot,
 			ByteBufCodecs.FLOAT, PositionAndRotation::wRot,

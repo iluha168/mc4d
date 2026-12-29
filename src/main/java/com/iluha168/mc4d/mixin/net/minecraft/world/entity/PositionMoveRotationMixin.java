@@ -80,8 +80,8 @@ public abstract class PositionMoveRotationMixin implements PositionMoveRotation4
 		Function4<Vec3, Vec3, Float, Float, PositionMoveRotation> constructor
 	) {
 		return StreamCodec.composite(
-			Vec4.STREAM_CODEC, getter1.andThen(Vec4.class::cast),
-			Vec4.STREAM_CODEC, getter2.andThen(Vec4.class::cast),
+			codec1, getter1,
+			codec2, getter2,
 			codec3, getter3,
 			codec4, getter4,
 			codec4, PositionMoveRotation4::wRot,

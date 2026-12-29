@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity.vehicle.minecart;
 
 import com.iluha168.mc4d.api.net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.datafixers.util.Function5;
@@ -57,8 +56,8 @@ class NewMinecartBehaviorMixin implements NewMinecartBehavior4 {
 			Function5<Vec3, Vec3, Float, Float, Float, NewMinecartBehavior.MinecartStep> constructor
 		) {
 			return StreamCodec.composite(
-				Vec4.STREAM_CODEC, getter1.andThen(Vec4.class::cast),
-				Vec4.STREAM_CODEC, getter2.andThen(Vec4.class::cast),
+				codec1, getter1,
+				codec2, getter2,
 				codec3, getter3,
 				codec4, getter4,
 				codec4, NewMinecartBehavior4.MinecartStep::wRot,

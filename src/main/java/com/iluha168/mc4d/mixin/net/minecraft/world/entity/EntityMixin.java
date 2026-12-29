@@ -1005,14 +1005,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return this.shouldRenderAtSqrDistance(distance);
 	}
 
-	@Redirect(method = { "saveWithoutId", "load" }, at = @At(
-		value = "FIELD",
-		target = "Lnet/minecraft/world/phys/Vec3;CODEC:Lcom/mojang/serialization/Codec;",
-		opcode = Opcodes.GETSTATIC
-	))
-	Codec<Vec4> saveWithoutId_PosAndMotion_CODEC() {
-		return Vec4.CODEC;
-	}
 	@Redirect(method = "saveWithoutId", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"

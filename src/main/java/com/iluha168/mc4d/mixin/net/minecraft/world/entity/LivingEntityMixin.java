@@ -16,7 +16,6 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
-import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
@@ -137,15 +136,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	void baseTick(CallbackInfo ci) {
 		this.wHeadRotO = this.wHeadRot;
 		this.wBodyRotO = this.wBodyRot;
-	}
-
-	@Redirect(method = { "addAdditionalSaveData", "readAdditionalSaveData" }, at = @At(
-		value = "FIELD",
-		target = "Lnet/minecraft/world/phys/Vec3;CODEC:Lcom/mojang/serialization/Codec;",
-		opcode = Opcodes.GETSTATIC
-	))
-	Codec<Vec4> addAdditionalSaveData() {
-		return Vec4.CODEC;
 	}
 
 	@Redirect(method = "tickEffects", at = @At(
