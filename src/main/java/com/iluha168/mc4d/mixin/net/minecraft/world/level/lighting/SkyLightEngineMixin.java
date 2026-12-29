@@ -172,8 +172,8 @@ class SkyLightEngineMixin {
 		int startY = Math.max(lowestSourceY, worldBottomY);
 
 		for (long sectionNode = SectionPos4.asLong(sectionX, SectionPos.blockToSectionCoord(startY), sectionZ, sectionW);
-		     !this.storage().isAboveData(sectionNode);
-		     sectionNode = SectionPos.offset(sectionNode, Direction.UP)
+			!this.storage().isAboveData(sectionNode);
+			sectionNode = SectionPos.offset(sectionNode, Direction.UP)
 		) {
 			if (this.storage().storingLightForSection(sectionNode)) {
 				int sectionBottomY = SectionPos.sectionToBlockCoord(SectionPos.y(sectionNode));

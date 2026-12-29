@@ -261,7 +261,7 @@ class VoxelShapeMixin implements VoxelShape4 {
 		if (Math.abs(distance) < Shapes.EPSILON) {
 			return 0.0;
 		}
-		
+
 		AxisCycle inverse = transform.inverse();
 		Direction.Axis aAxis = inverse.cycle(Direction.Axis.X); // aAxis must always be the axis we are trying to move on!
 		Direction.Axis bAxis = inverse.cycle(Direction.Axis.Y);

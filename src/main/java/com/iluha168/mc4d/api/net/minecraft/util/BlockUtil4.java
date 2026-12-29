@@ -30,9 +30,9 @@ public interface BlockUtil4 {
 
 	static int packDifferenceInPosition(BlockPos pos, BlockPos testPos, int xRadius, int yRadius, int zRadius, int wRadius) {
 		if (xRadius <= BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS
-		 && yRadius <= BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS
-		 && zRadius <= BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS
-		 && wRadius <= BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS
+		&& yRadius <= BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS
+		&& zRadius <= BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS
+		&& wRadius <= BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS
 		) {
 			final int xDiff = checkDifferenceInBounds(testPos.getX(), pos.getX());
 			final int yDiff = checkDifferenceInBounds(testPos.getY(), pos.getY());

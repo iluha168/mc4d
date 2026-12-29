@@ -32,11 +32,11 @@ public interface LevelReader4 extends CollisionGetter4, BiomeResolver4 {
 		for (int xprobe = minX; xprobe <= maxX; xprobe++)
 			for (int zprobe = minZ; zprobe <= maxZ; zprobe++)
 				for (int wprobe = minW; wprobe <= maxW; wprobe++) {
-                    int height = this.getHeight(type, xprobe, zprobe, wprobe);
-                    if (height >= requiredMinY && height <= requiredMaxY) {
-                        return true;
-                    }
-                }
+					int height = this.getHeight(type, xprobe, zprobe, wprobe);
+					if (height >= requiredMinY && height <= requiredMaxY) {
+						return true;
+					}
+				}
 		return false;
 	}
 

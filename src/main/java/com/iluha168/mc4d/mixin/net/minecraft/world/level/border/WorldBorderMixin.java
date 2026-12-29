@@ -103,7 +103,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		if (!(aabb instanceof AABB4 aabb4)) throw Err4.container3();
 		return instance.isWithinBounds4(minX, minZ, aabb4.minW, maxX, maxZ, aabb4.maxW - Mth.EPSILON);
 	}
-	
+
 	@Overwrite
 	@Deprecated
 	private boolean isWithinBounds(double minX, double minZ, double maxX, double maxZ) {
@@ -113,7 +113,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	public boolean isWithinBounds4(double minX, double minZ, double minW, double maxX, double maxZ, double maxW) {
 		return this.isWithinBounds4(minX, minZ, minW) && this.isWithinBounds4(maxX, maxZ, maxW);
 	}
-	
+
 	@Overwrite
 	@Deprecated
 	public boolean isWithinBounds(double x, double z) {
@@ -123,7 +123,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	public boolean isWithinBounds4(double x, double z, double w) {
 		return this.isWithinBounds4(x, z, w, 0.0);
 	}
-	
+
 	@Overwrite
 	@Deprecated
 	public boolean isWithinBounds(double x, double z, double margin) {
@@ -135,7 +135,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 			&& z >= this.getMinZ() - margin && z < this.getMaxZ() + margin
 			&& w >= this.getMinW() - margin && w < this.getMaxW() + margin;
 	}
-	
+
 	@Redirect(method = "clampToBounds(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/border/WorldBorder;clampToBounds(DDD)Lnet/minecraft/core/BlockPos;"
@@ -151,7 +151,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		if (!(position instanceof Vec4 position4)) throw Err4.container3();
 		return instance.clampToBounds(x, y, z, position4.w);
 	}
-	
+
 	@Overwrite
 	@Deprecated
 	public BlockPos clampToBounds(double x, double y, double z) {
@@ -161,7 +161,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	public BlockPos clampToBounds(double x, double y, double z, double w) {
 		return BlockPos.containing(this.clampVec4ToBound(x, y, z, w));
 	}
-	
+
 	@Redirect(method = "clampVec3ToBound(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/border/WorldBorder;clampVec3ToBound(DDD)Lnet/minecraft/world/phys/Vec3;"
@@ -170,7 +170,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		if (!(position instanceof Vec4 position4)) throw Err4.container3();
 		return instance.clampVec4ToBound(x, y, z, position4.w);
 	}
-	
+
 	@Overwrite
 	public Vec3 clampVec3ToBound(double x, double y, double z) {
 		throw Err4.arguments3("WorldBorder4#clampVec4ToBound");

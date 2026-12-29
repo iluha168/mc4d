@@ -48,9 +48,9 @@ class FireworkParticlesMixin {
 		@Override
 		public void init_finish(double w, double xd, double yd, double zd, double wd) {
 			super.init_finish(w);
-            this.xd = xd;
-            this.yd = yd;
-            this.zd = zd;
+			this.xd = xd;
+			this.yd = yd;
+			this.zd = zd;
 			this.wd = wd;
 		}
 

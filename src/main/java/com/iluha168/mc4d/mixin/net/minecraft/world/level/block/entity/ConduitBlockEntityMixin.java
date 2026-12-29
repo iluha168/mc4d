@@ -136,7 +136,7 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	))
 	private static Vec3 animationTick_velocity(
 		double x, double y, double z,
-	    @Local(argsOnly = true, name = "destroyTarget") Entity destroyTarget,
+		@Local(argsOnly = true, name = "destroyTarget") Entity destroyTarget,
 		@Local(name = "random") RandomSource random
 	) {
 		final float randw = (-0.5F + random.nextFloat()) * (3.0F + destroyTarget.getBbWidth());

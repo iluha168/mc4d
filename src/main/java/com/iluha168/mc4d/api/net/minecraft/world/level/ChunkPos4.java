@@ -49,8 +49,8 @@ public interface ChunkPos4 {
 
 	static long pack(int x, int z, int w) {
 		return ((x & ChunkPos4.COORD_MASK) << ChunkPos4.X_OFFSET)
-			 | ((z & ChunkPos4.COORD_MASK) << ChunkPos4.Z_OFFSET)
-			 | ((w & ChunkPos4.COORD_MASK) << ChunkPos4.W_OFFSET);
+			| ((z & ChunkPos4.COORD_MASK) << ChunkPos4.Z_OFFSET)
+			| ((w & ChunkPos4.COORD_MASK) << ChunkPos4.W_OFFSET);
 	}
 
 	@ApiStatus.Internal

@@ -111,9 +111,9 @@ class BiomeManagerMixin implements BiomeManager4 {
 		fiddleSeed = nextFiddleSeed(seed, fiddleSeed);
 		final double fiddleW = getFiddle(fiddleSeed);
 		return Mth.square(distanceW + fiddleW)
-			 + Mth.square(distanceZ + fiddleZ)
-			 + Mth.square(distanceY + fiddleY)
-			 + Mth.square(distanceX + fiddleX);
+			+ Mth.square(distanceZ + fiddleZ)
+			+ Mth.square(distanceY + fiddleY)
+			+ Mth.square(distanceX + fiddleX);
 	}
 
 	@Overwrite

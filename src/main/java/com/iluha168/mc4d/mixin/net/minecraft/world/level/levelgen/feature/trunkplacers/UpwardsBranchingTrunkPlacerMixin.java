@@ -38,7 +38,7 @@ class UpwardsBranchingTrunkPlacerMixin {
 	))
 	private void placeBranch_getStepW(
 		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, TreeFeature tree, List<FoliagePlacer.FoliageAttachment> attachments, BlockPos.MutableBlockPos logPos, int currentHeight, Direction branchDir, int branchPos, int branchSteps, CallbackInfo ci,
-	    @Share("logW") LocalIntRef logW
+		@Share("logW") LocalIntRef logW
 	) {
 		logW.set(logW.get() + branchDir.getStepW());
 	}

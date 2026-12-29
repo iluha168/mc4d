@@ -41,4 +41,3 @@ public interface LocationPredicate4 {
 		default boolean matches(double x, double y, double z, double w) { throw Err4.unimplemented(); }
 	}
 }
-

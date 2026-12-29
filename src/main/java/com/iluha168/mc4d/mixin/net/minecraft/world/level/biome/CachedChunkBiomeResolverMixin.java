@@ -346,8 +346,8 @@ abstract class CachedChunkBiomeResolverMixin implements BiomeResolver4 {
 	private double getFiddledDistance(int index, double distanceX, double distanceY, double distanceZ, double distanceW) {
 		final int fiddleIndex = getFiddleIndex(index);
 		return Mth.square(distanceW + this.fiddle[fiddleIndex + 3])
-			 + Mth.square(distanceZ + this.fiddle[fiddleIndex + 2])
-			 + Mth.square(distanceY + this.fiddle[fiddleIndex + 1])
-			 + Mth.square(distanceX + this.fiddle[fiddleIndex]);
+			+ Mth.square(distanceZ + this.fiddle[fiddleIndex + 2])
+			+ Mth.square(distanceY + this.fiddle[fiddleIndex + 1])
+			+ Mth.square(distanceX + this.fiddle[fiddleIndex]);
 	}
 }

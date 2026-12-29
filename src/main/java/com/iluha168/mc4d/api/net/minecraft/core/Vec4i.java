@@ -60,9 +60,9 @@ public interface Vec4i {
 		int cx = c.getX(), cy = c.getY(), cz = c.getZ(), cw = c.getW();
 		return Vec4i.from(
 			-det3(ay, az, aw, by, bz, bw, cy, cz, cw),
-			 det3(ax, az, aw, bx, bz, bw, cx, cz, cw),
+			det3(ax, az, aw, bx, bz, bw, cx, cz, cw),
 			-det3(ax, ay, aw, bx, by, bw, cx, cy, cw),
-			 det3(ax, ay, az, bx, by, bz, cx, cy, cz)
+			det3(ax, ay, az, bx, by, bz, cx, cy, cz)
 		);
 	}
 

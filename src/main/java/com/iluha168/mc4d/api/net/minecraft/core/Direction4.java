@@ -38,9 +38,9 @@ public interface Direction4 {
 		for (Direction direction : Direction.values()) {
 			Vec3i normal = direction.getUnitVec3i();
 			float dot = dx * normal.getX()
-				      + dy * normal.getY()
-				      + dz * normal.getZ()
-				      + dw * normal.getW();
+					+ dy * normal.getY()
+					+ dz * normal.getZ()
+					+ dw * normal.getW();
 			if (dot > highestDot) {
 				highestDot = dot;
 				result = direction;

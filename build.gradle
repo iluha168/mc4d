@@ -3,6 +3,7 @@ plugins {
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.151'
     id 'idea'
+    id 'com.diffplug.spotless' version '8.12.0'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -195,5 +196,14 @@ idea {
     module {
         downloadSources = true
         downloadJavadoc = true
+    }
+}
+
+spotless {
+    java {
+        target '**/src/*/java/**/*.java'
+        leadingSpacesToTabs(4)
+        trimTrailingWhitespace()
+        endWithNewline()
     }
 }
