@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.Block4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -33,8 +32,7 @@ class SnifferEggBlockMixin {
 		@Local(argsOnly = true, name = "level") ServerLevel level,
 		@Local(name = "spawnAt") Vec3 spawnAt
 	) {
-		final Entity4 sniffer4 = (Entity4) sniffer;
-		sniffer4.snapTo(
+		sniffer.snapTo(
 			x, y, z,
 			((Vec4) spawnAt).w,
 			yRot, xRot,

@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.google.common.collect.ImmutableList;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -51,7 +50,7 @@ class RespawnAnchorBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		final double w = Vec4i.getW(pos) + 0.5 + (0.5 - random.nextDouble());
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w, xd, yd, zd, zd);
+		final double w = pos.getW() + 0.5 + (0.5 - random.nextDouble());
+		instance.addParticle(particle, x, y, z, w, xd, yd, zd, zd);
 	}
 }

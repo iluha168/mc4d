@@ -13,16 +13,12 @@ import org.jetbrains.annotations.ApiStatus;
 public interface ChunkPos4 {
 	static ChunkPos from(int x, int z, int w) {
 		ChunkPos pos = new ChunkPos(x, z);
-		ChunkPos4.as(pos).setW(w);
+		pos.setW(w);
 		return pos;
 	}
 
 	int w();
 	void setW(int w);
-
-	static ChunkPos4 as(ChunkPos pos) {
-		return (ChunkPos4) (Object) pos;
-	}
 
 	int COORD_BITS = Long.SIZE / 3;
 	long COORD_MASK = (1 << COORD_BITS) - 1;

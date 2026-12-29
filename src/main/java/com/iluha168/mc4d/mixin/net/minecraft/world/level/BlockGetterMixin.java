@@ -142,7 +142,7 @@ public interface BlockGetterMixin {
 				}
 			}
 
-			T result = consumer.apply(context, ((BlockPos4.MutableBlockPos) pos).set(currentBlockX, currentBlockY, currentBlockZ, currentBlockW));
+			T result = consumer.apply(context, pos.set(currentBlockX, currentBlockY, currentBlockZ, currentBlockW));
 			if (result != null) {
 				return result;
 			}
@@ -171,7 +171,7 @@ public interface BlockGetterMixin {
 			toCenter.x + boxSizeX * 0.5 * cornerDir.getX(),
 			toCenter.y + boxSizeY * 0.5 * cornerDir.getY(),
 			toCenter.z + boxSizeZ * 0.5 * cornerDir.getZ(),
-			toCenter.w + boxSizeW * 0.5 * Vec4i.getW(cornerDir)
+			toCenter.w + boxSizeW * 0.5 * cornerDir.getW()
 		);
 		Vec4 fromCorner = toCorner.subtract(deltaMove);
 
@@ -273,7 +273,7 @@ public interface BlockGetterMixin {
 				int oppositeCornerX = Mth.floor(cornerHitX - boxSizeX * cornerDir.getX());
 				int oppositeCornerY = Mth.floor(cornerHitY - boxSizeY * cornerDir.getY());
 				int oppositeCornerZ = Mth.floor(cornerHitZ - boxSizeZ * cornerDir.getZ());
-				int oppositeCornerW = Mth.floor(cornerHitW - boxSizeW * Vec4i.getW(cornerDir));
+				int oppositeCornerW = Mth.floor(cornerHitW - boxSizeW * cornerDir.getW());
 
 				int currentIteration = iterations;
 

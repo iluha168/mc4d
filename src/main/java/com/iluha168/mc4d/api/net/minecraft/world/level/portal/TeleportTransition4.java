@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.portal;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.level.portal.TeleportTransition;
@@ -12,19 +13,15 @@ import java.util.Set;
  * Implemented by {@link TeleportTransition}.
  */
 public interface TeleportTransition4 {
-	float wRot();
+	default float wRot() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setWRot(float wRot);
+	default void setWRot(float wRot) { throw Err4.unimplemented(); }
 
-	float vRot();
+	default float vRot() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setVRot(float vRot);
+	default void setVRot(float vRot) { throw Err4.unimplemented(); }
 
-	TeleportTransition withRotation(float yRot, float xRot, float wRot, float vRot);
-
-	static TeleportTransition4 as(TeleportTransition transition) {
-		return (TeleportTransition4) (Object) transition;
-	}
+	default TeleportTransition withRotation(float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
 
 	static TeleportTransition from(
 		ServerLevel newLevel,
@@ -40,9 +37,8 @@ public interface TeleportTransition4 {
 		TeleportTransition.PostTeleportTransition postTeleportTransition
 	) {
 		final TeleportTransition transition = new TeleportTransition(newLevel, position, deltaMovement, yRot, xRot, missingRespawnBlock, asPassenger, relatives, postTeleportTransition);
-		final TeleportTransition4 transition4 = TeleportTransition4.as(transition);
-		transition4.setWRot(wRot);
-		transition4.setVRot(vRot);
+		transition.setWRot(wRot);
+		transition.setVRot(vRot);
 		return transition;
 	}
 	static TeleportTransition from(

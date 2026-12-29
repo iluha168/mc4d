@@ -1,11 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.lighting.ChunkSkyLightSources4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -40,8 +35,8 @@ abstract class ProtoChunkMixin extends ChunkAccessMixin implements ChunkAccess4 
 		target = "Lnet/minecraft/world/level/chunk/LevelChunkSection;getBlockState(III)Lnet/minecraft/world/level/block/state/BlockState;"
 	))
 	BlockState getBlockState(LevelChunkSection section, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int sectionW = SectionPos.sectionRelative(Vec4i.getW(pos));
-		return ((LevelChunkSection4) section).getBlockState(sectionX, sectionY, sectionZ, sectionW);
+		final int sectionW = SectionPos.sectionRelative(pos.getW());
+		return section.getBlockState(sectionX, sectionY, sectionZ, sectionW);
 	}
 
 	@Redirect(method = "getFluidState", at = @At(
@@ -49,8 +44,8 @@ abstract class ProtoChunkMixin extends ChunkAccessMixin implements ChunkAccess4 
 		target = "Lnet/minecraft/world/level/chunk/LevelChunkSection;getFluidState(III)Lnet/minecraft/world/level/material/FluidState;"
 	))
 	FluidState getFluidState(LevelChunkSection section, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int sectionW = SectionPos.sectionRelative(Vec4i.getW(pos));
-		return ((LevelChunkSection4) section).getFluidState(sectionX, sectionY, sectionZ, sectionW);
+		final int sectionW = SectionPos.sectionRelative(pos.getW());
+		return section.getFluidState(sectionX, sectionY, sectionZ, sectionW);
 	}
 
 	@Redirect(method = "setBlockState", at = @At(
@@ -62,22 +57,22 @@ abstract class ProtoChunkMixin extends ChunkAccessMixin implements ChunkAccess4 
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Share("localW") LocalIntRef localW
 	) {
-		localW.set(SectionPos.sectionRelative(Vec4i.getW(pos)));
-		return ((LevelChunkSection4) section).setBlockState(sectionX, sectionY, sectionZ, localW.get(), state);
+		localW.set(SectionPos.sectionRelative(pos.getW()));
+		return section.setBlockState(sectionX, sectionY, sectionZ, localW.get(), state);
 	}
 	@Redirect(method = "setBlockState", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;update(Lnet/minecraft/world/level/BlockGetter;III)Z"
 	))
 	boolean setBlockState_skyLightSources(ChunkSkyLightSources skyLightSources, BlockGetter level, int x, int y, int z, @Share("localW") LocalIntRef localW) {
-		return ((ChunkSkyLightSources4) skyLightSources).update(level, x, y, z, localW.get());
+		return skyLightSources.update(level, x, y, z, localW.get());
 	}
 	@Redirect(method = "setBlockState", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/levelgen/Heightmap;update(IIILnet/minecraft/world/level/block/state/BlockState;)Z"
 	))
 	boolean setBlockState_heightmaps(Heightmap heightmap, int localX, int localY, int localZ, BlockState state, @Share("localW") LocalIntRef localW) {
-		return ((Heightmap4) heightmap).update(localX, localY, localZ, localW.get(), state);
+		return heightmap.update(localX, localY, localZ, localW.get(), state);
 	}
 
 	@SuppressWarnings({"deprecation", "RedundantMethodOverride"})
@@ -98,15 +93,15 @@ abstract class ProtoChunkMixin extends ChunkAccessMixin implements ChunkAccess4 
 	@Expression("return (short) @(?)")
 	@ModifyExpressionValue(method = "packOffsetCoordinates", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static int packOffsetCoordinates(int packedXYZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int dw = SectionPos.sectionRelative(Vec4i.getW(pos));
+		final int dw = SectionPos.sectionRelative(pos.getW());
 		return packedXYZ | dw << 12;
 	}
 
 	@WrapMethod(method = "unpackOffsetCoordinates")
 	private static BlockPos unpackOffsetCoordinates(short packedData, int sectionY, ChunkPos chunkPos, Operation<BlockPos> original) {
 		BlockPos pos = original.call(packedData, sectionY, chunkPos);
-		Vec4i.setW(pos, SectionPos.sectionToBlockCoord(
-			ChunkPos4.as(chunkPos).w(),
+		pos.setW(SectionPos.sectionToBlockCoord(
+			chunkPos.w(),
 			SectionPos.sectionRelative(packedData >>> 12)
 		));
 		return pos;

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -86,7 +85,7 @@ abstract class VibrationSignalParticleMixin extends SingleQuadParticleMixin {
 		@Override
 		public @Nullable Particle createParticle(VibrationParticleOption options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
-			((Particle4) particle).init_finish(w, 0.0, 0.0, 0.0, 0.0);
+			particle.init_finish(w, 0.0, 0.0, 0.0, 0.0);
 			return particle;
 		}
 	}

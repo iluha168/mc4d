@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.network.protocol.game;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -30,7 +29,7 @@ class ServerboundSetStructureBlockPacketMixin {
 		@Local(argsOnly = true, name = "input") FriendlyByteBuf input,
 		@Local(name = "maxOffset") int maxOffset
 	) {
-		Vec4i.setW(original, Math.clamp(input.readByte(), -maxOffset, maxOffset));
+		original.setW(Math.clamp(input.readByte(), -maxOffset, maxOffset));
 		return original;
 	}
 	@ModifyExpressionValue(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At(
@@ -42,7 +41,7 @@ class ServerboundSetStructureBlockPacketMixin {
 		@Local(argsOnly = true, name = "input") FriendlyByteBuf input,
 		@Local(name = "maxOffset") int maxOffset
 	) {
-		Vec4i.setW(original, Math.clamp(input.readByte(), 0, maxOffset));
+		original.setW(Math.clamp(input.readByte(), 0, maxOffset));
 		return original;
 	}
 
@@ -51,13 +50,13 @@ class ServerboundSetStructureBlockPacketMixin {
 	@Expression("?.writeByte(?.getZ())")
 	@Inject(method = "write", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
 	void write_offsetW(FriendlyByteBuf output, CallbackInfo ci) {
-		output.writeByte(Vec4i.getW(this.offset));
+		output.writeByte(this.offset.getW());
 	}
 	@Definition(id = "writeByte", method = "Lnet/minecraft/network/FriendlyByteBuf;writeByte(I)Lnet/minecraft/network/FriendlyByteBuf;")
 	@Definition(id = "getZ", method = "Lnet/minecraft/core/Vec3i;getZ()I")
 	@Expression("?.writeByte(?.getZ())")
 	@Inject(method = "write", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
 	void write_sizeW(FriendlyByteBuf output, CallbackInfo ci) {
-		output.writeByte(Vec4i.getW(this.size));
+		output.writeByte(this.size.getW());
 	}
 }

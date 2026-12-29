@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -31,7 +30,7 @@ abstract class BlockMarkerMixin extends SingleQuadParticleMixin {
 			RandomSource random
 		) {
 			final BlockMarker particle = new BlockMarker(level, x, y, z, options.getState());
-			((Particle4) particle).init_finish(w);
+			particle.init_finish(w);
 			return particle;
 		}
 	}

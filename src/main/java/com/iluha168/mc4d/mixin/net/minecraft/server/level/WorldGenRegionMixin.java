@@ -1,13 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.util.StaticCache3D;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -29,6 +23,7 @@ import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.DevUtil;
 import net.minecraft.util.StaticCache2D;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -92,7 +87,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		@Local(argsOnly = true, name = "generatingStep") ChunkStep generatingStep,
 		@Local(argsOnly = true, name = "center") ChunkAccess center
 	) {
-		final ChunkPos4 centerPos = ChunkPos4.as(center.getPos());
+		final ChunkPos centerPos = center.getPos();
 		return ((StaticCache3D<GenerationChunkHolder>) cache).map((holder, x, z, w) -> {
 			final int distance = centerPos.getChessboardDistance(x, z, w);
 			ChunkStatus maxAllowedStatus = distance >= generatingStep.directDependencies().size() ? null : generatingStep.directDependencies().get(distance);
@@ -101,7 +96,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	}
 	@Inject(method = "<init>", at = @At("TAIL"))
 	void init_centerChunkW(ServerLevel level, StaticCache2D<GenerationChunkHolder> cache, ChunkStep generatingStep, ChunkAccess center, CallbackInfo ci) {
-		this.centerChunkW = ChunkPos4.as(center.getPos()).w();
+		this.centerChunkW = center.getPos().w();
 	}
 
 	@Overwrite
@@ -110,7 +105,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	}
 	@Override
 	public @Nullable ChunkAccess getChunk(int chunkX, int chunkZ, int chunkW, ChunkStatus targetStatus, boolean loadOrGenerate) {
-		int distance = ChunkPos4.as(this.center.getPos()).getChessboardDistance(chunkX, chunkZ, chunkW);
+		int distance = this.center.getPos().getChessboardDistance(chunkX, chunkZ, chunkW);
 		ChunkStatus maxAllowedStatus = distance >= this.generatingStep.directDependencies().size()
 			? null
 			: this.generatingStep.directDependencies().get(distance);
@@ -151,7 +146,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	}
 	@Override
 	public boolean hasChunk(int chunkX, int chunkZ, int chunkW) {
-		int distance = ChunkPos4.as(this.center.getPos()).getChessboardDistance(chunkX, chunkZ, chunkW);
+		int distance = this.center.getPos().getChessboardDistance(chunkX, chunkZ, chunkW);
 		return distance < this.generatingStep.directDependencies().size();
 	}
 
@@ -164,7 +159,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Share("chunkW") LocalIntRef chunkW
 	) {
-		chunkW.set(SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		chunkW.set(SectionPos.blockToSectionCoord(pos.getW()));
 		this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW.get());
 	}
 	@Redirect(method = { "getBlockState", "getFluidState" }, at = @At(
@@ -179,7 +174,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 
 	@Override
 	public Holder<Biome> getUncachedBiome(int x, int y, int z, int w) {
-		return ((LevelReader4) this.level).getUncachedBiome(x, y, z, w);
+		return this.level.getUncachedBiome(x, y, z, w);
 	}
 
 	@Overwrite
@@ -191,7 +186,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	private void warnIfReadOutsideWriteZone(int chunkX, int chunkZ, int chunkW) {
 		if (this.centerChunkX != chunkX || this.centerChunkZ != chunkZ || this.centerChunkW != chunkW) {
 			if (!this.isWithinWriteZone(chunkX, chunkZ, chunkW)) {
-				final int readDistance = ChunkPos4.as(this.center.getPos()).getChessboardDistance(chunkX, chunkZ, chunkW);
+				final int readDistance = this.center.getPos().getChessboardDistance(chunkX, chunkZ, chunkW);
 				String warning = "Detected unsafe terrain read during worldgen: reading from chunk ["
 					+ chunkX + ", " + chunkZ + ", " + chunkW
 					+ "] while generating chunk [" + this.centerChunkX + ", " + this.centerChunkZ + ", " + this.centerChunkW
@@ -213,8 +208,8 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		@Local(argsOnly = true, name = "from") BlockPos from,
 		@Local(argsOnly = true, name = "to") BlockPos to
 	) {
-		final int fromChunkW = SectionPos.blockToSectionCoord(Vec4i.getW(from));
-		final int toChunkW = SectionPos.blockToSectionCoord(Vec4i.getW(to));
+		final int fromChunkW = SectionPos.blockToSectionCoord(from.getW());
+		final int toChunkW = SectionPos.blockToSectionCoord(to.getW());
 		for (int chunkW = fromChunkW; chunkW <= toChunkW; chunkW++) {
 			this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW);
 		}
@@ -225,7 +220,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		target = "Lnet/minecraft/server/level/WorldGenRegion;isWithinWriteZone(II)Z"
 	))
 	boolean isWithinWriteZone_BlockPos(WorldGenRegion instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.isWithinWriteZone(chunkX, chunkZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		return this.isWithinWriteZone(chunkX, chunkZ, SectionPos.blockToSectionCoord(pos.getW()));
 	}
 
 	@Overwrite
@@ -244,7 +239,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	@Expression("? + chunkZ")
 	@ModifyExpressionValue(method = "ensureCanWrite", at = @At("MIXINEXTRAS:EXPRESSION"))
 	String ensureCanWrite(String message, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return message + ", " + SectionPos.blockToSectionCoord(Vec4i.getW(pos));
+		return message + ", " + SectionPos.blockToSectionCoord(pos.getW());
 	}
 
 	@Inject(method = "setBlock", at = @At(
@@ -252,7 +247,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		target = "Lnet/minecraft/nbt/CompoundTag;putString(Ljava/lang/String;Ljava/lang/String;)V"
 	))
 	void setBlock(BlockPos pos, BlockState blockState, int updateFlags, int updateLimit, CallbackInfoReturnable<Boolean> cir, @Local(name = "tag") CompoundTag tag) {
-		tag.putInt("w", Vec4i.getW(pos));
+		tag.putInt("w", pos.getW());
 	}
 
 	@Redirect(method = "addFreshEntity", at = @At(
@@ -260,8 +255,8 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		target = "Lnet/minecraft/server/level/WorldGenRegion;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
 	))
 	ChunkAccess addFreshEntity(WorldGenRegion instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "entity") Entity entity) {
-		final int wc =SectionPos.blockToSectionCoord(((Entity4) entity).getBlockW());
-		return ((LevelReader4) instance).getChunk(chunkX, chunkZ, wc);
+		final int wc =SectionPos.blockToSectionCoord(entity.getBlockW());
+		return instance.getChunk(chunkX, chunkZ, wc);
 	}
 
 	// TODO getCurrentDifficultyAt
@@ -277,7 +272,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 		final int chunkZ = SectionPos.blockToSectionCoord(z);
 		final int chunkW = SectionPos.blockToSectionCoord(w);
 		this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW);
-		return ((ChunkAccess4) this.getChunk(chunkX, chunkZ, chunkW)).getHeight(
+		return this.getChunk(chunkX, chunkZ, chunkW).getHeight(
 			type,
 			SectionPos.sectionRelative(x),
 			SectionPos.sectionRelative(z),
@@ -307,7 +302,7 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 
 				for (int chunkX = SectionPos.blockToSectionCoord(minX); chunkX <= SectionPos.blockToSectionCoord(maxX); chunkX++) {
 					this.warnIfReadOutsideWriteZone(chunkX, chunkZ, chunkW);
-					final Heightmap4 heightmap = (Heightmap4) this.getChunk(chunkX, chunkZ, chunkW).getHeightmap(type);
+					final Heightmap heightmap = this.getChunk(chunkX, chunkZ, chunkW).getHeightmap(type);
 					final int xFrom = Math.max(minX, SectionPos.sectionToBlockCoord(chunkX));
 					final int xTo = Math.min(maxX, SectionPos.sectionToBlockCoord(chunkX, 15));
 

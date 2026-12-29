@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.material;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.Shapes4;
 import com.iluha168.mc4d.util.Err4;
@@ -46,7 +44,7 @@ class FlowingFluidMixin {
 		@Local(name = "direction") Direction direction,
 		@Local(name = "distance") float distance
 	) {
-		flowW.set(flowW.get() + Direction4.as(direction).getStepW() * distance);
+		flowW.set(flowW.get() + direction.getStepW() * distance);
 	}
 	@Redirect(method = "getFlow", at = @At(
 		value = "NEW",
@@ -134,7 +132,7 @@ class FlowingFluidMixin {
 		private int getCacheKeyInt(BlockPos pos) {
 			final int relativeX = pos.getX() - this.origin.getX();
 			final int relativeZ = pos.getZ() - this.origin.getZ();
-			final int relativeW = Vec4i.getW(pos) - Vec4i.getW(this.origin);
+			final int relativeW = pos.getW() - this.origin.getW();
 			return relativeX + 128 & 0xFF
 				| (relativeZ + 128 & 0xFF) << 8
 				| (relativeW + 128 & 0xFF) << 16;

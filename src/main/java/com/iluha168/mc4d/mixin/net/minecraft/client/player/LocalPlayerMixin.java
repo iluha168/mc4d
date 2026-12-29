@@ -4,10 +4,7 @@ import com.iluha168.mc4d.MC4D;
 import com.iluha168.mc4d.api.net.minecraft.client.player.LocalPlayer4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ServerboundMovePlayerPacket4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.player.Input4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.HorizontalVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -97,9 +94,8 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		target = "(FFZZ)Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Rot;"
 	))
 	ServerboundMovePlayerPacket.Rot tick_sendPosition_propagate4Drot(ServerboundMovePlayerPacket.Rot packet) {
-		final ServerboundMovePlayerPacket4 packet4 = (ServerboundMovePlayerPacket4) packet;
-		packet4.setWRot(this.getWRot());
-		packet4.setVRot(this.getVRot());
+		packet.setWRot(this.getWRot());
+		packet.setVRot(this.getVRot());
 		return packet;
 	}
 
@@ -124,9 +120,8 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		target = "(Lnet/minecraft/world/phys/Vec3;FFZZ)Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket$PosRot;"
 	))
 	ServerboundMovePlayerPacket.PosRot sendPosition_posRot(ServerboundMovePlayerPacket.PosRot packet) {
-		final ServerboundMovePlayerPacket4 packet4 = (ServerboundMovePlayerPacket4) packet;
-		packet4.setWRot(this.getWRot());
-		packet4.setVRot(this.getVRot());
+		packet.setWRot(this.getWRot());
+		packet.setVRot(this.getVRot());
 		return packet;
 	}
 	@Definition(id = "zLast", field = "Lnet/minecraft/client/player/LocalPlayer;zLast:D")
@@ -154,13 +149,13 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		if (this.suffocatesAt(pos)) {
 			double xd = x - pos.getX();
 			double zd = z - pos.getZ();
-			double wd = w - Vec4i.getW(pos);
+			double wd = w - pos.getW();
 
 			Direction dir = null;
 			double closest = Double.MAX_VALUE;
 
 			for (Direction direction : Direction.Plane.HORIZONTAL.stream().toList()) {
-				double axisDistance = Direction4.Axis.as(direction.getAxis()).choose(xd, 0.0, zd, wd);
+				double axisDistance = direction.getAxis().choose(xd, 0.0, zd, wd);
 				double distanceToEdge = direction.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1.0 - axisDistance : axisDistance;
 				if (distanceToEdge < closest && !this.suffocatesAt(pos.relative(direction))) {
 					closest = distanceToEdge;
@@ -176,7 +171,7 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 				} else if (dir.getAxis() == Direction.Axis.Z) {
 					This.setDeltaMovement(new Vec4(oldMovement.x, oldMovement.y, 0.1 * dir.getStepZ(), oldMovementW));
 				} else {
-					This.setDeltaMovement(new Vec4(oldMovement.x, oldMovement.y, oldMovement.z, 0.1 * Direction4.as(dir).getStepW()));
+					This.setDeltaMovement(new Vec4(oldMovement.x, oldMovement.y, oldMovement.z, 0.1 * dir.getStepW()));
 				}
 			}
 		}
@@ -254,8 +249,7 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		target = "Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat;setInput(ZZZZ)V"
 	))
 	void rideTick_handsBusy(CallbackInfo ci) {
-		Input4 keyPresses4 = Input4.as(this.input.keyPresses);
-		this.handsBusy = this.handsBusy || keyPresses4.ana() || keyPresses4.kata();
+		this.handsBusy = this.handsBusy || this.input.keyPresses.ana() || this.input.keyPresses.kata();
 	}
 
 	@Definition(id = "prevZ", local = @Local(type = double.class, name = "prevZ"))

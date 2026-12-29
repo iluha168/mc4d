@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk.storage;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -27,7 +26,7 @@ class SerializableChunkDataMixin {
 	@Expression("chunkPos = @(?)")
 	@ModifyExpressionValue(method = "parse", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static ChunkPos parse_chunkPosW(ChunkPos chunkPos, @Local(argsOnly = true, name = "chunkData") CompoundTag chunkData) {
-		ChunkPos4.as(chunkPos).setW(chunkData.getIntOr(W_POS_TAG, 0));
+		chunkPos.setW(chunkData.getIntOr(W_POS_TAG, 0));
 		return chunkPos;
 	}
 
@@ -38,6 +37,6 @@ class SerializableChunkDataMixin {
 	@Expression("tag.putInt(?, this.chunkPos.z())")
 	@Inject(method = "write", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void write_chunkPosW(CallbackInfoReturnable<CompoundTag> cir, @Local(name = "tag") CompoundTag tag) {
-		tag.putInt(W_POS_TAG, ChunkPos4.as(this.chunkPos).w());
+		tag.putInt(W_POS_TAG, this.chunkPos.w());
 	}
 }

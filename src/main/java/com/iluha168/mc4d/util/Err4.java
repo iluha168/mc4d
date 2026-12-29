@@ -54,4 +54,8 @@ public final class Err4 {
 	public static @NonNull RuntimeException unreachable(String description) {
 		return err("This code path should be unreachable. " + description);
 	}
+
+	public static @NonNull RuntimeException unimplemented() {
+		return unreachable("Implemented via mixin");
+	}
 }

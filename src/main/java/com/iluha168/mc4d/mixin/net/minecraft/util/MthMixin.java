@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.util;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.util.Mth4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -20,7 +19,7 @@ class MthMixin implements Mth4 {
 		target = "Lnet/minecraft/util/Mth;getSeed(III)J"
 	))
 	private static long getSeed(int x, int y, int z, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-		return Mth4.getSeed(x, y, z, Vec4i.getW(vec));
+		return Mth4.getSeed(x, y, z, vec.getW());
 	}
 
 	@Overwrite

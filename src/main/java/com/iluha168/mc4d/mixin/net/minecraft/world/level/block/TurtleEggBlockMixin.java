@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.Block4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -27,6 +26,6 @@ class TurtleEggBlockMixin {
 		target = "Lnet/minecraft/world/entity/animal/turtle/Turtle;snapTo(DDDFF)V"
 	))
 	void randomTick_snapTo(Turtle instance, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		instance.snapTo(new Vec4(x, y, z, Vec4i.getW(pos) + 0.3), yRot, xRot);
+		instance.snapTo(new Vec4(x, y, z, pos.getW() + 0.3), yRot, xRot);
 	}
 }

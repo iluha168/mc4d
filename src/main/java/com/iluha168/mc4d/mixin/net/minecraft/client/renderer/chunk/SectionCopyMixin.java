@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.chunk;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.PalettedContainer4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -34,15 +32,14 @@ class SectionCopyMixin {
 	@Expression("z = @(?)")
 	@Inject(method = "getBlockState", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void getBlockState(BlockPos pos, CallbackInfoReturnable<BlockState> cir, @Share("w") LocalIntRef w) {
-		w.set(Vec4i.getW(pos));
+		w.set(pos.getW());
 	}
-	@SuppressWarnings("unchecked")
 	@Redirect(method = "getBlockState", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/chunk/PalettedContainer;get(III)Ljava/lang/Object;"
 	))
 	private <T> T getBlockState(PalettedContainer<T> section, int x, int y, int z, @Share("w") LocalIntRef w) {
-		return ((PalettedContainer4<T>) section).get(x, y, z, SectionPos.sectionRelative(w.get()));
+		return section.get(x, y, z, SectionPos.sectionRelative(w.get()));
 	}
 	@ModifyArg(method = "getBlockState", at = @At(
 		value = "INVOKE",

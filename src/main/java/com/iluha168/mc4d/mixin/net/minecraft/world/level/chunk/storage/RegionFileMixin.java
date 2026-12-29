@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk.storage;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -48,12 +47,12 @@ class RegionFileMixin {
 	@Expression("externalFileName = ? + pos.x() + ? + pos.z() + @(?)")
 	@ModifyExpressionValue(method = "getExternalChunkPath", at = @At("MIXINEXTRAS:EXPRESSION"))
 	String getExternalChunkPath(String suffix, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return "." + ChunkPos4.as(pos).w() + suffix;
+		return "." + pos.w() + suffix;
 	}
 
 	@Overwrite // IDK how to change this properly
 	@Deprecated
 	private static int getOffsetIndex(ChunkPos pos) {
-		return pos.getRegionLocalX() + (pos.getRegionLocalZ() + ChunkPos4.as(pos).getRegionLocalW() * ChunkPos.REGION_SIZE) * ChunkPos.REGION_SIZE;
+		return pos.getRegionLocalX() + (pos.getRegionLocalZ() + pos.getRegionLocalW() * ChunkPos.REGION_SIZE) * ChunkPos.REGION_SIZE;
 	}
 }

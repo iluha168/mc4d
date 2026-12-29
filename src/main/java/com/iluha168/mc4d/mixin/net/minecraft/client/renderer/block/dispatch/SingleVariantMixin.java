@@ -23,7 +23,7 @@ class SingleVariantMixin {
 		@WrapMethod(method = "bake")
 		BlockStateModel bake(ModelBaker modelBakery, Operation<BlockStateModel> original) {
 			final Variant variant = this.variant();
-			final List<Variant4.WRangeModel> slices = Variant4.SimpleModelState.as(variant.modelState()).wRangeModels();
+			final List<Variant4.WRangeModel> slices = variant.modelState().wRangeModels();
 			return slices == null
 				? original.call(modelBakery)
 				: new WRangeVariant(modelBakery, variant.modelLocation(), slices, variant.modelState().asModelState());

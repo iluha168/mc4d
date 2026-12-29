@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ThreadedLevelLightEngine4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.util.Err4;
@@ -44,7 +42,7 @@ class ThreadedLevelLightEngineMixin implements ThreadedLevelLightEngine4 {
 		ThreadedLevelLightEngine This, int chunkX, int chunkZ, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
 		@Local(name = "pos", argsOnly = true) BlockPos pos
 	) {
-		this.addTask(chunkX, chunkZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)), type, runnable);
+		this.addTask(chunkX, chunkZ, SectionPos.blockToSectionCoord(pos.getW()), type, runnable);
 	}
 
 	@Definition(id = "addTask", method = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;addTask(IILjava/util/function/IntSupplier;Lnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V")
@@ -54,7 +52,7 @@ class ThreadedLevelLightEngineMixin implements ThreadedLevelLightEngine4 {
 		ThreadedLevelLightEngine This, int chunkX, int chunkZ, IntSupplier level, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
 		@Local(name = "pos", argsOnly = true) ChunkPos pos
 	) {
-		this.addTask(chunkX, chunkZ, ChunkPos4.as(pos).w(), level, type, runnable);
+		this.addTask(chunkX, chunkZ, pos.w(), level, type, runnable);
 	}
 
 	@Definition(id = "addTask", method = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;addTask(IILjava/util/function/IntSupplier;Lnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V")
@@ -64,7 +62,7 @@ class ThreadedLevelLightEngineMixin implements ThreadedLevelLightEngine4 {
 		ThreadedLevelLightEngine This, int chunkX, int chunkZ, IntSupplier level, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
 		@Local(name = "pos", argsOnly = true) SectionPos pos
 	) {
-		this.addTask(chunkX, chunkZ, ((SectionPos4) pos).w(), level, type, runnable);
+		this.addTask(chunkX, chunkZ, pos.w(), level, type, runnable);
 	}
 
 	@Definition(id = "addTask", method = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;addTask(IILnet/minecraft/server/level/ThreadedLevelLightEngine$TaskType;Ljava/lang/Runnable;)V")
@@ -74,7 +72,7 @@ class ThreadedLevelLightEngineMixin implements ThreadedLevelLightEngine4 {
 		ThreadedLevelLightEngine This, int chunkX, int chunkZ, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
 		@Local(name = "pos", argsOnly = true) ChunkPos pos
 	) {
-		this.addTask(chunkX, chunkZ, ChunkPos4.as(pos).w(), type, runnable);
+		this.addTask(chunkX, chunkZ, pos.w(), type, runnable);
 	}
 
 	@Shadow
@@ -113,7 +111,7 @@ class ThreadedLevelLightEngineMixin implements ThreadedLevelLightEngine4 {
 		ThreadedLevelLightEngine This, int chunkX, int chunkZ, ThreadedLevelLightEngine.TaskType type, Runnable runnable,
 		@Local(name = "pos") ChunkPos pos
 	) {
-		this.addTask(chunkX, chunkZ, ChunkPos4.as(pos).w(), type, runnable);
+		this.addTask(chunkX, chunkZ, pos.w(), type, runnable);
 	}
 
 	@Overwrite

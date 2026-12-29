@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.gui.screens.inventory;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -56,7 +55,7 @@ abstract class StructureBlockEditScreenMixin extends Screen {
 			Component.translatable(narrationKey)
 		);
 		wEdit.setMaxLength(15);
-		wEdit.setValue(Integer.toString(Vec4i.getW(pos)));
+		wEdit.setValue(Integer.toString(pos.getW()));
 		return this.addWidget(wEdit);
 	}
 	@Definition(id = "addWidget", method = "Lnet/minecraft/client/gui/screens/inventory/StructureBlockEditScreen;addWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;")
@@ -114,7 +113,7 @@ abstract class StructureBlockEditScreenMixin extends Screen {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos sendToServer_offset(BlockPos original) {
-		Vec4i.setW(original, this.parseCoordinate(this.posWEdit.getValue()));
+		original.setW(this.parseCoordinate(this.posWEdit.getValue()));
 		return original;
 	}
 	@ModifyExpressionValue(method = "sendToServer", at = @At(
@@ -122,7 +121,7 @@ abstract class StructureBlockEditScreenMixin extends Screen {
 		target = "(III)Lnet/minecraft/core/Vec3i;"
 	))
 	Vec3i sendToServer_size(Vec3i original) {
-		Vec4i.setW(original, this.parseCoordinate(this.sizeWEdit.getValue()));
+		original.setW(this.parseCoordinate(this.sizeWEdit.getValue()));
 		return original;
 	}
 

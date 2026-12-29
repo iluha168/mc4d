@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.trunkplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReceiver;
 import com.llamalad7.mixinextras.sugar.Share;
@@ -34,14 +31,14 @@ class ForkingTrunkPlacerMixin {
 		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeFeature tree, CallbackInfoReturnable<List<FoliagePlacer.FoliageAttachment>> cir,
 		@Share("tw") LocalIntRef tw
 	) {
-		tw.set(Vec4i.getW(origin));
+		tw.set(origin.getW());
 	}
 	@ModifyReceiver(method = "placeTrunk", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/Direction;getStepX()I"
 	))
 	private Direction placeTrunk_getStepW(Direction direction, @Share("tw") LocalIntRef tw) {
-		tw.set(tw.get() + Direction4.as(direction).getStepW());
+		tw.set(tw.get() + direction.getStepW());
 		return direction;
 	}
 	@Redirect(method = "placeTrunk", at = @At(
@@ -49,14 +46,14 @@ class ForkingTrunkPlacerMixin {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	private BlockPos.MutableBlockPos placeTrunk_logPos(BlockPos.MutableBlockPos logPos, int x, int y, int z, @Share("tw") LocalIntRef tw) {
-		return ((BlockPos4.MutableBlockPos) logPos).set(x, y, z, tw.get());
+		return logPos.set(x, y, z, tw.get());
 	}
 	@ModifyExpressionValue(method = "placeTrunk", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos placeTrunk_BlockPos(BlockPos original, @Share("tw") LocalIntRef tw) {
-		Vec4i.setW(original, tw.get());
+		original.setW(tw.get());
 		return original;
 	}
 }

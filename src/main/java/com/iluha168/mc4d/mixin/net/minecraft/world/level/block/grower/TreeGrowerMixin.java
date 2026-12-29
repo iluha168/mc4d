@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.grower;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.grower.TreeGrower4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -36,8 +35,8 @@ class TreeGrowerMixin implements TreeGrower4 {
 		BlockPos pos, int x, int y, int z,
 	    @Local(name = "twoByTwoSaplingPos") Optional<TreeGrower.TwoByTwoSaplingPos> twoByTwoSaplingPos
 	) {
-		final int dw = TreeGrower4.TwoByTwoSaplingPos.as(twoByTwoSaplingPos.get()).offsetW();
-		return ((BlockPos4) pos).offset(x, y, z, dw);
+		final int dw = twoByTwoSaplingPos.get().offsetW();
+		return pos.offset(x, y, z, dw);
 	}
 
 	@Overwrite
@@ -81,7 +80,7 @@ class TreeGrowerMixin implements TreeGrower4 {
 		target = "(IILjava/util/List;)Lnet/minecraft/world/level/block/grower/TreeGrower$TwoByTwoSaplingPos;"
 	))
 	private static TreeGrower.TwoByTwoSaplingPos findTwoByTwoSaplingPos_offsetW(TreeGrower.TwoByTwoSaplingPos original, @Share("dw") LocalIntRef dw) {
-		TreeGrower4.TwoByTwoSaplingPos.as(original).setOffsetW(dw.get());
+		original.setOffsetW(dw.get());
 		return original;
 	}
 

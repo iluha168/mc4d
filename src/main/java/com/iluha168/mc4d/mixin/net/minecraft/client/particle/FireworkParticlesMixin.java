@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
-import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleEngine4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -42,7 +40,7 @@ class FireworkParticlesMixin {
 		public @Nullable Particle createParticle(ColorParticleOption options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
 			//noinspection DataFlowIssue
-			((Particle4) particle).init_finish(w);
+			particle.init_finish(w);
 			return particle;
 		}
 	}
@@ -63,7 +61,7 @@ class FireworkParticlesMixin {
 			target = "(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/particle/ParticleEngine;Lnet/minecraft/client/particle/SpriteSet;)Lnet/minecraft/client/particle/FireworkParticles$SparkParticle;"
 		))
 		FireworkParticles.SparkParticle tick(FireworkParticles.SparkParticle particle) {
-			((Particle4) particle).init_finish(this.w(), 0.0, 0.0, 0.0, 0.0);
+			particle.init_finish(this.w(), 0.0, 0.0, 0.0, 0.0);
 			return particle;
 		}
 	}
@@ -74,7 +72,7 @@ class FireworkParticlesMixin {
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
 			//noinspection DataFlowIssue
-			((Particle4) particle).init_finish(w, xAux, yAux, zAux, wAux);
+			particle.init_finish(w, xAux, yAux, zAux, wAux);
 			return particle;
 		}
 	}
@@ -99,7 +97,7 @@ class FireworkParticlesMixin {
 			target = "Lnet/minecraft/client/particle/ParticleEngine;createParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)Lnet/minecraft/client/particle/Particle;"
 		))
 		@Nullable Particle tick_createParticle(ParticleEngine instance, ParticleOptions options, double x, double y, double z, double xa, double ya, double za) {
-			return ((ParticleEngine4) instance).createParticle(options, x, y, z, this.w(), xa, ya, za, za);
+			return instance.createParticle(options, x, y, z, this.w(), xa, ya, za, za);
 		}
 
 		@Redirect(method = "isFarAwayFromCamera", at = @At(
@@ -117,7 +115,7 @@ class FireworkParticlesMixin {
 		}
 		@Unique
 		public void createParticle(double x, double y, double z, double w, double xa, double ya, double za, double wa, IntList rgbColors, IntList fadeColors, boolean trail, boolean twinkle) {
-			final FireworkParticles.SparkParticle sparkParticle = (FireworkParticles.SparkParticle) ((ParticleEngine4) this.engine)
+			final FireworkParticles.SparkParticle sparkParticle = (FireworkParticles.SparkParticle) this.engine
 				.createParticle(ParticleTypes.FIREWORK, x, y, z, w, xa, ya, za, wa);
 			//noinspection DataFlowIssue
 			sparkParticle.setTrail(trail);

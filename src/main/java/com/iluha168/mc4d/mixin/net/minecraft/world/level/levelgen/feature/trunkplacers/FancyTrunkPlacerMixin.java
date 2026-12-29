@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.trunkplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -52,7 +50,7 @@ class FancyTrunkPlacerMixin {
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos placeTrunk_checkStart(BlockPos origin, int x, int y, int z, @Share("w") LocalDoubleRef w) {
-		return ((BlockPos4) origin).offset(x, y, z, Mth.floor(w.get()));
+		return origin.offset(x, y, z, Mth.floor(w.get()));
 	}
 	@ModifyArg(method = "placeTrunk", at = @At(
 		value = "INVOKE",
@@ -63,7 +61,7 @@ class FancyTrunkPlacerMixin {
 		@Local(argsOnly = true, name = "origin") BlockPos origin,
 		@Local(name = "checkStart") BlockPos checkStart
 	) {
-		final int dw = Vec4i.getW(origin) - Vec4i.getW(checkStart);
+		final int dw = origin.getW() - checkStart.getW();
 		return dist3d + dw * dw;
 	}
 	@ModifyExpressionValue(method = { "placeTrunk", "makeBranches" }, at = @At(
@@ -71,7 +69,7 @@ class FancyTrunkPlacerMixin {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos placeTrunk_checkBranchBase(BlockPos original, @Local(argsOnly = true, name = "origin") BlockPos origin) {
-		Vec4i.setW(original, Vec4i.getW(origin));
+		original.setW(origin.getW());
 		return original;
 	}
 
@@ -86,13 +84,13 @@ class FancyTrunkPlacerMixin {
 		@Local(name = "steps") int steps,
 		@Local(name = "i") int i
 	) {
-		final float dw = (float) Vec4i.getW(delta) / steps;
-		return ((BlockPos4) startPos).offset(x, y, z, Mth.floor(0.5F + i * dw));
+		final float dw = (float) delta.getW() / steps;
+		return startPos.offset(x, y, z, Mth.floor(0.5F + i * dw));
 	}
 
 	@ModifyReturnValue(method = "getSteps", at = @At("RETURN"))
 	private int getSteps(int absXYZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int absW = Mth.abs(Vec4i.getW(pos));
+		final int absW = Mth.abs(pos.getW());
 		return Math.max(absXYZ, absW);
 	}
 
@@ -101,7 +99,7 @@ class FancyTrunkPlacerMixin {
 		target = "Ljava/lang/Math;max(II)I"
 	))
 	private int getLogAxis_max(int xzDiff, @Local(name = "startPos", argsOnly = true) BlockPos startPos, @Local(name = "blockPos", argsOnly = true) BlockPos blockPos) {
-		final int wdiff = Math.abs(Vec4i.getW(blockPos) - Vec4i.getW(startPos));
+		final int wdiff = Math.abs(blockPos.getW() - startPos.getW());
 		return Math.max(xzDiff, wdiff);
 	}
 	@ModifyExpressionValue(method = "getLogAxis", at = @At(

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.api.net.minecraft.world.phys.shapes;
 
-import com.iluha168.mc4d.api.com.mojang.math.OctahedralGroup4;
 import com.iluha168.mc4d.api.net.minecraft.core.AxisCycle4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.util.Err4;
@@ -38,7 +37,7 @@ public abstract class DiscreteVoxelShape4 extends DiscreteVoxelShape {
 			return this;
 		}
 
-		Vector4i v = OctahedralGroup4.as(rotation).rotate(new Vector4i(this.xSize, this.ySize, this.zSize, this.wSize));
+		Vector4i v = rotation.rotate(new Vector4i(this.xSize, this.ySize, this.zSize, this.wSize));
 		int shiftX = fixupCoordinate(v, 0);
 		int shiftY = fixupCoordinate(v, 1);
 		int shiftZ = fixupCoordinate(v, 2);
@@ -50,7 +49,7 @@ public abstract class DiscreteVoxelShape4 extends DiscreteVoxelShape {
 				for (int z = 0; z < this.zSize; z++)
 					for (int w = 0; w < this.wSize; w++) {
 						if (this.isFull(x, y, z, w)) {
-							Vector4i newPos = OctahedralGroup4.as(rotation).rotate(v.set(x, y, z, w));
+							Vector4i newPos = rotation.rotate(v.set(x, y, z, w));
 							newShape.fill(
 								shiftX + newPos.x,
 								shiftY + newPos.y,
@@ -79,12 +78,11 @@ public abstract class DiscreteVoxelShape4 extends DiscreteVoxelShape {
 		throw Err4.arguments3("DiscreteVoxelShape4#isFullWide");
 	}
 	public boolean isFullWide(AxisCycle transform, int x, int y, int z, int w) {
-		AxisCycle4 transform4 = AxisCycle4.as(transform);
 		return this.isFullWide(
-			transform4.cycle(x, y, z, w, Direction.Axis.X),
-			transform4.cycle(x, y, z, w, Direction.Axis.Y),
-			transform4.cycle(x, y, z, w, Direction.Axis.Z),
-			transform4.cycle(x, y, z, w, Direction4.Axis.W)
+			transform.cycle(x, y, z, w, Direction.Axis.X),
+			transform.cycle(x, y, z, w, Direction.Axis.Y),
+			transform.cycle(x, y, z, w, Direction.Axis.Z),
+			transform.cycle(x, y, z, w, Direction4.Axis.W)
 		);
 	}
 
@@ -106,12 +104,11 @@ public abstract class DiscreteVoxelShape4 extends DiscreteVoxelShape {
 		throw Err4.arguments3("DiscreteVoxelShape4#isFull");
 	}
 	public boolean isFull(AxisCycle transform, int x, int y, int z, int w) {
-		AxisCycle4 transform4 = AxisCycle4.as(transform);
 		return this.isFull(
-			transform4.cycle(x, y, z, w, Direction.Axis.X),
-			transform4.cycle(x, y, z, w, Direction.Axis.Y),
-			transform4.cycle(x, y, z, w, Direction.Axis.Z),
-			transform4.cycle(x, y, z, w, Direction4.Axis.W)
+			transform.cycle(x, y, z, w, Direction.Axis.X),
+			transform.cycle(x, y, z, w, Direction.Axis.Y),
+			transform.cycle(x, y, z, w, Direction.Axis.Z),
+			transform.cycle(x, y, z, w, Direction4.Axis.W)
 		);
 	}
 
@@ -189,7 +186,7 @@ public abstract class DiscreteVoxelShape4 extends DiscreteVoxelShape {
 
 	@Override
 	public int getSize(Direction.@NonNull Axis axis) {
-		return Direction4.Axis.as(axis).choose(this.xSize, this.ySize, this.zSize, this.wSize);
+		return axis.choose(this.xSize, this.ySize, this.zSize, this.wSize);
 	}
 
 	// getXSize, getYSize, getZSize do not need an override.
@@ -211,7 +208,6 @@ public abstract class DiscreteVoxelShape4 extends DiscreteVoxelShape {
 
 	private void forAllAxisEdges(DiscreteVoxelShape4.IntLineConsumer consumer, AxisCycle transform, boolean mergeNeighbors) {
 		AxisCycle inverse = transform.inverse();
-		AxisCycle4 inverse4 = AxisCycle4.as(inverse);
 		int aSize = this.getSize(inverse.cycle(Direction.Axis.X));
 		int bSize = this.getSize(inverse.cycle(Direction.Axis.Y));
 		int cSize = this.getSize(inverse.cycle(Direction.Axis.Z));
@@ -242,26 +238,26 @@ public abstract class DiscreteVoxelShape4 extends DiscreteVoxelShape {
 								}
 							} else {
 								consumer.consume(
-									inverse4.cycle(a, b, c, d, Direction.Axis.X),
-									inverse4.cycle(a, b, c, d, Direction.Axis.Y),
-									inverse4.cycle(a, b, c, d, Direction.Axis.Z),
-									inverse4.cycle(a, b, c, d, Direction4.Axis.W),
-									inverse4.cycle(a, b, c, d + 1, Direction.Axis.X),
-									inverse4.cycle(a, b, c, d + 1, Direction.Axis.Y),
-									inverse4.cycle(a, b, c, d + 1, Direction.Axis.Z),
-									inverse4.cycle(a, b, c, d + 1, Direction4.Axis.W)
+									inverse.cycle(a, b, c, d, Direction.Axis.X),
+									inverse.cycle(a, b, c, d, Direction.Axis.Y),
+									inverse.cycle(a, b, c, d, Direction.Axis.Z),
+									inverse.cycle(a, b, c, d, Direction4.Axis.W),
+									inverse.cycle(a, b, c, d + 1, Direction.Axis.X),
+									inverse.cycle(a, b, c, d + 1, Direction.Axis.Y),
+									inverse.cycle(a, b, c, d + 1, Direction.Axis.Z),
+									inverse.cycle(a, b, c, d + 1, Direction4.Axis.W)
 								);
 							}
 						} else if (lastStart != -1) {
 							consumer.consume(
-								inverse4.cycle(a, b, c, lastStart, Direction.Axis.X),
-								inverse4.cycle(a, b, c, lastStart, Direction.Axis.Y),
-								inverse4.cycle(a, b, c, lastStart, Direction.Axis.Z),
-								inverse4.cycle(a, b, c, lastStart, Direction4.Axis.W),
-								inverse4.cycle(a, b, c, d, Direction.Axis.X),
-								inverse4.cycle(a, b, c, d, Direction.Axis.Y),
-								inverse4.cycle(a, b, c, d, Direction.Axis.Z),
-								inverse4.cycle(a, b, c, d, Direction4.Axis.W)
+								inverse.cycle(a, b, c, lastStart, Direction.Axis.X),
+								inverse.cycle(a, b, c, lastStart, Direction.Axis.Y),
+								inverse.cycle(a, b, c, lastStart, Direction.Axis.Z),
+								inverse.cycle(a, b, c, lastStart, Direction4.Axis.W),
+								inverse.cycle(a, b, c, d, Direction.Axis.X),
+								inverse.cycle(a, b, c, d, Direction.Axis.Y),
+								inverse.cycle(a, b, c, d, Direction.Axis.Z),
+								inverse.cycle(a, b, c, d, Direction4.Axis.W)
 							);
 							lastStart = -1;
 						}
@@ -292,7 +288,6 @@ public abstract class DiscreteVoxelShape4 extends DiscreteVoxelShape {
 
 	private void forAllAxisFaces(DiscreteVoxelShape4.IntFaceConsumer consumer, AxisCycle transform) {
 		AxisCycle inverse = transform.inverse();
-		AxisCycle4 inverse4 = AxisCycle4.as(inverse);
 		Direction.Axis dAxis = inverse.cycle(Direction4.Axis.W);
 		int aSize = this.getSize(inverse.cycle(Direction.Axis.X));
 		int bSize = this.getSize(inverse.cycle(Direction.Axis.Y));
@@ -311,20 +306,20 @@ public abstract class DiscreteVoxelShape4 extends DiscreteVoxelShape {
 						if (!lastFull && full) {
 							consumer.consume(
 								negative,
-								inverse4.cycle(a, b, c, d, Direction.Axis.X),
-								inverse4.cycle(a, b, c, d, Direction.Axis.Y),
-								inverse4.cycle(a, b, c, d, Direction.Axis.Z),
-								inverse4.cycle(a, b, c, d, Direction4.Axis.W)
+								inverse.cycle(a, b, c, d, Direction.Axis.X),
+								inverse.cycle(a, b, c, d, Direction.Axis.Y),
+								inverse.cycle(a, b, c, d, Direction.Axis.Z),
+								inverse.cycle(a, b, c, d, Direction4.Axis.W)
 							);
 						}
 
 						if (lastFull && !full) {
 							consumer.consume(
 								positive,
-								inverse4.cycle(a, b, c, d - 1, Direction.Axis.X),
-								inverse4.cycle(a, b, c, d - 1, Direction.Axis.Y),
-								inverse4.cycle(a, b, c, d - 1, Direction.Axis.Z),
-								inverse4.cycle(a, b, c, d - 1, Direction4.Axis.W)
+								inverse.cycle(a, b, c, d - 1, Direction.Axis.X),
+								inverse.cycle(a, b, c, d - 1, Direction.Axis.Y),
+								inverse.cycle(a, b, c, d - 1, Direction.Axis.Z),
+								inverse.cycle(a, b, c, d - 1, Direction4.Axis.W)
 							);
 						}
 

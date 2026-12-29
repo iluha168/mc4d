@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.material;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
@@ -29,8 +26,8 @@ class LavaFluidMixin extends FlowingFluidMixin {
 		@Local(argsOnly = true, name = "random") RandomSource random,
 		@Share("ww") LocalDoubleRef ww
 	) {
-		ww.set(Vec4i.getW(pos) + random.nextDouble());
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, ww.get(), xd, yd, zd, zd);
+		ww.set(pos.getW() + random.nextDouble());
+		instance.addParticle(particle, x, y, z, ww.get(), xd, yd, zd, zd);
 	}
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",
@@ -40,6 +37,6 @@ class LavaFluidMixin extends FlowingFluidMixin {
 		Level instance, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay,
 		@Share("ww") LocalDoubleRef ww
 	) {
-		((Level4) instance).playLocalSound(x, y, z, ww.get(), sound, source, volume, pitch, distanceDelay);
+		instance.playLocalSound(x, y, z, ww.get(), sound, source, volume, pitch, distanceDelay);
 	}
 }

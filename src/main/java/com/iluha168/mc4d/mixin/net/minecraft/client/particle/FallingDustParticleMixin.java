@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.util.Err4;
@@ -41,7 +40,7 @@ abstract class FallingDustParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/client/particle/FallingDustParticle;move(DDD)V"
 	))
 	void tick_move(FallingDustParticle instance, double x, double y, double z) {
-		((Particle4) instance).move(x, y, z, this.wd);
+		instance.move(x, y, z, this.wd);
 	}
 
 	@Mixin(FallingDustParticle.Provider.class)
@@ -80,7 +79,7 @@ abstract class FallingDustParticleMixin extends SingleQuadParticleMixin {
 			float g = (tintColor >> 8 & 0xFF) / 255.0F;
 			float b = (tintColor & 0xFF) / 255.0F;
 			FallingDustParticle particle = new FallingDustParticle(level, x, y, z, r, g, b, this.sprite);
-			((Particle4) particle).init_finish(w);
+			particle.init_finish(w);
 			return particle;
 		}
 	}

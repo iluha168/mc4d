@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.network.protocol.game;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import org.jetbrains.annotations.ApiStatus;
@@ -8,10 +9,6 @@ import org.jetbrains.annotations.ApiStatus;
  * Implemented by {@link ClientboundLevelParticlesPacket}.
  */
 public interface ClientboundLevelParticlesPacket4 {
-	static ClientboundLevelParticlesPacket4 as(ClientboundLevelParticlesPacket packet) {
-		return (ClientboundLevelParticlesPacket4) (Object) packet;
-	}
-
 	static <T extends ParticleOptions> ClientboundLevelParticlesPacket from(
 		T particle,
 		boolean overrideLimiter,
@@ -37,22 +34,21 @@ public interface ClientboundLevelParticlesPacket4 {
 		final ClientboundLevelParticlesPacket packet = new ClientboundLevelParticlesPacket(
 			particle, overrideLimiter, alwaysShow, x, y, z, xDist, yDist, zDist, xMaxSpeed, yMaxSpeed, zMaxSpeed, count, randomizationType
 		);
-		final ClientboundLevelParticlesPacket4 packet4 = ClientboundLevelParticlesPacket4.as(packet);
-		packet4.setW(w);
-		packet4.setWDist(wDist);
-		packet4.setWMaxSpeed(wMaxSpeed);
+		packet.setW(w);
+		packet.setWDist(wDist);
+		packet.setWMaxSpeed(wMaxSpeed);
 		return packet;
 	}
 
-	double w();
+	default double w() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setW(double w);
+	default void setW(double w) { throw Err4.unimplemented(); }
 
-	float wDist();
+	default float wDist() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setWDist(float wDist);
+	default void setWDist(float wDist) { throw Err4.unimplemented(); }
 
-	float wMaxSpeed();
+	default float wMaxSpeed() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setWMaxSpeed(float wMaxSpeed);
+	default void setWMaxSpeed(float wMaxSpeed) { throw Err4.unimplemented(); }
 }

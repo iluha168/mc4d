@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.state.properties.BlockStateProperties4;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -54,7 +53,7 @@ public class VineBlockMixin extends BlockMixin {
 		@Local(name = "testPos") BlockPos testPos
 	) {
 		ci.cancel();
-		final Direction[] neighborDirections = Direction4.as(testDirection).getHorizontalPerpendiculars();
+		final Direction[] neighborDirections = testDirection.getHorizontalPerpendiculars();
 		final boolean[] sideHasConnectingFace = new boolean[neighborDirections.length];
 		final BlockPos[] sideTestPos = new BlockPos[neighborDirections.length];
 		for (int i = 0; i < neighborDirections.length; i++) {

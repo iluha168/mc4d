@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -29,14 +27,14 @@ class BeaconBlockEntityMixin {
 
 	@Inject(method = "tick", at = @At("HEAD"))
 	private static void tick_w(Level level, BlockPos pos, BlockState selfState, BeaconBlockEntity entity, CallbackInfo ci, @Share("w") LocalIntRef w) {
-		w.set(Vec4i.getW(pos));
+		w.set(pos.getW());
 	}
 	@ModifyExpressionValue(method = "tick", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private static BlockPos tick_checkPos(BlockPos original, @Share("w") LocalIntRef w) {
-		Vec4i.setW(original, w.get());
+		original.setW(w.get());
 		return original;
 	}
 	@Redirect(method = "tick", at = @At(
@@ -44,7 +42,7 @@ class BeaconBlockEntityMixin {
 		target = "Lnet/minecraft/world/level/Level;getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I"
 	))
 	private static int tick_getHeight(Level instance, Heightmap.Types type, int x, int z, @Share("w") LocalIntRef w) {
-		return ((LevelReader4) instance).getHeight(type, x, z, w.get());
+		return instance.getHeight(type, x, z, w.get());
 	}
 	@Redirect(method = "tick", at = @At(
 		value = "INVOKE",

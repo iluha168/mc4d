@@ -55,17 +55,15 @@ class ServerboundAcceptTeleportationPacketMixin implements ServerboundAcceptTele
 		return StreamCodec.of(
 			(output, value) -> {
 				original.encode(output, value);
-				final ServerboundAcceptTeleportationPacket4 value4 = ServerboundAcceptTeleportationPacket4.as(value);
-				output.writeDouble(value4.w());
-				output.writeFloat(value4.wRot());
-				output.writeFloat(value4.vRot());
+				output.writeDouble(value.w());
+				output.writeFloat(value.wRot());
+				output.writeFloat(value.vRot());
 			},
 			input -> {
 				final ServerboundAcceptTeleportationPacket value = original.decode(input);
-				final ServerboundAcceptTeleportationPacket4 value4 = ServerboundAcceptTeleportationPacket4.as(value);
-				value4.setW(input.readDouble());
-				value4.setWRot(input.readFloat());
-				value4.setVRot(input.readFloat());
+				value.setW(input.readDouble());
+				value.setWRot(input.readFloat());
+				value.setVRot(input.readFloat());
 				return value;
 			}
 		);

@@ -1,9 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -31,7 +29,7 @@ class BeehiveBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "dripShape") VoxelShape dripShape
 	) {
-		final int w = Vec4i.getW(pos);
+		final int w = pos.getW();
 		this.spawnFluidParticle(
 			level,
 			x1, x2,
@@ -48,7 +46,7 @@ class BeehiveBlockMixin {
 	}
 	@Unique
 	private void spawnFluidParticle(Level level, double x1, double x2, double z1, double z2, double w1, double w2, double y) {
-		((LevelAccessor4) level).addParticle(
+		level.addParticle(
 			ParticleTypes.DRIPPING_HONEY,
 			Mth.lerp(level.getRandom().nextDouble(), x1, x2),
 			y,
@@ -66,6 +64,6 @@ class BeehiveBlockMixin {
 		Level level, double x, double y, double z, ItemStack itemStack,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		return ItemEntity4.from(level, x, y, z, Vec4i.getW(pos), itemStack);
+		return ItemEntity4.from(level, x, y, z, pos.getW(), itemStack);
 	}
 }

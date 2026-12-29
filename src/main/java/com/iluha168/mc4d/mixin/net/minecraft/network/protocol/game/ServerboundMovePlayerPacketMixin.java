@@ -88,7 +88,7 @@ public class ServerboundMovePlayerPacketMixin implements ServerboundMovePlayerPa
 			target = "(DDDZZ)Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Pos;"
 		))
 		private static ServerboundMovePlayerPacket.Pos read(ServerboundMovePlayerPacket.Pos packet, @Local(argsOnly = true, name = "input") FriendlyByteBuf input) {
-			((ServerboundMovePlayerPacket4) packet).setW(input.readDouble());
+			packet.setW(input.readDouble());
 			return packet;
 		}
 
@@ -110,10 +110,9 @@ public class ServerboundMovePlayerPacketMixin implements ServerboundMovePlayerPa
 			target = "(DDDFFZZ)Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket$PosRot;"
 		))
 		private static ServerboundMovePlayerPacket.PosRot read(ServerboundMovePlayerPacket.PosRot packet, @Local(argsOnly = true, name = "input") FriendlyByteBuf input) {
-			final ServerboundMovePlayerPacket4 packet4 = (ServerboundMovePlayerPacket4) packet;
-			packet4.setW(input.readDouble());
-			packet4.setWRot(input.readFloat());
-			packet4.setVRot(input.readFloat());
+			packet.setW(input.readDouble());
+			packet.setWRot(input.readFloat());
+			packet.setVRot(input.readFloat());
 			return packet;
 		}
 
@@ -137,9 +136,8 @@ public class ServerboundMovePlayerPacketMixin implements ServerboundMovePlayerPa
 			target = "(FFZZ)Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Rot;"
 		))
 		private static ServerboundMovePlayerPacket.Rot read(ServerboundMovePlayerPacket.Rot packet, @Local(argsOnly = true, name = "input") FriendlyByteBuf input) {
-			final ServerboundMovePlayerPacket4 packet4 = (ServerboundMovePlayerPacket4) packet;
-			packet4.setWRot(input.readFloat());
-			packet4.setVRot(input.readFloat());
+			packet.setWRot(input.readFloat());
+			packet.setVRot(input.readFloat());
 			return packet;
 		}
 

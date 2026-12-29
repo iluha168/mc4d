@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.commands;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -19,14 +17,14 @@ class PlaceCommandMixin {
 	@Expression("new ChunkPos(? - 1, ? - 1)")
 	@ModifyExpressionValue(method = "placeFeature", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static ChunkPos placeFeature_chunkMin(ChunkPos original, @Local(name = "chunkPos") ChunkPos chunkPos) {
-		ChunkPos4.as(original).setW(ChunkPos4.as(chunkPos).w() - 1);
+		original.setW(chunkPos.w() - 1);
 		return original;
 	}
 	@Definition(id = "ChunkPos", type = ChunkPos.class)
 	@Expression("new ChunkPos(? + 1, ? + 1)")
 	@ModifyExpressionValue(method = "placeFeature", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static ChunkPos placeFeature_chunkMax(ChunkPos original, @Local(name = "chunkPos") ChunkPos chunkPos) {
-		ChunkPos4.as(original).setW(ChunkPos4.as(chunkPos).w() + 1);
+		original.setW(chunkPos.w() + 1);
 		return original;
 	}
 	// TODO placeFeature success message
@@ -39,7 +37,7 @@ class PlaceCommandMixin {
 	@Expression("new ChunkPos(blockToSectionCoord(?.minX()), ?)")
 	@ModifyExpressionValue(method = "placeStructure", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static ChunkPos placeStructure_chunkMin(ChunkPos original, @Local(name = "boundingBox") BoundingBox boundingBox) {
-		ChunkPos4.as(original).setW(SectionPos.blockToSectionCoord(((BoundingBox4) boundingBox).minW()));
+		original.setW(SectionPos.blockToSectionCoord(boundingBox.minW()));
 		return original;
 	}
 	@Definition(id = "ChunkPos", type = ChunkPos.class)
@@ -48,7 +46,7 @@ class PlaceCommandMixin {
 	@Expression("new ChunkPos(blockToSectionCoord(?.maxX()), ?)")
 	@ModifyExpressionValue(method = "placeStructure", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static ChunkPos placeStructure_chunkMax(ChunkPos original, @Local(name = "boundingBox") BoundingBox boundingBox) {
-		ChunkPos4.as(original).setW(SectionPos.blockToSectionCoord(((BoundingBox4) boundingBox).maxW()));
+		original.setW(SectionPos.blockToSectionCoord(boundingBox.maxW()));
 		return original;
 	}
 	@ModifyExpressionValue(method = "lambda$placeStructure$1", at = @At(
@@ -56,10 +54,8 @@ class PlaceCommandMixin {
 		target = "(IIIIII)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
 	))
 	private static BoundingBox placeStructure_placeInChunk(BoundingBox bb, @Local(argsOnly = true, name = "c") ChunkPos c) {
-		final ChunkPos4 pos4 = ChunkPos4.as(c);
-		final BoundingBox4 bb4 = (BoundingBox4) bb;
-		bb4.setMinW(pos4.getMinBlockW());
-		bb4.setMaxW(pos4.getMaxBlockW());
+		bb.setMinW(c.getMinBlockW());
+		bb.setMaxW(c.getMaxBlockW());
 		return bb;
 	}
 	// TODO placeStructure success message

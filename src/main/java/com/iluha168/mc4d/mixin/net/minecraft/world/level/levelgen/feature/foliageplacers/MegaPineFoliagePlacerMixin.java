@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.foliageplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -20,7 +19,7 @@ class MegaPineFoliagePlacerMixin extends FoliagePlacerMixin {
 	@Expression("new BlockPos(?, ?, ?)")
 	@ModifyExpressionValue(method = "createFoliage", at = @At("MIXINEXTRAS:EXPRESSION"))
 	BlockPos createFoliage(BlockPos original, @Local(name = "foliagePos") BlockPos foliagePos) {
-		Vec4i.setW(original, Vec4i.getW(foliagePos));
+		original.setW(foliagePos.getW());
 		return original;
 	}
 

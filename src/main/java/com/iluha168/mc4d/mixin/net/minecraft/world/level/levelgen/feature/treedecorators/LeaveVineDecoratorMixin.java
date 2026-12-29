@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.treedecorators;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.state.properties.BlockStateProperties4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -28,14 +27,14 @@ class LeaveVineDecoratorMixin {
 	@Inject(method = "lambda$place$0", at = @At("TAIL"))
 	private void place(RandomSource random, TreeDecorator.Context context, BlockPos pos, CallbackInfo ci) {
 		if (random.nextFloat() < this.probability) {
-			final BlockPos kata = ((BlockPos4) pos).kata();
+			final BlockPos kata = pos.kata();
 			if (context.isAir(kata)) {
 				addHangingVine(kata, BlockStateProperties4.ANA, context);
 			}
 		}
 
 		if (random.nextFloat() < this.probability) {
-			final BlockPos ana = ((BlockPos4) pos).ana();
+			final BlockPos ana = pos.ana();
 			if (context.isAir(ana)) {
 				addHangingVine(ana, BlockStateProperties4.KATA, context);
 			}

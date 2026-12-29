@@ -1,15 +1,9 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundAddEntityPacket4;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.LivingEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.CollisionGetter4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -108,7 +102,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	@Expression("?.getZ() != ?.getZ()")
 	@ModifyExpressionValue(method = "checkFallDamage", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean checkFallDamage_condition(boolean original, @Local(argsOnly = true, name = "pos") BlockPos pos, @Local(name = "entityPos") BlockPos entityPos) {
-		return original || Vec4i.getW(pos) != Vec4i.getW(entityPos);
+		return original || pos.getW() != entityPos.getW();
 	}
 	@Definition(id = "maxDiff", local = @Local(type = double.class, name = "maxDiff"))
 	@Expression("maxDiff = @(?)")
@@ -118,7 +112,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		@Share("w") LocalDoubleRef w,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		final double posW = Vec4i.getW(pos);
+		final double posW = pos.getW();
 		final double wDiff = w.get() - posW - 0.5;
 		final double maxDiff = Math.max(maxDiff3, Math.abs(wDiff));
 		w.set(posW + 0.5 + wDiff / maxDiff * 0.5);
@@ -132,7 +126,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		ServerLevel level, T particle, double x, double y, double z, int count, double xDist, double yDist, double zDist, double speed,
 		@Share("w") LocalDoubleRef w
 	) {
-		return ((ServerLevel4) level).sendParticles(particle, x, y, z, w.get(), count, xDist, yDist, zDist, zDist, speed);
+		return level.sendParticles(particle, x, y, z, w.get(), count, xDist, yDist, zDist, zDist, speed);
 	}
 
 	@Inject(method = "baseTick", at = @At(
@@ -159,7 +153,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
 	))
 	void tickEffects(Level level, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd) {
-		((LevelAccessor4) level).addParticle(particle, x, y, z, this.getRandomW(0.5), xd, yd, zd, zd);
+		level.addParticle(particle, x, y, z, this.getRandomW(0.5), xd, yd, zd, zd);
 	}
 
 	// TODO dealDefaultKnockback
@@ -184,7 +178,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"
 	))
 	void playSecondaryHurtSound(Level level, Entity except, double x, double y, double z, SoundEvent sound, SoundSource source) {
-		((Level4) level).playSound(except, x, y, z, this.getW(), sound, source);
+		level.playSound(except, x, y, z, this.getW(), sound, source);
 	}
 
 	@Redirect(method = "blockedByItem", at = @At(
@@ -192,7 +186,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDDLnet/minecraft/world/damagesource/DamageSource;F)V"
 	))
 	void blockedByItem(LivingEntity instance, double power, double xd, double zd, DamageSource source, float damage, @Local(argsOnly = true, name = "defender") LivingEntity defender) {
-		((LivingEntity4) instance).knockback(power, xd, zd, ((Entity4) defender).getW() - this.getW(), source, damage);
+		instance.knockback(power, xd, zd, defender.getW() - this.getW(), source, damage);
 	}
 
 	@Redirect(method = { "createWitherRose", "createItemStackToDrop" }, at = @At(
@@ -248,7 +242,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
 	Vec3 isLookingAtMe(double x, double y, double z, @Local(argsOnly = true, name = "target") LivingEntity target) {
-		return new Vec4(x, y, z, this.getW() - ((Entity4) target).getW());
+		return new Vec4(x, y, z, this.getW() - target.getW());
 	}
 
 	@Redirect(method = "playBlockFallSound", at = @At(
@@ -268,7 +262,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	void handleEntityEvent(Level level, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, @Local(name = "d") double d) {
 		final float wa = (this.random.nextFloat() - 0.5F) * 0.2F;
 		final double w = Mth.lerp(d, this.wo, this.getW()) + (this.random.nextDouble() - 0.5) * this.getBbWidth() * 2.0;
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, wa);
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, wa);
 	}
 
 	@Redirect(method = "makePoofParticles", at = @At(
@@ -277,7 +271,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	))
 	void makePoofParticles(Level level, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, @Local(name = "dd") double dd) {
 		final double wa = this.random.nextGaussian() * 0.02;
-		((LevelAccessor4) level).addParticle(particle, x, y, z, this.getRandomW(1.0) - wa * dd, xd, yd, zd, wa);
+		level.addParticle(particle, x, y, z, this.getRandomW(1.0) - wa * dd, xd, yd, zd, wa);
 	}
 
 	@Redirect(method = "makeDrownParticles", at = @At(
@@ -285,7 +279,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
 	))
 	void makeDrownParticles(Level level, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, @Local(name = "movement") Vec3 movement) {
-		((LevelAccessor4) level).addParticle(particle, x, y, z, this.getW() + this.random.triangle(0.0, 1.0), xd, yd, zd, ((Vec4) movement).w);
+		level.addParticle(particle, x, y, z, this.getW() + this.random.triangle(0.0, 1.0), xd, yd, zd, ((Vec4) movement).w);
 	}
 
 	@Redirect(method = "dismountVehicle", at = @At(
@@ -300,7 +294,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "Lnet/minecraft/world/level/Level;findFreePosition(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/Vec3;DDD)Ljava/util/Optional;"
 	))
 	Optional<Vec3> dismountVehicle_findFreePosition(Level level, Entity source, VoxelShape allowedCenters, Vec3 preferredCenter, double sizeX, double sizeY, double sizeZ) {
-		return ((CollisionGetter4) level).findFreePosition(source, allowedCenters, preferredCenter, sizeX, sizeY, sizeZ, sizeZ);
+		return level.findFreePosition(source, allowedCenters, preferredCenter, sizeX, sizeY, sizeZ, sizeZ);
 	}
 
 	@Redirect(method = "jumpFromGround", at = @At(
@@ -339,7 +333,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "Lnet/minecraft/world/entity/LivingEntity;isFree(DDD)Z"
 	))
 	boolean jumpOutOfFluid_isFree(LivingEntity instance, double x, double y, double z, @Local(name = "movement") Vec3 movement) {
-		return ((Entity4) instance).isFree(x, y, z, ((Vec4) movement).w);
+		return instance.isFree(x, y, z, ((Vec4) movement).w);
 	}
 
 	// TODO updateFallFlyingMovement
@@ -375,7 +369,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	void causeExtraKnockback_knockback(LivingEntity target, double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
 		float wr = this.getWRot() * Mth.DEG_TO_RAD;
 		float wCos = Mth.cos(wr);
-		((LivingEntity4) target).knockback(power, xd * wCos, zd * wCos, -Mth.sin(wr), source, damage, comesFromEffect);
+		target.knockback(power, xd * wCos, zd * wCos, -Mth.sin(wr), source, damage, comesFromEffect);
 	}
 
 	// TODO tick
@@ -386,7 +380,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "Lnet/minecraft/world/entity/LivingEntity;lerpHeadRotationStep(ID)V"
 	))
 	void aiStep_lerpHeadRotationStep(LivingEntity instance, int lerpHeadSteps, double targetYHeadRot) {
-		((LivingEntity4) instance).lerpHeadRotationStep(lerpHeadSteps, targetYHeadRot, this.lerpWHeadRot);
+		instance.lerpHeadRotationStep(lerpHeadSteps, targetYHeadRot, this.lerpWHeadRot);
 	}
 	@Definition(id = "dz", local = @Local(type = double.class, name = "dz"))
 	@Definition(id = "movement", local = @Local(type = Vec3.class, name = "movement"))
@@ -565,19 +559,18 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		target = "Lnet/minecraft/world/entity/LivingEntity;syncPacketPositionCodec(DDD)V"
 	))
 	void recreateFromPacket_syncPacketPositionCodec(LivingEntity instance, double x, double y, double z, @Local(argsOnly = true, name = "packet") ClientboundAddEntityPacket packet) {
-		((Entity4) instance).syncPacketPositionCodec(x, y, z, ((ClientboundAddEntityPacket4) packet).getW());
+		instance.syncPacketPositionCodec(x, y, z, packet.getW());
 	}
 	@Redirect(method = "recreateFromPacket", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/LivingEntity;absSnapTo(DDDFF)V"
 	))
 	void recreateFromPacket_absSnapTo(LivingEntity instance, double x, double y, double z, float yaw, float pitch, @Local(argsOnly = true, name = "packet") ClientboundAddEntityPacket packet) {
-		final ClientboundAddEntityPacket4 packet4 = (ClientboundAddEntityPacket4) packet;
-		((Entity4) instance).absSnapTo(x, y, z, packet4.getW(), yaw, pitch, packet4.getWRot(), packet4.getVRot());
+		instance.absSnapTo(x, y, z, packet.getW(), yaw, pitch, packet.getWRot(), packet.getVRot());
 	}
 	@Inject(method = "recreateFromPacket", at = @At("TAIL"))
 	void recreateFromPacket_wRot(ClientboundAddEntityPacket packet, CallbackInfo ci) {
-		this.wBodyRotO = this.wHeadRotO = this.wBodyRot = this.wHeadRot = ((ClientboundAddEntityPacket4) packet).getWHeadRot();
+		this.wBodyRotO = this.wHeadRotO = this.wBodyRot = this.wHeadRot = packet.getWHeadRot();
 	}
 
 	@Overwrite

@@ -1,9 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,8 +25,8 @@ class BlastFurnaceBlockMixin {
 		Level instance, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		final double w = Vec4i.getW(pos) + 0.5;
-		((Level4) instance).playLocalSound(x, y, z, w, sound, source, volume, pitch, distanceDelay);
+		final double w = pos.getW() + 0.5;
+		instance.playLocalSound(x, y, z, w, sound, source, volume, pitch, distanceDelay);
 	}
 	@ModifyVariable(method = "animateTick", at = @At("STORE"), name = "dz")
 	double animateTick_dz(
@@ -52,8 +49,8 @@ class BlastFurnaceBlockMixin {
 		@Local(name = "axis") Direction.Axis axis,
 		@Local(name = "r") double r
 	) {
-		final double w = Vec4i.getW(pos) + 0.5;
-		final double dw = axis == Direction4.Axis.W ? Direction4.as(direction).getStepW() * r : random.nextDouble() * 0.6 - 0.3;
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w + dw, xd, yd, zd, zd);
+		final double w = pos.getW() + 0.5;
+		final double dw = axis == Direction4.Axis.W ? direction.getStepW() * r : random.nextDouble() * 0.6 - 0.3;
+		instance.addParticle(particle, x, y, z, w + dw, xd, yd, zd, zd);
 	}
 }

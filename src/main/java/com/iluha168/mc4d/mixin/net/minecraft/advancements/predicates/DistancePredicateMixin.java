@@ -62,7 +62,7 @@ class DistancePredicateMixin implements DistancePredicate4 {
 					MinMaxBounds.Doubles.CODEC.optionalFieldOf("x", MinMaxBounds.Doubles.ANY).forGetter(DistancePredicate::x),
 					MinMaxBounds.Doubles.CODEC.optionalFieldOf("y", MinMaxBounds.Doubles.ANY).forGetter(DistancePredicate::y),
 					MinMaxBounds.Doubles.CODEC.optionalFieldOf("z", MinMaxBounds.Doubles.ANY).forGetter(DistancePredicate::z),
-					MinMaxBounds.Doubles.CODEC.optionalFieldOf("w", MinMaxBounds.Doubles.ANY).forGetter(predicate -> DistancePredicate4.as(predicate).w()),
+					MinMaxBounds.Doubles.CODEC.optionalFieldOf("w", MinMaxBounds.Doubles.ANY).forGetter(DistancePredicate::w),
 					MinMaxBounds.Doubles.CODEC.optionalFieldOf("horizontal", MinMaxBounds.Doubles.ANY).forGetter(DistancePredicate::horizontal),
 					MinMaxBounds.Doubles.CODEC.optionalFieldOf("absolute", MinMaxBounds.Doubles.ANY).forGetter(DistancePredicate::absolute)
 				)

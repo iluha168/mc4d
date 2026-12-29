@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -24,7 +21,7 @@ class CampfireBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		((LevelAccessor4) level).addParticle(particle, x, y, z, Vec4i.getW(pos) + 0.5, xd, yd, zd, random.nextFloat() / 2.0F);
+		level.addParticle(particle, x, y, z, pos.getW() + 0.5, xd, yd, zd, random.nextFloat() / 2.0F);
 	}
 
 	@Redirect(method = "makeParticles", at = @At(
@@ -36,7 +33,7 @@ class CampfireBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(name = "random") RandomSource random
 	) {
-		((Level4) level).addAlwaysVisibleParticle(particle, x, y, z, Vec4i.getW(pos) + 0.5 + random.nextDouble() / 3.0 * (random.nextBoolean() ? 1 : -1), xd, yd, zd, zd);
+		level.addAlwaysVisibleParticle(particle, x, y, z, pos.getW() + 0.5 + random.nextDouble() / 3.0 * (random.nextBoolean() ? 1 : -1), xd, yd, zd, zd);
 	}
 	@Redirect(method = "makeParticles", at = @At(
 		value = "INVOKE",
@@ -47,6 +44,6 @@ class CampfireBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(name = "random") RandomSource random
 	) {
-		((LevelAccessor4) level).addParticle(particle, x, y, z, Vec4i.getW(pos) + 0.5 + random.nextDouble() / 4.0 * (random.nextBoolean() ? 1 : -1), xd, yd, zd, zd);
+		level.addParticle(particle, x, y, z, pos.getW() + 0.5 + random.nextDouble() / 4.0 * (random.nextBoolean() ? 1 : -1), xd, yd, zd, zd);
 	}
 }

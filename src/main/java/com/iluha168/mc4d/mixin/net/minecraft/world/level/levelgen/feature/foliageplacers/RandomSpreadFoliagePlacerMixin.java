@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.foliageplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -23,7 +22,7 @@ class RandomSpreadFoliagePlacerMixin extends FoliagePlacerMixin {
 		@Local(argsOnly = true, name = "random") RandomSource random,
 		@Local(argsOnly = true, name = "leafRadius") int leafRadius
 	) {
-		return ((BlockPos4.MutableBlockPos) instance).setWithOffset(pos, x, y, z, random.nextInt(leafRadius) - random.nextInt(leafRadius));
+		return instance.setWithOffset(pos, x, y, z, random.nextInt(leafRadius) - random.nextInt(leafRadius));
 	}
 
 	@Overwrite

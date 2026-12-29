@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.core;
 
 import com.iluha168.mc4d.api.net.minecraft.core.AxisCycle4;
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.AxisCycle;
 import net.minecraft.core.Direction;
@@ -32,12 +31,12 @@ enum AxisCycleMixin implements AxisCycle4 {
 
 		@Override
 		public int cycle(int x, int y, int z, int w, Direction.Axis axis) {
-			return Direction4.Axis.as(axis).choose(z, w, x, y);
+			return axis.choose(z, w, x, y);
 		}
 
 		@Override
 		public double cycle(double x, double y, double z, double w, Direction.Axis axis) {
-			return Direction4.Axis.as(axis).choose(z, w, x, y);
+			return axis.choose(z, w, x, y);
 		}
 
 		@Override
@@ -67,12 +66,12 @@ enum AxisCycleMixin implements AxisCycle4 {
 	static class NoneAxisCycleMixin implements AxisCycle4 {
 		@Override
 		public int cycle(int x, int y, int z, int w, Direction.Axis axis) {
-			return Direction4.Axis.as(axis).choose(x, y, z, w);
+			return axis.choose(x, y, z, w);
 		}
 
 		@Override
 		public double cycle(double x, double y, double z, double w, Direction.Axis axis) {
-			return Direction4.Axis.as(axis).choose(x, y, z, w);
+			return axis.choose(x, y, z, w);
 		}
 	}
 
@@ -86,13 +85,13 @@ enum AxisCycleMixin implements AxisCycle4 {
 		@Override
 		public int cycle(int x, int y, int z, int w, Direction.Axis axis) {
 			//noinspection SuspiciousNameCombination
-			return Direction4.Axis.as(axis).choose(w, x, y, z);
+			return axis.choose(w, x, y, z);
 		}
 
 		@Override
 		public double cycle(double x, double y, double z, double w, Direction.Axis axis) {
 			//noinspection SuspiciousNameCombination
-			return Direction4.Axis.as(axis).choose(w, x, y, z);
+			return axis.choose(w, x, y, z);
 		}
 	}
 
@@ -106,13 +105,13 @@ enum AxisCycleMixin implements AxisCycle4 {
 		@Override
 		public int cycle(int x, int y, int z, int w, Direction.Axis axis) {
 			//noinspection SuspiciousNameCombination
-			return Direction4.Axis.as(axis).choose(y, z, w, x);
+			return axis.choose(y, z, w, x);
 		}
 
 		@Override
 		public double cycle(double x, double y, double z, double w, Direction.Axis axis) {
 			//noinspection SuspiciousNameCombination
-			return Direction4.Axis.as(axis).choose(y, z, w, x);
+			return axis.choose(y, z, w, x);
 		}
 	}
 

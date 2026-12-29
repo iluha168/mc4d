@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.commands;
 
-import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.particles.ParticleOptions;
@@ -31,7 +30,7 @@ class ParticleCommandMixin {
 		@Local(argsOnly = true, name = "pos") Vec3 pos,
 		@Local(argsOnly = true, name = "delta") Vec3 delta
 	) {
-		return ((ServerLevel4) level).sendParticles(
+		return level.sendParticles(
 			player, particle, overrideLimiter, alwaysShow,
 			x, y, z, ((Vec4) pos).w,
 			count,

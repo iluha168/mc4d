@@ -1,18 +1,15 @@
 package com.iluha168.mc4d.api.net.minecraft.network.protocol.game;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket;
 
 /**
  * Implemented by {@link ClientboundEntityPositionSyncPacket}.
  */
 public interface ClientboundEntityPositionSyncPacket4 {
-	static ClientboundEntityPositionSyncPacket4 as(ClientboundEntityPositionSyncPacket packet) {
-		return (ClientboundEntityPositionSyncPacket4) (Object) packet;
-	}
+	default float wRot() { throw Err4.unimplemented(); }
 
-	float wRot();
+	default float vRot() { throw Err4.unimplemented(); }
 
-	float vRot();
-
-	float wHeadRot();
+	default float wHeadRot() { throw Err4.unimplemented(); }
 }

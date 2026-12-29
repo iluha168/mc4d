@@ -1,16 +1,9 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundSoundPacket4;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
-import com.iluha168.mc4d.api.net.minecraft.server.players.PlayerList4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.level.LevelMixin;
 import com.iluha168.mc4d.util.Err4;
@@ -79,7 +72,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 
 	@Inject(method = "<clinit>", at = @At("TAIL"))
 	private static void staticFixes(CallbackInfo ci) {
-		Vec4i.setW(END_SPAWN_POINT, END_SPAWN_POINT.getZ());
+		END_SPAWN_POINT.setW(END_SPAWN_POINT.getZ());
 	}
 
 	@Overwrite
@@ -89,7 +82,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	}
 	@Override
 	public Holder<Biome> getUncachedBiome(int x, int y, int z, int w) {
-		return ((BiomeResolver4) this.uncachedBiomeResolver).getBiome(x, y, z, w);
+		return this.uncachedBiomeResolver.getBiome(x, y, z, w);
 	}
 
 	@Definition(id = "minZ", local = @Local(type = int.class, name = "minZ"))
@@ -98,7 +91,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Expression("minZ = @(chunkPos.getMinBlockZ())")
 	@Inject(method = "tickChunk", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void tickChunk_minW(LevelChunk chunk, int tickSpeed, CallbackInfo ci, @Share("minW") LocalIntRef minW, @Local(name = "chunkPos") ChunkPos chunkPos) {
-		minW.set(ChunkPos4.as(chunkPos).getMinBlockW());
+		minW.set(chunkPos.getMinBlockW());
 	}
 	@Definition(id = "getBlockRandomPos", method = "Lnet/minecraft/server/level/ServerLevel;getBlockRandomPos(IIII)Lnet/minecraft/core/BlockPos;")
 	@Definition(id = "minX", local = @Local(type = int.class, name = "minX"))
@@ -106,7 +99,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Expression("?.getBlockRandomPos(minX, ?, minZ, ?)")
 	@Redirect(method = "tickChunk", at = @At("MIXINEXTRAS:EXPRESSION"))
 	BlockPos tickChunk_getBlockRandomPos(ServerLevel instance, int x, int y, int z, int yMask, @Share("minW") LocalIntRef minW) {
-		return ((Level4) instance).getBlockRandomPos(x, y, z, minW.get(), yMask);
+		return instance.getBlockRandomPos(x, y, z, minW.get(), yMask);
 	}
 	@Redirect(method = "tickChunk", at = @At(
 		value = "INVOKE",
@@ -116,7 +109,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 		LevelChunkSection instance, int sectionX, int sectionY, int sectionZ,
 		@Local(name = "pos") BlockPos pos, @Share("minW") LocalIntRef minW
 	) {
-		return ((LevelChunkSection4) instance).getBlockState(sectionX, sectionY, sectionZ, Vec4i.getW(pos) - minW.get());
+		return instance.getBlockState(sectionX, sectionY, sectionZ, pos.getW() - minW.get());
 	}
 
 	@Definition(id = "minZ", local = @Local(type = int.class, name = "minZ"))
@@ -125,7 +118,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Expression("minZ = @(chunkPos.getMinBlockZ())")
 	@Inject(method = "tickThunder", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void tickThunder_minW(LevelChunk chunk, CallbackInfo ci, @Share("minW") LocalIntRef minW, @Local(name = "chunkPos") ChunkPos chunkPos) {
-		minW.set(ChunkPos4.as(chunkPos).getMinBlockW());
+		minW.set(chunkPos.getMinBlockW());
 	}
 	@Definition(id = "getBlockRandomPos", method = "Lnet/minecraft/server/level/ServerLevel;getBlockRandomPos(IIII)Lnet/minecraft/core/BlockPos;")
 	@Definition(id = "minX", local = @Local(type = int.class, name = "minX"))
@@ -133,7 +126,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 	@Expression("?.getBlockRandomPos(minX, ?, minZ, ?)")
 	@Redirect(method = "tickThunder", at = @At("MIXINEXTRAS:EXPRESSION"))
 	BlockPos tickThunder_getBlockRandomPos(ServerLevel instance, int x, int y, int z, int yMask, @Share("minW") LocalIntRef minW) {
-		return ((Level4) instance).getBlockRandomPos(x, y, z, minW.get(), yMask);
+		return instance.getBlockRandomPos(x, y, z, minW.get(), yMask);
 	}
 
 	@Redirect(method = "getCurrentDifficultyAt", at = @At(
@@ -141,14 +134,14 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 		target = "Lnet/minecraft/server/level/ServerLevel;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;"
 	))
 	ChunkAccess getCurrentDifficultyAt(ServerLevel instance, int x, int z, ChunkStatus chunkStatus, boolean loadOrGenerate, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((LevelReader4) instance).getChunk(x, z, SectionPos.blockToSectionCoord(Vec4i.getW(pos)), chunkStatus, loadOrGenerate);
+		return instance.getChunk(x, z, SectionPos.blockToSectionCoord(pos.getW()), chunkStatus, loadOrGenerate);
 	}
 
 	@Definition(id = "zd", local = @Local(type = double.class, name = "zd"))
 	@Expression("zd * zd")
 	@ModifyExpressionValue(method = "destroyBlockProgress", at = @At("MIXINEXTRAS:EXPRESSION"))
 	double destroyBlockProgress(double original, @Local(argsOnly = true, name = "blockPos") BlockPos blockPos, @Local(name = "player") ServerPlayer player) {
-		final double wd = Vec4i.getW(blockPos) - ((Entity4) player).getW();
+		final double wd = blockPos.getW() - player.getW();
 		return original + wd * wd;
 	}
 
@@ -162,7 +155,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 		@Nullable Entity except, double x, double y, double z, double w, Holder<SoundEvent> sound, SoundSource source, float volume, float pitch, long seed
 	) {
 		// TODO net.neoforged.neoforge.event.EventHooks.onPlaySoundAtPosition
-		((PlayerList4) this.server.getPlayerList())
+		this.server.getPlayerList()
 			.broadcast(
 				except instanceof Player player ? player : null,
 				x, y, z, w,
@@ -180,7 +173,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 		PlayerList instance, @Nullable Player except, double x, double y, double z, double range, ResourceKey<Level> dimension, Packet<?> packet,
 		@Local(argsOnly = true, name = "sourceEntity") Entity sourceEntity
 	) {
-		((PlayerList4) instance).broadcast(except, x, y, z, ((Entity4) sourceEntity).getW(), range, dimension, packet);
+		instance.broadcast(except, x, y, z, sourceEntity.getW(), range, dimension, packet);
 	}
 
 	@Redirect(method = "levelEvent", at = @At(
@@ -188,7 +181,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 		target = "Lnet/minecraft/server/players/PlayerList;broadcast(Lnet/minecraft/world/entity/player/Player;DDDDLnet/minecraft/resources/ResourceKey;Lnet/minecraft/network/protocol/Packet;)V"
 	))
 	void levelEvent(PlayerList instance, @Nullable Player except, double x, double y, double z, double range, ResourceKey<Level> dimension, Packet<?> packet, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		((PlayerList4) instance).broadcast(except, x, y, z, Vec4i.getW(pos), range, dimension, packet);
+		instance.broadcast(except, x, y, z, pos.getW(), range, dimension, packet);
 	}
 
 	// TODO explode
@@ -198,7 +191,7 @@ class ServerLevelMixin extends LevelMixin implements ServerLevel4 {
 		target = "Lnet/minecraft/server/players/PlayerList;broadcast(Lnet/minecraft/world/entity/player/Player;DDDDLnet/minecraft/resources/ResourceKey;Lnet/minecraft/network/protocol/Packet;)V"
 	))
 	void runBlockEvents(PlayerList instance, @Nullable Player except, double x, double y, double z, double range, ResourceKey<Level> dimension, Packet<?> packet, @Local(name = "eventData") BlockEventData eventData) {
-		((PlayerList4) instance).broadcast(except, x, y, z, Vec4i.getW(eventData.pos()), range, dimension, packet);
+		instance.broadcast(except, x, y, z, eventData.pos().getW(), range, dimension, packet);
 	}
 
 	@Overwrite

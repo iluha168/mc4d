@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.treedecorators;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -33,7 +30,7 @@ class PlaceOnGroundDecoratorMixin {
 		@Share("minW") LocalIntRef minW,
 		@Share("maxW") LocalIntRef maxW
 	) {
-		final int w = Vec4i.getW(origin);
+		final int w = origin.getW();
 		minW.set(w);
 		maxW.set(w);
 	}
@@ -47,7 +44,7 @@ class PlaceOnGroundDecoratorMixin {
 		@Share("minW") LocalIntRef minW,
 		@Share("maxW") LocalIntRef maxW
 	) {
-		final int w = Vec4i.getW(position);
+		final int w = position.getW();
 		minW.set(Math.min(minW.get(), w));
 		maxW.set(Math.max(maxW.get(), w));
 	}
@@ -56,9 +53,8 @@ class PlaceOnGroundDecoratorMixin {
 		target = "(IIIIII)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
 	))
 	private BoundingBox place_BoundingBox(BoundingBox bb, @Share("minW") LocalIntRef minW, @Share("maxW") LocalIntRef maxW) {
-		final BoundingBox4 bb4 = (BoundingBox4) bb;
-		bb4.setMinW(minW.get());
-		bb4.setMaxW(maxW.get());
+		bb.setMinW(minW.get());
+		bb.setMaxW(maxW.get());
 		return bb;
 	}
 	@Redirect(method = "place", at = @At(
@@ -66,7 +62,7 @@ class PlaceOnGroundDecoratorMixin {
 		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;inflatedBy(III)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
 	))
 	private BoundingBox place_inflatedBy(BoundingBox instance, int inflateX, int inflateY, int inflateZ) {
-		return ((BoundingBox4) instance).inflatedBy(inflateX, inflateY, inflateZ, inflateZ);
+		return instance.inflatedBy(inflateX, inflateY, inflateZ, inflateZ);
 	}
 	@ModifyExpressionValue(method = "place", at = @At(
 		value = "FIELD",
@@ -75,7 +71,7 @@ class PlaceOnGroundDecoratorMixin {
 	))
 	private int place_tries(int tries, @Local(name = "bb") BoundingBox bb) {
 		// Looks unfair at first, but I am just trying to preserve the density.
-		return tries * ((BoundingBox4) bb).getWSpan();
+		return tries * bb.getWSpan();
 	}
 	@Redirect(method = "place", at = @At(
 		value = "INVOKE",
@@ -86,10 +82,9 @@ class PlaceOnGroundDecoratorMixin {
 		@Local(name = "random") RandomSource random,
 		@Local(name = "bb") BoundingBox bb
 	) {
-		final BoundingBox4 bb4 = (BoundingBox4) bb;
-		return ((BlockPos4.MutableBlockPos) instance).set(
+		return instance.set(
 			x, y, z,
-			random.nextIntBetweenInclusive(bb4.minW(), bb4.maxW())
+			random.nextIntBetweenInclusive(bb.minW(), bb.maxW())
 		);
 	}
 }

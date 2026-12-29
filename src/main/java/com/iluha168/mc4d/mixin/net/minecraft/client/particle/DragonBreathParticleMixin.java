@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -42,7 +41,7 @@ abstract class DragonBreathParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/client/particle/DragonBreathParticle;move(DDD)V"
 	))
 	void tick_move(DragonBreathParticle instance, double xa, double ya, double za) {
-		((Particle4) instance).move(xa, ya, za, this.wd);
+		instance.move(xa, ya, za, this.wd);
 	}
 	@Inject(method = "tick", at = @At(value = "CONSTANT", ordinal = 0, args = "doubleValue=1.1"))
 	void tick_wd(CallbackInfo ci) {
@@ -74,7 +73,7 @@ abstract class DragonBreathParticleMixin extends SingleQuadParticleMixin {
 		@Override
 		public @Nullable Particle createParticle(PowerParticleOption options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final DragonBreathParticle particle = new DragonBreathParticle(level, x, y, z, xAux, yAux, zAux, this.sprites);
-			((Particle4) particle).init_finish(w, xAux, yAux, zAux, wAux);
+			particle.init_finish(w, xAux, yAux, zAux, wAux);
 			particle.setPower(options.getPower());
 			return particle;
 		}

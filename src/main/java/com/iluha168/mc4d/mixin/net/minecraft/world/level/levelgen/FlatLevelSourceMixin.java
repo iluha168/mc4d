@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -38,7 +37,6 @@ class FlatLevelSourceMixin {
 	) {
 		w.set(0); // Do not really have to do that but whatever
 	}
-	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "buildTerrain", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -53,7 +51,7 @@ class FlatLevelSourceMixin {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	BlockPos.MutableBlockPos buildTerrain_set(BlockPos.MutableBlockPos blockPos, int x, int y, int z, @Share("w") LocalIntRef w) {
-		return ((BlockPos4.MutableBlockPos) blockPos).set(x, y, z, w.get());
+		return blockPos.set(x, y, z, w.get());
 	}
 
 	// TODO the rest

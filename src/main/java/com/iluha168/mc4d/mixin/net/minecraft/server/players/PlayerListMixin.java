@@ -1,10 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.players;
 
-import com.iluha168.mc4d.api.net.minecraft.server.network.ServerGamePacketListenerImpl4;
 import com.iluha168.mc4d.api.net.minecraft.server.players.PlayerList4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.border.BorderChangeListener4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.portal.TeleportTransition4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -48,10 +45,9 @@ public class PlayerListMixin implements PlayerList4 {
 		double x, double y, double z, float yRot, float xRot,
 		@Local(argsOnly = true, name = "player") ServerPlayer player
 	) {
-		Entity4 player4 = (Entity4) player;
-		((ServerGamePacketListenerImpl4) playerConnection).teleport(
-			x, y, z, player4.getW(),
-			yRot, xRot, player4.getWRot(), player4.getVRot()
+		playerConnection.teleport(
+			x, y, z, player.getW(),
+			yRot, xRot, player.getWRot(), player.getVRot()
 		);
 	}
 
@@ -89,9 +85,8 @@ public class PlayerListMixin implements PlayerList4 {
 		@Local(name = "pos") Vec3 pos,
 		@Local(name = "respawnInfo") TeleportTransition respawnInfo
 	) {
-		final TeleportTransition4 respawnInfo4 = TeleportTransition4.as(respawnInfo);
 		double w = ((Vec4) pos).w;
-		((Entity4) player).snapTo(new Vec4(x, y, z, w), yRot, xRot, respawnInfo4.wRot(), respawnInfo4.vRot());
+		player.snapTo(new Vec4(x, y, z, w), yRot, xRot, respawnInfo.wRot(), respawnInfo.vRot());
 	}
 	// TODO respawn
 	// TODO respawn
@@ -111,7 +106,7 @@ public class PlayerListMixin implements PlayerList4 {
 				final double xd = x - player.getX();
 				final double yd = y - player.getY();
 				final double zd = z - player.getZ();
-				final double wd = w - ((Entity4) player).getW();
+				final double wd = w - player.getW();
 				if (xd * xd + yd * yd + zd * zd + wd * wd < range * range) {
 					player.connection.send(packet);
 				}

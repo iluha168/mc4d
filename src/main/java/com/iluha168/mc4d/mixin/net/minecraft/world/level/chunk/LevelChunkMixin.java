@@ -1,24 +1,13 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunk4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.lighting.ChunkSkyLightSources4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
-import net.minecraft.CrashReport;
-import net.minecraft.CrashReportCategory;
-import net.minecraft.CrashReportDetail;
-import net.minecraft.CrashReportUtil;
-import net.minecraft.ReportedException;
+import net.minecraft.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -59,14 +48,14 @@ abstract class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
 	@Expression("z = @(?)")
 	@Inject(method = "getBlockState", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void getBlockState(BlockPos pos, CallbackInfoReturnable<BlockState> cir, @Share("w") LocalIntRef w) {
-		w.set(Vec4i.getW(pos));
+		w.set(pos.getW());
 	}
 	@Redirect(method = "getBlockState", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/chunk/LevelChunkSection;getBlockState(III)Lnet/minecraft/world/level/block/state/BlockState;"
 	))
 	BlockState getBlockState(LevelChunkSection currentSection, int sectionX, int sectionY, int sectionZ, @Share("w") LocalIntRef w) {
-		return ((LevelChunkSection4) currentSection).getBlockState(sectionX, sectionY, sectionZ, SectionPos.sectionRelative(w.get()));
+		return currentSection.getBlockState(sectionX, sectionY, sectionZ, SectionPos.sectionRelative(w.get()));
 	}
 	@ModifyArg(method = "getBlockState", at = @At(
 		value = "INVOKE",
@@ -81,14 +70,14 @@ abstract class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
 		final int x = pos.getX();
 		final int y = pos.getY();
 		final int z = pos.getZ();
-		final int w = Vec4i.getW(pos);
+		final int w = pos.getW();
 		ChunkAccess This = ((ChunkAccess) (Object) this);
 		try {
 			int sectionIndex = This.getSectionIndex(y);
 			if (sectionIndex >= 0 && sectionIndex < This.sections.length) {
 				LevelChunkSection currentSection = This.sections[sectionIndex];
 				if (!currentSection.hasOnlyAir()) {
-					return ((LevelChunkSection4) currentSection).getFluidState(
+					return currentSection.getFluidState(
 						SectionPos.sectionRelative(x),
 						SectionPos.sectionRelative(y),
 						SectionPos.sectionRelative(z),
@@ -121,36 +110,36 @@ abstract class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Share("localW") LocalIntRef localW
 	) {
-		localW.set(SectionPos.sectionRelative(Vec4i.getW(pos)));
-		return ((LevelChunkSection4) section).setBlockState(sectionX, sectionY, sectionZ, localW.get(), state);
+		localW.set(SectionPos.sectionRelative(pos.getW()));
+		return section.setBlockState(sectionX, sectionY, sectionZ, localW.get(), state);
 	}
 	@Redirect(method = "setBlockState", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/levelgen/Heightmap;update(IIILnet/minecraft/world/level/block/state/BlockState;)Z"
 	))
 	boolean setBlockState_updateHeightmaps(Heightmap heightmap, int localX, int localY, int localZ, BlockState state, @Share("localW") LocalIntRef localW) {
-		return ((Heightmap4) heightmap).update(localX, localY, localZ, localW.get(), state);
+		return heightmap.update(localX, localY, localZ, localW.get(), state);
 	}
 	@Redirect(method = "setBlockState", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/chunk/ChunkSource;onSectionEmptinessChanged(IIIZ)V"
 	))
 	void setBlockState_onSectionEmptinessChanged(ChunkSource instance, int sectionX, int sectionY, int sectionZ, boolean empty) {
-		((ChunkSource4) instance).onSectionEmptinessChanged(sectionX, sectionY, sectionZ, ChunkPos4.as(this.chunkPos).w(), empty);
+		instance.onSectionEmptinessChanged(sectionX, sectionY, sectionZ, this.chunkPos.w(), empty);
 	}
 	@Redirect(method = "setBlockState", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;update(Lnet/minecraft/world/level/BlockGetter;III)Z"
 	))
 	boolean setBlockState_updateSkyLightSources(ChunkSkyLightSources skyLightSources, BlockGetter level, int x, int y, int z, @Share("localW") LocalIntRef localW) {
-		return ((ChunkSkyLightSources4) skyLightSources).update(level, x, y, z, localW.get());
+		return skyLightSources.update(level, x, y, z, localW.get());
 	}
 	@Redirect(method = "setBlockState", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/chunk/LevelChunkSection;getBlockState(III)Lnet/minecraft/world/level/block/state/BlockState;"
 	))
 	BlockState setBlockState(LevelChunkSection section, int sectionX, int sectionY, int sectionZ, @Share("localW") LocalIntRef localW) {
-		return ((LevelChunkSection4) section).getBlockState(sectionX, sectionY, sectionZ, localW.get());
+		return section.getBlockState(sectionX, sectionY, sectionZ, localW.get());
 	}
 
 	@Overwrite
@@ -173,7 +162,7 @@ abstract class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
 		This.initializeLightSources();
 
 		try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(This.problemPath(), LOGGER)) {
-			((ClientboundLevelChunkPacketData4) chunkData).forEachBlockEntityTag(chunkX, chunkZ, chunkW, (pos, type, tag) -> {
+			chunkData.forEachBlockEntityTag(chunkX, chunkZ, chunkW, (pos, type, tag) -> {
 				final BlockEntity blockEntity = This.getBlockEntity(pos, LevelChunk.EntityCreationType.IMMEDIATE);
 				if (blockEntity != null && tag != null && blockEntity.getType() == type) {
 					// Neo: let the BE handle update tag separate from disk serialization

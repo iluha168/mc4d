@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.state.properties.BlockStateProperties4;
 import com.iluha168.mc4d.util.Err4;
@@ -77,9 +76,8 @@ abstract class WallBlockMixin {
 		boolean north, boolean east, boolean south, boolean west,
 		@Local(name = "pos") BlockPos pos
 	) {
-		final BlockPos4 pos4 = (BlockPos4) pos;
-		final BlockPos anaPos = pos4.ana();
-		final BlockPos kataPos = pos4.kata();
+		final BlockPos anaPos = pos.ana();
+		final BlockPos kataPos = pos.kata();
 		final BlockState anaState = level.getBlockState(anaPos);
 		final BlockState kataState = level.getBlockState(kataPos);
 		return this.updateShape(

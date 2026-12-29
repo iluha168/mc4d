@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.EntityGetter4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -21,7 +19,7 @@ class EnchantingTableBlockEntityMixin {
 		Level instance, double x, double y, double z, double maxDist, boolean filterOutCreative,
 		@Local(argsOnly = true, name = "worldPosition") BlockPos worldPosition
 	) {
-		return ((EntityGetter4) instance).getNearestPlayer(x, y, z, Vec4i.getW(worldPosition) + 0.5, maxDist, filterOutCreative);
+		return instance.getNearestPlayer(x, y, z, worldPosition.getW() + 0.5, maxDist, filterOutCreative);
 	}
 	// TODO bookAnimationTick when 4D renderer
 }

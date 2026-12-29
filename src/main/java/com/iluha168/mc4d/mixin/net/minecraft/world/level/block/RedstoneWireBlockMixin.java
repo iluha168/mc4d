@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.state.properties.BlockStateProperties4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -139,8 +137,8 @@ class RedstoneWireBlockMixin {
 		@Local(name = "sideOfBlock") float sideOfBlock,
 		@Local(name = "positionOnLine") float positionOnLine
 	) {
-		final double w = 0.5 + sideOfBlock * Direction4.as(side).getStepW() + positionOnLine * Direction4.as(along).getStepW();
-		((LevelAccessor4) level).addParticle(particle, x, y, z, Vec4i.getW(pos) + w, xd, yd, zd, 0.0);
+		final double w = 0.5 + sideOfBlock * side.getStepW() + positionOnLine * along.getStepW();
+		level.addParticle(particle, x, y, z, pos.getW() + w, xd, yd, zd, 0.0);
 	}
 
 	// TODO rotate

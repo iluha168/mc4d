@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.portal;
 
 import com.iluha168.mc4d.api.net.minecraft.world.level.portal.TeleportTransition4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -77,10 +76,8 @@ public abstract class TeleportTransitionMixin implements TeleportTransition4 {
 		target = "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;FFZZLjava/util/Set;Lnet/minecraft/world/level/portal/TeleportTransition$PostTeleportTransition;)Lnet/minecraft/world/level/portal/TeleportTransition;"
 	))
 	private static TeleportTransition createDefault_missingRespawnBlock_new(TeleportTransition transition, @Local(name = "respawnData") LevelData.RespawnData respawnData) {
-		final TeleportTransition4 transition4 = TeleportTransition4.as(transition);
-		final LevelData4.RespawnData respawnData4 = LevelData4.RespawnData.as(respawnData);
-		transition4.setWRot(respawnData4.wRot());
-		transition4.setVRot(respawnData4.vRot());
+		transition.setWRot(respawnData.wRot());
+		transition.setVRot(respawnData.vRot());
 		return transition;
 	}
 
@@ -99,9 +96,8 @@ public abstract class TeleportTransitionMixin implements TeleportTransition4 {
 
 	@ModifyReturnValue(method = {"withPosition", "transitionAsPassenger"}, at = @At("RETURN"))
 	private TeleportTransition withPosition_transitionAsPassenger(TeleportTransition transition) {
-		final TeleportTransition4 transition4 = TeleportTransition4.as(transition);
-		transition4.setWRot(this.wRot());
-		transition4.setVRot(this.vRot());
+		transition.setWRot(this.wRot());
+		transition.setVRot(this.vRot());
 		return transition;
 	}
 
@@ -110,8 +106,8 @@ public abstract class TeleportTransitionMixin implements TeleportTransition4 {
 		if (!original.call(o)) {
 			return false;
 		}
-		final TeleportTransition4 o4 = (TeleportTransition4) o;
-		return this.wRot() == o4.wRot() && this.vRot() == o4.vRot();
+		final TeleportTransition that = (TeleportTransition) o;
+		return this.wRot() == that.wRot() && this.vRot() == that.vRot();
 	}
 
 	@WrapMethod(method = "hashCode")

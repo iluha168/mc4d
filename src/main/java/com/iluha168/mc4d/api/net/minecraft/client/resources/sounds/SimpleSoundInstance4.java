@@ -9,7 +9,7 @@ import net.minecraft.util.RandomSource;
 /**
  * Implemented by {@link SimpleSoundInstance}.
  */
-public interface SimpleSoundInstance4 {
+public interface SimpleSoundInstance4 extends SoundInstance4 {
 	static SimpleSoundInstance from(
 		SoundEvent sound, SoundSource source,
 		float volume, float pitch,
@@ -29,7 +29,7 @@ public interface SimpleSoundInstance4 {
 		double x, double y, double z, double w
 	) {
 		SimpleSoundInstance soundInstance = new SimpleSoundInstance(sound, source, volume, pitch, random, looping, delay, attenuation, x, y, z);
-		((SoundInstance4) soundInstance).setW(w);
+		soundInstance.setW(w);
 		return soundInstance;
 	}
 

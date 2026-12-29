@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.api.net.minecraft.util;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.util.StaticCache2D;
 import net.minecraft.world.level.ChunkPos;
@@ -55,7 +54,7 @@ public class StaticCache3D<T> extends StaticCache2D<T> {
 
 	@Override
 	public @NonNull T get(@NonNull ChunkPos pos) {
-		return this.get(pos.x(), pos.z(), ChunkPos4.as(pos).w());
+		return this.get(pos.x(), pos.z(), pos.w());
 	}
 	@Override
 	@Deprecated

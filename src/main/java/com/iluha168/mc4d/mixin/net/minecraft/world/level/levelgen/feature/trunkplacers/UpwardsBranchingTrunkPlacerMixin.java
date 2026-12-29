@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.trunkplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
@@ -34,7 +31,7 @@ class UpwardsBranchingTrunkPlacerMixin {
 		BlockPos.MutableBlockPos logPos, int x, int y, int z,
 		@Local(argsOnly = true, name = "origin") BlockPos origin
 	) {
-		return ((BlockPos4.MutableBlockPos) logPos).set(x, y, z, Vec4i.getW(origin));
+		return logPos.set(x, y, z, origin.getW());
 	}
 
 	@Inject(method = "placeBranch", at = @At(
@@ -45,7 +42,7 @@ class UpwardsBranchingTrunkPlacerMixin {
 		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, TreeFeature tree, List<FoliagePlacer.FoliageAttachment> attachments, BlockPos.MutableBlockPos logPos, int currentHeight, Direction branchDir, int branchPos, int branchSteps, CallbackInfo ci,
 		@Share("logW") LocalIntRef logW
 	) {
-		logW.set(Vec4i.getW(logPos));
+		logW.set(logPos.getW());
 	}
 	@Inject(method = "placeBranch", at = @At(
 		value = "INVOKE",
@@ -55,21 +52,21 @@ class UpwardsBranchingTrunkPlacerMixin {
 		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, TreeFeature tree, List<FoliagePlacer.FoliageAttachment> attachments, BlockPos.MutableBlockPos logPos, int currentHeight, Direction branchDir, int branchPos, int branchSteps, CallbackInfo ci,
 	    @Share("logW") LocalIntRef logW
 	) {
-		logW.set(logW.get() + Direction4.as(branchDir).getStepW());
+		logW.set(logW.get() + branchDir.getStepW());
 	}
 	@Redirect(method = "placeBranch", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	private BlockPos.MutableBlockPos placeBranch_logPos(BlockPos.MutableBlockPos logPos, int x, int y, int z, @Share("logW") LocalIntRef logW) {
-		return ((BlockPos4.MutableBlockPos) logPos).set(x, y, z, logW.get());
+		return logPos.set(x, y, z, logW.get());
 	}
 	@ModifyExpressionValue(method = "placeBranch", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos placeBranch_foliagePos(BlockPos original, @Share("logW") LocalIntRef logW) {
-		Vec4i.setW(original, logW.get());
+		original.setW(logW.get());
 		return original;
 	}
 }

@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -43,16 +40,15 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private static BlockPos updateShape_testPos(BlockPos instance, int x, int y, int z, @Share("ow") LocalIntRef ow) {
-		return ((BlockPos4) instance).offset(x, y, z, ow.get());
+		return instance.offset(x, y, z, ow.get());
 	}
 	@WrapOperation(method = "updateShape", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/Level;isWaterAt(Lnet/minecraft/core/BlockPos;)Z"
 	))
 	private static boolean updateShape_isWaterAt(Level instance, BlockPos blockPos, Operation<Boolean> original) {
-		final BlockPos4 blockPos4 = (BlockPos4) blockPos;
 		for (int ow = -1; ow <= 1; ow++) {
-			if (!original.call(instance, blockPos4.offset(0, 0, 0, ow))) {
+			if (!original.call(instance, blockPos.offset(0, 0, 0, ow))) {
 				return false;
 			}
 		}
@@ -117,7 +113,7 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		double minX, double minY, double minZ, double maxX, double maxY, double maxZ,
 		@Local(argsOnly = true, name = "worldPosition") BlockPos worldPosition
 	) {
-		final int w = Vec4i.getW(worldPosition);
+		final int w = worldPosition.getW();
 		return new AABB4(minX, minY, minZ, w, maxX, maxY, maxZ, w + 1);
 	}
 
@@ -131,8 +127,8 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		@Local(name = "particleEnd") Vec3 particleEnd,
 		@Local(name = "delta") BlockPos delta
 	) {
-		final float dw = -0.5F + random.nextFloat() +  Vec4i.getW(delta);
-		((LevelAccessor4) level).addParticle(particle, x, y, z, ((Vec4) particleEnd).w, xd, yd, zd, dw);
+		final float dw = -0.5F + random.nextFloat() +  delta.getW();
+		level.addParticle(particle, x, y, z, ((Vec4) particleEnd).w, xd, yd, zd, dw);
 	}
 	@Redirect(method = "animationTick", at = @At(
 		value = "NEW",

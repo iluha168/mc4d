@@ -19,7 +19,7 @@ class SkyLightSectionStorageMixin {
 		target = "Lnet/minecraft/world/level/chunk/DataLayer;get(III)I"
 	))
 	int getLightValue(DataLayer instance, int x, int y, int z, @Local(argsOnly = true, name = "blockNode") long blockNode) {
-		return ((DataLayer4) instance).get(x, y, z, SectionPos.sectionRelative(BlockPos4.getW(blockNode)));
+		return instance.get(x, y, z, SectionPos.sectionRelative(BlockPos4.getW(blockNode)));
 	}
 
 	@ModifyConstant(method = "repeatFirstLayer", constant = @Constant(intValue = DataLayer.SIZE))

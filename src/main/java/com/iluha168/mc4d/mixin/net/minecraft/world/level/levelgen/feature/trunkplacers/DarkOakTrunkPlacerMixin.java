@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.trunkplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -38,7 +35,7 @@ class DarkOakTrunkPlacerMixin {
 		BlockPos pos, TreeFeature tree, Operation<Void> original
 	) {
 		original.call(level, trunkSetter, random, pos, tree);
-		original.call(level, trunkSetter, random, ((BlockPos4) pos).ana(), tree);
+		original.call(level, trunkSetter, random, pos.ana(), tree);
 	}
 	@Inject(method = "placeTrunk", at = @At(
 		value = "INVOKE",
@@ -48,7 +45,7 @@ class DarkOakTrunkPlacerMixin {
 		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeFeature tree, CallbackInfoReturnable<List<FoliagePlacer.FoliageAttachment>> cir,
 		@Share("w") LocalIntRef w, @Share("tw") LocalIntRef tw
 	) {
-		w.set(Vec4i.getW(origin));
+		w.set(origin.getW());
 		tw.set(w.get());
 	}
 	@Inject(method = "placeTrunk", at = @At(
@@ -59,14 +56,14 @@ class DarkOakTrunkPlacerMixin {
 		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeFeature tree, CallbackInfoReturnable<List<FoliagePlacer.FoliageAttachment>> cir,
 		@Local(name = "leanDirection") Direction leanDirection, @Share("tw") LocalIntRef tw
 	) {
-		tw.set(tw.get() + Direction4.as(leanDirection).getStepW());
+		tw.set(tw.get() + leanDirection.getStepW());
 	}
 	@Definition(id = "BlockPos", type = BlockPos.class)
 	@Definition(id = "tx", local = @Local(type = int.class, name = "tx"))
 	@Expression("new BlockPos(tx, ?, ?)")
 	@ModifyExpressionValue(method = "placeTrunk", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private BlockPos placeTrunk_BlockPos(BlockPos original, @Share("tw") LocalIntRef tw) {
-		Vec4i.setW(original, tw.get());
+		original.setW(tw.get());
 		return original;
 	}
 	@Definition(id = "placeLog", method = "Lnet/minecraft/world/level/levelgen/feature/trunkplacers/DarkOakTrunkPlacer;placeLog(Lnet/minecraft/world/level/WorldGenLevel;Ljava/util/function/BiConsumer;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/feature/TreeFeature;)Z")
@@ -79,7 +76,7 @@ class DarkOakTrunkPlacerMixin {
 	@WrapOperation(method = "placeTrunk", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private boolean placeTrunk_placeLog(DarkOakTrunkPlacer This, WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, BlockPos pos, TreeFeature tree, Operation<Boolean> original) {
 		final boolean placeKata = original.call(This, level, trunkSetter, random, pos, tree);
-		final boolean placeAna = original.call(This, level, trunkSetter, random, ((BlockPos4) pos).ana(), tree);
+		final boolean placeAna = original.call(This, level, trunkSetter, random, pos.ana(), tree);
 		return placeKata && placeAna;
 	}
 	@Definition(id = "oz", local = @Local(type = int.class, name = "oz"))
@@ -89,7 +86,6 @@ class DarkOakTrunkPlacerMixin {
 		ow.set(minusOne);
 		return minusOne;
 	}
-	// This does apply properly, IDE is lying. Hold on, what?
 	@Definition(id = "oz", local = @Local(type = int.class, name = "oz"))
 	@Expression("? = oz + @(1)")
 	@ModifyExpressionValue(method = "placeTrunk", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -111,7 +107,7 @@ class DarkOakTrunkPlacerMixin {
 	@Expression("new BlockPos(x + ox, ?, ?)")
 	@ModifyExpressionValue(method = "placeTrunk", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private BlockPos placeTrunk_BlockPos(BlockPos original, @Share("w") LocalIntRef w, @Share("ow") LocalIntRef ow) {
-		Vec4i.setW(original, w.get() + ow.get());
+		original.setW(w.get() + ow.get());
 		return original;
 	}
 }

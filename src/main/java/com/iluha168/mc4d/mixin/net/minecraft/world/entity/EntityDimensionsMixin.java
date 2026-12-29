@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.EntityAttachments4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -51,6 +50,6 @@ public class EntityDimensionsMixin {
 		target = "Lnet/minecraft/world/entity/EntityAttachments;scale(FFF)Lnet/minecraft/world/entity/EntityAttachments;"
 	))
 	EntityAttachments scale(EntityAttachments attachments, float x, float y, float z) {
-		return ((EntityAttachments4) attachments).scale(x, y, z, z);
+		return attachments.scale(x, y, z, z);
 	}
 }

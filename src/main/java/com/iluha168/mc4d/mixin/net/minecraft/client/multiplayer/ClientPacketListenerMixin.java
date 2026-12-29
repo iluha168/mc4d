@@ -1,16 +1,8 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.multiplayer;
 
-import com.iluha168.mc4d.api.net.minecraft.client.multiplayer.ClientChunkCache4;
-import com.iluha168.mc4d.api.net.minecraft.client.multiplayer.ClientLevel4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.*;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.PositionMoveRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Relative4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.border.WorldBorder4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -72,23 +64,21 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		target = "Lnet/minecraft/world/entity/Entity;lerpHeadTo(F)V"
 	))
 	void handleEntityPositionSync_lerpHeadTo(Entity entity, float yRot, @Local(argsOnly = true, name = "packet") ClientboundEntityPositionSyncPacket packet) {
-		((Entity4) entity).lerpHeadTo(yRot, ClientboundEntityPositionSyncPacket4.as(packet).wHeadRot());
+		entity.lerpHeadTo(yRot, packet.wHeadRot());
 	}
 	@Redirect(method = "handleEntityPositionSync", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;moveOrInterpolateTo(Lnet/minecraft/world/entity/PositionPath;FF)V"
 	))
 	void handleEntityPositionSync_moveOrInterpolate(Entity entity, PositionPath position, float yRot, float xRot, @Local(argsOnly = true, name = "packet") ClientboundEntityPositionSyncPacket packet) {
-		final ClientboundEntityPositionSyncPacket4 packet4 = ClientboundEntityPositionSyncPacket4.as(packet);
-		((Entity4) entity).moveOrInterpolateTo(position, yRot, xRot, packet4.wRot(), packet4.vRot());
+		entity.moveOrInterpolateTo(position, yRot, xRot, packet.wRot(), packet.vRot());
 	}
 	@Redirect(method = "handleEntityPositionSync", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(Lnet/minecraft/world/phys/Vec3;FF)V"
 	))
 	void handleEntityPositionSync_snapTo(Entity entity, Vec3 spawnPos, float yRot, float xRot, @Local(argsOnly = true, name = "packet") ClientboundEntityPositionSyncPacket packet) {
-		final ClientboundEntityPositionSyncPacket4 packet4 = ClientboundEntityPositionSyncPacket4.as(packet);
-		((Entity4) entity).snapTo(spawnPos, yRot, xRot, packet4.wRot(), packet4.vRot());
+		entity.snapTo(spawnPos, yRot, xRot, packet.wRot(), packet.vRot());
 	}
 
 	@ModifyVariable(method = "handleTeleportEntity", at = @At("STORE"), name = "hasRelative")
@@ -101,16 +91,14 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		target = "Lnet/minecraft/world/entity/Entity;moveOrInterpolateTo(Lnet/minecraft/world/entity/PositionPath;FF)V"
 	))
 	void handleMoveEntity_moveOrInterpolatePosRot(Entity entity, PositionPath position, float yRot, float xRot, @Local(argsOnly = true, name = "packet") ClientboundMoveEntityPacket packet) {
-		final ClientboundMoveEntityPacket4 packet4 = (ClientboundMoveEntityPacket4) packet;
-		((Entity4) entity).moveOrInterpolateTo(position, yRot, xRot, packet4.getWRot(), packet4.getVRot());
+		entity.moveOrInterpolateTo(position, yRot, xRot, packet.getWRot(), packet.getVRot());
 	}
 	@Redirect(method = "handleMoveEntity", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;moveOrInterpolateTo(FF)V"
 	))
 	void handleMoveEntity_moveOrInterpolateRot(Entity entity, float yRot, float xRot, @Local(argsOnly = true, name = "packet") ClientboundMoveEntityPacket packet) {
-		final ClientboundMoveEntityPacket4 packet4 = (ClientboundMoveEntityPacket4) packet;
-		((Entity4) entity).moveOrInterpolateTo(yRot, xRot, packet4.getWRot(), packet4.getVRot());
+		entity.moveOrInterpolateTo(yRot, xRot, packet.getWRot(), packet.getVRot());
 	}
 
 	@Redirect(method = "handleRotateMob", at = @At(
@@ -118,7 +106,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		target = "Lnet/minecraft/world/entity/Entity;lerpHeadTo(F)V"
 	))
 	void handleRotateMob(Entity instance, float yRot, @Local(argsOnly = true, name = "packet") ClientboundRotateHeadPacket packet) {
-		((Entity4) instance).lerpHeadTo(yRot, ((ClientboundRotateHeadPacket4) packet).getWHeadRot());
+		instance.lerpHeadTo(yRot, packet.getWHeadRot());
 	}
 
 	@ModifyExpressionValue(method = "handleMovePlayer", at = @At(
@@ -129,11 +117,9 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		ServerboundAcceptTeleportationPacket packet,
 		@Local(name = "player") Player player
 	) {
-		final Entity4 player4 = (Entity4) player;
-		final ServerboundAcceptTeleportationPacket4 packet4 = ServerboundAcceptTeleportationPacket4.as(packet);
-		packet4.setW(player4.getW());
-		packet4.setWRot(player4.getWRot());
-		packet4.setVRot(player4.getVRot());
+		packet.setW(player.getW());
+		packet.setWRot(player.getWRot());
+		packet.setVRot(player.getVRot());
 		return packet;
 	}
 
@@ -142,8 +128,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		target = "Lnet/minecraft/world/entity/Entity;moveOrInterpolateTo(Lnet/minecraft/world/phys/Vec3;FF)V"
 	))
 	private static void setValuesFromPositionPacket_moveOrInterpolate(Entity entity, Vec3 position, float yRot, float xRot, @Local(name = "newValues") PositionMoveRotation newValues) {
-		final PositionMoveRotation4 newValues4 = PositionMoveRotation4.as(newValues);
-		((Entity4) entity).moveOrInterpolateTo(position, yRot, xRot, newValues4.wRot(), newValues4.vRot());
+		entity.moveOrInterpolateTo(position, yRot, xRot, newValues.wRot(), newValues.vRot());
 	}
 	@Inject(method = "setValuesFromPositionPacket", at = @At(
 		value = "INVOKE",
@@ -153,10 +138,8 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		PositionMoveRotation change, Set<Relative> relatives, Entity entity, boolean interpolate, CallbackInfoReturnable<Boolean> cir,
 		@Local(name = "newValues") PositionMoveRotation newValues
 	) {
-		final Entity4 entity4 = (Entity4) entity;
-		final PositionMoveRotation4 newValues4 = PositionMoveRotation4.as(newValues);
-		entity4.setWRot(newValues4.wRot());
-		entity4.setVRot(newValues4.vRot());
+		entity.setWRot(newValues.wRot());
+		entity.setVRot(newValues.vRot());
 	}
 	@ModifyExpressionValue(method = "setValuesFromPositionPacket", at = @At(
 		value = "NEW",
@@ -165,10 +148,8 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 	private static PositionMoveRotation setValuesFromPositionPacket_init(
 		PositionMoveRotation currentInterpolationValues, @Local(argsOnly = true, name = "entity") Entity entity
 	) {
-		final Entity4 entity4 = (Entity4) entity;
-		final PositionMoveRotation4 currentInterpolationValues4 = PositionMoveRotation4.as(currentInterpolationValues);
-		currentInterpolationValues4.setWRot(entity4.getWRotO());
-		currentInterpolationValues4.setVRot(entity4.getVRotO());
+		currentInterpolationValues.setWRot(entity.getWRotO());
+		currentInterpolationValues.setVRot(entity.getVRotO());
 		return currentInterpolationValues;
 	}
 	@Redirect(method = "setValuesFromPositionPacket", at = @At(
@@ -176,8 +157,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		target = "Lnet/minecraft/world/entity/Entity;setOldPosAndRot(Lnet/minecraft/world/phys/Vec3;FF)V"
 	))
 	private static void setValuesFromPositionPacket_setOldPosAndRot(Entity entity, Vec3 position, float yRot, float xRot, @Local(name = "interpolationValues") PositionMoveRotation interpolationValues) {
-		final PositionMoveRotation4 interpolationValues4 = PositionMoveRotation4.as(interpolationValues);
-		((Entity4) entity).setOldPosAndRot(position, yRot, xRot, interpolationValues4.wRot(), interpolationValues4.vRot());
+		entity.setOldPosAndRot(position, yRot, xRot, interpolationValues.wRot(), interpolationValues.vRot());
 	}
 
 	@Redirect(method = "handleRotatePlayer", at = @At(
@@ -188,8 +168,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		boolean relativeYRot, boolean relativeXRot,
 		@Local(argsOnly = true, name = "packet") ClientboundPlayerRotationPacket packet
 	) {
-		final ClientboundPlayerRotationPacket4 packet4 = ClientboundPlayerRotationPacket4.as(packet);
-		return Relative4.rotation(relativeYRot, relativeXRot, packet4.relativeW(), packet4.relativeV());
+		return Relative4.rotation(relativeYRot, relativeXRot, packet.relativeW(), packet.relativeV());
 	}
 	@Redirect(method = "handleRotatePlayer", at = @At(
 		value = "INVOKE",
@@ -199,8 +178,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		PositionMoveRotation currentValues, float yRot, float xRot,
 		@Local(argsOnly = true, name = "packet") ClientboundPlayerRotationPacket packet
 	) {
-		final ClientboundPlayerRotationPacket4 packet4 = ClientboundPlayerRotationPacket4.as(packet);
-		return PositionMoveRotation4.as(currentValues).withRotation(yRot, xRot, packet4.wRot(), packet4.vRot());
+		return currentValues.withRotation(yRot, xRot, packet.wRot(), packet.vRot());
 	}
 	@Inject(method = "handleRotatePlayer", at = @At(
 		value = "INVOKE",
@@ -211,20 +189,16 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		@Local(name = "newValues") PositionMoveRotation newValues,
 		@Local(name = "player") Player player
 	) {
-		final Entity4 player4 = (Entity4) player;
-		final PositionMoveRotation4 newValues4 = PositionMoveRotation4.as(newValues);
-		player4.setWRot(newValues4.wRot());
-		player4.setVRot(newValues4.vRot());
+		player.setWRot(newValues.wRot());
+		player.setVRot(newValues.vRot());
 	}
 	@ModifyExpressionValue(method = "handleRotatePlayer", at = @At(
 		value = "NEW",
 		target = "(FFZZ)Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Rot;"
 	))
 	ServerboundMovePlayerPacket.Rot handleRotatePlayer_rot(ServerboundMovePlayerPacket.Rot packet, @Local(name = "player") Player player) {
-		final Entity4 player4 = (Entity4) player;
-		final ServerboundMovePlayerPacket4 packet4 = (ServerboundMovePlayerPacket4) packet;
-		packet4.setWRot(player4.getWRot());
-		packet4.setVRot(player4.getVRot());
+		packet.setWRot(player.getWRot());
+		packet.setVRot(player.getVRot());
 		return packet;
 	}
 
@@ -239,8 +213,8 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		@Share("w") LocalIntRef w,
 		@Local(argsOnly = true, name = "packet") ClientboundLevelChunkWithLightPacket packet
 	) {
-		w.set(ClientboundLevelChunkWithLightPacket4.as(packet).w());
-		return ((ClientChunkCache4) chunkSource).replaceWithPacketData(chunkX, chunkZ, w.get(), chunkData);
+		w.set(packet.w());
+		return chunkSource.replaceWithPacketData(chunkX, chunkZ, w.get(), chunkData);
 	}
 	@ModifyArg(method = "handleLevelChunkWithLight", at = @At(
 		value = "INVOKE",
@@ -256,7 +230,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		final int w = wRef.get();
 		return () -> {
 			this.applyLightData(x, z, w, lightData, false);
-			LevelChunk chunk = ((ChunkSource4) this.level.getChunkSource()).getChunk(x, z, w, false);
+			LevelChunk chunk = this.level.getChunkSource().getChunk(x, z, w, false);
 			if (chunk != null) {
 				this.enableChunkLight(chunk, x, z, w);
 			}
@@ -282,7 +256,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 			lightEngine.updateSectionStatus(SectionPos.of(chunkPos, sectionY), section.hasOnlyAir());
 		}
 
-		((ClientLevel4) this.level).setSectionRangeDirty(
+		this.level.setSectionRangeDirty(
 			x - 1, this.level.getMinSectionY(), z - 1, w - 1,
 			x + 1, this.level.getMaxSectionY(), z + 1, w + 1
 		);
@@ -297,11 +271,9 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		target = "Lnet/minecraft/client/player/LocalPlayer;setYHeadRot(F)V"
 	))
 	void handleSetEntityPassengersPacket(LocalPlayer player, float yHeadRot, @Local(name = "vehicle") Entity vehicle) {
-		final Entity4 player4 = ((Entity4) player);
-		final Entity4 vehicle4 = ((Entity4) vehicle);
-		player4.setWRotO(vehicle4.getWRot());
-		player4.setWRot(vehicle4.getWRot());
-		player4.setYHeadRot(yHeadRot, vehicle4.getWRot());
+		player.setWRotO(vehicle.getWRot());
+		player.setWRot(vehicle.getWRot());
+		player.setYHeadRot(yHeadRot, vehicle.getWRot());
 	}
 
 	// TODO the rest
@@ -311,7 +283,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		target = "Lnet/minecraft/world/level/border/WorldBorder;setCenter(DD)V"
 	))
 	void handleInitializeBorder(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "packet") ClientboundInitializeBorderPacket packet) {
-		((WorldBorder4) instance).setCenter(x, z, ((ClientboundInitializeBorderPacket4) packet).getNewCenterW());
+		instance.setCenter(x, z, packet.getNewCenterW());
 	}
 
 	// TODO the rest
@@ -324,9 +296,8 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 	boolean handleParticleEvent_count0(
 		ClientPacketListener instance, ClientboundLevelParticlesPacket packet, double x, double y, double z, double xa, double ya, double za
 	) {
-		final ClientboundLevelParticlesPacket4 packet4 = ClientboundLevelParticlesPacket4.as(packet);
-		final double wa = packet4.wMaxSpeed() * packet4.wDist();
-		return this.tryAddParticle(packet, x, y, z, packet4.w(), xa, ya, za, wa);
+		final double wa = packet.wMaxSpeed() * packet.wDist();
+		return this.tryAddParticle(packet, x, y, z, packet.w(), xa, ya, za, wa);
 	}
 	@Redirect(method = "handleParticleEvent", at = @At(
 		value = "INVOKE",
@@ -336,13 +307,12 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 	boolean handleParticleEvent_alternative(
 		ClientPacketListener instance, ClientboundLevelParticlesPacket packet, double x, double y, double z, double xa, double ya, double za
 	) {
-		final ClientboundLevelParticlesPacket4 packet4 = ClientboundLevelParticlesPacket4.as(packet);
-		final double wVariance = this.random.nextDouble() * packet4.wDist();
-		double wa = packet4.wMaxSpeed();
+		final double wVariance = this.random.nextDouble() * packet.wDist();
+		double wa = packet.wMaxSpeed();
 		if (packet.randomizationType() == ClientboundLevelParticlesPacket.RandomizationType.ALTERNATIVE_WITH_SPEED) {
 			wa *= this.random.nextDouble();
 		}
-		return this.tryAddParticle(packet, x, y, z, packet4.w() + wVariance, xa, ya, za, wa);
+		return this.tryAddParticle(packet, x, y, z, packet.w() + wVariance, xa, ya, za, wa);
 	}
 	@Redirect(method = "handleParticleEvent", at = @At(
 		value = "INVOKE",
@@ -352,10 +322,9 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 	boolean handleParticleEvent_gaussian(
 		ClientPacketListener instance, ClientboundLevelParticlesPacket packet, double x, double y, double z, double xa, double ya, double za
 	) {
-		final ClientboundLevelParticlesPacket4 packet4 = ClientboundLevelParticlesPacket4.as(packet);
-		final double wVariance = this.random.nextGaussian() * packet4.wDist();
-		final double wa = this.random.nextGaussian() * packet4.wMaxSpeed();
-		return this.tryAddParticle(packet, x, y, z, packet4.w() + wVariance, xa, ya, za, wa);
+		final double wVariance = this.random.nextGaussian() * packet.wDist();
+		final double wa = this.random.nextGaussian() * packet.wMaxSpeed();
+		return this.tryAddParticle(packet, x, y, z, packet.w() + wVariance, xa, ya, za, wa);
 	}
 
 	@Overwrite
@@ -366,7 +335,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 	@Unique
 	private boolean tryAddParticle(ClientboundLevelParticlesPacket packet, double x, double y, double z, double w, double xa, double ya, double za, double wa) {
 		try {
-			((Level4) this.level).addParticle(packet.particle(), packet.overrideLimiter(), packet.alwaysShow(), x, y, z, w, xa, ya, za, wa);
+			this.level.addParticle(packet.particle(), packet.overrideLimiter(), packet.alwaysShow(), x, y, z, w, xa, ya, za, wa);
 			return true;
 		} catch (Throwable ignored) {
 			LOGGER.warn("Could not spawn particle effect {}", packet.particle());
@@ -385,7 +354,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		@Local(name = "lightData") ClientboundLightUpdatePacketData lightData,
 		@Local(argsOnly = true, name = "packet") ClientboundLightUpdatePacket packet
 	) {
-		final int w = ClientboundLightUpdatePacket4.as(packet).w();
+		final int w = packet.w();
 		return () -> this.applyLightData(x, z, w, lightData, true);
 	}
 
@@ -415,7 +384,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache;updateViewCenter(II)V"
 	))
 	private void handleSetChunkCacheCenter(ClientChunkCache chunkSource, int x, int z, @Local(argsOnly = true, name = "packet") ClientboundSetChunkCacheCenterPacket packet) {
-		((ClientChunkCache4) chunkSource).updateViewCenter(x, z, ((ClientboundSetChunkCacheCenterPacket4) packet).getW());
+		chunkSource.updateViewCenter(x, z, packet.getW());
 	}
 
 	// TODO the rest
@@ -452,7 +421,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 					layer, SectionPos4.of(chunkX, sectionY, chunkZ, chunkW), haveData ? new DataLayer(updates.next().clone()) : new DataLayer()
 				);
 				if (scheduleRebuild) {
-					((ClientLevel4) this.level).setSectionDirtyWithNeighbors(chunkX, sectionY, chunkZ, chunkW);
+					this.level.setSectionDirtyWithNeighbors(chunkX, sectionY, chunkZ, chunkW);
 				}
 			}
 		}

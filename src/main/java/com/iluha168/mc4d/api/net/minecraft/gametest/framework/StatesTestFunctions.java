@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.gametest.framework;
 
 import com.iluha168.mc4d.MC4D;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -88,10 +86,9 @@ public final class StatesTestFunctions {
 		final ServerLevel level = helper.getLevel();
 
 		final BoundingBox bounds = helper.testInfo.getTestInstanceBlockEntity().getStructureBoundingBox();
-		final BoundingBox4 bounds4 = (BoundingBox4) bounds;
 		final BlockPos center = bounds.getCenter();
 
-		final BlockPos4.MutableBlockPos mutablePos4 = (BlockPos4.MutableBlockPos) new BlockPos.MutableBlockPos();
+		final BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
 
 		for (final BlockState state : Block.BLOCK_STATE_REGISTRY) {
 			if (!predicate.test(state)) continue;
@@ -112,8 +109,8 @@ public final class StatesTestFunctions {
 			for (int x = bounds.minX(); x <= bounds.maxX(); x++)
 				for (int y = bounds.minY(); y <= bounds.maxY(); y++)
 					for (int z = bounds.minZ(); z <= bounds.maxZ(); z++)
-						for (int w = bounds4.minW(); w <= bounds4.maxW(); w++)
-							level.setBlock(mutablePos4.set(x, y, z, w), AIR, PLACE_FLAGS);
+						for (int w = bounds.minW(); w <= bounds.maxW(); w++)
+							level.setBlock(mutablePos.set(x, y, z, w), AIR, PLACE_FLAGS);
 		}
 
 		helper.succeed();

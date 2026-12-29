@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.material;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.material.FluidState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,6 +14,6 @@ class FluidStateMixin {
 	))
 	BlockPos shouldRenderBackwardUpFace(BlockPos instance, int x, int y, int z) {
 		// TODO remove when 4D renderer
-		return ((BlockPos4) instance).offset(x, y, z, 0);
+		return instance.offset(x, y, z, 0);
 	}
 }

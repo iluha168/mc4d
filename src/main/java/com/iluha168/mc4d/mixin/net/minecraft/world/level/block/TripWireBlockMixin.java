@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.state.properties.BlockStateProperties4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -44,10 +43,9 @@ abstract class TripWireBlockMixin {
 		@Local(name = "level") BlockGetter level,
 		@Local(name = "pos") BlockPos pos
 	) {
-		final BlockPos4 pos4 = (BlockPos4) pos;
 		return state
-			.setValue(BlockStateProperties4.ANA, this.shouldConnectTo(level.getBlockState(pos4.ana()), Direction4.ANA))
-			.setValue(BlockStateProperties4.KATA, this.shouldConnectTo(level.getBlockState(pos4.kata()), Direction4.KATA));
+			.setValue(BlockStateProperties4.ANA, this.shouldConnectTo(level.getBlockState(pos.ana()), Direction4.ANA))
+			.setValue(BlockStateProperties4.KATA, this.shouldConnectTo(level.getBlockState(pos.kata()), Direction4.KATA));
 	}
 
 	@Definition(id = "Direction", type = Direction.class)

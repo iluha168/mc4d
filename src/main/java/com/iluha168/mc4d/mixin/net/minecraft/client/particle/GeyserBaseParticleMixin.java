@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -37,7 +36,7 @@ abstract class GeyserBaseParticleMixin extends BaseAshSmokeParticleMixin {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
 			final double randomW = w + (random.nextFloat() - 0.5F) * 0.5F;
 			//noinspection DataFlowIssue
-			((Particle4) particle).init_finish(randomW, xAux, yAux, zAux, wAux);
+			particle.init_finish(randomW, xAux, yAux, zAux, wAux);
 			return particle;
 		}
 	}

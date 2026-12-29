@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.portal.TeleportTransition4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
@@ -38,7 +35,7 @@ class EndGatewayBlockMixin {
 		@Local(name = "flip") int flip,
 		@Share("axis") LocalIntRef axis
 	) {
-		final double posW = Vec4i.getW(pos);
+		final double posW = pos.getW();
 		double w = posW + random.nextDouble();
 		double wa = (random.nextDouble() - 0.5) * 0.5;
 		if (axis.get() == 2) {
@@ -49,7 +46,7 @@ class EndGatewayBlockMixin {
 			w = posW + 0.5 + 0.25 * flip;
 			wa = random.nextFloat() * 2.0F * flip;
 		}
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, wa);
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, wa);
 	}
 
 	@ModifyExpressionValue(method = "getPortalDestination", at = @At(
@@ -57,9 +54,8 @@ class EndGatewayBlockMixin {
 		target = "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;FFLjava/util/Set;Lnet/minecraft/world/level/portal/TeleportTransition$PostTeleportTransition;)Lnet/minecraft/world/level/portal/TeleportTransition;"
 	))
 	private TeleportTransition getPortalDestination_new(TeleportTransition transition) {
-		final TeleportTransition4 transition4 = TeleportTransition4.as(transition);
-		transition4.setWRot(0.0F);
-		transition4.setVRot(0.0F);
+		transition.setWRot(0.0F);
+		transition.setVRot(0.0F);
 		return transition;
 	}
 }

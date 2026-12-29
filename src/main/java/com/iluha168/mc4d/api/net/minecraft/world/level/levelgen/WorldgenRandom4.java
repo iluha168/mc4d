@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.levelgen;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 
@@ -7,11 +8,11 @@ import net.minecraft.world.level.levelgen.WorldgenRandom;
  * Implemented by {@link WorldgenRandom}.
  */
 public interface WorldgenRandom4 {
-	long setDecorationSeed(long seed, int chunkX, int chunkZ, int chunkW);
+	default long setDecorationSeed(long seed, int chunkX, int chunkZ, int chunkW) { throw Err4.unimplemented(); }
 
-	void setLargeFeatureSeed(long seed, int chunkX, int chunkZ, int chunkW);
+	default void setLargeFeatureSeed(long seed, int chunkX, int chunkZ, int chunkW) { throw Err4.unimplemented(); }
 
-	void setLargeFeatureWithSalt(long seed, int x, int z, int w, int blend);
+	default void setLargeFeatureWithSalt(long seed, int x, int z, int w, int blend) { throw Err4.unimplemented(); }
 
 	@SuppressWarnings("IntegerMultiplicationImplicitCastToLong")
 	static RandomSource seedSlimeChunk(int x, int z, int w, long seed, long salt) {

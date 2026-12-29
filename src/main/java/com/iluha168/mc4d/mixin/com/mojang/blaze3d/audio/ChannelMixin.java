@@ -128,7 +128,7 @@ abstract class ChannelMixin implements Channel4 {
 	}
 	@Unique
 	private void attachStaticBufferStereo(SoundBuffer buffer) {
-		((SoundBuffer4) buffer).getAlBufferStereo().ifPresent(id -> AL10.alSourcei(this.source, AL10.AL_BUFFER, id));
+		buffer.getAlBufferStereo().ifPresent(id -> AL10.alSourcei(this.source, AL10.AL_BUFFER, id));
 	}
 
 	@WrapMethod(method = "pumpBuffers")

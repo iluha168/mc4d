@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity.monster;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.entity.LivingEntityMixin;
@@ -59,7 +58,7 @@ abstract class ShulkerMixin extends LivingEntityMixin {
 		@Local(argsOnly = true, name = "direction") Direction direction,
 		@Local(name = "maxMovement") double maxMovement
 	) {
-		return ((AABB4) instance).expandTowards(xa, ya, za, Direction4.as(direction).getStepW() * maxMovement * size);
+		return ((AABB4) instance).expandTowards(xa, ya, za, direction.getStepW() * maxMovement * size);
 	}
 	@Redirect(method = "getProgressDeltaAabb", at = @At(
 		value = "INVOKE",
@@ -71,7 +70,7 @@ abstract class ShulkerMixin extends LivingEntityMixin {
 		@Local(argsOnly = true, name = "direction") Direction direction,
 		@Local(name = "minMovement") double minMovement
 	) {
-		return ((AABB4) instance).contract(xa, ya, za, -Direction4.as(direction).getStepW() * (1.0 + minMovement) * size);
+		return ((AABB4) instance).contract(xa, ya, za, -direction.getStepW() * (1.0 + minMovement) * size);
 	}
 	@Redirect(method = "getProgressDeltaAabb", at = @At(
 		value = "INVOKE",

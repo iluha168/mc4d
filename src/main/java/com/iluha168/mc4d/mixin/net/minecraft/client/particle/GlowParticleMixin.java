@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
 import com.iluha168.mc4d.api.net.minecraft.client.particle.GlowParticle4;
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -33,9 +32,8 @@ abstract class GlowParticleMixin extends SingleQuadParticleMixin implements Glow
 		@Override
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
-			final Particle4 particle4 = (Particle4) particle;
-			particle4.init_finish(w, 0.0, 0.0, 0.0, 0.0);
-			particle4.setParticleSpeed(xAux * 0.25, yAux * 0.25, zAux * 0.25, wAux * 0.25);
+			particle.init_finish(w, 0.0, 0.0, 0.0, 0.0);
+			particle.setParticleSpeed(xAux * 0.25, yAux * 0.25, zAux * 0.25, wAux * 0.25);
 			return particle;
 		}
 	}
@@ -54,8 +52,7 @@ abstract class GlowParticleMixin extends SingleQuadParticleMixin implements Glow
 		@Override
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
-			final Particle4 particle4 = (Particle4) particle;
-			particle4.init_finish(w, 0.5 - random.nextDouble(), yAux, 0.5 - random.nextDouble(), 0.5 - random.nextDouble());
+			particle.init_finish(w, 0.5 - random.nextDouble(), yAux, 0.5 - random.nextDouble(), 0.5 - random.nextDouble());
 			((GlowParticle4) particle).GlowSquidProvider_helper(xAux == 0.0 && zAux == 0.0 && wAux == 0.0);
 			return particle;
 		}
@@ -83,9 +80,8 @@ abstract class GlowParticleMixin extends SingleQuadParticleMixin implements Glow
 		@Override
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
-			final Particle4 particle4 = (Particle4) particle;
-			particle4.init_finish(w, 0.0, 0.0, 0.0, 0.0);
-			particle4.setParticleSpeed(xAux * 0.01, yAux * 0.01, zAux * 0.01, wAux * 0.01);
+			particle.init_finish(w, 0.0, 0.0, 0.0, 0.0);
+			particle.setParticleSpeed(xAux * 0.01, yAux * 0.01, zAux * 0.01, wAux * 0.01);
 			return particle;
 		}
 	}
@@ -103,9 +99,8 @@ abstract class GlowParticleMixin extends SingleQuadParticleMixin implements Glow
 		@Override
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
-			final Particle4 particle4 = (Particle4) particle;
-			particle4.init_finish(w, 0.0, 0.0, 0.0, 0.0);
-			particle4.setParticleSpeed(xAux * 0.01 / 2.0, yAux * 0.01, zAux * 0.01 / 2.0,  wAux * 0.01 / 2.0);
+			particle.init_finish(w, 0.0, 0.0, 0.0, 0.0);
+			particle.setParticleSpeed(xAux * 0.01 / 2.0, yAux * 0.01, zAux * 0.01 / 2.0,  wAux * 0.01 / 2.0);
 			return particle;
 		}
 	}
@@ -123,9 +118,8 @@ abstract class GlowParticleMixin extends SingleQuadParticleMixin implements Glow
 		@Override
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
-			final Particle4 particle4 = (Particle4) particle;
-			particle4.init_finish(w, 0.0, 0.0, 0.0, 0.0);
-			particle4.setParticleSpeed(xAux * 0.01 / 2.0, yAux * 0.01, zAux * 0.01 / 2.0,  wAux * 0.01 / 2.0);
+			particle.init_finish(w, 0.0, 0.0, 0.0, 0.0);
+			particle.setParticleSpeed(xAux * 0.01 / 2.0, yAux * 0.01, zAux * 0.01 / 2.0,  wAux * 0.01 / 2.0);
 			return particle;
 		}
 	}

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.foliageplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer4;
 import com.iluha168.mc4d.util.Err4;
@@ -88,7 +87,7 @@ abstract class PoplarFoliagePlacerMixin implements FoliagePlacer4 {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;setWithOffset(Lnet/minecraft/core/Vec3i;III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	private BlockPos.MutableBlockPos replaceLeavesWithLog_setWithOffset(BlockPos.MutableBlockPos instance, Vec3i pos, int x, int y, int z, @Share("dw") LocalIntRef dw) {
-		return ((BlockPos4.MutableBlockPos) instance).setWithOffset(pos, x, y, z, dw.get());
+		return instance.setWithOffset(pos, x, y, z, dw.get());
 	}
 	@ModifyExpressionValue(method = "replaceLeavesWithLog", at = @At(
 		value = "INVOKE",

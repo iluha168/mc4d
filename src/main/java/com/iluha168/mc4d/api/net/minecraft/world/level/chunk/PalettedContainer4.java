@@ -8,12 +8,12 @@ import org.jspecify.annotations.NonNull;
  * Implemented by {@link PalettedContainer}.
  */
 public interface PalettedContainer4<T> {
-	T getAndSet(int x, int y, int z, int w, T value);
-	T getAndSetUnchecked(int x, int y, int z, int w, T value);
-	void set(int x, int y, int z, int w, T value);
-	void setUnchecked(int x, int y, int z, int w, T value);
-	void fillUnchecked(int fromX, int fromY, int fromZ, int fromW, int toX, int toY, int toZ, int toW, T value);
-	T get(int x, int y, int z, int w);
+	default T getAndSet(int x, int y, int z, int w, T value) { throw Err4.unimplemented(); }
+	default T getAndSetUnchecked(int x, int y, int z, int w, T value) { throw Err4.unimplemented(); }
+	default void set(int x, int y, int z, int w, T value) { throw Err4.unimplemented(); }
+	default void setUnchecked(int x, int y, int z, int w, T value) { throw Err4.unimplemented(); }
+	default void fillUnchecked(int fromX, int fromY, int fromZ, int fromW, int toX, int toY, int toZ, int toW, T value) { throw Err4.unimplemented(); }
+	default T get(int x, int y, int z, int w) { throw Err4.unimplemented(); }
 
 	/**
 	 * Implemented by the same classes that implement {@link PalettedContainer.Initializer}.

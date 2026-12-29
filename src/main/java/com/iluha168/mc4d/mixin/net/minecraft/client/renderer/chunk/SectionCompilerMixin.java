@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.chunk;
 
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRegion4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.util.client.RenderRangeW;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -43,7 +40,7 @@ class SectionCompilerMixin {
 	))
 	private BlockPos compile_origin(BlockPos origin, @Local(argsOnly = true, name = "region") RenderSectionRegion region) {
 		// Makes vanilla cover -1 slice over too.
-		return ((BlockPos4) origin).offset(0, 0, 0, SectionPos.sectionRelative(((RenderSectionRegion4) region).renderRangeW().blockW()) - 1);
+		return origin.offset(0, 0, 0, SectionPos.sectionRelative(region.renderRangeW().blockW()) - 1);
 	}
 	@SuppressWarnings({"MixinAnnotationTarget", "UnresolvedMixinReference"}) // Mixin after coremod
 	@ModifyArg(method = "compile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Ljava/util/List;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;", index = 3, at = @At(
@@ -60,8 +57,8 @@ class SectionCompilerMixin {
 	))
 	private BlockState compile_peek(RenderSectionRegion region, BlockPos pos, Operation<BlockState> original, @Share("peeking") LocalBooleanRef peeking) {
 		final BlockState state = original.call(region, pos);
-		final RenderRangeW renderRangeW = ((RenderSectionRegion4) region).renderRangeW();
-		if (Vec4i.getW(pos) != renderRangeW.blockW()) {
+		final RenderRangeW renderRangeW = region.renderRangeW();
+		if (pos.getW() != renderRangeW.blockW()) {
 			// The vanilla loop covers slices outside the camera, we filter those out.
 			peeking.set(false);
 			return state.is(Blocks.MOVING_PISTON)
@@ -70,8 +67,7 @@ class SectionCompilerMixin {
 		}
 		// If the current slice's block is invisible, show the next closest slice.
 		if (renderRangeW.neighbouringSliceRenderer && state.isAir()) {
-			//noinspection MixinExtrasOperationParameters - IDE false positive, wtf?
-			final BlockState neighbour = original.call(region, ((BlockPos4) pos).offset(0, 0, 0, renderRangeW.neighbourDeltaW()));
+			final BlockState neighbour = original.call(region, pos.offset(0, 0, 0, renderRangeW.neighbourDeltaW()));
 			if (!neighbour.isAir()) {
 				peeking.set(true);
 				return neighbour;
@@ -96,10 +92,10 @@ class SectionCompilerMixin {
 		}
 		if (previewRenderer.get() == null)
 			previewRenderer.set(new ModelBlockRenderer(false, false, this.blockColors));
-		final RenderRangeW renderRangeW = ((RenderSectionRegion4) region).renderRangeW();
+		final RenderRangeW renderRangeW = region.renderRangeW();
 		final float shrinkFactor = renderRangeW.ghostBlockShrinkFactor();
 		final int tintColor = renderRangeW.ghostBlockTintColor();
-		pos = ((BlockPos4) pos).offset(0, 0, 0, renderRangeW.neighbourDeltaW());
+		pos = pos.offset(0, 0, 0, renderRangeW.neighbourDeltaW());
 		final MutableQuad ghostQuad = new MutableQuad();
 		original.call(
 			previewRenderer.get(),

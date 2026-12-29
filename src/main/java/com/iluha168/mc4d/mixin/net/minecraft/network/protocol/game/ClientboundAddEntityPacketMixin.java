@@ -1,9 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.network.protocol.game;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundAddEntityPacket4;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ServerEntity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.BlockPos;
@@ -28,23 +25,21 @@ class ClientboundAddEntityPacketMixin implements ClientboundAddEntityPacket4 {
 
 	@Inject(method = "<init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerEntity;I)V", at = @At("TAIL"))
 	void init(Entity entity, ServerEntity serverEntity, int data, CallbackInfo ci) {
-		final ServerEntity4 serverEntity4 = (ServerEntity4) serverEntity;
 		this.init_finish(
 			((Vec4) serverEntity.getPositionBase()).w,
-			serverEntity4.getLastSentWRot(),
-			serverEntity4.getLastSentVRot(),
-			serverEntity4.getLastSentWHeadRot()
+			serverEntity.getLastSentWRot(),
+			serverEntity.getLastSentVRot(),
+			serverEntity.getLastSentWHeadRot()
 		);
 	}
 
 	@Inject(method = "<init>(Lnet/minecraft/world/entity/Entity;ILnet/minecraft/core/BlockPos;)V", at = @At("TAIL"))
 	void init(Entity entity, int data, BlockPos pos, CallbackInfo ci) {
-		final Entity4 entity4 = (Entity4) entity;
 		this.init_finish(
-			Vec4i.getW(pos),
-			entity4.getWRot(),
-			entity4.getVRot(),
-			entity4.getWHeadRot()
+			pos.getW(),
+			entity.getWRot(),
+			entity.getVRot(),
+			entity.getWHeadRot()
 		);
 	}
 

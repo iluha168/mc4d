@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.border;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.border.BorderChangeListener4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.border.WorldBorder4;
@@ -80,7 +77,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(DD)Z"
 	))
 	boolean isWithinBounds_blockPos(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((WorldBorder4) instance).isWithinBounds4(x, z, Vec4i.getW(pos));
+		return instance.isWithinBounds4(x, z, pos.getW());
 	}
 	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/phys/Vec3;)Z", at = @At(
 		value = "INVOKE",
@@ -88,7 +85,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	))
 	boolean isWithinBounds_vec(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "pos") Vec3 pos) {
 		if (!(pos instanceof Vec4 pos4)) throw Err4.container3();
-		return ((WorldBorder4) instance).isWithinBounds4(x, z, pos4.w);
+		return instance.isWithinBounds4(x, z, pos4.w);
 	}
 	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/level/ChunkPos;)Z", at = @At(
 		value = "INVOKE",
@@ -96,7 +93,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		ordinal = 0
 	))
 	boolean isWithinBounds_chunkPosMin(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ((WorldBorder4) instance).isWithinBounds4(x, z, ChunkPos4.as(pos).getMinBlockW());
+		return instance.isWithinBounds4(x, z, pos.getMinBlockW());
 	}
 	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/level/ChunkPos;)Z", at = @At(
 		value = "INVOKE",
@@ -104,7 +101,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		ordinal = 1
 	))
 	boolean isWithinBounds_chunkPosMax(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ((WorldBorder4) instance).isWithinBounds4(x, z, ChunkPos4.as(pos).getMaxBlockW());
+		return instance.isWithinBounds4(x, z, pos.getMaxBlockW());
 	}
 	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/phys/AABB;)Z", at = @At(
 		value = "INVOKE",
@@ -112,7 +109,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	))
 	boolean isWithinBounds_box(WorldBorder instance, double minX, double minZ, double maxX, double maxZ, @Local(argsOnly = true, name = "aabb") AABB aabb) {
 		if (!(aabb instanceof AABB4 aabb4)) throw Err4.container3();
-		return ((WorldBorder4) instance).isWithinBounds4(minX, minZ, aabb4.minW, maxX, maxZ, aabb4.maxW - Mth.EPSILON);
+		return instance.isWithinBounds4(minX, minZ, aabb4.minW, maxX, maxZ, aabb4.maxW - Mth.EPSILON);
 	}
 	
 	@Overwrite
@@ -152,7 +149,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		target = "Lnet/minecraft/world/level/border/WorldBorder;clampToBounds(DDD)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos clampToBounds_blockPos(WorldBorder instance, double x, double y, double z, @Local(argsOnly = true, name = "position") BlockPos position) {
-		return ((WorldBorder4) instance).clampToBounds(x, y, z, Vec4i.getW(position));
+		return instance.clampToBounds(x, y, z, position.getW());
 	}
 	@Redirect(method = "clampToBounds(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/core/BlockPos;", at = @At(
 		value = "INVOKE",
@@ -160,7 +157,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	))
 	BlockPos clampToBounds_vec(WorldBorder instance, double x, double y, double z, @Local(argsOnly = true, name = "position") Vec3 position) {
 		if (!(position instanceof Vec4 position4)) throw Err4.container3();
-		return ((WorldBorder4) instance).clampToBounds(x, y, z, position4.w);
+		return instance.clampToBounds(x, y, z, position4.w);
 	}
 	
 	@Overwrite
@@ -179,7 +176,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	))
 	Vec3 clampVec3ToBound(WorldBorder instance, double x, double y, double z, @Local(argsOnly = true, name = "position") Vec3 position) {
 		if (!(position instanceof Vec4 position4)) throw Err4.container3();
-		return ((WorldBorder4) instance).clampVec4ToBound(x, y, z, position4.w);
+		return instance.clampVec4ToBound(x, y, z, position4.w);
 	}
 	
 	@Overwrite
@@ -201,7 +198,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		target = "Lnet/minecraft/world/level/border/WorldBorder;getDistanceToBorder(DD)D"
 	))
 	double getDistanceToBorder(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "entity") Entity entity) {
-		return ((WorldBorder4) instance).getDistanceToBorder(x, z, ((Entity4) entity).getW());
+		return instance.getDistanceToBorder(x, z, entity.getW());
 	}
 	@Overwrite
 	@Deprecated
@@ -228,7 +225,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		target = "Lnet/minecraft/world/level/border/WorldBorder;isInsideCloseToBorder(DDLnet/minecraft/world/phys/AABB;)Z"
 	))
 	boolean isInsideCloseToBorder(WorldBorder instance, double x, double z, AABB boundingBox, @Local(argsOnly = true, name = "source") Entity source) {
-		return ((WorldBorder4) instance).isInsideCloseToBorder(x, z, ((Entity4) source).getW(), boundingBox);
+		return instance.isInsideCloseToBorder(x, z, source.getW(), boundingBox);
 	}
 
 	@Overwrite
@@ -280,7 +277,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		target = "Lnet/minecraft/world/level/border/WorldBorder;setCenter(DD)V"
 	))
 	void applyInitialSettings(WorldBorder instance, double x, double z) {
-		((WorldBorder4) instance).setCenter(x, z, WorldBorder4.Settings.as(this.settings).centerW());
+		instance.setCenter(x, z, this.settings.centerW());
 	}
 
 	@Mixin(WorldBorder.MovingBorderExtent.class)
@@ -298,7 +295,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		@Override
 		public double getMinW(float deltaPartialTick) {
 			return Math.clamp(
-				((WorldBorder4) this.this$0).getCenterW() - Mth.lerp(deltaPartialTick, this.getPreviousSize(), this.getSize()) / 2.0,
+				this.this$0.getCenterW() - Mth.lerp(deltaPartialTick, this.getPreviousSize(), this.getSize()) / 2.0,
 				-this$0.absoluteMaxSize,
 				this$0.absoluteMaxSize
 			);
@@ -306,7 +303,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		@Override
 		public double getMaxW(float deltaPartialTick) {
 			return Math.clamp(
-				((WorldBorder4) this.this$0).getCenterW() + Mth.lerp(deltaPartialTick, this.getPreviousSize(), this.getSize()) / 2.0,
+				this.this$0.getCenterW() + Mth.lerp(deltaPartialTick, this.getPreviousSize(), this.getSize()) / 2.0,
 				-this$0.absoluteMaxSize,
 				this$0.absoluteMaxSize
 			);
@@ -349,7 +346,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		@Expression("DEFAULT = @(?)")
 		@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 		private static WorldBorder.Settings DEFAULT_centerW(WorldBorder.Settings original) {
-			WorldBorder4.Settings.as(original).setCenterW(0.0);
+			original.setCenterW(0.0);
 			return original;
 		}
 
@@ -362,7 +359,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 				i -> i.group(
 						Codec.doubleRange(-(Level4.MAX_LEVEL_SIZE - 16), Level4.MAX_LEVEL_SIZE - 16).fieldOf("center_x").forGetter(WorldBorder.Settings::centerX),
 						Codec.doubleRange(-(Level4.MAX_LEVEL_SIZE - 16), Level4.MAX_LEVEL_SIZE - 16).fieldOf("center_z").forGetter(WorldBorder.Settings::centerZ),
-						Codec.doubleRange(-(Level4.MAX_LEVEL_SIZE - 16), Level4.MAX_LEVEL_SIZE - 16).fieldOf("center_w").forGetter(border -> WorldBorder4.Settings.as(border).centerW()),
+						Codec.doubleRange(-(Level4.MAX_LEVEL_SIZE - 16), Level4.MAX_LEVEL_SIZE - 16).fieldOf("center_w").forGetter(WorldBorder.Settings::centerW),
 						Codec.DOUBLE.fieldOf("damage_per_block").forGetter(WorldBorder.Settings::damagePerBlock),
 						Codec.DOUBLE.fieldOf("safe_zone").forGetter(WorldBorder.Settings::safeZone),
 						Codec.INT.fieldOf("warning_blocks").forGetter(WorldBorder.Settings::warningBlocks),
@@ -377,7 +374,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 
 		@Inject(method = "<init>(Lnet/minecraft/world/level/border/WorldBorder;)V", at = @At("TAIL"))
 		void init(WorldBorder worldBorder, CallbackInfo ci) {
-			this.centerW = ((WorldBorder4) worldBorder).getCenterW();
+			this.centerW = worldBorder.getCenterW();
 		}
 	}
 
@@ -409,12 +406,11 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 			target = "Lnet/minecraft/world/phys/shapes/Shapes;box(DDDDDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
 		))
 		VoxelShape updateBox(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-			WorldBorder4 border = (WorldBorder4) this.this$0;
 			this.minW = Math.clamp(
-				border.getCenterW() - this.size / 2.0, -this$0.absoluteMaxSize, this$0.absoluteMaxSize
+				this.this$0.getCenterW() - this.size / 2.0, -this$0.absoluteMaxSize, this$0.absoluteMaxSize
 			);
 			this.maxW = Math.clamp(
-				border.getCenterW() + this.size / 2.0, -this$0.absoluteMaxSize, this$0.absoluteMaxSize
+				this.this$0.getCenterW() + this.size / 2.0, -this$0.absoluteMaxSize, this$0.absoluteMaxSize
 			);
 			return Shapes4.box(
 				minX, minY, minZ, Math.floor(this.getMinW(0.0F)),

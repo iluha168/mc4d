@@ -23,7 +23,6 @@ class SectionTrackerMixin {
 	void checkNeighborsAfterUpdate_offsetW(long node, int level, boolean onlyDecrease, CallbackInfo ci, @Share("offsetW") LocalIntRef offsetW) {
 		offsetW.set(-1);
 	}
-	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))
 	@Expression("offsetZ = offsetZ + @(1)")
 	@ModifyExpressionValue(method = "checkNeighborsAfterUpdate", at = @At("MIXINEXTRAS:EXPRESSION"))

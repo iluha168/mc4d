@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.lighting;
 
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.lighting.LightEngine4;
@@ -43,8 +42,8 @@ class LightEngineMixin implements LightEngine4 {
 		target = "Lnet/minecraft/world/level/lighting/LightEngine;getChunk(II)Lnet/minecraft/world/level/chunk/LightChunk;"
 	))
 	LightChunk getState(LightEngine<?, ?> instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int chunkW = SectionPos.blockToSectionCoord(Vec4i.getW(pos));
-		return ((LightEngine4) instance).getChunk(chunkX, chunkZ, chunkW);
+		final int chunkW = SectionPos.blockToSectionCoord(pos.getW());
+		return instance.getChunk(chunkX, chunkZ, chunkW);
 	}
 
 	@Overwrite
@@ -79,7 +78,7 @@ class LightEngineMixin implements LightEngine4 {
 		target = "Lnet/minecraft/core/SectionPos;getZeroNode(II)J"
 	))
 	long retainData(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return SectionPos4.getZeroNode(x, z, ChunkPos4.as(pos).w());
+		return SectionPos4.getZeroNode(x, z, pos.w());
 	}
 
 	@Mixin(LightEngine.QueueEntry.class)

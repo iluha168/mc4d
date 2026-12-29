@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -32,14 +31,13 @@ interface SignalGetterMixin {
 		if (result >= 15) {
 			return result;
 		}
-		BlockPos4 pos4 = (BlockPos4) pos;
 
-		result = Math.max(result, this.getDirectSignal(pos4.kata(), Direction4.KATA));
+		result = Math.max(result, this.getDirectSignal(pos.kata(), Direction4.KATA));
 		if (result >= 15) {
 			return result;
 		}
 
-		result = Math.max(result, this.getDirectSignal(pos4.ana(), Direction4.ANA));
+		result = Math.max(result, this.getDirectSignal(pos.ana(), Direction4.ANA));
 		return result;
 	}
 
@@ -48,8 +46,7 @@ interface SignalGetterMixin {
 		if (original.call(blockPos)) {
 			return true;
 		}
-		BlockPos4 pos4 = (BlockPos4) blockPos;
-		return this.getSignal(pos4.kata(), Direction4.KATA) > 0
-			|| this.getSignal(pos4.ana() , Direction4.ANA ) > 0;
+		return this.getSignal(blockPos.kata(), Direction4.KATA) > 0
+			|| this.getSignal(blockPos.ana() , Direction4.ANA ) > 0;
 	}
 }

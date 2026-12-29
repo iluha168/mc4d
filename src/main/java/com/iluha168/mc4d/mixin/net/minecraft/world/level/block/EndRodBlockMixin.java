@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,7 +24,7 @@ class EndRodBlockMixin extends RodBlockMixin {
 		@Local(name = "direction") Direction direction,
 		@Local(name = "r") double r
 	) {
-		final double w = Vec4i.getW(pos) + 0.55 - random.nextFloat() * 0.1F;
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w + Direction4.as(direction).getStepW() * r, xd, yd, zd, random.nextGaussian() * 0.005);
+		final double w = pos.getW() + 0.55 - random.nextFloat() * 0.1F;
+		level.addParticle(particle, x, y, z, w + direction.getStepW() * r, xd, yd, zd, random.nextGaussian() * 0.005);
 	}
 }

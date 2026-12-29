@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.commands;
 
 import com.iluha168.mc4d.api.net.minecraft.server.commands.ForceLoadCommand4;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ColumnPos4;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -29,7 +27,7 @@ class ForceLoadCommandMixin {
 		target = "Lnet/minecraft/server/level/ServerLevel;setChunkForced(IIZ)Z"
 	))
 	private static boolean removeAll(ServerLevel level, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "chunk") long chunk) {
-		return ((ServerLevel4) level).setChunkForced(chunkX, chunkZ, ChunkPos4.getW(chunk), forced);
+		return level.setChunkForced(chunkX, chunkZ, ChunkPos4.getW(chunk), forced);
 	}
 
 	@ModifyConstant(method = "changeForceLoad", constant = @Constant(intValue = -30000000))
@@ -50,8 +48,8 @@ class ForceLoadCommandMixin {
 		@Share("minChunkW") LocalIntRef minChunkW,
 		@Share("maxChunkW") LocalIntRef maxChunkW
 	) {
-		final int fromW = ColumnPos4.as(from).w();
-		final int toW = ColumnPos4.as(to).w();
+		final int fromW = from.w();
+		final int toW = to.w();
 		final int minW = Math.min(fromW, toW);
 		final int maxW = Math.max(fromW, toW);
 		if(original && minW >= -Level4.MAX_LEVEL_SIZE && maxW < Level4.MAX_LEVEL_SIZE) {
@@ -87,7 +85,7 @@ class ForceLoadCommandMixin {
 		target = "(II)Lnet/minecraft/world/level/ChunkPos;"
 	))
 	private static ChunkPos changeForceLoad_trackedPos(ChunkPos original, @Share("w") LocalIntRef w) {
-		ChunkPos4.as(original).setW(w.get());
+		original.setW(w.get());
 		return original;
 	}
 	@Redirect(method = "changeForceLoad", at = @At(
@@ -95,7 +93,7 @@ class ForceLoadCommandMixin {
 		target = "Lnet/minecraft/server/level/ServerLevel;setChunkForced(IIZ)Z"
 	))
 	private static boolean changeForceLoad_setChunkForced(ServerLevel level, int chunkX, int chunkZ, boolean forced, @Share("w") LocalIntRef w) {
-		return ((ServerLevel4) level).setChunkForced(chunkX, chunkZ, w.get(), forced);
+		return level.setChunkForced(chunkX, chunkZ, w.get(), forced);
 	}
 	@Definition(id = "z", local = @Local(name = "z", type = int.class))
 	@Expression("z = z + @(1)")
@@ -150,7 +148,7 @@ class ForceLoadCommandMixin {
 			target = "(II)Lnet/minecraft/world/level/ChunkPos;"
 		))
 		ChunkPos min(ChunkPos original) {
-			ChunkPos4.as(original).setW(this.minChunkW);
+			original.setW(this.minChunkW);
 			return original;
 		}
 
@@ -159,7 +157,7 @@ class ForceLoadCommandMixin {
 			target = "(II)Lnet/minecraft/world/level/ChunkPos;"
 		))
 		ChunkPos max(ChunkPos original) {
-			ChunkPos4.as(original).setW(this.maxChunkW);
+			original.setW(this.maxChunkW);
 			return original;
 		}
 	}

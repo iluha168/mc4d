@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
 import com.iluha168.mc4d.api.net.minecraft.server.level.ChunkTrackingView4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -51,10 +50,8 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 		@Share("minW") LocalIntRef minW,
 		@Share("maxW") LocalIntRef maxW
 	) {
-		ChunkTrackingView4.Positioned last4 = ChunkTrackingView4.Positioned.as(last);
-		ChunkTrackingView4.Positioned next4 = ChunkTrackingView4.Positioned.as(next);
-		minW.set(Math.min(last4.minW(), next4.minW()));
-		maxW.set(Math.max(last4.maxW(), next4.maxW()));
+		minW.set(Math.min(last.minW(), next.minW()));
+		maxW.set(Math.max(last.maxW(), next.maxW()));
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "minZ", local = @Local(type = int.class, name = "minZ"))
@@ -87,7 +84,7 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 		target = "Lnet/minecraft/server/level/ChunkTrackingView$Positioned;contains(II)Z"
 	))
 	private static boolean difference_contains(ChunkTrackingView.Positioned instance, int x, int z, @Share("w") LocalIntRef w) {
-		return ChunkTrackingView4.as(instance).contains(x, z, w.get());
+		return instance.contains(x, z, w.get());
 	}
 	@WrapOperation(method = "difference", at = @At(
 		value = "NEW",
@@ -95,7 +92,7 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 	))
 	private static ChunkPos difference_chunkPos(int x, int z, Operation<ChunkPos> original, @Share("w") LocalIntRef w) {
 		ChunkPos pos = original.call(x, z);
-		ChunkPos4.as(pos).setW(w.get());
+		pos.setW(w.get());
 		return pos;
 	}
 
@@ -104,7 +101,7 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 		target = "Lnet/minecraft/server/level/ChunkTrackingView;contains(II)Z"
 	))
 	default boolean contains(ChunkTrackingView instance, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ChunkTrackingView4.as(instance).contains(x, z, ChunkPos4.as(pos).w());
+		return instance.contains(x, z, pos.w());
 	}
 
 	@Overwrite
@@ -144,7 +141,7 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 	}
 
 	@Mixin(ChunkTrackingView.Positioned.class)
-	class PositionedMixin implements ChunkTrackingView4, ChunkTrackingView4.Positioned {
+	class PositionedMixin implements ChunkTrackingView4.Positioned {
 		@Shadow
 		@Final
 		private ChunkPos center;
@@ -155,18 +152,17 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 
 		@Override
 		public int minW() {
-			return ChunkPos4.as(this.center).w() - this.viewDistance - 1;
+			return this.center.w() - this.viewDistance - 1;
 		}
 
 		@Override
 		public int maxW() {
-			return ChunkPos4.as(this.center).w() + this.viewDistance + 1;
+			return this.center.w() + this.viewDistance + 1;
 		}
 
 		@WrapMethod(method = "squareIntersects")
 		boolean squareIntersects(ChunkTrackingView.Positioned other, Operation<Boolean> original) {
-			ChunkTrackingView4.Positioned other4 = ChunkTrackingView4.Positioned.as(other);
-			return original.call(other) && this.minW() <= other4.maxW() && this.maxW() >= other4.minW();
+			return original.call(other) && this.minW() <= other.maxW() && this.maxW() >= other.minW();
 		}
 
 		@Overwrite
@@ -177,7 +173,7 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 		@Override
 		public boolean contains(int chunkX, int chunkZ, int chunkW, boolean includeNeighbors) {
 			return ChunkTrackingView4.isWithinDistance(
-				this.center.x(), this.center.z(), ChunkPos4.as(this.center).w(),
+				this.center.x(), this.center.z(), this.center.w(),
 				this.viewDistance,
 				chunkX, chunkZ, chunkW,
 				includeNeighbors
@@ -191,7 +187,6 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 		void forEach_w(Consumer<ChunkPos> consumer, CallbackInfo ci, @Share("w") LocalIntRef w) {
 			w.set(this.minW());
 		}
-		// This does apply properly, IDE is lying. hold on, what?
 		@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 		@Expression("z = z + @(1)")
 		@ModifyExpressionValue(method = "forEach", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -206,7 +201,7 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 			target = "Lnet/minecraft/server/level/ChunkTrackingView$Positioned;contains(II)Z"
 		))
 		boolean forEach_contains(ChunkTrackingView.Positioned instance, int x, int z, @Share("w") LocalIntRef w) {
-			return ChunkTrackingView4.as(instance).contains(x, z, w.get());
+			return instance.contains(x, z, w.get());
 		}
 		@WrapOperation(method = "forEach", at = @At(
 			value = "NEW",
@@ -214,7 +209,7 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 		))
 		ChunkPos forEach_chunkPos(int x, int z, Operation<ChunkPos> original, @Share("w") LocalIntRef w) {
 			ChunkPos pos = original.call(x, z);
-			ChunkPos4.as(pos).setW(w.get());
+			pos.setW(w.get());
 			return pos;
 		}
 	}

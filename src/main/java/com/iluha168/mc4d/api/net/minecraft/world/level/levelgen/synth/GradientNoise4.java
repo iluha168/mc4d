@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.world.level.levelgen.synth.GradientNoise;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -11,23 +12,19 @@ public interface GradientNoise4 extends Noise4 {
 	 * Implemented by {@link GradientNoise.Gradient}.
 	 */
 	interface Gradient {
-		static GradientNoise4.Gradient as(GradientNoise.Gradient gradient) {
-			return (GradientNoise4.Gradient) (Object) gradient;
-		}
-
 		static GradientNoise.Gradient of(int x, int y, int z, int w) {
 			final GradientNoise.Gradient gradient = new GradientNoise.Gradient(x, y, z);
-			GradientNoise4.Gradient.as(gradient).setW(w);
+			gradient.setW(w);
 			return gradient;
 		}
 
-		int w();
+		default int w() { throw Err4.unimplemented(); }
 		@ApiStatus.Internal
-		void setW(int w);
+		default void setW(int w) { throw Err4.unimplemented(); }
 
-		double dot(double x, double y, double z, double w);
-		float dot(float x, float y, float z, float w);
+		default double dot(double x, double y, double z, double w) { throw Err4.unimplemented(); }
+		default float dot(float x, float y, float z, float w) { throw Err4.unimplemented(); }
 
-		float dotXzw(float x, float z, float w);
+		default float dotXzw(float x, float z, float w) { throw Err4.unimplemented(); }
 	}
 }

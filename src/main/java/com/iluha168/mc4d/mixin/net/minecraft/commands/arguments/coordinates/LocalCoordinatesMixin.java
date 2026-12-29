@@ -44,7 +44,7 @@ interface LocalCoordinatesMixin extends LocalCoordinates4 {
 	) throws CommandSyntaxException {
 		if (reader.canRead() && reader.peek() == ' ') {
 			reader.skip();
-			LocalCoordinates4.XYZ.as(parsed).setAnth(readDouble(reader, start));
+			parsed.setAnth(readDouble(reader, start));
 			return parsed;
 		} else {
 			reader.setCursor(start);
@@ -63,7 +63,7 @@ interface LocalCoordinatesMixin extends LocalCoordinates4 {
 	) throws CommandSyntaxException {
 		if (reader.canRead() && reader.peek() == ' ') {
 			reader.skip();
-			LocalCoordinates4.XZ.as(parsed).setAnth(readDouble(reader, start));
+			parsed.setAnth(readDouble(reader, start));
 			return parsed;
 		} else {
 			reader.setCursor(start);

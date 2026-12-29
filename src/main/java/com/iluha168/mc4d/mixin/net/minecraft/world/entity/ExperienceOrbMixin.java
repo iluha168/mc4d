@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.CollisionGetter4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -70,7 +68,7 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 	Optional<Vec3> unstuckIfPossible_findFreePosition(
 		Level instance, Entity source, VoxelShape allowedCenters, Vec3 preferredCenter, double sizeX, double sizeY, double sizeZ
 	) {
-		return ((CollisionGetter4) instance).findFreePosition(source, allowedCenters, preferredCenter, sizeX, sizeY, sizeZ, sizeZ);
+		return instance.findFreePosition(source, allowedCenters, preferredCenter, sizeX, sizeY, sizeZ, sizeZ);
 	}
 
 	@Redirect(method = "tick", at = @At(
@@ -101,6 +99,6 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 	))
 	Vec3 followNearbyPlayer(Vec3 original) {
 		//noinspection DataFlowIssue
-		return new Vec4(original.x, original.y, original.z, ((Entity4) this.followingPlayer).getW() - this.getW());
+		return new Vec4(original.x, original.y, original.z, this.followingPlayer.getW() - this.getW());
 	}
 }

@@ -2,9 +2,7 @@ package com.iluha168.mc4d.mixin.net.minecraft.core;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -21,6 +19,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -31,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.stream.Stream;
 
 @Mixin(BlockPos.class)
-public abstract class BlockPosMixin implements BlockPos4 {
+public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 	@Shadow
 	public abstract BlockPos relative(Direction direction);
 
@@ -47,7 +46,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private static BlockPos CODEC_createBlockPos(BlockPos original, @Local(argsOnly = true, name = "ints") int[] ints) {
-		Vec4i.setW(original, ints[3]);
+		original.setW(ints[3]);
 		return original;
 	}
 	@ModifyArg(method = "lambda$static$2", at = @At(
@@ -55,14 +54,14 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		target = "Ljava/util/stream/IntStream;of([I)Ljava/util/stream/IntStream;"
 	))
 	private static int[] CODEC_createStream(int[] values, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ArrayUtils.addAll(values, Vec4i.getW(pos));
+		return ArrayUtils.addAll(values, pos.getW());
 	}
 
 	@Definition(id = "ZERO", field = "Lnet/minecraft/core/BlockPos;ZERO:Lnet/minecraft/core/BlockPos;")
 	@Expression("ZERO = @(?)")
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static BlockPos ZERO(BlockPos ZERO) {
-		Vec4i.setW(ZERO, 0);
+		ZERO.setW(0);
 		return ZERO;
 	}
 
@@ -86,7 +85,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		target = "Lnet/minecraft/core/BlockPos;offset(JIII)J"
 	))
 	private static long offsetDirection(long blockNode, int stepX, int stepY, int stepZ, @Local(argsOnly = true, name = "offset") Direction offset) {
-		return BlockPos4.offset(blockNode, stepX, stepY, stepZ, Direction4.as(offset).getStepW());
+		return BlockPos4.offset(blockNode, stepX, stepY, stepZ, offset.getStepW());
 	}
 	@Overwrite
 	public static long offset(long blockNode, int stepX, int stepY, int stepZ) {
@@ -96,7 +95,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 	@WrapMethod(method = "of")
 	private static BlockPos of(long blockNode, Operation<BlockPos> original) {
 		BlockPos pos = original.call(blockNode);
-		Vec4i.setW(pos, BlockPos4.getW(blockNode));
+		pos.setW(BlockPos4.getW(blockNode));
 		return pos;
 	}
 
@@ -119,20 +118,20 @@ public abstract class BlockPosMixin implements BlockPos4 {
 	@WrapMethod(method = "min")
 	private static BlockPos min(BlockPos a, BlockPos b, Operation<BlockPos> original) {
 		BlockPos pos = original.call(a, b);
-		Vec4i.setW(pos, Math.min(Vec4i.getW(a), Vec4i.getW(b)));
+		pos.setW(Math.min(a.getW(), b.getW()));
 		return pos;
 	}
 
 	@WrapMethod(method = "max")
 	private static BlockPos max(BlockPos a, BlockPos b, Operation<BlockPos> original) {
 		BlockPos pos = original.call(a, b);
-		Vec4i.setW(pos, Math.max(Vec4i.getW(a), Vec4i.getW(b)));
+		pos.setW(Math.max(a.getW(), b.getW()));
 		return pos;
 	}
 
 	@Redirect(method = "asLong()J", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/BlockPos;asLong(III)J"))
 	long asLong_this(int x, int y, int z) {
-		return BlockPos4.asLong(x, y, z, ((Vec4i) this).getW());
+		return BlockPos4.asLong(x, y, z, this.getW());
 	}
 	@Overwrite
 	public static long asLong(int x, int y, int z) {
@@ -151,43 +150,43 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos multiplyScalar(int x, int y, int z, @Local(argsOnly = true, name = "scale") int scale) {
-		return BlockPos4.from(x, y, z, ((Vec4i) this).getW() * scale);
+		return BlockPos4.from(x, y, z, this.getW() * scale);
 	}
 
 	@Override
-	public BlockPos ana() {
+	public @NonNull BlockPos ana() {
 		return this.relative(Direction4.ANA);
 	}
 	@Override
-	public BlockPos ana(int steps) {
+	public @NonNull BlockPos ana(int steps) {
 		return this.relative(Direction4.ANA, steps);
 	}
 	@Override
-	public BlockPos kata() {
+	public @NonNull BlockPos kata() {
 		return this.relative(Direction4.KATA);
 	}
 	@Override
-	public BlockPos kata(int steps) {
+	public @NonNull BlockPos kata(int steps) {
 		return this.relative(Direction4.KATA, steps);
 	}
 
 	@WrapMethod(method = "relative(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos;")
 	BlockPos relative(Direction direction, Operation<BlockPos> original) {
 		BlockPos pos = original.call(direction);
-		Vec4i.setW(pos, ((Vec4i) this).getW() + Direction4.as(direction).getStepW());
+		pos.setW(this.getW() + direction.getStepW());
 		return pos;
 	}
 	@WrapMethod(method = "relative(Lnet/minecraft/core/Direction;I)Lnet/minecraft/core/BlockPos;")
 	BlockPos relative(Direction direction, int steps, Operation<BlockPos> original) {
 		BlockPos pos = original.call(direction, steps);
-		Vec4i.setW(pos, ((Vec4i) this).getW() + Direction4.as(direction).getStepW() * steps);
+		pos.setW(this.getW() + direction.getStepW() * steps);
 		return pos;
 	}
 	@WrapMethod(method = "relative(Lnet/minecraft/core/Direction$Axis;I)Lnet/minecraft/core/BlockPos;")
 	BlockPos relative(Direction.Axis axis, int steps, Operation<BlockPos> original) {
 		BlockPos pos = original.call(axis, steps);
 		final int wStep = axis == Direction4.Axis.W ? steps : 0;
-		Vec4i.setW(pos, ((Vec4i) this).getW() + wStep);
+		pos.setW(this.getW() + wStep);
 		return pos;
 	}
 
@@ -201,14 +200,14 @@ public abstract class BlockPosMixin implements BlockPos4 {
 	@WrapMethod(method = "atY")
 	BlockPos atY(int y, Operation<BlockPos> original) {
 		BlockPos pos = original.call(y);
-		Vec4i.setW(pos, ((Vec4i) this).getW());
+		pos.setW(this.getW());
 		return pos;
 	}
 
 	@WrapMethod(method = "mutable")
 	BlockPos.MutableBlockPos mutable(Operation<BlockPos.MutableBlockPos> original) {
 		BlockPos.MutableBlockPos pos = original.call();
-		Vec4i.setW(pos, ((Vec4i) this).getW());
+		pos.setW(this.getW());
 		return pos;
 	}
 
@@ -220,7 +219,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		if (!(location instanceof Vec4 location4)) {
 			throw Err4.container3();
 		}
-		final double thisW = ((Vec4i) this).getW();
+		final double thisW = this.getW();
 		final double w = Math.clamp(location4.w, thisW + Mth.EPSILON, thisW + 1.0 - Mth.EPSILON);
 		return new Vec4(x, y, z, w);
 	}
@@ -236,7 +235,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		@Local(argsOnly = true, name = "center") BlockPos center,
 		@Local(argsOnly = true, name = "sizeToScanInAllDirections") int sizeToScanInAllDirections
 	) {
-		final int centerW = Vec4i.getW(center);
+		final int centerW = center.getW();
 		return BlockPos4.randomBetweenClosed(
 			random, limit,
 			minX, minY, minZ, centerW - sizeToScanInAllDirections,
@@ -285,8 +284,8 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		@Local(argsOnly = true, name = "a") BlockPos a,
 		@Local(argsOnly = true, name = "b") BlockPos b
 	) {
-		final int aw = Vec4i.getW(a);
-		final int bw = Vec4i.getW(b);
+		final int aw = a.getW();
+		final int bw = b.getW();
 		return BlockPos4.betweenClosed(
 			minX, minY, minZ, Math.min(aw, bw),
 			maxX, maxY, maxZ, Math.max(aw, bw)
@@ -300,9 +299,8 @@ public abstract class BlockPosMixin implements BlockPos4 {
 		target = "Lnet/minecraft/core/BlockPos;betweenClosedStream(IIIIII)Ljava/util/stream/Stream;"
 	))
 	private static Stream<BlockPos> betweenClosedStream(int minX, int minY, int minZ, int maxX, int maxY, int maxZ, @Local(argsOnly = true, name = "boundingBox") BoundingBox boundingBox) {
-		BoundingBox4 bb4 = (BoundingBox4) boundingBox;
-		final int minW = bb4.minW();
-		final int maxW = bb4.maxW();
+		final int minW = boundingBox.minW();
+		final int maxW = boundingBox.maxW();
 		return BlockPos4.betweenClosedStream(
 			minX, minY, minZ, Math.min(minW, maxW),
 			maxX, maxY, maxZ, Math.max(minW, maxW)
@@ -353,7 +351,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			@Local(name = "direction") Direction direction,
 			@Local(name = "distance") int distance
 		) {
-			return ((BlockPos4.MutableBlockPos) cursor).setWithOffset(pos, x, y, z, Direction4.as(direction).getStepW() * distance);
+			return cursor.setWithOffset(pos, x, y, z, direction.getStepW() * distance);
 		}
 	}
 
@@ -401,8 +399,8 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			throw Err4.container3();
 		}
 		return BlockPos4.betweenCornersInDirection(
-			firstCornerX, firstCornerY, firstCornerZ, Vec4i.getW(firstCorner),
-			secondCornerX, secondCornerY, secondCornerZ, Vec4i.getW(secondCorner),
+			firstCornerX, firstCornerY, firstCornerZ, firstCorner.getW(),
+			secondCornerX, secondCornerY, secondCornerZ, secondCorner.getW(),
 			direction4
 		);
 	}
@@ -417,10 +415,10 @@ public abstract class BlockPosMixin implements BlockPos4 {
 	}
 
 	@Mixin(BlockPos.MutableBlockPos.class)
-	static class MutableBlockPosMixin implements BlockPos4.MutableBlockPos {
+	abstract static class MutableBlockPosMixin extends BlockPosMixin implements BlockPos4.MutableBlockPos {
 		@Inject(method = "<init>()V", at = @At("TAIL"))
 		void emptyConstructor(CallbackInfo ci) {
-			((Vec4i) this).setW(0);
+			this.setW(0);
 		}
 
 		@Overwrite
@@ -428,9 +426,8 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			throw Err4.arguments3("BlockPos4.MutableBlockPos#offset");
 		}
 		@Override
-		public BlockPos offset(int x, int y, int z, int w) {
-			final BlockPos This = (BlockPos) (Object) this;
-			return BlockPos4.from(This.getX() + x, This.getY() + y, This.getZ() + z, Vec4i.getW(This) + w);
+		public @NonNull BlockPos offset(int x, int y, int z, int w) {
+			return BlockPos4.from(this.getX() + x, this.getY() + y, this.getZ() + z, this.getW() + w);
 		}
 
 		@Overwrite
@@ -448,7 +445,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 		))
 		BlockPos.MutableBlockPos set(BlockPos.MutableBlockPos This, int x, int y, int z, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-			return ((BlockPos4.MutableBlockPos) This).set(x, y, z, Vec4i.getW(vec));
+			return This.set(x, y, z, vec.getW());
 		}
 
 		@Redirect(method = "set(J)Lnet/minecraft/core/BlockPos$MutableBlockPos;", at = @At(
@@ -456,7 +453,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 		))
 		BlockPos.MutableBlockPos set(BlockPos.MutableBlockPos This, int x, int y, int z, @Local(argsOnly = true, name = "pos") long pos) {
-			return ((BlockPos4.MutableBlockPos) This).set(x, y, z, BlockPos4.getW(pos));
+			return This.set(x, y, z, BlockPos4.getW(pos));
 		}
 
 		@Overwrite
@@ -473,7 +470,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			@Local(argsOnly = true, name = "pos") Vec3i pos,
 			@Local(argsOnly = true, name = "direction") Direction direction
 		) {
-			return ((BlockPos4.MutableBlockPos) This).set(x, y, z, Vec4i.getW(pos) + Direction4.as(direction).getStepW());
+			return This.set(x, y, z, pos.getW() + direction.getStepW());
 		}
 
 		@Overwrite
@@ -490,7 +487,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			@Local(argsOnly = true, name = "pos") Vec3i pos,
 			@Local(argsOnly = true, name = "offset") Vec3i offset
 		) {
-			return ((BlockPos4.MutableBlockPos) This).set(x, y, z, Vec4i.getW(pos) + Vec4i.getW(offset));
+			return This.set(x, y, z, pos.getW() + offset.getW());
 		}
 
 		@Redirect(method = "move(Lnet/minecraft/core/Direction;I)Lnet/minecraft/core/BlockPos$MutableBlockPos;", at = @At(
@@ -502,7 +499,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			@Local(argsOnly = true, name = "direction") Direction direction,
 			@Local(argsOnly = true, name = "steps") int steps
 		) {
-			return ((BlockPos4.MutableBlockPos) This).set(x, y, z, ((Vec4i) this).getW() + Direction4.as(direction).getStepW() * steps);
+			return This.set(x, y, z, this.getW() + direction.getStepW() * steps);
 		}
 
 		@Overwrite
@@ -515,15 +512,13 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 		))
 		BlockPos.MutableBlockPos move(BlockPos.MutableBlockPos This, int x, int y, int z, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-			return ((BlockPos4.MutableBlockPos) This).set(x, y, z, ((Vec4i) this).getW() + Vec4i.getW(pos));
+			return This.set(x, y, z, this.getW() + pos.getW());
 		}
 
 		@Inject(method = "clamp", cancellable = true, at = @At("HEAD"))
 		void clamp_W(Direction.Axis axis, int minimum, int maximum, CallbackInfoReturnable<BlockPos.MutableBlockPos> cir) {
 			if (axis == Direction4.Axis.W) {
-				BlockPos.MutableBlockPos This = (BlockPos.MutableBlockPos) (Object) this;
-				this.set(This.getX(), This.getY(), This.getZ(), Math.clamp(Vec4i.getW(This), minimum, maximum));
-				cir.cancel();
+				cir.setReturnValue(this.set(this.getX(), this.getY(), this.getZ(), Math.clamp(this.getW(), minimum, maximum)));
 			}
 		}
 		@Redirect(method = "clamp", at = @At(
@@ -531,7 +526,13 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 		))
 		BlockPos.MutableBlockPos clamp_3(BlockPos.MutableBlockPos This, int x, int y, int z) {
-			return ((BlockPos4.MutableBlockPos) This).set(x, y, z, ((Vec4i) this).getW());
+			return This.set(x, y, z, this.getW());
+		}
+
+		@Override
+		public BlockPos.MutableBlockPos setW(int w) {
+			super.setW(w);
+			return (BlockPos.MutableBlockPos) (Object) this;
 		}
 
 		@ModifyExpressionValue(method = "immutable", at = @At(
@@ -539,7 +540,7 @@ public abstract class BlockPosMixin implements BlockPos4 {
 			target = "(III)Lnet/minecraft/core/BlockPos;"
 		))
 		BlockPos immutable(BlockPos original) {
-			Vec4i.setW(original, ((Vec4i) this).getW());
+			original.setW(this.getW());
 			return original;
 		}
 	}

@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,7 +22,7 @@ class WallTorchBlockMixin extends TorchBlockMixin {
 		@Local(name = "opposite") Direction opposite,
 		@Local(name = "r") double r
 	) {
-		final double w = Vec4i.getW(pos) + 0.5;
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w + r * Direction4.as(opposite).getStepW(), xd, yd, zd, zd);
+		final double w = pos.getW() + 0.5;
+		instance.addParticle(particle, x, y, z, w + r * opposite.getStepW(), xd, yd, zd, zd);
 	}
 }

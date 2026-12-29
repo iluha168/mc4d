@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.state.properties.BlockStateProperties4;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -38,9 +37,8 @@ public class ChorusPlantBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(name = "block") Block block
 	) {
-		final BlockPos4 pos4 = (BlockPos4) pos;
-		final BlockState ana = level.getBlockState(pos4.ana());
-		final BlockState kata = level.getBlockState(pos4.kata());
+		final BlockState ana = level.getBlockState(pos.ana());
+		final BlockState kata = level.getBlockState(pos.kata());
 		return original
 			.trySetValue(BlockStateProperties4.ANA, ana.is(block) || ana.is(Blocks.CHORUS_FLOWER))
 			.trySetValue(BlockStateProperties4.KATA, kata.is(block) || kata.is(Blocks.CHORUS_FLOWER));

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -41,7 +40,7 @@ class CropBlockMixin {
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private static BlockPos getGrowthSpeed_offsetW(BlockPos pos, int x, int y, int z, @Share("ww") LocalIntRef ww) {
-		return ((BlockPos4) pos).offset(x, y, z, ww.get());
+		return pos.offset(x, y, z, ww.get());
 	}
 	@Definition(id = "zz", local = @Local(type = int.class, name = "zz"))
 	@Expression("zz != 0")
@@ -59,14 +58,13 @@ class CropBlockMixin {
 	@Inject(method = "getGrowthSpeed", at = @At("MIXINEXTRAS:EXPRESSION"), cancellable = true)
 	private static void getGrowthSpeed_crowded(BlockState cropBlockState, BlockGetter level, BlockPos pos, CallbackInfoReturnable<Float> cir, @Local(name = "speed") float speed) {
 		final Block type = cropBlockState.getBlock();
-		final BlockPos4 pos4 = (BlockPos4) pos;
 		int axes = 0;
 		// A crop keeps full speed only while every same-crop neighbor lies on one single axis.
 		for (int x = -1; x <= 1; x++) {
 			for (int z = -1; z <= 1; z++) {
 				for (int w = -1; w <= 1; w++) {
 					if (x == 0 && z == 0 && w == 0) continue;
-					if (!level.getBlockState(pos4.offset(x, 0, z, w)).is(type)) continue;
+					if (!level.getBlockState(pos.offset(x, 0, z, w)).is(type)) continue;
 					if (Math.abs(x) + Math.abs(z) + Math.abs(w) > 1) {
 						// A diagonal neighbor. Immediately disqualified from row buff.
 						cir.setReturnValue(speed / 4F);

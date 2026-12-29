@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.gameevent.vibrations;
 
-import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -61,7 +59,7 @@ interface VibrationSystemMixin {
 			@Local(name = "alpha") double alpha
 		) {
 			final double newInitialW = Mth.lerp(alpha, ((Vec4) origin).w, ((Vec4) destination).w);
-			return ((ServerLevel4) instance).sendParticles(particle, x, y, z, newInitialW, count, xDist, yDist, zDist, zDist, speed);
+			return instance.sendParticles(particle, x, y, z, newInitialW, count, xDist, yDist, zDist, zDist, speed);
 		}
 
 		@Definition(id = "x", local = @Local(type = int.class, name = "x"))
@@ -72,7 +70,7 @@ interface VibrationSystemMixin {
 			@Local(name = "listenerChunkPos") ChunkPos listenerChunkPos,
 			@Share("w") LocalIntRef w
 		) {
-			w.set(ChunkPos4.as(listenerChunkPos).w() - 1);
+			w.set(listenerChunkPos.w() - 1);
 		}
 		// This does apply properly, IDE is lying.
 		@Definition(id = "x", local = @Local(type = int.class, name = "x"))
@@ -84,7 +82,7 @@ interface VibrationSystemMixin {
 			@Share("w") LocalIntRef w
 		) {
 			w.set(w.get() + 1);
-			final int listenerChunkPosW = ChunkPos4.as(listenerChunkPos).w();
+			final int listenerChunkPosW = listenerChunkPos.w();
 			if (w.get() <= listenerChunkPosW + 1) return 0;
 			w.set(listenerChunkPosW - 1);
 			return 1;
@@ -101,7 +99,7 @@ interface VibrationSystemMixin {
 			target = "Lnet/minecraft/world/level/chunk/ChunkSource;getChunkNow(II)Lnet/minecraft/world/level/chunk/LevelChunk;"
 		))
 		private static LevelChunk areAdjacentChunksTicking_getChunkNow(ChunkSource instance, int x, int z, @Share("w") LocalIntRef w) {
-			return ((ChunkSource4) instance).getChunkNow(x, z, w.get());
+			return instance.getChunkNow(x, z, w.get());
 		}
 	}
 }

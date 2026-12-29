@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.advancements.predicates;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.advancements.predicates.InputPredicate;
 
 import java.util.Optional;
@@ -9,15 +10,11 @@ import java.util.Optional;
  */
 @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 public interface InputPredicate4 {
-	Optional<Boolean> ana();
-	Optional<Boolean> kata();
+	default Optional<Boolean> ana() { throw Err4.unimplemented(); }
+	default Optional<Boolean> kata() { throw Err4.unimplemented(); }
 
-	void setAna(Optional<Boolean> ana);
-	void setKata(Optional<Boolean> kata);
-
-	static InputPredicate4 as(InputPredicate predicate) {
-		return (InputPredicate4) (Object) predicate;
-	}
+	default void setAna(Optional<Boolean> ana) { throw Err4.unimplemented(); }
+	default void setKata(Optional<Boolean> kata) { throw Err4.unimplemented(); }
 
 	static InputPredicate from(
 		Optional<Boolean> forward,
@@ -31,9 +28,8 @@ public interface InputPredicate4 {
 		Optional<Boolean> sprint
 	) {
 		InputPredicate predicate = new InputPredicate(forward, backward, left, right, jump, sneak, sprint);
-		InputPredicate4 predicate4 = InputPredicate4.as(predicate);
-		predicate4.setAna(ana);
-		predicate4.setKata(kata);
+		predicate.setAna(ana);
+		predicate.setKata(kata);
 		return predicate;
 	}
 }

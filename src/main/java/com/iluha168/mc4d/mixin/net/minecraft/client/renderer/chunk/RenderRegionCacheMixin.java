@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.chunk;
 
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRegion4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.neoforged.neoforge.model.data.ModelDataManager4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -100,7 +99,7 @@ class RenderRegionCacheMixin {
 		target = "(Lnet/minecraft/client/multiplayer/ClientLevel;III[Lnet/minecraft/client/renderer/chunk/SectionCopy;Lit/unimi/dsi/fastutil/longs/Long2ObjectFunction;)Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;"
 	))
 	private RenderSectionRegion createRegion_new(RenderSectionRegion original, @Share("minSectionW") LocalIntRef minSectionW) {
-		((RenderSectionRegion4) original).setMinSectionW(minSectionW.get());
+		original.setMinSectionW(minSectionW.get());
 		return original;
 	}
 
@@ -112,7 +111,7 @@ class RenderRegionCacheMixin {
 	@Unique
 	private SectionCopy getSectionDataCopy(Level level, int sectionX, int sectionY, int sectionZ, int sectionW) {
 		return this.sectionCopyCache.computeIfAbsent(SectionPos4.asLong(sectionX, sectionY, sectionZ, sectionW), _ -> {
-			LevelChunk chunk = ((Level4) level).getChunk(sectionX, sectionZ, sectionW);
+			LevelChunk chunk = level.getChunk(sectionX, sectionZ, sectionW);
 			return new SectionCopy(chunk, chunk.getSectionIndexFromSectionY(sectionY));
 		});
 	}

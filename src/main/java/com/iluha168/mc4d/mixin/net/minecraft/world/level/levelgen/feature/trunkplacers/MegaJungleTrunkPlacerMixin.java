@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.trunkplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -60,6 +59,6 @@ class MegaJungleTrunkPlacerMixin {
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos placeTrunk_offset(BlockPos origin, int x, int y, int z, @Share("bw") LocalIntRef bw) {
-		return ((BlockPos4) origin).offset(x, y, z, bw.get());
+		return origin.offset(x, y, z, bw.get());
 	}
 }

@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.client.renderer;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.client.renderer.Octree;
 
 /**
@@ -8,11 +9,11 @@ import net.minecraft.client.renderer.Octree;
  * 2**4 children per {@link Octree.Branch} instead of 2**3.
  */
 public interface Octree4 {
-	boolean isClose(
+	default boolean isClose(
 		double minX, double minY, double minZ, double minW,
 		double maxX, double maxY, double maxZ, double maxW,
 		int closeDistance
-	);
+	) { throw Err4.unimplemented(); }
 
 	/**
 	 * Implemented by {@link Octree.AxisSorting}.
@@ -44,10 +45,6 @@ public interface Octree4 {
 		Octree.AxisSorting WZYX = Octree.AxisSorting.valueOf("WZYX");
 
 		int wShift();
-
-		static Octree4.AxisSorting as(Octree.AxisSorting sorting) {
-			return (Octree4.AxisSorting) (Object) sorting;
-		}
 
 		static Octree.AxisSorting getAxisSorting(int absXDiff, int absYDiff, int absZDiff, int absWDiff) {
 			if (absXDiff > absYDiff) { // xy

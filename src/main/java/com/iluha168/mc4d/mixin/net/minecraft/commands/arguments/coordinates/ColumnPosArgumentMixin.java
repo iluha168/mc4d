@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.commands.arguments.coordinates;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ColumnPos4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.commands.arguments.coordinates.ColumnPosArgument;
@@ -27,7 +25,7 @@ class ColumnPosArgumentMixin {
 		target = "(II)Lnet/minecraft/server/level/ColumnPos;"
 	))
 	private static ColumnPos getColumnPos(ColumnPos original, @Local(name = "pos") BlockPos pos) {
-		ColumnPos4.as(original).setW(Vec4i.getW(pos));
+		original.setW(pos.getW());
 		return original;
 	}
 }

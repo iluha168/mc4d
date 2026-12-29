@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.TerrainParticle4;
 import com.iluha168.mc4d.util.Err4;
@@ -32,7 +31,7 @@ abstract class TerrainParticleMixin extends SingleQuadParticleMixin implements T
 		public @Nullable Particle createParticle(BlockParticleOption options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			Particle particle = TerrainParticle4.createTerrainParticle(options, level, x, y, z, w, xAux, yAux, zAux, wAux);
 			if (particle != null) {
-				((Particle4) particle).setParticleSpeed(0.0, 0.0, 0.0, 0.0);
+				particle.setParticleSpeed(0.0, 0.0, 0.0, 0.0);
 				particle.setLifetime(random.nextInt(10) + 1);
 			}
 
@@ -51,7 +50,7 @@ abstract class TerrainParticleMixin extends SingleQuadParticleMixin implements T
 		public @Nullable Particle createParticle(BlockParticleOption options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			Particle particle = TerrainParticle4.createTerrainParticle(options, level, x, y, z, w, xAux, yAux, zAux, wAux);
 			if (particle != null) {
-				((Particle4) particle).setParticleSpeed(random.nextGaussian() / 30.0, yAux + random.nextGaussian() / 2.0, random.nextGaussian() / 30.0, random.nextGaussian() / 30.0);
+				particle.setParticleSpeed(random.nextGaussian() / 30.0, yAux + random.nextGaussian() / 2.0, random.nextGaussian() / 30.0, random.nextGaussian() / 30.0);
 				particle.setLifetime(random.nextInt(20) + 20);
 			}
 

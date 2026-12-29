@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.ticks;
 
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -27,9 +26,8 @@ class LevelTicksMixin {
 		@Share("wMin") LocalIntRef wMin,
 		@Share("wMax") LocalIntRef wMax
 	) {
-		BoundingBox4 bb4 = (BoundingBox4) bb;
-		wMin.set(SectionPos.posToSectionCoord(bb4.minW()));
-		wMax.set(SectionPos.posToSectionCoord(bb4.maxW()));
+		wMin.set(SectionPos.posToSectionCoord(bb.minW()));
+		wMax.set(SectionPos.posToSectionCoord(bb.maxW()));
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "zMin", local = @Local(type = int.class, name = "zMin"))
@@ -42,7 +40,6 @@ class LevelTicksMixin {
 	) {
 		w.set(wMin.get());
 	}
-	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "forContainersInArea", at = @At("MIXINEXTRAS:EXPRESSION"))

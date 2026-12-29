@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level;
 
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
 import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.BlockGetter;
@@ -49,7 +48,7 @@ public interface LevelReader4 extends CollisionGetter4, BiomeResolver4 {
 			SectionPos.blockToSectionCoord(w),
 			ChunkStatus.BIOMES, false
 		);
-		return chunk != null ? ((ChunkAccess4) chunk).getBiome(x, y, z, w) : this.getUncachedBiome(x, y, z, w);
+		return chunk != null ? chunk.getBiome(x, y, z, w) : this.getUncachedBiome(x, y, z, w);
 	}
 	Holder<Biome> getUncachedBiome(int x, int y, int z, int w);
 

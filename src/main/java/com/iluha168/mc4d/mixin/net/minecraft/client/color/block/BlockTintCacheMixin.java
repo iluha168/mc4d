@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.color.block;
 
 import com.iluha168.mc4d.api.net.minecraft.client.color.block.BlockTintCache4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -45,8 +44,8 @@ class BlockTintCacheMixin implements BlockTintCache4 {
 		@Local(name = "chunkInfo") BlockTintCache.LatestCacheInfo chunkInfo,
 		@Share("chunkW") LocalIntRef chunkW
 	) {
-		chunkW.set(SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
-		return original || ((BlockTintCache4.LatestCacheInfo) chunkInfo).w() != chunkW.get();
+		chunkW.set(SectionPos.blockToSectionCoord(pos.getW()));
+		return original || chunkInfo.w() != chunkW.get();
 	}
 	@Definition(id = "findOrCreateChunkCache", method = "Lnet/minecraft/client/color/block/BlockTintCache;findOrCreateChunkCache(II)Lnet/minecraft/client/color/block/BlockTintCache$CacheData;")
 	@Expression("this.findOrCreateChunkCache(?, ?)")
@@ -56,14 +55,14 @@ class BlockTintCacheMixin implements BlockTintCache4 {
 		@Local(name = "chunkInfo") BlockTintCache.LatestCacheInfo chunkInfo,
 		@Share("chunkW") LocalIntRef chunkW
 	) {
-		((BlockTintCache4.LatestCacheInfo) chunkInfo).setW(chunkW.get());
+		chunkInfo.setW(chunkW.get());
 		return this.findOrCreateChunkCache(x, z, chunkW.get());
 	}
 	@Definition(id = "index", local = @Local(type = int.class, name = "index"))
 	@Expression("index = @(?)")
 	@ModifyExpressionValue(method = "getColor", at = @At("MIXINEXTRAS:EXPRESSION"))
 	int getColor_index(int original, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int w = SectionPos.sectionRelative(Vec4i.getW(pos));
+		final int w = SectionPos.sectionRelative(pos.getW());
 		return original | w << 8;
 	}
 

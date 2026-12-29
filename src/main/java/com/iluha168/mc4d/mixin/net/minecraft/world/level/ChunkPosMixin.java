@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.math.MathHelpers;
@@ -57,7 +56,7 @@ class ChunkPosMixin implements ChunkPos4 {
 
 	@WrapMethod(method = "equals")
 	boolean equals(Object o, Operation<Boolean> original) {
-		return original.call(o) && this.w() == ((ChunkPos4) o).w();
+		return original.call(o) && this.w() == ((ChunkPos) o).w();
 	}
 
 	@Override
@@ -80,7 +79,7 @@ class ChunkPosMixin implements ChunkPos4 {
 				input -> Util
 					.fixedSize(input, 3)
 					.map(ints -> ChunkPos4.from(ints[0], ints[1], ints[2])),
-				pos -> IntStream.of(pos.x(), pos.z(), ChunkPos4.as(pos).w())
+				pos -> IntStream.of(pos.x(), pos.z(), pos.w())
 			)
 			.stable();
 	}
@@ -98,14 +97,14 @@ class ChunkPosMixin implements ChunkPos4 {
 	@Expression("ZERO = @(?)")
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static ChunkPos ZERO(ChunkPos ZERO) {
-		ChunkPos4.as(ZERO).setW(0);
+		ZERO.setW(0);
 		return ZERO;
 	}
 
 	@WrapMethod(method = "containing")
 	private static ChunkPos containing(BlockPos pos, Operation<ChunkPos> original) {
 		ChunkPos chunk = original.call(pos);
-		ChunkPos4.as(chunk).setW(SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		chunk.setW(SectionPos.blockToSectionCoord(pos.getW()));
 		return chunk;
 	}
 
@@ -201,13 +200,13 @@ class ChunkPosMixin implements ChunkPos4 {
 	@WrapMethod(method = "getMiddleBlockPosition")
 	BlockPos getMiddleBlockPosition(int y, Operation<BlockPos> original) {
 		BlockPos pos = original.call(y);
-		Vec4i.setW(pos, this.getMiddleBlockW());
+		pos.setW(this.getMiddleBlockW());
 		return pos;
 	}
 
 	@WrapMethod(method = "contains")
 	boolean contains(BlockPos pos, Operation<Boolean> original) {
-		final int w = Vec4i.getW(pos);
+		final int w = pos.getW();
 		return original.call(pos) && w >= this.getMinBlockW() && w <= this.getMaxBlockW();
 	}
 
@@ -221,7 +220,7 @@ class ChunkPosMixin implements ChunkPos4 {
 	@WrapMethod(method = "getWorldPosition")
 	BlockPos getWorldPosition(Operation<BlockPos> original) {
 		BlockPos pos = original.call();
-		Vec4i.setW(pos, this.getMinBlockW());
+		pos.setW(this.getMinBlockW());
 		return pos;
 	}
 
@@ -230,7 +229,7 @@ class ChunkPosMixin implements ChunkPos4 {
 		target = "Lnet/minecraft/world/level/ChunkPos;getChessboardDistance(II)I"
 	))
 	int getChessboardDistance(ChunkPos This, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ChunkPos4.as(This).getChessboardDistance(x, z, ChunkPos4.as(pos).w());
+		return This.getChessboardDistance(x, z, pos.w());
 	}
 
 	@Overwrite
@@ -247,7 +246,7 @@ class ChunkPosMixin implements ChunkPos4 {
 		target = "Lnet/minecraft/world/level/ChunkPos;distanceSquared(II)I"
 	))
 	int distanceSquared(ChunkPos This, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return this.distanceSquared(x, z, ChunkPos4.as(pos).w());
+		return this.distanceSquared(x, z, pos.w());
 	}
 
 	@Redirect(method = "distanceSquared(J)I", at = @At(
@@ -279,7 +278,7 @@ class ChunkPosMixin implements ChunkPos4 {
 		@Local(argsOnly = true, name = "center") ChunkPos center,
 		@Local(argsOnly = true, name = "radius") int radius
 	) {
-		final int centerW = ChunkPos4.as(center).w();
+		final int centerW = center.w();
 		((ChunkPos4) args.get(0)).setW(centerW - radius);
 		((ChunkPos4) args.get(1)).setW(centerW + radius);
 	}
@@ -295,8 +294,8 @@ class ChunkPosMixin implements ChunkPos4 {
 		@Local(name = "xDiff") final int xDiff,
 		@Local(name = "zDiff") final int zDiff
 	) {
-		final int fromW = ChunkPos4.as(from).w();
-		final int toW = ChunkPos4.as(to).w();
+		final int fromW = from.w();
+		final int toW = to.w();
 		int wSize = Math.abs(fromW - toW) + 1;
 		final int wDiff = fromW < toW ? 1 : -1;
 		return original.call(
@@ -310,13 +309,13 @@ class ChunkPosMixin implements ChunkPos4 {
 					} else {
 						int x = this.pos.x();
 						int z = this.pos.z();
-						int w = ChunkPos4.as(this.pos).w();
+						int w = this.pos.w();
 
 						if (x != to.x()) {
 							this.pos = ChunkPos4.from(x + xDiff, z, w);
 						} else if (z != to.z()) {
 							this.pos = ChunkPos4.from(from.x(), z + zDiff, w);
-						} else if(w != ChunkPos4.as(to).w()) {
+						} else if(w != to.w()) {
 							this.pos = ChunkPos4.from(from.x(), from.z(), w + wDiff);
 						} else {
 							return false;

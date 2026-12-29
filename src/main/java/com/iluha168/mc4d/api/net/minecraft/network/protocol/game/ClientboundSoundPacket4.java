@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.network.protocol.game;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.sounds.SoundEvent;
@@ -16,11 +17,11 @@ public interface ClientboundSoundPacket4 {
 		float volume, float pitch, long seed
 	) {
 		ClientboundSoundPacket packet = new ClientboundSoundPacket(sound, source, x, y, z, volume, pitch, seed);
-		((ClientboundSoundPacket4) packet).setW(w);
+		packet.setW(w);
 		return packet;
 	}
 
-	double getW();
+	default double getW() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setW(double w);
+	default void setW(double w) { throw Err4.unimplemented(); }
 }

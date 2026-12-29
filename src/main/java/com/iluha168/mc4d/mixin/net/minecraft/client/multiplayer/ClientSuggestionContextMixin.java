@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.multiplayer;
 
-import com.iluha168.mc4d.api.net.minecraft.commands.suggestions.SuggestionContext4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -33,7 +31,7 @@ class ClientSuggestionContextMixin {
 		SuggestionContext.TextCoordinates original,
 		@Local(name = "pos") BlockPos pos
 	) {
-		SuggestionContext4.TextCoordinates.as(original).setW(prettyPrint(Vec4i.getW(pos)));
+		original.setW(prettyPrint(pos.getW()));
 		return original;
 	}
 
@@ -45,7 +43,7 @@ class ClientSuggestionContextMixin {
 		SuggestionContext.TextCoordinates original,
 		@Local(name = "pos") Vec3 pos
 	) {
-		SuggestionContext4.TextCoordinates.as(original).setW(prettyPrint(((Vec4) pos).w));
+		original.setW(prettyPrint(((Vec4) pos).w));
 		return original;
 	}
 }

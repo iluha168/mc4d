@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.state.properties.BlockStateProperties4;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -42,9 +41,8 @@ public abstract class FenceBlockMixin {
 		@Local(name = "level") BlockGetter level,
 		@Local(name = "pos") BlockPos pos
 	) {
-		final BlockPos4 pos4 = (BlockPos4) pos;
-		final BlockPos ana = pos4.ana();
-		final BlockPos kata = pos4.kata();
+		final BlockPos ana = pos.ana();
+		final BlockPos kata = pos.kata();
 		final BlockState anaState = level.getBlockState(ana);
 		final BlockState kataState = level.getBlockState(kata);
 		return state

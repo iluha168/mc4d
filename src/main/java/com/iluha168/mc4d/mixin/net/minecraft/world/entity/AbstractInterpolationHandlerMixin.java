@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.AbstractInterpolationHandler4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.PositionAndRotation;
 import net.minecraft.world.entity.AbstractInterpolationHandler;
@@ -47,13 +45,12 @@ abstract class AbstractInterpolationHandlerMixin implements AbstractInterpolatio
 	@Override
 	public boolean interpolateTo(@Nullable PositionPath position, float yRot, float xRot, float wRot, float vRot, boolean hasRotation) {
 		final PositionAndRotation current = this.hasActiveInterpolation() ? this.interpolationData() : this.entity.storePositionAndRotation();
-		final PositionAndRotation4 current4 = (PositionAndRotation4) current;
 		this.interpolateTo(
 			position != null ? position : PositionPath.of(current.position()),
 			hasRotation ? yRot : current.yRot(),
 			hasRotation ? xRot : current.xRot(),
-			hasRotation ? wRot : current4.wRot(),
-			hasRotation ? vRot : current4.vRot()
+			hasRotation ? wRot : current.wRot(),
+			hasRotation ? vRot : current.vRot()
 		);
 		return true;
 	}
@@ -65,9 +62,9 @@ abstract class AbstractInterpolationHandlerMixin implements AbstractInterpolatio
 	@Override
 	public void interpolateTo(PositionPath position, float yRot, float xRot, float wRot, float vRot) {
 		if (this.interpolationSteps == 0) {
-			((Entity4) this.entity).snapTo(position.endPosition(), yRot, xRot, wRot, vRot);
+			this.entity.snapTo(position.endPosition(), yRot, xRot, wRot, vRot);
 			this.cancel();
-		} else if (!this.hasActiveInterpolation() || !((PositionAndRotation4.Mutable) this.interpolationData()).is(position.endPosition(), yRot, xRot, wRot, vRot)) {
+		} else if (!this.hasActiveInterpolation() || !this.interpolationData().is(position.endPosition(), yRot, xRot, wRot, vRot)) {
 			this.startInterpolating(position, yRot, xRot, wRot, vRot);
 			this.setLastPositionAndRotation();
 			this.entity.onInterpolationStart(this);
@@ -79,11 +76,9 @@ abstract class AbstractInterpolationHandlerMixin implements AbstractInterpolatio
 		target = "Lnet/minecraft/core/PositionAndRotation$Mutable;addRotation(FF)V"
 	))
 	void adjustInterpolationTargetFromDeltas(PositionAndRotation.Mutable interpolationData, float yRot, float xRot) {
-		final Entity4 entity = (Entity4) this.entity;
-		final PositionAndRotation4 lastPositionAndRotation = (PositionAndRotation4) this.lastPositionAndRotation;
-		float deltaWRotSinceLastInterpolation = entity.getWRot() - lastPositionAndRotation.wRot();
-		float deltaVRotSinceLastInterpolation = entity.getVRot() - lastPositionAndRotation.vRot();
-		((PositionAndRotation4.Mutable) interpolationData).addRotation(
+		float deltaWRotSinceLastInterpolation = this.entity.getWRot() - this.lastPositionAndRotation.wRot();
+		float deltaVRotSinceLastInterpolation = this.entity.getVRot() - this.lastPositionAndRotation.vRot();
+		interpolationData.addRotation(
 			yRot, xRot, deltaWRotSinceLastInterpolation, deltaVRotSinceLastInterpolation
 		);
 	}
@@ -93,7 +88,6 @@ abstract class AbstractInterpolationHandlerMixin implements AbstractInterpolatio
 		target = "Lnet/minecraft/core/PositionAndRotation$Mutable;set(Lnet/minecraft/world/phys/Vec3;FF)V"
 	))
 	void setLastPositionAndRotation(PositionAndRotation.Mutable last, Vec3 position, float yRot, float xRot) {
-		final Entity4 entity = (Entity4) this.entity;
-		((PositionAndRotation4.Mutable) last).set(position, yRot, xRot, entity.getWRot(), entity.getVRot());
+		last.set(position, yRot, xRot, this.entity.getWRot(), this.entity.getVRot());
 	}
 }

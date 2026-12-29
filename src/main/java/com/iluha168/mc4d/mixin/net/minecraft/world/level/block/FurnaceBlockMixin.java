@@ -1,9 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -31,7 +28,7 @@ class FurnaceBlockMixin {
 	@Expression("z = @(?)")
 	@Inject(method = "animateTick", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void animateTick_w(BlockState state, Level level, BlockPos pos, RandomSource random, CallbackInfo ci, @Share("w") LocalDoubleRef w) {
-		w.set(Vec4i.getW(pos) + 0.5);
+		w.set(pos.getW() + 0.5);
 	}
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",
@@ -41,7 +38,7 @@ class FurnaceBlockMixin {
 		Level instance, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay,
 		@Share("w") LocalDoubleRef w
 	) {
-		((Level4) instance).playLocalSound(x, y, z, w.get(), sound, source, volume, pitch, distanceDelay);
+		instance.playLocalSound(x, y, z, w.get(), sound, source, volume, pitch, distanceDelay);
 	}
 	@Definition(id = "dy", local = @Local(type = double.class, name = "dy"))
 	@Expression("dy = @(?)")
@@ -53,7 +50,7 @@ class FurnaceBlockMixin {
 		@Local(name = "direction") Direction direction,
 		@Local(name = "axis") Direction.Axis axis
 	) {
-		dw.set(axis == Direction4.Axis.W ? Direction4.as(direction).getStepW() * r : random.nextDouble() * 0.6 - 0.3);
+		dw.set(axis == Direction4.Axis.W ? direction.getStepW() * r : random.nextDouble() * 0.6 - 0.3);
 	}
 	@ModifyVariable(method = "animateTick", at = @At("STORE"), name = "dz")
 	double animateTick_dz(
@@ -73,6 +70,6 @@ class FurnaceBlockMixin {
 		@Share("w") LocalDoubleRef w,
 		@Share("dw") LocalDoubleRef dw
 	) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w.get() + dw.get(), xd, yd, zd, zd);
+		instance.addParticle(particle, x, y, z, w.get() + dw.get(), xd, yd, zd, zd);
 	}
 }

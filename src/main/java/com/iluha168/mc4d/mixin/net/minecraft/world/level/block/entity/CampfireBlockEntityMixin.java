@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.entity.CampfireBlockEntity4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -34,7 +32,7 @@ class CampfireBlockEntityMixin implements CampfireBlockEntity4 {
 	) {
 		// Vanilla 4-corner cycle run twice: W-, then W+.
 		// Not mathematically accurate, but if you see this, might as well submit a pull request? :P
-		final double w = Vec4i.getW(pos) + 0.5 + (slot < CampfireBlockEntity4.NUM_SLOTS/2 ? -distanceFromCenter : distanceFromCenter);
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, zd);
+		final double w = pos.getW() + 0.5 + (slot < CampfireBlockEntity4.NUM_SLOTS/2 ? -distanceFromCenter : distanceFromCenter);
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, zd);
 	}
 }

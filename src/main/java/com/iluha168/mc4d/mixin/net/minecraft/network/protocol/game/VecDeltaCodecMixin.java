@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.network.protocol.game;
 
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.VecDelta4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.VecDeltaCodec4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -69,7 +68,7 @@ class VecDeltaCodecMixin implements VecDeltaCodec4 {
 		target = "(SSS)Lnet/minecraft/network/protocol/game/VecDelta$Linear;"
 	))
 	VecDelta.Linear tryEncode_linear(VecDelta.Linear delta, @Share("wa") LocalLongRef wa) {
-		VecDelta4.Linear.as(delta).setWa((short) wa.get());
+		delta.setWa((short) wa.get());
 		return delta;
 	}
 

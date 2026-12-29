@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.state.level.QuadParticleRenderState4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -55,8 +53,7 @@ abstract class SingleQuadParticleMixin extends ParticleMixin {
 		target = "Lnet/minecraft/client/particle/SingleQuadParticle;extractRotatedQuad(Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState;Lorg/joml/Quaternionf;FFFF)V"
 	))
 	void extractRotatedQuad(SingleQuadParticle instance, QuadParticleRenderState particleTypeRenderState, Quaternionf rotation, float x, float y, float z, float partialTickTime, @Local(name = "pos") Vec3 pos) {
-		Particle4 particle4 = (Particle4) instance;
-		float w = (float) (Mth.lerp(partialTickTime, particle4.wo(), particle4.w()) - ((Vec4) pos).w);
+		float w = (float) (Mth.lerp(partialTickTime, instance.wo(), instance.w()) - ((Vec4) pos).w);
 		this.extractRotatedQuad(particleTypeRenderState, rotation, x, y, z, w, partialTickTime);
 	}
 
@@ -67,7 +64,7 @@ abstract class SingleQuadParticleMixin extends ParticleMixin {
 	}
 	@Unique
 	protected void extractRotatedQuad(QuadParticleRenderState particleTypeRenderState, Quaternionf rotation, float x, float y, float z, float w, float partialTickTime) {
-		((QuadParticleRenderState4) particleTypeRenderState).add(
+		particleTypeRenderState.add(
 			this.getLayer(),
 			x,
 			y,

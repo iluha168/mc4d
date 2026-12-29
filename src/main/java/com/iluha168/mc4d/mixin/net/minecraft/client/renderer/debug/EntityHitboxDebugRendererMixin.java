@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.debug;
 
 import com.iluha168.mc4d.MC4DClient;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -32,7 +31,7 @@ class EntityHitboxDebugRendererMixin {
 		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;isEntityVisible(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDDFJ)Z"
 	))
 	boolean emitGizmos(LevelExtractor levelExtractor, Entity entity, Frustum frustum, double camX, double camY, double camZ, float partialTicks, long chunkFadeDuration) {
-		return ((LevelExtractor4) levelExtractor).isEntityVisible(entity, frustum, camX, camY, camZ, MC4DClient.cameraW(), partialTicks, chunkFadeDuration);
+		return levelExtractor.isEntityVisible(entity, frustum, camX, camY, camZ, MC4DClient.cameraW(), partialTicks, chunkFadeDuration);
 	}
 
 	@Definition(id = "currentPosition", local = @Local(type = Vec3.class, name = "currentPosition"))

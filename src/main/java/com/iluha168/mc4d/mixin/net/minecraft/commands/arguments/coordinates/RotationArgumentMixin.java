@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.commands.arguments.coordinates;
 
-import com.iluha168.mc4d.api.net.minecraft.commands.arguments.coordinates.WorldCoordinates4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.brigadier.StringReader;
@@ -62,7 +61,7 @@ class RotationArgumentMixin {
 	) throws CommandSyntaxException {
 		if (reader.canRead() && reader.peek() == ' ') {
 			reader.skip();
-			WorldCoordinates4.as(coordinates).setW(WorldCoordinate.parseDouble(reader, false)); // vRot
+			coordinates.setW(WorldCoordinate.parseDouble(reader, false)); // vRot
 		} else {
 			reader.setCursor(start);
 			throw ERROR_NOT_COMPLETE.createWithContext(reader);

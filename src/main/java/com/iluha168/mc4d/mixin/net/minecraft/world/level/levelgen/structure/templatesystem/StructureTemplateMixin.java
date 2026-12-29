@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.structure.templatesystem;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape4;
@@ -60,16 +58,16 @@ class StructureTemplateMixin implements StructureTemplate4 {
 	@Expression("size.getZ() >= 1")
 	@ModifyExpressionValue(method = "fillFromWorld", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean fillFromWorld_sizeCheck(boolean original, @Local(argsOnly = true, name = "size") Vec3i size) {
-		return original && Vec4i.getW(size) >= 1;
+		return original && size.getW() >= 1;
 	}
 	@ModifyVariable(method = "fillFromWorld", name = "minCorner", at = @At("STORE"))
 	BlockPos fillFromWorld_minCorner(BlockPos minCorner, @Local(argsOnly = true, name = "position") BlockPos position, @Local(name = "corner2") BlockPos corner2) {
-		Vec4i.setW(minCorner, Math.min(Vec4i.getW(position), Vec4i.getW(corner2)));
+		minCorner.setW(Math.min(position.getW(), corner2.getW()));
 		return minCorner;
 	}
 	@ModifyVariable(method = "fillFromWorld", name = "maxCorner", at = @At("STORE"))
 	BlockPos fillFromWorld_maxCorner(BlockPos maxCorner, @Local(argsOnly = true, name = "position") BlockPos position, @Local(name = "corner2") BlockPos corner2) {
-		Vec4i.setW(maxCorner, Math.max(Vec4i.getW(position), Vec4i.getW(corner2)));
+		maxCorner.setW(Math.max(position.getW(), corner2.getW()));
 		return maxCorner;
 	}
 
@@ -77,7 +75,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 	@Expression("comparator = @(?)")
 	@ModifyExpressionValue(method = "buildInfoList", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static Comparator<StructureTemplate.StructureBlockInfo> buildInfoList(Comparator<StructureTemplate.StructureBlockInfo> original) {
-		return original.thenComparingInt(o -> Vec4i.getW(o.pos()));
+		return original.thenComparingInt(o -> o.pos().getW());
 	}
 
 	@Redirect(method = "fillEntityList", at = @At(
@@ -85,13 +83,13 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
 	Vec3 fillEntityList(double x, double y, double z, @Local(name = "entity") Entity entity, @Local(argsOnly = true, name = "minCorner") BlockPos minCorner) {
-		return new Vec4(x, y, z, ((Entity4) entity).getW() - Vec4i.getW(minCorner));
+		return new Vec4(x, y, z, entity.getW() - minCorner.getW());
 	}
 
 	@Expression("? >= 1")
 	@ModifyExpressionValue(method = "placeInWorld", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
 	boolean placeInWorld(boolean original) {
-		return original && Vec4i.getW(this.size) >= 1;
+		return original && this.size.getW() >= 1;
 	}
 	@Definition(id = "minZ", local = @Local(type = int.class, name = "minZ"))
 	@Expression("minZ = @(2147483647)")
@@ -120,7 +118,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		@Share("minW") LocalIntRef minW,
 		@Local(name = "blockPos") BlockPos blockPos
 	) {
-		minW.set(Math.min(minW.get(), Vec4i.getW(blockPos)));
+		minW.set(Math.min(minW.get(), blockPos.getW()));
 	}
 	@Definition(id = "maxZ", local = @Local(type = int.class, name = "maxZ"))
 	@Definition(id = "max", method = "Ljava/lang/Math;max(II)I")
@@ -131,7 +129,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		@Share("maxW") LocalIntRef maxW,
 		@Local(name = "blockPos") BlockPos blockPos
 	) {
-		maxW.set(Math.max(maxW.get(), Vec4i.getW(blockPos)));
+		maxW.set(Math.max(maxW.get(), blockPos.getW()));
 	}
 	@Definition(id = "directions", local = @Local(type = Direction[].class, name = "directions"))
 	@Expression("directions = @(?)")
@@ -162,7 +160,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		@Local(name = "blockPos") BlockPos blockPos,
 		@Share("minW") LocalIntRef minW
 	) {
-		shape.get().fill(x, y, z, Vec4i.getW(blockPos) - minW.get());
+		shape.get().fill(x, y, z, blockPos.getW() - minW.get());
 	}
 	@Redirect(method = "placeInWorld", at = @At(
 		value = "INVOKE",
@@ -181,7 +179,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;updateShapeAtEdge(Lnet/minecraft/world/level/LevelAccessor;ILnet/minecraft/world/phys/shapes/DiscreteVoxelShape;III)V"
 	))
 	private static void updateShapeAtEdge_shortcut(LevelAccessor level, @Block.UpdateFlags int updateMode, DiscreteVoxelShape shape, int startX, int startY, int startZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		StructureTemplate4.updateShapeAtEdge(level, updateMode, shape, startX, startY, startZ, Vec4i.getW(pos));
+		StructureTemplate4.updateShapeAtEdge(level, updateMode, shape, startX, startY, startZ, pos.getW());
 	}
 
 	@Overwrite
@@ -205,24 +203,21 @@ class StructureTemplateMixin implements StructureTemplate4 {
 	))
 	private static void placeEntities_snapTo(Entity entity, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "pos") Vec3 pos) {
 		// TODO mirror ANTH_KENTH wRot.set()
-		final Entity4 entity4 = (Entity4) entity;
-		entity4.snapTo(x, y, z, ((Vec4) pos).w, yRot, xRot, entity4.getWRot(), entity4.getVRot());
+		entity.snapTo(x, y, z, ((Vec4) pos).w, yRot, xRot, entity.getWRot(), entity.getVRot());
 	}
 	@Redirect(method = "lambda$placeEntities$0", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;setYBodyRot(F)V"
 	))
 	private static void placeEntities_setYBodyRot(Entity entity, float yBodyRot) {
-		final Entity4 entity4 = (Entity4) entity;
-		entity4.setYBodyRot(yBodyRot, entity4.getWRot()); // TODO wRot.get()
+		entity.setYBodyRot(yBodyRot, entity.getWRot()); // TODO wRot.get()
 	}
 	@Redirect(method = "lambda$placeEntities$0", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;setYHeadRot(F)V"
 	))
 	private static void placeEntities_setYHeadRot(Entity entity, float yHeadRot) {
-		final Entity4 entity4 = (Entity4) entity;
-		entity4.setYHeadRot(yHeadRot, entity4.getWRot()); // TODO wRot.get()
+		entity.setYHeadRot(yHeadRot, entity.getWRot()); // TODO wRot.get()
 	}
 
 	@ModifyExpressionValue(method = "getSize(Lnet/minecraft/world/level/block/Rotation;)Lnet/minecraft/core/Vec3i;", at = @At(
@@ -230,14 +225,14 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		target = "(III)Lnet/minecraft/core/Vec3i;"
 	))
 	Vec3i getSize(Vec3i original) {
-		Vec4i.setW(original, Vec4i.getW(this.size));
+		original.setW(this.size.getW());
 		return original;
 	}
 
 	@WrapMethod(method = "transform(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;")
 	private static BlockPos transform(BlockPos pos, Mirror mirror, Rotation rotation, BlockPos pivot, Operation<BlockPos> original) {
 		BlockPos result = original.call(pos, mirror, rotation, pivot);
-		Vec4i.setW(result, Vec4i.getW(pos));
+		result.setW(pos.getW());
 		return result;
 	}
 
@@ -255,7 +250,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;getZeroPositionWithTransform(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;II)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos getZeroPositionWithTransform_shortcut(BlockPos zeroPos, Mirror mirror, Rotation rotation, int sizeX, int sizeZ) {
-		return StructureTemplate4.getZeroPositionWithTransform(zeroPos, mirror, rotation, sizeX, sizeZ, Vec4i.getW(this.getSize()));
+		return StructureTemplate4.getZeroPositionWithTransform(zeroPos, mirror, rotation, sizeX, sizeZ, this.getSize().getW());
 	}
 
 	@Overwrite
@@ -269,7 +264,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		target = "Lnet/minecraft/core/Vec3i;offset(III)Lnet/minecraft/core/Vec3i;"
 	))
 	private static Vec3i getBoundingBox(Vec3i instance, int x, int y, int z) {
-		return ((Vec4i) instance).offset(x, y, z, z);
+		return instance.offset(x, y, z, z);
 	}
 
 	@ModifyArg(method = "save", at = @At(
@@ -278,7 +273,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		ordinal = 0
 	))
 	int[] save_blockPos(int[] values, @Local(name = "blockInfo") StructureTemplate.StructureBlockInfo blockInfo) {
-		return ArrayUtils.addAll(values, Vec4i.getW(blockInfo.pos()));
+		return ArrayUtils.addAll(values, blockInfo.pos().getW());
 	}
 	@ModifyArg(method = "save", at = @At(
 		value = "INVOKE",
@@ -294,7 +289,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		ordinal = 1
 	))
 	int[] save_entityBlockPos(int[] values, @Local(name = "entityInfo") StructureTemplate.StructureEntityInfo entityInfo) {
-		return ArrayUtils.addAll(values, Vec4i.getW(entityInfo.blockPos));
+		return ArrayUtils.addAll(values, entityInfo.blockPos.getW());
 	}
 	@ModifyArg(method = "save", at = @At(
 		value = "INVOKE",
@@ -302,7 +297,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		ordinal = 2
 	))
 	int[] save_size(int[] values) {
-		return ArrayUtils.addAll(values, Vec4i.getW(this.size));
+		return ArrayUtils.addAll(values, this.size.getW());
 	}
 
 	@ModifyExpressionValue(method = "loadFrom", at = @At(
@@ -311,7 +306,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 	))
 	Vec3i loadFrom_size(Vec3i original, @Local(name = "sizeTag") ListTag sizeTag) {
 		// TODO make strict and force W to be present
-		sizeTag.getInt(3).ifPresent(w -> Vec4i.setW(original, w));
+		sizeTag.getInt(3).ifPresent(original::setW);
 		return original;
 	}
 
@@ -332,7 +327,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 	))
 	private static BlockPos loadFrom_entityBlockPos(BlockPos original, @Local(name = "blockPosTag") ListTag blockPosTag) {
 		// TODO make strict and force W to be present
-		blockPosTag.getInt(3).ifPresent(w -> Vec4i.setW(original, w));
+		blockPosTag.getInt(3).ifPresent(original::setW);
 		return original;
 	}
 
@@ -342,7 +337,7 @@ class StructureTemplateMixin implements StructureTemplate4 {
 	))
 	private static BlockPos loadPalette_blockPos(BlockPos original, @Local(name = "posTag") ListTag posTag) {
 		// TODO make strict and force W to be present
-		posTag.getInt(3).ifPresent(w -> Vec4i.setW(original, w));
+		posTag.getInt(3).ifPresent(original::setW);
 		return original;
 	}
 }

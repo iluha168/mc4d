@@ -2,9 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.entity;
 
 import com.iluha168.mc4d.MC4DClient;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderer4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.state.EntityRenderState4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -52,7 +49,7 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 	))
 	BlockPos.MutableBlockPos extractShadow(BlockPos.MutableBlockPos instance, int x, int y, int z, @Local(argsOnly = true, name = "state") S state) {
 		// TODO extract a spherical shadow when 4D renderer
-		return ((BlockPos4.MutableBlockPos) instance).set(x, y, z, Mth.floor(((EntityRenderState4) state).w()));
+		return instance.set(x, y, z, Mth.floor(state.w()));
 	}
 
 	// TODO everything else
@@ -64,9 +61,7 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 	}
 	@Override
 	public boolean shouldRender(T entity, Frustum culler, double camX, double camY, double camZ, double camW, float partialTicks) {
-		Entity4 entity4 = (Entity4) entity;
-
-		if (!entity4.shouldRender(camX, camY, camZ, camW)) {
+		if (!entity.shouldRender(camX, camY, camZ, camW)) {
 			return false;
 		}
 		if (!this.affectedByCulling(entity)) {
@@ -80,11 +75,11 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 				entity.getX() - 2.0,
 				entity.getY() - 2.0,
 				entity.getZ() - 2.0,
-				entity4.getW() - 2.0,
+				entity.getW() - 2.0,
 				entity.getX() + 2.0,
 				entity.getY() + 2.0,
 				entity.getZ() + 2.0,
-				entity4.getW() + 2.0
+				entity.getW() + 2.0
 			);
 		}
 
@@ -94,7 +89,7 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 		if (entity instanceof Leashable leashable) {
 			Entity leashHolder = leashable.getLeashHolder();
 			if (leashHolder != null) {
-				@SuppressWarnings("unchecked") AABB leasherBox = ((EntityRenderer4<Entity, ?>) this.entityRenderDispatcher.getRenderer(leashHolder)).getBoundingBoxForCulling4(leashHolder, partialTicks);
+				final AABB leasherBox = this.entityRenderDispatcher.getRenderer(leashHolder).getBoundingBoxForCulling4(leashHolder, partialTicks);
 				return culler.isVisible(leasherBox) || culler.isVisible(boundingBox.minmax(leasherBox));
 			}
 		}
@@ -113,8 +108,7 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 	@Expression("?.z = @(?)")
 	@Inject(method = "extractRenderState", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void extractRenderState_w(T entity, S state, float partialTicks, CallbackInfo ci) {
-		Entity4 entity4 = (Entity4) entity;
-		((EntityRenderState4) state).setW(Mth.lerp(partialTicks, entity4.wOld(), entity4.getW()));
+		state.setW(Mth.lerp(partialTicks, entity.wOld(), entity.getW()));
 	}
 	@Redirect(method = "extractRenderState", at = @At(
 		value = "NEW",
@@ -125,8 +119,7 @@ abstract class EntityRendererMixin<T extends Entity, S extends EntityRenderState
 		@Local(argsOnly = true, name = "partialTicks") float partialTicks,
 		@Local(name = "minecart") AbstractMinecart minecart
 	) {
-		Entity4 minecart4 = (Entity4) minecart;
-		final double cartLerpW = Mth.lerp(partialTicks, minecart4.wOld(), minecart4.getW());
+		final double cartLerpW = Mth.lerp(partialTicks, minecart.wOld(), minecart.getW());
 		return new Vec4(x, y, z, cartLerpW);
 	}
 

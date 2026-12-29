@@ -18,11 +18,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
@@ -34,7 +30,7 @@ interface VecDeltaMixin extends VecDelta4 {
 		target = "(SSS)Lnet/minecraft/network/protocol/game/VecDelta$Linear;"
 	))
 	private static VecDelta.Linear ZERO(VecDelta.Linear zero) {
-		VecDelta4.Linear.as(zero).setWa((short) 0);
+		zero.setWa((short) 0);
 		return zero;
 	}
 
@@ -43,7 +39,7 @@ interface VecDeltaMixin extends VecDelta4 {
 		target = "(SSS)Lnet/minecraft/network/protocol/game/VecDelta$Linear;"
 	))
 	private static VecDelta.Linear read_linear(VecDelta.Linear delta, @Local(argsOnly = true, name = "input") FriendlyByteBuf input) {
-		VecDelta4.Linear.as(delta).setWa(input.readShort());
+		delta.setWa(input.readShort());
 		return delta;
 	}
 	@ModifyConstant(method = "read", constant = @Constant(intValue = 7))
@@ -55,7 +51,7 @@ interface VecDeltaMixin extends VecDelta4 {
 		target = "(SSSI)Lnet/minecraft/network/protocol/game/VecDelta$Stepped$DeltaStep;"
 	))
 	private static VecDelta.Stepped.DeltaStep read_step(VecDelta.Stepped.DeltaStep step, @Local(argsOnly = true, name = "input") FriendlyByteBuf input) {
-		VecDelta4.Stepped.DeltaStep.as(step).setWa(input.readShort());
+		step.setWa(input.readShort());
 		return step;
 	}
 
@@ -64,14 +60,14 @@ interface VecDeltaMixin extends VecDelta4 {
 	@Expression("?.writeShort(za)")
 	@Inject(method = "write", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
 	private static void write_linear(FriendlyByteBuf output, VecDelta delta, CallbackInfo ci) {
-		output.writeShort(VecDelta4.Linear.as((VecDelta.Linear) delta).wa());
+		output.writeShort(((VecDelta.Linear) delta).wa());
 	}
 	@Definition(id = "writeShort", method = "Lnet/minecraft/network/FriendlyByteBuf;writeShort(I)Lnet/minecraft/network/FriendlyByteBuf;")
 	@Definition(id = "za", field = "Lnet/minecraft/network/protocol/game/VecDelta$Stepped$DeltaStep;za:S")
 	@Expression("?.writeShort(?.za)")
 	@Inject(method = "write", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
 	private static void write_step(FriendlyByteBuf output, VecDelta delta, CallbackInfo ci, @Local(name = "step") VecDelta.Stepped.DeltaStep step) {
-		output.writeShort(VecDelta4.Stepped.DeltaStep.as(step).wa());
+		output.writeShort(step.wa());
 	}
 
 	@Mixin(VecDelta.Linear.class)
@@ -100,7 +96,7 @@ interface VecDeltaMixin extends VecDelta4 {
 			target = "Lnet/minecraft/network/protocol/game/VecDeltaCodec;decode(JJJ)Lnet/minecraft/world/phys/Vec3;"
 		))
 		Vec3 decode(VecDeltaCodec positionCodec, long xa, long ya, long za) {
-			return ((VecDeltaCodec4) positionCodec).decode(xa, ya, za, this.wa());
+			return positionCodec.decode(xa, ya, za, this.wa());
 		}
 	}
 
@@ -113,7 +109,7 @@ interface VecDeltaMixin extends VecDelta4 {
 		@Override
 		public boolean hasDeltaW() {
 			for (final VecDelta.Stepped.DeltaStep step : this.steps) {
-				if (VecDelta4.Stepped.DeltaStep.as(step).wa() != 0) {
+				if (step.wa() != 0) {
 					return true;
 				}
 			}
@@ -126,7 +122,7 @@ interface VecDeltaMixin extends VecDelta4 {
 			target = "Lnet/minecraft/network/protocol/game/VecDeltaCodec;decode(JJJ)Lnet/minecraft/world/phys/Vec3;"
 		))
 		Vec3 decode(VecDeltaCodec positionCodec, long xa, long ya, long za, @Local(name = "e") VecDelta.Stepped.DeltaStep e) {
-			return ((VecDeltaCodec4) positionCodec).decode(xa, ya, za, VecDelta4.Stepped.DeltaStep.as(e).wa());
+			return positionCodec.decode(xa, ya, za, e.wa());
 		}
 
 		@Redirect(method = "tryEncode", at = @At(
@@ -139,7 +135,7 @@ interface VecDeltaMixin extends VecDelta4 {
 			@Local(name = "pos") Vec3 pos,
 			@Share("wa") LocalLongRef wa
 		) {
-			wa.set(((VecDeltaCodec4) positionCodec).encodeW((Vec4) pos));
+			wa.set(positionCodec.encodeW((Vec4) pos));
 			return VecDeltaCodec4.isDeltaTooBig(xa, ya, za, wa.get());
 		}
 		@ModifyExpressionValue(method = "tryEncode", at = @At(
@@ -147,7 +143,7 @@ interface VecDeltaMixin extends VecDelta4 {
 			target = "(SSSI)Lnet/minecraft/network/protocol/game/VecDelta$Stepped$DeltaStep;"
 		))
 		private static VecDelta.Stepped.DeltaStep tryEncode_step(VecDelta.Stepped.DeltaStep step, @Share("wa") LocalLongRef wa) {
-			VecDelta4.Stepped.DeltaStep.as(step).setWa((short) wa.get());
+			step.setWa((short) wa.get());
 			return step;
 		}
 

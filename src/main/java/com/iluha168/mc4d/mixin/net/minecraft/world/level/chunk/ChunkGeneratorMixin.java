@@ -1,11 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkGenerator4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.WorldgenRandom4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -43,21 +39,21 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 		target = "Lnet/minecraft/world/level/levelgen/WorldgenRandom;setDecorationSeed(JII)J"
 	))
 	long applyBiomeDecoration_setDecorationSeed(WorldgenRandom instance, long seed, int chunkX, int chunkZ, @Local(name = "origin") BlockPos origin) {
-		return ((WorldgenRandom4) instance).setDecorationSeed(seed, chunkX, chunkZ, Vec4i.getW(origin));
+		return instance.setDecorationSeed(seed, chunkX, chunkZ, origin.getW());
 	}
 	@Redirect(method = "lambda$applyBiomeDecoration$1", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/WorldGenLevel;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
 	))
 	private static ChunkAccess applyBiomeDecoration_fillSections(WorldGenLevel level, int chunkX, int chunkZ, @Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos) {
-		return ((LevelReader4) level).getChunk(chunkX, chunkZ, ChunkPos4.as(chunkPos).w());
+		return level.getChunk(chunkX, chunkZ, chunkPos.w());
 	}
 	@Definition(id = "setDetail", method = "Lnet/minecraft/CrashReportCategory;setDetail(Ljava/lang/String;Ljava/lang/Object;)Lnet/minecraft/CrashReportCategory;")
 	@Definition(id = "z", method = "Lnet/minecraft/world/level/ChunkPos;z()I")
 	@Expression("?.setDetail(?, ?.z())")
 	@ModifyExpressionValue(method = "applyBiomeDecoration", at = @At("MIXINEXTRAS:EXPRESSION"))
 	CrashReportCategory applyBiomeDecoration_CenterW(CrashReportCategory original, @Local(name = "centerPos") ChunkPos centerPos) {
-		return original.setDetail("CenterW", ChunkPos4.as(centerPos).w());
+		return original.setDetail("CenterW", centerPos.w());
 	}
 
 	// TODO getWritableArea
@@ -79,7 +75,7 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 		@Local(name = "chunkPos") ChunkPos chunkPos,
 		@Share("targetW") LocalIntRef targetW
 	) {
-		targetW.set(ChunkPos4.as(chunkPos).w());
+		targetW.set(chunkPos.w());
 	}
 	@Definition(id = "targetBlockZ", local = @Local(type = int.class, name = "targetBlockZ"))
 	@Definition(id = "chunkPos", local = @Local(type = ChunkPos.class, name = "chunkPos"))
@@ -91,7 +87,7 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 		@Local(name = "chunkPos") ChunkPos chunkPos,
 		@Share("targetBlockW") LocalIntRef targetBlockW
 	) {
-		targetBlockW.set(ChunkPos4.as(chunkPos).getMinBlockW());
+		targetBlockW.set(chunkPos.getMinBlockW());
 	}
 	@Definition(id = "sourceZ", local = @Local(type = int.class, name = "sourceZ"))
 	@Definition(id = "targetZ", local = @Local(type = int.class, name = "targetZ"))
@@ -132,14 +128,14 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 		target = "Lnet/minecraft/world/level/WorldGenLevel;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
 	))
 	ChunkAccess createReferences_getChunk(WorldGenLevel level, int sourceX, int sourceZ, @Share("sourceW") LocalIntRef sourceW) {
-		return ((LevelReader4) level).getChunk(sourceX, sourceZ, sourceW.get());
+		return level.getChunk(sourceX, sourceZ, sourceW.get());
 	}
 	@Redirect(method = "createReferences", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;intersects(IIII)Z"
 	))
 	boolean createReferences_intersects(BoundingBox instance, int minX, int minZ, int maxX, int maxZ, @Share("targetBlockW") LocalIntRef targetBlockW) {
-		return ((BoundingBox4) instance).intersects4(minX, minZ, targetBlockW.get(), maxX, maxZ, targetBlockW.get() + 15);
+		return instance.intersects4(minX, minZ, targetBlockW.get(), maxX, maxZ, targetBlockW.get() + 15);
 	}
 
 	@Overwrite

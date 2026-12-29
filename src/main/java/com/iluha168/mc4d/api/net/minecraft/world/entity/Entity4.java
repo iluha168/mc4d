@@ -2,6 +2,7 @@ package com.iluha168.mc4d.api.net.minecraft.world.entity;
 
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -16,35 +17,35 @@ import java.util.Set;
  * All {@link net.minecraft.world.entity.Entity} instances implement this interface.
  */
 public interface Entity4 {
-	void setWO(double wo);
-	double getWO();
+	default void setWO(double wo) { throw Err4.unimplemented(); }
+	default double getWO() { throw Err4.unimplemented(); }
 
-	void setWOld(double wOld);
-	double wOld();
+	default void setWOld(double wOld) { throw Err4.unimplemented(); }
+	default double wOld() { throw Err4.unimplemented(); }
 
-	float getWRot();
-	void setWRot(float wRot);
-	float getWRotO();
-	void setWRotO(float wRotO);
-	float getWRot(float partialTick);
-	float getViewWRot(float partialTick);
+	default float getWRot() { throw Err4.unimplemented(); }
+	default void setWRot(float wRot) { throw Err4.unimplemented(); }
+	default float getWRotO() { throw Err4.unimplemented(); }
+	default void setWRotO(float wRotO) { throw Err4.unimplemented(); }
+	default float getWRot(float partialTick) { throw Err4.unimplemented(); }
+	default float getViewWRot(float partialTick) { throw Err4.unimplemented(); }
 
-	float getVRot();
-	void setVRot(float vRot);
-	float getVRotO();
-	void setVRotO(float vRotO);
-	float getVRot(float partialTick);
-	float getViewVRot(float partialTick);
+	default float getVRot() { throw Err4.unimplemented(); }
+	default void setVRot(float vRot) { throw Err4.unimplemented(); }
+	default float getVRotO() { throw Err4.unimplemented(); }
+	default void setVRotO(float vRotO) { throw Err4.unimplemented(); }
+	default float getVRot(float partialTick) { throw Err4.unimplemented(); }
+	default float getViewVRot(float partialTick) { throw Err4.unimplemented(); }
 
-	void syncPacketPositionCodec(double x, double y, double z, double w);
+	default void syncPacketPositionCodec(double x, double y, double z, double w) { throw Err4.unimplemented(); }
 
-	void setRot(float yRot, float xRot, float wRot, float vRot);
+	default void setRot(float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
 
-	void setPos(double x, double y, double z, double w);
+	default void setPos(double x, double y, double z, double w) { throw Err4.unimplemented(); }
 
-	void turn(double xo, double yo, double wo, double vo);
+	default void turn(double xo, double yo, double wo, double vo) { throw Err4.unimplemented(); }
 
-	boolean isFree(double xa, double ya, double za, double wa);
+	default boolean isFree(double xa, double ya, double za, double wa) { throw Err4.unimplemented(); }
 
 	static Vec4 getInputVector(Vec4 input, float speed, float yRot, float wRot, float vRot) {
 		final double length = input.lengthSqr();
@@ -69,46 +70,46 @@ public interface Entity4 {
 		);
 	}
 
-	void absSnapTo(double x, double y, double z, double w);
-	void absSnapTo(double x, double y, double z, double w, float yRot, float xRot, float wRot, float vRot);
-	void absSnapRotationTo(float yRot, float xRot, float wRot, float vRot);
+	default void absSnapTo(double x, double y, double z, double w) { throw Err4.unimplemented(); }
+	default void absSnapTo(double x, double y, double z, double w, float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
+	default void absSnapRotationTo(float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
 
-	void snapTo(double x, double y, double z, double w);
-	void snapTo(BlockPos spawnPos, float yRot, float xRot, float wRot, float vRot);
-	void snapTo(Vec3 spawnPos, float yRot, float xRot, float wRot, float vRot);
-	void snapTo(double x, double y, double z, double w, float yRot, float xRot, float wRot, float vRot);
+	default void snapTo(double x, double y, double z, double w) { throw Err4.unimplemented(); }
+	default void snapTo(BlockPos spawnPos, float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
+	default void snapTo(Vec3 spawnPos, float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
+	default void snapTo(double x, double y, double z, double w, float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
 
-	void setOldPosAndRot(Vec3 position, float yRot, float xRot, float wRot, float vRot);
+	default void setOldPosAndRot(Vec3 position, float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
 
-	double distanceToSqr(double x2, double y2, double z2, double w2);
+	default double distanceToSqr(double x2, double y2, double z2, double w2) { throw Err4.unimplemented(); }
 
-	void push(double xa, double ya, double za, double wa);
+	default void push(double xa, double ya, double za, double wa) { throw Err4.unimplemented(); }
 
 	static Vec4 calculateViewVector(float xRot, float yRot, float wRot) {
 		return Vec4.directionFromRotation(xRot, yRot, wRot);
 	}
 
-	boolean shouldRender(double camX, double camY, double camZ, double camW);
+	default boolean shouldRender(double camX, double camY, double camZ, double camW) { throw Err4.unimplemented(); }
 
-	void moveOrInterpolateTo(PositionPath position, float yRot, float xRot, float wRot, float vRot);
-	void moveOrInterpolateTo(Vec3 position, float yRot, float xRot, float wRot, float vRot);
-	void moveOrInterpolateTo(float yRot, float xRot, float wRot, float vRot);
-	void moveOrInterpolateTo(@Nullable PositionPath position, float yRot, float xRot, float wRot, float vRot, boolean hasRotation);
+	default void moveOrInterpolateTo(PositionPath position, float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
+	default void moveOrInterpolateTo(Vec3 position, float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
+	default void moveOrInterpolateTo(float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
+	default void moveOrInterpolateTo(@Nullable PositionPath position, float yRot, float xRot, float wRot, float vRot, boolean hasRotation) { throw Err4.unimplemented(); }
 
-	void lerpHeadTo(float yHeadRot, float wHeadRot);
+	default void lerpHeadTo(float yHeadRot, float wHeadRot) { throw Err4.unimplemented(); }
 
-	void moveTowardsClosestSpace(double x, double y, double z, double w);
+	default void moveTowardsClosestSpace(double x, double y, double z, double w) { throw Err4.unimplemented(); }
 
-	float getWHeadRot();
-	void setYHeadRot(float yHeadRot, float wHeadRot);
-	void setYBodyRot(float yBodyRot, float wBodyRot);
+	default float getWHeadRot() { throw Err4.unimplemented(); }
+	default void setYHeadRot(float yHeadRot, float wHeadRot) { throw Err4.unimplemented(); }
+	default void setYBodyRot(float yBodyRot, float wBodyRot) { throw Err4.unimplemented(); }
 
-	void forceSetRotation(float yRot, boolean relativeY, float xRot, boolean relativeX, float wRot, boolean relativeW, float vRot, boolean relativeV);
+	default void forceSetRotation(float yRot, boolean relativeY, float xRot, boolean relativeX, float wRot, boolean relativeW, float vRot, boolean relativeV) { throw Err4.unimplemented(); }
 
-	boolean teleportTo(ServerLevel level, double x, double y, double z, double w, Set<Relative> relatives, float newYRot, float newXRot, float newWRot, float newVRot, boolean resetCamera);
-	void dismountTo(double x, double y, double z, double w);
-	void teleportTo(double x, double y, double z, double w);
-	void teleportRelative(double dx, double dy, double dz, double dw);
+	default boolean teleportTo(ServerLevel level, double x, double y, double z, double w, Set<Relative> relatives, float newYRot, float newXRot, float newWRot, float newVRot, boolean resetCamera) { throw Err4.unimplemented(); }
+	default void dismountTo(double x, double y, double z, double w) { throw Err4.unimplemented(); }
+	default void teleportTo(double x, double y, double z, double w) { throw Err4.unimplemented(); }
+	default void teleportRelative(double dx, double dy, double dz, double dw) { throw Err4.unimplemented(); }
 
 	static Vec4 getCollisionHorizontalEscapeVector(double colliderWidth, double collidingWidth, float yRot, float wRot) {
 		final double distance = (colliderWidth + collidingWidth + Mth.EPSILON) / 2.0;
@@ -120,13 +121,13 @@ public interface Entity4 {
 		return new Vec4(directionX * distance / scale, 0.0, directionZ * distance / scale, directionW * distance / scale);
 	}
 
-	void setDeltaMovement(double xd, double yd, double zd, double wd);
-	void addDeltaMovement(double xd, double yd, double zd, double wd);
+	default void setDeltaMovement(double xd, double yd, double zd, double wd) { throw Err4.unimplemented(); }
+	default void addDeltaMovement(double xd, double yd, double zd, double wd) { throw Err4.unimplemented(); }
 
-	int getBlockW();
-	double getW();
-	double getW(double progress);
-	double getRandomW(double spread);
+	default int getBlockW() { throw Err4.unimplemented(); }
+	default double getW() { throw Err4.unimplemented(); }
+	default double getW(double progress) { throw Err4.unimplemented(); }
+	default double getRandomW(double spread) { throw Err4.unimplemented(); }
 
-	void setPosRaw(double x, double y, double z, double w);
+	default void setPosRaw(double x, double y, double z, double w) { throw Err4.unimplemented(); }
 }

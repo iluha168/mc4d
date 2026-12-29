@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -34,7 +32,7 @@ abstract class TrackingEmitterMixin extends ParticleMixin {
 		shift = At.Shift.AFTER
 	))
 	void init(ClientLevel level, Entity entity, ParticleOptions particleType, int lifeTime, Vec3 movement, CallbackInfo ci) {
-		this.init_finish(((Entity4) entity).getW(), movement.x, movement.y, movement.z, ((Vec4) movement).w);
+		this.init_finish(entity.getW(), movement.x, movement.y, movement.z, ((Vec4) movement).w);
 	}
 
 	@Definition(id = "xa", local = @Local(name = "xa", type = double.class))
@@ -55,7 +53,7 @@ abstract class TrackingEmitterMixin extends ParticleMixin {
 		ClientLevel instance, ParticleOptions particle, double x, double y, double z,
 		double xd, double yd, double zd, @Share("wa") LocalDoubleRef wd
 	) {
-		final double w = ((Entity4) this.entity).getW(wd.get() / 4.0);
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w, xd, yd, zd, wd.get());
+		final double w = this.entity.getW(wd.get() / 4.0);
+		instance.addParticle(particle, x, y, z, w, xd, yd, zd, wd.get());
 	}
 }

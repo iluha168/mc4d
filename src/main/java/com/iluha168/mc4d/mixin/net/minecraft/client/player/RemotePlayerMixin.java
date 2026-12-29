@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.player;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.LivingEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.entity.LivingEntityMixin;
 import net.minecraft.client.player.RemotePlayer;
@@ -23,7 +22,7 @@ abstract class RemotePlayerMixin extends LivingEntityMixin {
 		target = "Lnet/minecraft/client/player/RemotePlayer;lerpHeadRotationStep(ID)V"
 	))
 	void aiStep_lerpHeadRotationStep(RemotePlayer instance, int steps, double targetYHeadRot) {
-		((LivingEntity4) instance).lerpHeadRotationStep(steps, targetYHeadRot, this.lerpWHeadRot);
+		instance.lerpHeadRotationStep(steps, targetYHeadRot, this.lerpWHeadRot);
 	}
 	@Redirect(method = "aiStep", at = @At(
 		value = "NEW",

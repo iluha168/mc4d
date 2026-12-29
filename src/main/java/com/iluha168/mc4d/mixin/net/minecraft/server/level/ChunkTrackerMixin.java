@@ -26,7 +26,7 @@ class ChunkTrackerMixin {
 		long node, int level, boolean onlyDecrease, CallbackInfo ci,
 		@Share("w") LocalIntRef w, @Local(name = "pos") ChunkPos pos
 	) {
-		w.set(ChunkPos4.as(pos).w());
+		w.set(pos.w());
 	}
 
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))
@@ -68,7 +68,7 @@ class ChunkTrackerMixin {
 		@Share("w") LocalIntRef w,
 		@Local(name = "pos") ChunkPos pos
 	) {
-		w.set(ChunkPos4.as(pos).w());
+		w.set(pos.w());
 	}
 
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))

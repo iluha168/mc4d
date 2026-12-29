@@ -1,6 +1,7 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.border;
 
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.phys.AABB;
@@ -37,15 +38,11 @@ public interface WorldBorder4 {
 	void setCenter(double x, double z, double w);
 
 	interface BorderExtent {
-		double getMinW(final float deltaPartialTick);
-		double getMaxW(final float deltaPartialTick);
+		default double getMinW(final float deltaPartialTick) { throw Err4.unimplemented(); }
+		default double getMaxW(final float deltaPartialTick) { throw Err4.unimplemented(); }
 	}
 
 	interface Settings {
-		static WorldBorder4.Settings as(WorldBorder.Settings settings) {
-			return (WorldBorder4.Settings) (Object) settings;
-		}
-
 		static WorldBorder.Settings of(
 			double centerX,
 			double centerZ,
@@ -59,11 +56,11 @@ public interface WorldBorder4 {
 			double lerpTarget
 		) {
 			WorldBorder.Settings settings = new WorldBorder.Settings(centerX, centerZ, damagePerBlock, safeZone, warningBlocks, warningTime, size, lerpTime, lerpTarget);
-			WorldBorder4.Settings.as(settings).setCenterW(centerW);
+			settings.setCenterW(centerW);
 			return settings;
 		}
 
-		double centerW();
-		void setCenterW(double centerW);
+		default double centerW() { throw Err4.unimplemented(); }
+		default void setCenterW(double centerW) { throw Err4.unimplemented(); }
 	}
 }

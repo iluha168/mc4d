@@ -1,11 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundSetChunkCacheCenterPacket4;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ChunkMap4;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ChunkTrackingView4;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ThreadedLevelLightEngine4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.storage.SectionStorage4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.math.MathHelpers;
 import com.iluha168.mc4d.util.Err4;
@@ -56,7 +52,7 @@ class ChunkMapMixin implements ChunkMap4 {
 	}
 	@Override
 	public boolean isChunkTracked(ServerPlayer player, int chunkX, int chunkZ, int chunkW) {
-		return ChunkTrackingView4.as(player.getChunkTrackingView()).contains(chunkX, chunkZ, chunkW)
+		return player.getChunkTrackingView().contains(chunkX, chunkZ, chunkW)
 			&& !player.connection.chunkSender.isPending(ChunkPos4.pack(chunkX, chunkZ, chunkW));
 	}
 
@@ -116,7 +112,7 @@ class ChunkMapMixin implements ChunkMap4 {
 		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
 	))
 	long getChunkRangeFuture_pack(int x, int z, @Share("w") LocalIntRef w, @Local(name = "centerPos") ChunkPos centerPos) {
-		return ChunkPos4.pack(x, z, ChunkPos4.as(centerPos).w() + w.get());
+		return ChunkPos4.pack(x, z, centerPos.w() + w.get());
 	}
 
 	@Redirect(method = "scheduleChunkLoad", at = @At(
@@ -124,7 +120,7 @@ class ChunkMapMixin implements ChunkMap4 {
 		target = "Lnet/minecraft/world/entity/ai/village/poi/PoiManager;prefetch(II)Ljava/util/concurrent/CompletableFuture;"
 	))
 	@Nullable CompletableFuture<?> scheduleChunkLoad(PoiManager poiManager, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ((SectionStorage4) poiManager).prefetch(x, z, ChunkPos4.as(pos).w());
+		return poiManager.prefetch(x, z, pos.w());
 	}
 
 	@ModifyArgs(method = "applyStep", at = @At(
@@ -134,7 +130,7 @@ class ChunkMapMixin implements ChunkMap4 {
 	void applyStep_reportLocation(Args args, @Local(name = "pos") ChunkPos pos) {
 		assert args.get(0) == Locale.ROOT;
 		args.set(1, args.get(1) + ",%d");
-		args.set(2, ArrayUtils.addAll((Object[]) args.get(2), ChunkPos4.as(pos).w()));
+		args.set(2, ArrayUtils.addAll((Object[]) args.get(2), pos.w()));
 	}
 
 	@ModifyConstant(method = "setServerViewDistance", constant = @Constant(intValue = ChunkMap.MAX_VIEW_DISTANCE))
@@ -158,7 +154,7 @@ class ChunkMapMixin implements ChunkMap4 {
 		@Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos,
 		@Local(argsOnly = true, name = "pos") Vec3 pos
 	) {
-		final double wPos = SectionPos.sectionToBlockCoord(ChunkPos4.as(chunkPos).w(), 8);
+		final double wPos = SectionPos.sectionToBlockCoord(chunkPos.w(), 8);
 		final double wd = wPos - ((Vec4) pos).w;
 		return original + wd * wd;
 	}
@@ -168,7 +164,7 @@ class ChunkMapMixin implements ChunkMap4 {
 		target = "(II)Lnet/minecraft/network/protocol/game/ClientboundSetChunkCacheCenterPacket;"
 	))
 	ClientboundSetChunkCacheCenterPacket applyChunkTrackingView(ClientboundSetChunkCacheCenterPacket original, @Local(name = "to") ChunkTrackingView.Positioned to) {
-		((ClientboundSetChunkCacheCenterPacket4) original).setW(ChunkPos4.as(to.center()).w());
+		original.setW(to.center().w());
 		return original;
 	}
 
@@ -177,14 +173,14 @@ class ChunkMapMixin implements ChunkMap4 {
 		target = "Lnet/minecraft/server/level/ChunkMap;isChunkOnTrackedBorder(Lnet/minecraft/server/level/ServerPlayer;II)Z"
 	))
 	boolean getPlayers_isChunkOnTrackedBorder(ChunkMap self, ServerPlayer player, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return this.isChunkOnTrackedBorder(player, x, z, ChunkPos4.as(pos).w());
+		return this.isChunkOnTrackedBorder(player, x, z, pos.w());
 	}
 	@Redirect(method = "getPlayers", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/ChunkMap;isChunkTracked(Lnet/minecraft/server/level/ServerPlayer;II)Z"
 	))
 	boolean getPlayers_isChunkTracked(ChunkMap self, ServerPlayer player, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return this.isChunkTracked(player, x, z, ChunkPos4.as(pos).w());
+		return this.isChunkTracked(player, x, z, pos.w());
 	}
 
 	@Redirect(method = "lambda$waitForLightBeforeSending$0", at = @At(
@@ -192,7 +188,7 @@ class ChunkMapMixin implements ChunkMap4 {
 		target = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;waitForPendingTasks(II)Ljava/util/concurrent/CompletableFuture;"
 	))
 	CompletableFuture<?> waitForLightBeforeSending(ThreadedLevelLightEngine lightEngine, int chunkX, int chunkZ, @Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos) {
-		return ((ThreadedLevelLightEngine4) lightEngine).waitForPendingTasks(chunkX, chunkZ, ChunkPos4.as(chunkPos).w());
+		return lightEngine.waitForPendingTasks(chunkX, chunkZ, chunkPos.w());
 	}
 
 	@Mixin(targets = "net.minecraft.server.level.ChunkMap$TrackedEntity")
@@ -213,7 +209,7 @@ class ChunkMapMixin implements ChunkMap4 {
 			target = "Lnet/minecraft/server/level/ChunkMap;isChunkTracked(Lnet/minecraft/server/level/ServerPlayer;II)Z"
 		))
 		boolean updatePlayer_isChunkTracked(ChunkMap instance, ServerPlayer player, int x, int z) {
-			return ((ChunkMap4) instance).isChunkTracked(player, x, z, ChunkPos4.as(this.entity.chunkPosition()).w());
+			return instance.isChunkTracked(player, x, z, this.entity.chunkPosition().w());
 		}
 	}
 }

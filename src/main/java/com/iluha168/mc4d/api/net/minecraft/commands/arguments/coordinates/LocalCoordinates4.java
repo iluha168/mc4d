@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.commands.arguments.coordinates;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.commands.arguments.coordinates.LocalCoordinates;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -15,26 +16,18 @@ public interface LocalCoordinates4 extends Coordinates4 {
 	/**
 	 * Implemented by {@link LocalCoordinates.XYZ}.
 	 */
-	interface XYZ {
-		static XYZ as(LocalCoordinates.XYZ coordinates) {
-			return (XYZ) (Object) coordinates;
-		}
-
-		double anth();
+	interface XYZ extends LocalCoordinates4 {
+		default double anth() { throw Err4.unimplemented(); }
 		@ApiStatus.Internal
-		void setAnth(double anth);
+		default void setAnth(double anth) { throw Err4.unimplemented(); }
 	}
 
 	/**
 	 * Implemented by {@link net.minecraft.commands.arguments.coordinates.LocalCoordinates.XZ}.
 	 */
-	interface XZ {
-		static XZ as(LocalCoordinates.XZ coordinates) {
-			return (XZ) (Object) coordinates;
-		}
-
-		double anth();
+	interface XZ extends LocalCoordinates4 {
+		default double anth() { throw Err4.unimplemented(); }
 		@ApiStatus.Internal
-		void setAnth(double anth);
+		default void setAnth(double anth) { throw Err4.unimplemented(); }
 	}
 }

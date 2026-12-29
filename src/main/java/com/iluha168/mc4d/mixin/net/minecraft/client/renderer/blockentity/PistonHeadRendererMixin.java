@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.blockentity;
 
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.block.MovingBlockRenderState4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.block.piston.PistonMovingBlockEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
@@ -32,10 +29,10 @@ class PistonHeadRendererMixin {
 		double cameraW = ((Vec4) cameraPosition).w;
 		if (!block.blockPos.equals(blockEntity.getBlockPos())) { // "Not piston base" check
 			// "Move" the camera so that W-ranged block model is accurate for moving blocks.
-			final double movedW = Vec4i.getW(blockEntity.getBlockPos()) + ((PistonMovingBlockEntity4) blockEntity).getWOff(partialTicks);
-			cameraW -= movedW - Vec4i.getW(block.blockPos);
+			final double movedW = blockEntity.getBlockPos().getW() + blockEntity.getWOff(partialTicks);
+			cameraW -= movedW - block.blockPos.getW();
 		}
-		((MovingBlockRenderState4) block).setCameraW(cameraW);
+		block.setCameraW(cameraW);
 		return block;
 	}
 
@@ -45,7 +42,7 @@ class PistonHeadRendererMixin {
 	))
 	boolean submit(SubmitNodeCollector instance, PoseStack poseStack, MovingBlockRenderState block, int outlineColor) {
 		// Do not render outside camera slice.
-		final double localW = ((MovingBlockRenderState4) block).cameraW() - Vec4i.getW(block.blockPos);
+		final double localW = block.cameraW() - block.blockPos.getW();
 		return 0.0 <= localW && localW < 1.0;
 	}
 }

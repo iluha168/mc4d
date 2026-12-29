@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.entity;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.world.entity.PositionMoveRotation;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.ApiStatus;
@@ -8,32 +9,21 @@ import org.jetbrains.annotations.ApiStatus;
  * Implemented by {@link PositionMoveRotation}.
  */
 public interface PositionMoveRotation4 {
-	float wRot();
+	default float wRot() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setWRot(float wRot);
+	default void setWRot(float wRot) { throw Err4.unimplemented(); }
 
-	float vRot();
+	default float vRot() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setVRot(float vRot);
+	default void setVRot(float vRot) { throw Err4.unimplemented(); }
 
-	PositionMoveRotation withRotation(float yRot, float xRot, float wRot, float vRot);
+	default PositionMoveRotation withRotation(float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
 
-	static PositionMoveRotation4 as(PositionMoveRotation positionMoveRotation) {
-		return (PositionMoveRotation4) (Object) positionMoveRotation;
-	}
-
-	static float wRot(PositionMoveRotation positionMoveRotation) {
-		return PositionMoveRotation4.as(positionMoveRotation).wRot();
-	}
-	static float vRot(PositionMoveRotation positionMoveRotation) {
-		return PositionMoveRotation4.as(positionMoveRotation).vRot();
-	}
 
 	static PositionMoveRotation from(Vec3 position, Vec3 deltaMovement, float yRot, float xRot, float wRot, float vRot) {
 		final PositionMoveRotation destination = new PositionMoveRotation(position, deltaMovement, yRot, xRot);
-		final PositionMoveRotation4 destination4 = PositionMoveRotation4.as(destination);
-		destination4.setWRot(wRot);
-		destination4.setVRot(vRot);
+		destination.setWRot(wRot);
+		destination.setVRot(vRot);
 		return destination;
 	}
 }

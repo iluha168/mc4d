@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -33,35 +30,33 @@ class BaseFireBlockMixin extends BlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		final double ww = Vec4i.getW(pos) + random.nextDouble();
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, ww, xd, yd, zd, zd);
+		final double ww = pos.getW() + random.nextDouble();
+		instance.addParticle(particle, x, y, z, ww, xd, yd, zd, zd);
 	}
 	@Inject(method = "animateTick", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;above()Lnet/minecraft/core/BlockPos;"
 	))
 	void animateTick_addParticle_4(BlockState state, Level level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-		final BlockPos4 pos4 = (BlockPos4) pos;
-		final double posW = Vec4i.getW(pos);
-		final LevelAccessor4 level4 = (LevelAccessor4) level;
+		final double posW = pos.getW();
 
-		if (this.canBurn(level.getBlockState(pos4.kata()))) {
+		if (this.canBurn(level.getBlockState(pos.kata()))) {
 			for (int i = 0; i < 2; i++) {
 				final double xx = pos.getX() + random.nextDouble();
 				final double yy = pos.getY() + random.nextDouble();
 				final double zz = pos.getZ() + random.nextDouble();
 				final double ww = posW       + random.nextDouble() * 0.1F;
-				level4.addParticle(ParticleTypes.LARGE_SMOKE, xx, yy, zz, ww, 0.0, 0.0, 0.0, 0.0);
+				level.addParticle(ParticleTypes.LARGE_SMOKE, xx, yy, zz, ww, 0.0, 0.0, 0.0, 0.0);
 			}
 		}
 
-		if (this.canBurn(level.getBlockState(pos4.ana()))) {
+		if (this.canBurn(level.getBlockState(pos.ana()))) {
 			for (int i = 0; i < 2; i++) {
 				final double xx = pos.getX() + random.nextDouble();
 				final double yy = pos.getY() + random.nextDouble();
 				final double zz = pos.getZ() + random.nextDouble();
 				final double ww = posW   + 1 - random.nextDouble() * 0.1F;
-				level4.addParticle(ParticleTypes.LARGE_SMOKE, xx, yy, zz, ww, 0.0, 0.0, 0.0, 0.0);
+				level.addParticle(ParticleTypes.LARGE_SMOKE, xx, yy, zz, ww, 0.0, 0.0, 0.0, 0.0);
 			}
 		}
 	}

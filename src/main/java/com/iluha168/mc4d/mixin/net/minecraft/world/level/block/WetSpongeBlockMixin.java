@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
@@ -26,7 +24,7 @@ class WetSpongeBlockMixin extends BlockMixin {
 		target = "Lnet/minecraft/core/BlockPos;getZ()I"
 	))
 	void animateTick_ww(BlockState state, Level level, BlockPos pos, RandomSource random, CallbackInfo ci, @Share("ww") LocalDoubleRef ww) {
-		ww.set(Vec4i.getW(pos));
+		ww.set(pos.getW());
 	}
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",
@@ -47,6 +45,6 @@ class WetSpongeBlockMixin extends BlockMixin {
 		} else {
 			ww += random.nextDouble();
 		}
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, ww, xd, yd, zd, zd);
+		instance.addParticle(particle, x, y, z, ww, xd, yd, zd, zd);
 	}
 }

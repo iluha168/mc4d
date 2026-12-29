@@ -37,7 +37,7 @@ interface SuggestionContextMixin extends SuggestionContext4 {
 		@Share("fullValue3") LocalRef<String> fullValue3
 	) {
 		fullValue3.set(original);
-		return original + " " + SuggestionContext4.TextCoordinates.as(coordinate).w();
+		return original + " " + coordinate.w();
 	}
 
 	@Definition(id = "add", method = "Ljava/util/List;add(Ljava/lang/Object;)Z")
@@ -62,7 +62,7 @@ interface SuggestionContextMixin extends SuggestionContext4 {
 	) {
 		if (fields.length == 3) {
 			for (SuggestionContext.TextCoordinates coordinatexxx : allSuggestions) {
-				String fullValue = fields[0] + " " + fields[1] + " " + fields[2] + " " + SuggestionContext4.TextCoordinates.as(coordinatexxx).w();
+				String fullValue = fields[0] + " " + fields[1] + " " + fields[2] + " " + coordinatexxx.w();
 				if (validator.test(fullValue)) {
 					result.add(fullValue);
 				}
@@ -81,7 +81,7 @@ interface SuggestionContextMixin extends SuggestionContext4 {
 		@Share("fullValue2") LocalRef<String> fullValue2
 	) {
 		fullValue2.set(original);
-		return original + " " + SuggestionContext4.TextCoordinates.as(coordinate).w();
+		return original + " " + coordinate.w();
 	}
 	@Definition(id = "add", method = "Ljava/util/List;add(Ljava/lang/Object;)Z")
 	@Definition(id = "fullValue", local = @Local(type = String.class, name = "fullValue"))
@@ -104,7 +104,7 @@ interface SuggestionContextMixin extends SuggestionContext4 {
 	) {
 		if (fields.length == 2) {
 			for (final SuggestionContext.TextCoordinates coordinate : allSuggestions) {
-				final String fullValue2 = fields[0] + " " + fields[1] + " " + SuggestionContext4.TextCoordinates.as(coordinate).w();
+				final String fullValue2 = fields[0] + " " + fields[1] + " " + coordinate.w();
 				if (validator.test(fullValue2)) {
 					result.add(fullValue2);
 				}
@@ -137,8 +137,8 @@ interface SuggestionContextMixin extends SuggestionContext4 {
 
 		@Inject(method = "<clinit>", at = @At("TAIL"))
 		private static void classInit(CallbackInfo ci) {
-			SuggestionContext4.TextCoordinates.as(DEFAULT_LOCAL).setW(DEFAULT_LOCAL.z());
-			SuggestionContext4.TextCoordinates.as(DEFAULT_GLOBAL).setW(DEFAULT_GLOBAL.z());
+			DEFAULT_LOCAL.setW(DEFAULT_LOCAL.z());
+			DEFAULT_GLOBAL.setW(DEFAULT_GLOBAL.z());
 		}
 	}
 }

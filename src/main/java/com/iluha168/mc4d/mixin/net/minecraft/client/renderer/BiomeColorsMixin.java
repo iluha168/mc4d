@@ -1,12 +1,12 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer;
 
 import com.iluha168.mc4d.api.net.minecraft.world.level.ColorResolver4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.biome.Biome4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.level.ColorResolver;
+import net.minecraft.world.level.biome.Biome;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -16,7 +16,7 @@ class BiomeColorsMixin {
 	@Expression("GRASS_COLOR_RESOLVER = @(?)")
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static ColorResolver GRASS_COLOR_RESOLVER(ColorResolver original) {
-		return new ColorResolver4.Impl((biome, x, z, w) -> Biome4.as(biome).getGrassColor(x, z, w));
+		return new ColorResolver4.Impl(Biome::getGrassColor);
 	}
 
 	@Definition(id = "FOLIAGE_COLOR_RESOLVER", field = "Lnet/minecraft/client/renderer/BiomeColors;FOLIAGE_COLOR_RESOLVER:Lnet/minecraft/world/level/ColorResolver;")

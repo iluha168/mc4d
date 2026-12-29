@@ -55,17 +55,15 @@ class ClientboundLevelParticlesPacketMixin implements ClientboundLevelParticlesP
 		return StreamCodec.of(
 			(output, value) -> {
 				original.encode(output, value);
-				final ClientboundLevelParticlesPacket4 value4 = ClientboundLevelParticlesPacket4.as(value);
-				output.writeDouble(value4.w());
-				output.writeFloat(value4.wDist());
-				output.writeFloat(value4.wMaxSpeed());
+				output.writeDouble(value.w());
+				output.writeFloat(value.wDist());
+				output.writeFloat(value.wMaxSpeed());
 			},
 			input -> {
 				final ClientboundLevelParticlesPacket value = original.decode(input);
-				final ClientboundLevelParticlesPacket4 value4 = ClientboundLevelParticlesPacket4.as(value);
-				value4.setW(input.readDouble());
-				value4.setWDist(input.readFloat());
-				value4.setWMaxSpeed(input.readFloat());
+				value.setW(input.readDouble());
+				value.setWDist(input.readFloat());
+				value.setWMaxSpeed(input.readFloat());
 				return value;
 			}
 		);

@@ -2,8 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer;
 
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.Octree4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -38,11 +36,10 @@ class OctreeMixin implements Octree4 {
 		@Local(name = "distanceToBBEdgeInBlocks") int distanceToBBEdgeInBlocks,
 		@Local(name = "boundingBoxSizeInSections") int boundingBoxSizeInSections
 	) {
-		final BoundingBox4 bb4 = (BoundingBox4) bb;
-		final int minW = Vec4i.getW(cameraSectionOrigin) - distanceToBBEdgeInBlocks;
+		final int minW = cameraSectionOrigin.getW() - distanceToBBEdgeInBlocks;
 		final int maxW = minW + boundingBoxSizeInSections * 16 - 1;
-		bb4.setMinW(minW);
-		bb4.setMaxW(maxW);
+		bb.setMinW(minW);
+		bb.setMaxW(maxW);
 		return bb;
 	}
 
@@ -60,7 +57,7 @@ class OctreeMixin implements Octree4 {
 		final int cameraX = this.cameraSectionCenter.getX();
 		final int cameraY = this.cameraSectionCenter.getY();
 		final int cameraZ = this.cameraSectionCenter.getZ();
-		final int cameraW = Vec4i.getW(this.cameraSectionCenter);
+		final int cameraW = this.cameraSectionCenter.getW();
 		return cameraX > minX - closeDistance
 			&& cameraX < maxX + closeDistance
 			&& cameraY > minY - closeDistance
@@ -133,9 +130,8 @@ class OctreeMixin implements Octree4 {
 			target = "Lnet/minecraft/client/renderer/Octree$AxisSorting;getAxisSorting(III)Lnet/minecraft/client/renderer/Octree$AxisSorting;"
 		))
 		Octree.AxisSorting init(int absXDiff, int absYDiff, int absZDiff) {
-			final BoundingBox4 boundingBox4 = (BoundingBox4) this.boundingBox;
-			this.bbCenterW = boundingBox4.minW() + boundingBox4.getWSpan() / 2;
-			final int cameraWDiff = Vec4i.getW(this.this$0.cameraSectionCenter) - this.bbCenterW;
+			this.bbCenterW = this.boundingBox.minW() + this.boundingBox.getWSpan() / 2;
+			final int cameraWDiff = this.this$0.cameraSectionCenter.getW() - this.bbCenterW;
 			this.cameraWDiffNegative = cameraWDiff < 0;
 			return Octree4.AxisSorting.getAxisSorting(absXDiff, absYDiff, absZDiff, Math.abs(cameraWDiff));
 		}
@@ -178,7 +174,7 @@ class OctreeMixin implements Octree4 {
 			int index = BranchMixin.getNodeIndex(sorting, xDiffsOppositeSides, yDiffsOppositeSides, zDiffsOppositeSides);
 
 			if (wDiffsOppositeSides) {
-				index += Octree4.AxisSorting.as(sorting).wShift();
+				index += sorting.wShift();
 			}
 
 			return index;
@@ -192,19 +188,18 @@ class OctreeMixin implements Octree4 {
 		@Unique
 		private BoundingBox createChildBoundingBox(boolean sectionXDiffNegative, boolean sectionYDiffNegative, boolean sectionZDiffNegative, boolean sectionWDiffNegative) {
 			final BoundingBox bb = this.createChildBoundingBox(sectionXDiffNegative, sectionYDiffNegative, sectionZDiffNegative);
-			final BoundingBox4 bb4 = (BoundingBox4) bb;
 
 			int minW;
 			int maxW;
 			if (sectionWDiffNegative) {
-				minW = ((BoundingBox4) this.boundingBox).minW();
+				minW = this.boundingBox.minW();
 				maxW = this.bbCenterW - 1;
 			} else {
 				minW = this.bbCenterW;
-				maxW = ((BoundingBox4) this.boundingBox).maxW();
+				maxW = this.boundingBox.maxW();
 			}
-			bb4.setMinW(minW);
-			bb4.setMaxW(maxW);
+			bb.setMinW(minW);
+			bb.setMaxW(maxW);
 
 			return bb;
 		}
@@ -219,20 +214,18 @@ class OctreeMixin implements Octree4 {
 			double maxX, double maxY, double maxZ,
 			int closeDistance
 		) {
-			final BoundingBox4 boundingBox4 = (BoundingBox4) this.boundingBox;
-			return ((Octree4) instance).isClose(
-				minX, minY, minZ, boundingBox4.minW(),
-				maxX, maxY, maxZ, boundingBox4.maxW(),
+			return instance.isClose(
+				minX, minY, minZ, this.boundingBox.minW(),
+				maxX, maxY, maxZ, this.boundingBox.maxW(),
 				closeDistance
 			);
 		}
 
 		@Redirect(method = "getAABB", at = @At(value = "NEW", target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"))
 		AABB getAABB(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-			final BoundingBox4 boundingBox4 = (BoundingBox4) this.boundingBox;
 			return new AABB4(
-				minX, minY, minZ, boundingBox4.minW(),
-				maxX, maxY, maxZ, boundingBox4.maxW() + 1
+				minX, minY, minZ, this.boundingBox.minW(),
+				maxX, maxY, maxZ, this.boundingBox.maxW() + 1
 			);
 		}
 	}
@@ -251,7 +244,7 @@ class OctreeMixin implements Octree4 {
 			@Local(name = "boundingBox") AABB boundingBox
 		) {
 			final AABB4 boundingBox4 = (AABB4) boundingBox;
-			return ((Octree4) instance).isClose(
+			return instance.isClose(
 				minX, minY, minZ, boundingBox4.minW,
 				maxX, maxY, maxZ, boundingBox4.maxW,
 				closeDistance

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.phys;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.world.entity.Entity;
@@ -19,7 +18,7 @@ abstract class HitResultMixin {
 
 	@ModifyReturnValue(method = "distanceTo", at = @At("RETURN"))
 	double distanceTo(double dist3D, Entity entity) {
-		final double wd = ((Vec4) this.location).w - ((Entity4) entity).getW();
+		final double wd = ((Vec4) this.location).w - entity.getW();
 		return dist3D + wd * wd;
 	}
 }

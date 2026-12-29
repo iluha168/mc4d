@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -66,14 +65,14 @@ class HeightmapMixin implements Heightmap4 {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	private static BlockPos.MutableBlockPos primeHeightmaps_posW(BlockPos.MutableBlockPos pos, int x, int y, int z, @Share("w") LocalIntRef w) {
-		return ((BlockPos4.MutableBlockPos) pos).set(x, y, z, w.get());
+		return pos.set(x, y, z, w.get());
 	}
 	@Redirect(method = "primeHeightmaps", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/levelgen/Heightmap;setHeight(III)V"
 	))
 	private static void primeHeightmaps_setHeight(Heightmap heightmap, int x, int z, int height, @Share("w") LocalIntRef w) {
-		((Heightmap4) heightmap).setHeight(x, z, w.get(), height);
+		heightmap.setHeight(x, z, w.get(), height);
 	}
 
 	@Overwrite
@@ -96,7 +95,7 @@ class HeightmapMixin implements Heightmap4 {
 			BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
 			for (int y = localY - 1; y >= this.chunk.getMinY(); y--) {
-				((BlockPos4.MutableBlockPos) pos).set(localX, y, localZ, localW);
+				pos.set(localX, y, localZ, localW);
 				if (this.isOpaque.test(this.chunk.getBlockState(pos))) {
 					this.setHeight(localX, localZ, localW, y + 1);
 					return true;

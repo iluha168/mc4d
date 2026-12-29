@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.lighting;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.DataLayer4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -24,7 +23,7 @@ class LayerLightSectionStorageMixin {
 		target = "Lnet/minecraft/world/level/chunk/DataLayer;get(III)I"
 	))
 	int getStoredLevel(DataLayer instance, int x, int y, int z, @Local(argsOnly = true, name = "blockNode") long blockNode) {
-		return ((DataLayer4) instance).get(x, y, z, SectionPos.sectionRelative(BlockPos4.getW(blockNode)));
+		return instance.get(x, y, z, SectionPos.sectionRelative(BlockPos4.getW(blockNode)));
 	}
 
 	@Redirect(method = "setStoredLevel", at = @At(
@@ -32,7 +31,7 @@ class LayerLightSectionStorageMixin {
 		target = "Lnet/minecraft/world/level/chunk/DataLayer;set(IIII)V"
 	))
 	void setStoredLevel(DataLayer instance, int x, int y, int z, int val, @Local(argsOnly = true, name = "blockNode") long blockNode) {
-		((DataLayer4) instance).set(x, y, z, SectionPos.sectionRelative(BlockPos4.getW(blockNode)), val);
+		instance.set(x, y, z, SectionPos.sectionRelative(BlockPos4.getW(blockNode)), val);
 	}
 
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
@@ -47,7 +46,6 @@ class LayerLightSectionStorageMixin {
 	void markSectionAndNeighborsAsAffected_offsetW(long sectionNode, CallbackInfo ci, @Share("offsetW") LocalIntRef offsetW) {
 		offsetW.set(-1);
 	}
-	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "offsetY", local = @Local(type = int.class, name = "offsetY"))
 	@Expression("offsetY = offsetY + @(1)")
 	@ModifyExpressionValue(method = "markSectionAndNeighborsAsAffected", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -71,7 +69,6 @@ class LayerLightSectionStorageMixin {
 	void updateSectionStatus_offsetW(long sectionNode, boolean sectionEmpty, CallbackInfo ci, @Share("offsetW") LocalIntRef offsetW) {
 		offsetW.set(-1);
 	}
-	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))
 	@Expression("offsetZ = offsetZ + @(1)")
 	@ModifyExpressionValue(method = "updateSectionStatus", at = @At("MIXINEXTRAS:EXPRESSION"))

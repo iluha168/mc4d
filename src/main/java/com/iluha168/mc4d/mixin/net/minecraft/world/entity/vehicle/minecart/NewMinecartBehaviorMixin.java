@@ -73,9 +73,8 @@ class NewMinecartBehaviorMixin implements NewMinecartBehavior4 {
 			target = "(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;FFF)Lnet/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior$MinecartStep;"
 		))
 		private static NewMinecartBehavior.MinecartStep ZERO_step(NewMinecartBehavior.MinecartStep step) {
-			final NewMinecartBehavior4.MinecartStep step4 = NewMinecartBehavior4.MinecartStep.as(step);
-			step4.setWRot(0);
-			step4.setVRot(0);
+			step.setWRot(0);
+			step.setVRot(0);
 			return step;
 		}
 	}

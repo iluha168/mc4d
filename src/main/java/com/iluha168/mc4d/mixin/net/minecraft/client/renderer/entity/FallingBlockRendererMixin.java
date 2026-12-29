@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.entity;
 
 import com.iluha168.mc4d.MC4DClient;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.block.MovingBlockRenderState4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
@@ -30,6 +29,6 @@ abstract class FallingBlockRendererMixin extends EntityRendererMixin<FallingBloc
 
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/item/FallingBlockEntity;Lnet/minecraft/client/renderer/entity/state/FallingBlockRenderState;F)V", at = @At("TAIL"))
 	void extractRenderState_cameraW(FallingBlockEntity entity, FallingBlockRenderState state, float partialTicks, CallbackInfo ci) {
-		((MovingBlockRenderState4) state.movingBlockRenderState).setCameraW(MC4DClient.cameraW());
+		state.movingBlockRenderState.setCameraW(MC4DClient.cameraW());
 	}
 }

@@ -1,9 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Cursor4D;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.CollisionGetter4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -74,7 +72,7 @@ public class BlockCollisionsMixin {
 		if (this.cachedBlockGetter != null && this.cachedBlockGetterPos == chunkPos) {
 			return this.cachedBlockGetter;
 		} else {
-			BlockGetter result = ((CollisionGetter4) this.collisionGetter).getChunkForCollisions(chunkX, chunkZ, chunkW);
+			BlockGetter result = this.collisionGetter.getChunkForCollisions(chunkX, chunkZ, chunkW);
 			this.cachedBlockGetter = result;
 			this.cachedBlockGetterPos = chunkPos;
 			return result;
@@ -93,7 +91,7 @@ public class BlockCollisionsMixin {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	BlockPos.MutableBlockPos computeNext_set(BlockPos.MutableBlockPos pos, int x, int y, int z, @Share("w") LocalIntRef w) {
-		return ((BlockPos4.MutableBlockPos) pos).set(x, y, z, w.get());
+		return pos.set(x, y, z, w.get());
 	}
 
 	@Redirect(method = "computeNext", at = @At(

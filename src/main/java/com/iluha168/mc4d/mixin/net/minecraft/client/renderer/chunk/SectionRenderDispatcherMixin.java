@@ -32,7 +32,7 @@ class SectionRenderDispatcherMixin {
 		))
 		BlockPos.MutableBlockPos setSectionNode_set(BlockPos.MutableBlockPos renderOrigin, int x, int y, int z, @Share("w") LocalIntRef w, @Local(argsOnly = true, name = "sectionNode") long sectionNode) {
 			w.set(SectionPos.sectionToBlockCoord(SectionPos4.w(sectionNode)));
-			return ((BlockPos4.MutableBlockPos) renderOrigin).set(x, y, z, w.get());
+			return renderOrigin.set(x, y, z, w.get());
 		}
 		@Redirect(method = "setSectionNode", at = @At(
 			value = "NEW",

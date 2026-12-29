@@ -7,7 +7,6 @@ import org.joml.Vector4i;
 /**
  * <b>All {@link com.mojang.math.SymmetricGroup3}</b> instances implement {@link SymmetricGroup4}.
  * Symmetric group basically means a shuffle of axes. There are n! shuffles in n dimensions.
- * Use {@link SymmetricGroup4#as} for type-casting.
  */
 public interface SymmetricGroup4 {
 	SymmetricGroup3 P1234 = SymmetricGroup3.P123;
@@ -34,10 +33,6 @@ public interface SymmetricGroup4 {
 	SymmetricGroup3 P4231 = SymmetricGroup3.valueOf("P4231");
 	SymmetricGroup3 P3421 = SymmetricGroup3.valueOf("P3421");
 	SymmetricGroup3 P4321 = SymmetricGroup3.valueOf("P4321");
-
-	static SymmetricGroup4 as(SymmetricGroup3 group) {
-		return (SymmetricGroup4) (Object) group;
-	}
 
 	void permuteVector(Vector4i v);
 

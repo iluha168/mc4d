@@ -1,7 +1,7 @@
 package com.iluha168.mc4d.api.net.minecraft.commands.arguments.coordinates;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.commands.arguments.coordinates.WorldCoordinate;
-import net.minecraft.commands.arguments.coordinates.WorldCoordinates;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
@@ -11,12 +11,8 @@ import org.jspecify.annotations.NonNull;
  * For world coordinates, the layout is x:x, y:y, z:z, w:w.
  * For rotation coordinates, the layout is x:xRot, y:yRot, z:wRot, w:vRot.
  */
-public interface WorldCoordinates4 {
-	static WorldCoordinates4 as(WorldCoordinates coordinates) {
-		return (WorldCoordinates4) (Object) coordinates;
-	}
-
-	@NonNull WorldCoordinate w();
+public interface WorldCoordinates4 extends Coordinates4 {
+	@NonNull default WorldCoordinate w() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setW(WorldCoordinate w);
+	default void setW(WorldCoordinate w) { throw Err4.unimplemented(); }
 }

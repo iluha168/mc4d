@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.player;
 
 import com.iluha168.mc4d.MC4DClient;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.player.Input4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.HorizontalVec;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.player.KeyboardInput;
@@ -24,9 +23,8 @@ class KeyboardInputMixin extends ClientInputMixin {
 		target = "(ZZZZZZZ)Lnet/minecraft/world/entity/player/Input;"
 	))
 	Input tick_keyPresses(Input original) {
-		Input4 keyPresses = Input4.as(original);
-		keyPresses.setAna(MC4DClient.keyAna.isDown());
-		keyPresses.setKata(MC4DClient.keyKata.isDown());
+		original.setAna(MC4DClient.keyAna.isDown());
+		original.setKata(MC4DClient.keyKata.isDown());
 		return original;
 	}
 	@Redirect(method = "tick", at = @At(
@@ -34,8 +32,7 @@ class KeyboardInputMixin extends ClientInputMixin {
 		target = "(FF)Lnet/minecraft/world/phys/Vec2;"
 	))
 	Vec2 tick_moveVector(float x, float y) {
-		Input4 keyPresses4 = Input4.as(this.keyPresses);
-		final float anaImpulse = calculateImpulse(keyPresses4.ana(), keyPresses4.kata());
+		final float anaImpulse = calculateImpulse(this.keyPresses.ana(), this.keyPresses.kata());
 		return new HorizontalVec(x, y, anaImpulse);
 	}
 }

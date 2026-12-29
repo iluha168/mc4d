@@ -1,9 +1,11 @@
 package com.iluha168.mc4d.api.net.minecraft.core;
 
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
+import com.iluha168.mc4d.util.Err4;
 import it.unimi.dsi.fastutil.longs.LongConsumer;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Spliterator;
 import java.util.Spliterators;
@@ -15,7 +17,7 @@ import java.util.stream.StreamSupport;
  * The reason chunks are 16x16 horizontally, well, 16x16x16 now!
  * All {@link SectionPos} instances are secretly {@link SectionPos4}.
  */
-public interface SectionPos4 {
+public interface SectionPos4 extends Vec4i {
 	/** A bit for sign, plus bits to index any section in a Level4. */
 	int PACKED_X_LENGTH = 1 + Mth.log2(Mth.smallestEncompassingPowerOfTwo(SectionPos.blockToSectionCoord(Level4.MAX_LEVEL_SIZE)));
 	int PACKED_Z_LENGTH = PACKED_X_LENGTH;
@@ -40,7 +42,7 @@ public interface SectionPos4 {
 
 	static SectionPos of(int x, int y, int z, int w) {
 		SectionPos pos = SectionPos.of(x, y, z);
-		Vec4i.setW(pos, w);
+		pos.setW(w);
 		return pos;
 	}
 
@@ -57,15 +59,15 @@ public interface SectionPos4 {
 		return relative >>> SectionPos4.RELATIVE_W_SHIFT & SectionPos.SECTION_MASK;
 	}
 
-	int relativeToBlockW(short relative);
+	default int relativeToBlockW(short relative) { throw Err4.unimplemented(); }
 
 	static int w(long sectionNode) {
 		return (int)(sectionNode << (Long.SIZE - SectionPos4.W_OFFSET - SectionPos4.PACKED_W_LENGTH) >> (Long.SIZE - SectionPos4.PACKED_W_LENGTH));
 	}
 
-	int w();
-	int minBlockW();
-	int maxBlockW();
+	default int w() { throw Err4.unimplemented(); }
+	default int minBlockW() { throw Err4.unimplemented(); }
+	default int maxBlockW() { throw Err4.unimplemented(); }
 
 	static long getZeroNode(int x, int z, int w) {
 		return SectionPos.getZeroNode(SectionPos4.asLong(x, 0, z, w));
@@ -80,7 +82,8 @@ public interface SectionPos4 {
 		return node;
 	}
 
-	SectionPos offset(int x, int y, int z, int w);
+	@Override
+	default @NonNull SectionPos offset(int x, int y, int z, int w) { throw Err4.unimplemented(); }
 
 	static Stream<SectionPos> betweenClosedStream(
 		int minX, int minY, int minZ, int minW,

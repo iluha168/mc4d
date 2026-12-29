@@ -1,6 +1,7 @@
 package com.iluha168.mc4d.api.net.minecraft.client.renderer.block.dispatch;
 
 import com.iluha168.mc4d.MC4D;
+import com.iluha168.mc4d.util.Err4;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -78,12 +79,8 @@ public interface Variant4 {
 	 * Implemented by {@link Variant.SimpleModelState}.
 	 */
 	interface SimpleModelState {
-		static SimpleModelState as(Variant.SimpleModelState state) {
-			return (SimpleModelState) (Object) state;
-		}
-
 		/** The W cross-sections in declaration order, or {@code null} for a 3D-only variant (no {@code "w"} field). */
-		@Nullable List<WRangeModel> wRangeModels();
+		@Nullable default List<WRangeModel> wRangeModels() { throw Err4.unimplemented(); }
 	}
 
 	static void warnWCoverage(BlockStateModel.Unbaked model, String selector, Supplier<String> source) {
@@ -95,7 +92,7 @@ public interface Variant4 {
 		}
 	}
 	private static void warnWCoverage(Variant variant, String selector, Supplier<String> source) {
-		final List<WRangeModel> slices = SimpleModelState.as(variant.modelState()).wRangeModels();
+		final List<WRangeModel> slices = variant.modelState().wRangeModels();
 		if (slices == null) {
 			MC4D.LOGGER.warn("3D-only model '{}' for variant: '{}' in '{}'", variant.modelLocation(), selector, source.get());
 			return;

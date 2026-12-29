@@ -1,9 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.PositionMoveRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Relative4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.portal.TeleportTransition4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -104,10 +102,8 @@ public abstract class PositionMoveRotationMixin implements PositionMoveRotation4
 		target = "(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;FF)Lnet/minecraft/world/entity/PositionMoveRotation;"
 	))
 	private static PositionMoveRotation of_entity(PositionMoveRotation rotation, @Local(name = "current") PositionAndRotation current) {
-		final PositionMoveRotation4 rotation4 = PositionMoveRotation4.as(rotation);
-		final PositionAndRotation4 current4 = (PositionAndRotation4) current;
-		rotation4.setWRot(current4.wRot());
-		rotation4.setVRot(current4.vRot());
+		rotation.setWRot(current.wRot());
+		rotation.setVRot(current.vRot());
 		return rotation;
 	}
 
@@ -123,10 +119,8 @@ public abstract class PositionMoveRotationMixin implements PositionMoveRotation4
 
 	@ModifyReturnValue(method = "of(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/world/entity/PositionMoveRotation;", at = @At("RETURN"))
 	private static PositionMoveRotation of_transition(PositionMoveRotation rotation, @Local(argsOnly = true, name = "transition") TeleportTransition transition) {
-		final PositionMoveRotation4 rotation4 = PositionMoveRotation4.as(rotation);
-		final TeleportTransition4 transition4 = TeleportTransition4.as(transition);
-		rotation4.setWRot(transition4.wRot());
-		rotation4.setVRot(transition4.vRot());
+		rotation.setWRot(transition.wRot());
+		rotation.setVRot(transition.vRot());
 		return rotation;
 	}
 
@@ -152,12 +146,10 @@ public abstract class PositionMoveRotationMixin implements PositionMoveRotation4
 		@Share("absoluteWRot") LocalFloatRef absoluteWRot,
 		@Share("absoluteVRot") LocalFloatRef absoluteVRot
 	) {
-		final PositionMoveRotation4 source4 = PositionMoveRotation4.as(source);
-		final PositionMoveRotation4 change4 = PositionMoveRotation4.as(change);
-		final float offsetWRot = relatives.contains(Relative4.W_ROT) ? source4.wRot() : 0.0F;
-		final float offsetVRot = relatives.contains(Relative4.V_ROT) ? source4.vRot() : 0.0F;
-		absoluteWRot.set(Math.clamp(offsetWRot + change4.wRot(), -90.0F, 90.0F));
-		absoluteVRot.set(offsetVRot + change4.vRot());
+		final float offsetWRot = relatives.contains(Relative4.W_ROT) ? source.wRot() : 0.0F;
+		final float offsetVRot = relatives.contains(Relative4.V_ROT) ? source.vRot() : 0.0F;
+		absoluteWRot.set(Math.clamp(offsetWRot + change.wRot(), -90.0F, 90.0F));
+		absoluteVRot.set(offsetVRot + change.vRot());
 	}
 	@Redirect(method = "calculateAbsolute", at = @At(
 		value = "INVOKE",
@@ -179,8 +171,7 @@ public abstract class PositionMoveRotationMixin implements PositionMoveRotation4
 		@Share("absoluteWRot") LocalFloatRef absoluteWRot,
 		@Share("absoluteVRot") LocalFloatRef absoluteVRot
 	) {
-		final PositionMoveRotation4 source4 = PositionMoveRotation4.as(source);
-		final RotationVec sourceRotation = new RotationVec(source.xRot(), source.yRot(), source4.wRot(), source4.vRot());
+		final RotationVec sourceRotation = new RotationVec(source.xRot(), source.yRot(), source.wRot(), source.vRot());
 		final RotationVec absoluteRotation = new RotationVec(absoluteXRot, absoluteYRot, absoluteWRot.get(), absoluteVRot.get());
 		// The delta is taken apart in the source frame and rebuilt in the absolute one.
 		return Vec4.applyLocalCoordinatesToRotation(
@@ -210,9 +201,8 @@ public abstract class PositionMoveRotationMixin implements PositionMoveRotation4
 		@Share("absoluteWRot") LocalFloatRef absoluteWRot,
 		@Share("absoluteVRot") LocalFloatRef absoluteVRot
 	) {
-		final PositionMoveRotation4 result4 = PositionMoveRotation4.as(result);
-		result4.setWRot(absoluteWRot.get());
-		result4.setVRot(absoluteVRot.get());
+		result.setWRot(absoluteWRot.get());
+		result.setVRot(absoluteVRot.get());
 		return result;
 	}
 
@@ -221,8 +211,8 @@ public abstract class PositionMoveRotationMixin implements PositionMoveRotation4
 		if (!original.call(o)) {
 			return false;
 		}
-		final PositionMoveRotation4 o4 = (PositionMoveRotation4) o;
-		return this.wRot == o4.wRot() && this.vRot == o4.vRot();
+		final PositionMoveRotation that = (PositionMoveRotation) o;
+		return this.wRot == that.wRot() && this.vRot == that.vRot();
 	}
 
 	@WrapMethod(method = "hashCode")

@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.commands;
 
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundSoundPacket4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -28,7 +26,7 @@ class PlaySoundCommandMixin {
 		@Local(name = "player") ServerPlayer player,
 		@Share("deltaW") LocalDoubleRef deltaW
 	) {
-		deltaW.set(((Vec4) position).w - ((Entity4) player).getW());
+		deltaW.set(((Vec4) position).w - player.getW());
 		return original + deltaW.get() * deltaW.get();
 	}
 	@Redirect(method = "playSound", at = @At(
@@ -41,14 +39,14 @@ class PlaySoundCommandMixin {
 		@Share("deltaW") LocalDoubleRef deltaW,
 		@Local(name = "distance") double distance
 	) {
-		return new Vec4(x, y, z, ((Entity4) player).getW() + deltaW.get() / distance * 2.0);
+		return new Vec4(x, y, z, player.getW() + deltaW.get() / distance * 2.0);
 	}
 	@ModifyExpressionValue(method = "playSound", at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;DDDFFJ)Lnet/minecraft/network/protocol/game/ClientboundSoundPacket;"
 	))
 	private static ClientboundSoundPacket playSound_packet(ClientboundSoundPacket original, @Local(name = "localPosition") Vec3 localPosition) {
-		((ClientboundSoundPacket4) original).setW(((Vec4) localPosition).w);
+		original.setW(((Vec4) localPosition).w);
 		return original;
 	}
 }

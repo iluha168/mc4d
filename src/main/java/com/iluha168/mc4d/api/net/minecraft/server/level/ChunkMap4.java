@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.server.level;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -13,5 +14,5 @@ public interface ChunkMap4 {
 	 */
 	int MAX_VIEW_DISTANCE = 8;
 
-	boolean isChunkTracked(ServerPlayer player, int chunkX, int chunkZ, int chunkW);
+	default boolean isChunkTracked(ServerPlayer player, int chunkX, int chunkZ, int chunkW) { throw Err4.unimplemented(); }
 }

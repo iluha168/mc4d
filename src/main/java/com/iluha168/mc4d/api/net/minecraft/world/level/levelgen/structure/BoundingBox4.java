@@ -1,6 +1,7 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.Direction;
 import net.minecraft.util.DevUtil;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -18,16 +19,15 @@ public interface BoundingBox4 {
 		}
 
 		BoundingBox bb = new BoundingBox(minX, minY, minZ, maxX, maxY, maxZ);
-		BoundingBox4 bb4 = (BoundingBox4) bb;
-		bb4.setMinW(minW);
-		bb4.setMaxW(maxW);
+		bb.setMinW(minW);
+		bb.setMaxW(maxW);
 		return bb;
 	}
 
-	int minW();
-	int maxW();
-	void setMinW(int minW);
-	void setMaxW(int maxW);
+	default int minW() { throw Err4.unimplemented(); }
+	default int maxW() { throw Err4.unimplemented(); }
+	default void setMinW(int minW) { throw Err4.unimplemented(); }
+	default void setMaxW(int maxW) { throw Err4.unimplemented(); }
 
 	static BoundingBox orientBox(
 		int footX, int footY, int footZ, int footW,
@@ -100,16 +100,16 @@ public interface BoundingBox4 {
 		};
 	}
 
-	boolean intersects(int minX, int minY, int minZ, int minW, int maxX, int maxY, int maxZ, int maxW);
+	default boolean intersects(int minX, int minY, int minZ, int minW, int maxX, int maxY, int maxZ, int maxW) { throw Err4.unimplemented(); }
 	/** {@link BoundingBox#intersects(int, int, int, int)} */
-	boolean intersects4(int minX, int minZ, int minW, int maxX, int maxZ, int maxW);
+	default boolean intersects4(int minX, int minZ, int minW, int maxX, int maxZ, int maxW) { throw Err4.unimplemented(); }
 
-	BoundingBox move(int dx, int dy, int dz, int dw);
-	BoundingBox moved(int dx, int dy, int dz, int dw);
+	default BoundingBox move(int dx, int dy, int dz, int dw) { throw Err4.unimplemented(); }
+	default BoundingBox moved(int dx, int dy, int dz, int dw) { throw Err4.unimplemented(); }
 
-	BoundingBox inflatedBy(int inflateX, int inflateY, int inflateZ, int inflateW);
+	default BoundingBox inflatedBy(int inflateX, int inflateY, int inflateZ, int inflateW) { throw Err4.unimplemented(); }
 
-	boolean isInside(int x, int y, int z, int w);
+	default boolean isInside(int x, int y, int z, int w) { throw Err4.unimplemented(); }
 
-	int getWSpan();
+	default int getWSpan() { throw Err4.unimplemented(); }
 }

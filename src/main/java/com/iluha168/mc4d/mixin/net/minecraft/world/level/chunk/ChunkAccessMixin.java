@@ -1,12 +1,9 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk;
 
 import com.iluha168.mc4d.api.net.minecraft.CrashReportUtil4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.blockscan.BlockScanUtils4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.Heightmap4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.CrashReport;
@@ -53,7 +50,7 @@ public abstract class ChunkAccessMixin implements ChunkAccess4 {
 		target = "Lorg/slf4j/Logger;error(Ljava/lang/String;[Ljava/lang/Object;)V"
 	))
 	String getHeightmap(String format) {
-		return format + " " + ChunkPos4.as(this.chunkPos).w();
+		return format + " " + this.chunkPos.w();
 	}
 
 	@Overwrite
@@ -63,7 +60,7 @@ public abstract class ChunkAccessMixin implements ChunkAccess4 {
 	}
 	@Override
 	public int getHeight(Heightmap.Types type, int x, int z, int w) {
-		return ((Heightmap4) this.getHeightmap(type)).getFirstAvailable(
+		return this.getHeightmap(type).getFirstAvailable(
 			SectionPos.sectionRelative(x),
 			SectionPos.sectionRelative(z),
 			SectionPos.sectionRelative(w)
@@ -93,7 +90,7 @@ public abstract class ChunkAccessMixin implements ChunkAccess4 {
 		final LevelHeightAccessor This = (LevelHeightAccessor) this;
 		try {
 			final int clampedY = Math.clamp(y, This.getMinY(), This.getMaxY());
-			return ((LevelChunkSection4) this.sections[This.getSectionIndex(clampedY)]).getBiome(
+			return this.sections[This.getSectionIndex(clampedY)].getBiome(
 				SectionPos.sectionRelative(x),
 				SectionPos.sectionRelative(clampedY),
 				SectionPos.sectionRelative(z),
@@ -113,7 +110,7 @@ public abstract class ChunkAccessMixin implements ChunkAccess4 {
 	))
 	void fillBiomes(LevelChunkSection section, BiomeResolver biomeResolver, int minX, int minY, int minZ, @Local(name = "pos") ChunkPos pos) {
 		if (!(biomeResolver instanceof BiomeResolver4 biomeResolver4)) throw Err4.container3();
-		final int minW = ChunkPos4.as(pos).getMinBlockW();
-		((LevelChunkSection4) section).fillBiome(biomeResolver4, minX, minY, minZ, minW);
+		final int minW = pos.getMinBlockW();
+		section.fillBiome(biomeResolver4, minX, minY, minZ, minW);
 	}
 }

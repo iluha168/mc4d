@@ -2,8 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.resources.sounds;
 
 import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SimpleSoundInstance4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
@@ -40,7 +38,7 @@ class BiomeAmbientSoundsHandlerMixin {
 		@Local(name = "searchSpan") int searchSpan,
 		@Local(argsOnly = true, name = "mood") AmbientMoodSettings mood
 	) {
-		return BlockPos4.containing(x, y, z, ((Entity4) this.player).getW() + this.random.nextInt(searchSpan) - mood.blockSearchExtent());
+		return BlockPos4.containing(x, y, z, this.player.getW() + this.random.nextInt(searchSpan) - mood.blockSearchExtent());
 	}
 	@ModifyArg(method = "lambda$tick$1", at = @At(
 		value = "INVOKE",
@@ -51,7 +49,7 @@ class BiomeAmbientSoundsHandlerMixin {
 		@Local(name = "blockSamplingPos") BlockPos blockSamplingPos,
 		@Share("blockDirectionW")LocalDoubleRef blockDirectionW
 	) {
-		blockDirectionW.set(Vec4i.getW(blockSamplingPos) + 0.5 - ((Entity4) this.player).getW());
+		blockDirectionW.set(blockSamplingPos.getW() + 0.5 - this.player.getW());
 		return sumOfSquares + blockDirectionW.get() * blockDirectionW.get();
 	}
 	@Redirect(method = "lambda$tick$1", at = @At(
@@ -66,7 +64,7 @@ class BiomeAmbientSoundsHandlerMixin {
 	) {
 		return SimpleSoundInstance4.forAmbientMood(
 			sound, random, x, y, z,
-			((Entity4) this.player).getW() + blockDirectionW.get() / blockDistance * soundSourceDistance
+			this.player.getW() + blockDirectionW.get() / blockDistance * soundSourceDistance
 		);
 	}
 }

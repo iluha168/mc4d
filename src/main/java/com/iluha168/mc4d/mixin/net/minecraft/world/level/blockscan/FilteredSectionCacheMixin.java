@@ -1,9 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.blockscan;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.blockscan.FilteredSectionCache4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -47,7 +44,7 @@ class FilteredSectionCacheMixin implements FilteredSectionCache4 {
 		FilteredSectionCache instance, int sectionX, int sectionY, int sectionZ,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		final int sectionW = SectionPos.blockToSectionCoord(Vec4i.getW(pos));
+		final int sectionW = SectionPos.blockToSectionCoord(pos.getW());
 		return this.getOrLoad(sectionX, sectionY, sectionZ, sectionW);
 	}
 	@Redirect(method = "getBlockState", at = @At(
@@ -58,8 +55,8 @@ class FilteredSectionCacheMixin implements FilteredSectionCache4 {
 		LevelChunkSection section, int sectionX, int sectionY, int sectionZ,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		final int relativeW = SectionPos.sectionRelative(Vec4i.getW(pos));
-		return ((LevelChunkSection4) section).getBlockState(sectionX, sectionY, sectionZ, relativeW);
+		final int relativeW = SectionPos.sectionRelative(pos.getW());
+		return section.getBlockState(sectionX, sectionY, sectionZ, relativeW);
 	}
 
 	@Overwrite
@@ -71,8 +68,8 @@ class FilteredSectionCacheMixin implements FilteredSectionCache4 {
 	private @Nullable LevelChunkSection getOrLoad(int sectionX, int sectionY, int sectionZ, int sectionW) {
 		final int hash = this.getHash(sectionX, sectionY, sectionZ, sectionW);
 		FilteredSectionCache.CacheEntry cacheEntry = this.sectionCache[hash];
-		if (cacheEntry == null || cacheEntry.sectionX() != sectionX || cacheEntry.sectionY() != sectionY || cacheEntry.sectionZ() != sectionZ || FilteredSectionCache4.CacheEntry.as(cacheEntry).sectionW() != sectionW) {
-			final ChunkAccess chunk = ((LevelReader4) this.level).getChunk(sectionX, sectionZ, sectionW);
+		if (cacheEntry == null || cacheEntry.sectionX() != sectionX || cacheEntry.sectionY() != sectionY || cacheEntry.sectionZ() != sectionZ || cacheEntry.sectionW() != sectionW) {
+			final ChunkAccess chunk = this.level.getChunk(sectionX, sectionZ, sectionW);
 			final LevelChunkSection section = chunk.getSection(chunk.getSectionIndexFromSectionY(sectionY));
 			cacheEntry = FilteredSectionCache4.CacheEntry.of(section.maybeHas(this.statePredicate) ? section : null, sectionX, sectionY, sectionZ, sectionW);
 			this.sectionCache[hash] = cacheEntry;

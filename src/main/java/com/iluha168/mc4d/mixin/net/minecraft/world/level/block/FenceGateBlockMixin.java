@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.com.mojang.math.OctahedralGroup4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.Block4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -80,7 +79,6 @@ public abstract class FenceGateBlockMixin {
 		@Local(name = "pos") BlockPos pos,
 		@Local(name = "axis") Direction.Axis axis
 	) {
-		BlockPos4 pos4 = (BlockPos4) pos;
-		return original || axis == Direction4.Axis.W && (this.isWall(level.getBlockState(pos4.kata())) || this.isWall(level.getBlockState(pos4.ana())));
+		return original || axis == Direction4.Axis.W && (this.isWall(level.getBlockState(pos.kata())) || this.isWall(level.getBlockState(pos.ana())));
 	}
 }

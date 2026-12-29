@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.GeyserEruptionParticle;
 import net.minecraft.client.particle.Particle;
@@ -31,7 +29,7 @@ abstract class GeyserEruptionParticleMixin extends ParticleMixin {
 		target = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
 	))
 	void tick(ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, this.w(), xd, yd, zd, this.wa);
+		instance.addParticle(particle, x, y, z, this.w(), xd, yd, zd, this.wa);
 	}
 
 	@Mixin(GeyserEruptionParticle.Provider.class)
@@ -40,7 +38,7 @@ abstract class GeyserEruptionParticleMixin extends ParticleMixin {
 		public @Nullable Particle createParticle(GeyserParticleOptions options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
 			//noinspection DataFlowIssue
-			((Particle4) particle).init_finish(w, xAux, yAux, zAux, wAux);
+			particle.init_finish(w, xAux, yAux, zAux, wAux);
 			return particle;
 		}
 	}

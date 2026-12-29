@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.world.level.levelgen.synth.Noise;
 import org.jspecify.annotations.NonNull;
 
@@ -13,9 +14,9 @@ public interface Noise4 {
 	}
 
 	/** {@link Noise#get(double, double)} */
-	float get4(double x, double z, double w);
+	default float get4(double x, double z, double w) { throw Err4.unimplemented(); }
 
-	float get(double x, double y, double z, double w);
+	default float get(double x, double y, double z, double w) { throw Err4.unimplemented(); }
 
 	// TODO addToVolume
 }

@@ -187,6 +187,7 @@
     "net.minecraft.world.level.ChunkPosMixin",
     "net.minecraft.world.level.CollisionGetterMixin",
     "net.minecraft.world.level.EntityGetterMixin",
+    "net.minecraft.world.level.LevelAccessorMixin",
     "net.minecraft.world.level.LevelMixin",
     "net.minecraft.world.level.LevelReaderMixin",
     "net.minecraft.world.level.SignalGetterMixin",

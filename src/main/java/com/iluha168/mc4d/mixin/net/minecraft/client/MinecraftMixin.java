@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client;
 
-import com.iluha168.mc4d.api.net.minecraft.client.multiplayer.ClientLevel4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -25,7 +23,7 @@ class MinecraftMixin {
 	))
 	void tick_animateTick(ClientLevel instance, int xt, int yt, int zt) {
 		assert this.player != null;
-		((ClientLevel4) instance).animateTick(xt, yt, zt, ((Entity4) this.player).getBlockW());
+		instance.animateTick(xt, yt, zt, this.player.getBlockW());
 	}
 
 	// TODO the rest

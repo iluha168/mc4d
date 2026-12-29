@@ -54,8 +54,7 @@ class LevelChunkSectionMixin implements LevelChunkSection4 {
 	}
 	@Override
 	public BlockState getBlockState(int sectionX, int sectionY, int sectionZ, int sectionW) {
-		//noinspection unchecked
-		return ((PalettedContainer4<BlockState>) this.states).get(sectionX, sectionY, sectionZ, sectionW);
+		return this.states.get(sectionX, sectionY, sectionZ, sectionW);
 	}
 
 	@Overwrite
@@ -64,8 +63,7 @@ class LevelChunkSectionMixin implements LevelChunkSection4 {
 	}
 	@Override
 	public FluidState getFluidState(int sectionX, int sectionY, int sectionZ, int sectionW) {
-		//noinspection unchecked
-		return ((PalettedContainer4<BlockState>) this.states).get(sectionX, sectionY, sectionZ, sectionW).getFluidState();
+		return this.states.get(sectionX, sectionY, sectionZ, sectionW).getFluidState();
 	}
 
 	@Overwrite
@@ -79,9 +77,9 @@ class LevelChunkSectionMixin implements LevelChunkSection4 {
 	}
 	@Override
 	public BlockState setBlockState(int sectionX, int sectionY, int sectionZ, int sectionW, BlockState state, boolean checkThreading) {
-		@SuppressWarnings("unchecked") BlockState previous = checkThreading
-			? ((PalettedContainer4<BlockState>) this.states).getAndSet(sectionX, sectionY, sectionZ, sectionW, state)
-			: ((PalettedContainer4<BlockState>) this.states).getAndSetUnchecked(sectionX, sectionY, sectionZ, sectionW, state);
+		BlockState previous = checkThreading
+			? this.states.getAndSet(sectionX, sectionY, sectionZ, sectionW, state)
+			: this.states.getAndSetUnchecked(sectionX, sectionY, sectionZ, sectionW, state);
 
 		// Neo: Fix MC-232360 for modded blocks (Makes modded isAir blocks not be replaced with Blocks.AIR in all-air chunk sections)
 		if (!previous.isEmpty()) {

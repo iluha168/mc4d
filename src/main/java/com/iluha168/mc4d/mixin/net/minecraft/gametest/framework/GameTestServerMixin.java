@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.gametest.framework;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.gametest.framework.GameTestServer4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -40,7 +39,7 @@ class GameTestServerMixin implements GameTestServer4 {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos startTests_startPos(BlockPos startPos, @Local(name = "random") RandomSource random) {
-		Vec4i.setW(startPos, random.nextIntBetweenInclusive(-GameTestServer4.TEST_POSITION_RANGE, GameTestServer4.TEST_POSITION_RANGE));
+		startPos.setW(random.nextIntBetweenInclusive(-GameTestServer4.TEST_POSITION_RANGE, GameTestServer4.TEST_POSITION_RANGE));
 		return startPos;
 	}
 	@Redirect(method = "startTests", at = @At(

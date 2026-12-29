@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -25,7 +23,7 @@ class PotentSulfurBlockMixin {
 		Level level, RandomSource random, double x, double y, double z,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		spawnBubbleParticlesAt(level, random, x, y, z, Vec4i.getW(pos));
+		spawnBubbleParticlesAt(level, random, x, y, z, pos.getW());
 	}
 
 	@Overwrite
@@ -35,7 +33,7 @@ class PotentSulfurBlockMixin {
 	}
 	@Unique
 	private static void spawnBubbleParticlesAt(Level level, RandomSource random, double x, double y, double z, double w) {
-		((Level4) level).addAlwaysVisibleParticle(
+		level.addAlwaysVisibleParticle(
 			ParticleTypes.SULFUR_BUBBLES,
 			x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(), w + random.nextFloat(),
 			0.0, 0.0, 0.0, 0.0

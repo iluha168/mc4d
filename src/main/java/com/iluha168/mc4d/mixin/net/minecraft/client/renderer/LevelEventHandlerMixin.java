@@ -1,9 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.util.BlockUtil4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -36,7 +33,7 @@ class LevelEventHandlerMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(name = "random") RandomSource random
 	) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, Vec4i.getW(pos) + random.nextDouble(), xd, yd, zd, zd);
+		instance.addParticle(particle, x, y, z, pos.getW() + random.nextDouble(), xd, yd, zd, zd);
 	}
 	@Definition(id = "addParticle", method = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V")
 	@Definition(id = "SMOKE", field = "Lnet/minecraft/core/particles/ParticleTypes;SMOKE:Lnet/minecraft/core/particles/SimpleParticleType;")
@@ -50,9 +47,9 @@ class LevelEventHandlerMixin {
 		@Local(name = "random") RandomSource random
 	) {
 		final double w = eventType == 1502
-			? Vec4i.getW(pos) + random.nextDouble() * 0.6 + 0.2 // REDSTONE_TORCH_BURNOUT
-			: Vec4i.getW(pos) + (5.0 + random.nextDouble() * 6.0) / 16.0; // END_PORTAL_FRAME_FILL
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w, xd, yd, zd, zd);
+			? pos.getW() + random.nextDouble() * 0.6 + 0.2 // REDSTONE_TORCH_BURNOUT
+			: pos.getW() + (5.0 + random.nextDouble() * 6.0) / 16.0; // END_PORTAL_FRAME_FILL
+		instance.addParticle(particle, x, y, z, w, xd, yd, zd, zd);
 	}
 
 	// TODO levelEvent
@@ -80,8 +77,8 @@ class LevelEventHandlerMixin {
 		@Local(name = "randomDistance") double randomDistance
 	) {
 		final float velocityW = (random.nextFloat() - 0.5F) * 0.2F;
-		final double w = Mth.lerp(randomDistance, Vec4i.getW(toPos), Vec4i.getW(pos)) + (random.nextDouble() - 0.5) + 0.5;
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w, xd, yd, zd, velocityW);
+		final double w = Mth.lerp(randomDistance, toPos.getW(), pos.getW()) + (random.nextDouble() - 0.5) + 0.5;
+		instance.addParticle(particle, x, y, z, w, xd, yd, zd, velocityW);
 	}
 
 	@Definition(id = "normalZ", local = @Local(type = int.class, name = "normalZ"))
@@ -92,7 +89,7 @@ class LevelEventHandlerMixin {
 		@Local(name = "direction") Direction direction,
 		@Share("normalW") LocalIntRef normalW
 	) {
-		normalW.set(Direction4.as(direction).getStepW());
+		normalW.set(direction.getStepW());
 	}
 	@Redirect(method = "shootParticles", at = @At(
 		value = "INVOKE",
@@ -110,11 +107,11 @@ class LevelEventHandlerMixin {
 		final int normalW = normalWRef.get();
 		x += (random.nextDouble() - 0.5) * normalW * 0.5;
 		z += (random.nextDouble() - 0.5) * normalW * 0.5;
-		final double w = Vec4i.getW(pos) + normalW * 0.6 + 0.5 + normalW * 0.01
+		final double w = pos.getW() + normalW * 0.6 + 0.5 + normalW * 0.01
 			+ (random.nextDouble() - 0.5) * normalX * 0.5
 			+ (random.nextDouble() - 0.5) * normalZ * 0.5;
 		final double velocityW = normalW * pow + random.nextGaussian() * 0.01;
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w, xd, yd, zd, velocityW);
+		instance.addParticle(particle, x, y, z, w, xd, yd, zd, velocityW);
 	}
 
 	// TODO potionSplashParticles

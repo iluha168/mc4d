@@ -32,7 +32,7 @@ class VariantMixin implements Variant4 {
 
 	@Inject(method = "resolveDependencies", at = @At("TAIL"))
 	void resolveDependencies(ResolvableModel.Resolver resolver, CallbackInfo ci) {
-		final List<Variant4.WRangeModel> slices = Variant4.SimpleModelState.as(this.modelState).wRangeModels();
+		final List<Variant4.WRangeModel> slices = this.modelState.wRangeModels();
 		if (slices != null)
 			for (final Variant4.WRangeModel slice : slices)
 				resolver.markDependency(slice.model());
@@ -59,7 +59,7 @@ class VariantMixin implements Variant4 {
 						Quadrant.CODEC.optionalFieldOf("z", Quadrant.R0).forGetter(Variant.SimpleModelState::z),
 						Codec.BOOL.optionalFieldOf("uvlock", false).forGetter(Variant.SimpleModelState::uvLock),
 						Variant4.W_RANGES_CODEC.optionalFieldOf("w")
-							.forGetter(state -> Optional.ofNullable(Variant4.SimpleModelState.as(state).wRangeModels()))
+							.forGetter(state -> Optional.ofNullable(state.wRangeModels()))
 					)
 					.apply(i, (x, y, z, uvLock, w) -> {
 						final Variant.SimpleModelState state = new Variant.SimpleModelState(x, y, z, uvLock);

@@ -3,7 +3,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ChunkTrackingView4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.SectionOcclusionGraph;
@@ -40,8 +39,8 @@ class SectionOcclusionGraphMixin {
 	) {
 		final int renderSectionOriginW = SectionPos.sectionToBlockCoord(SectionPos4.w(sectionNode));
 		final boolean maxW = direction.getAxis() == Direction4.Axis.W
-			? Vec4i.getW(cameraSectionCenter) > renderSectionOriginW
-			: Vec4i.getW(cameraSectionCenter) < renderSectionOriginW;
+			? cameraSectionCenter.getW() > renderSectionOriginW
+			: cameraSectionCenter.getW() < renderSectionOriginW;
 		final double w = renderSectionOriginW + (maxW ? 16 : 0);
 		return BlockPos4.containing(x, y, z, w);
 	}

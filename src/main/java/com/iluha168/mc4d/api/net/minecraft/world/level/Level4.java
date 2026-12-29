@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * All {@link net.minecraft.world.level.Level} instances implement {@link Level4}.
  */
-public interface Level4 {
+public interface Level4 extends LevelAccessor4 {
 	int MAX_LEVEL_SIZE = 100000;
 
 	LevelChunk getChunk(int chunkX, int chunkZ, int chunkW);

@@ -35,7 +35,7 @@ class MinecraftServerMixin implements MinecraftServer4 {
 
 		@Inject(method = "moveTo", at = @At("TAIL"))
 		void moveTo(ResourceKey<Level> dimension, ChunkPos centerChunk, CallbackInfo ci) {
-			this.centerChunkW = ChunkPos4.as(centerChunk).w();
+			this.centerChunkW = centerChunk.w();
 		}
 
 		@Overwrite
@@ -67,7 +67,7 @@ class MinecraftServerMixin implements MinecraftServer4 {
 	))
 	private static ChunkPos setInitialSpawn_getSpawnPosInChunk(ChunkPos chunkPos, @Local(name = "spawnChunk") ChunkPos spawnChunk) {
 		// TODO spawnChunk.w() + wChunkOffset <-- need to add W offsets
-		ChunkPos4.as(chunkPos).setW(ChunkPos4.as(spawnChunk).w());
+		chunkPos.setW(spawnChunk.w());
 		return chunkPos;
 	}
 

@@ -1,11 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundMoveEntityPacket4;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundRotateHeadPacket4;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.VecDelta4;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ServerEntity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -87,10 +83,9 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 
 	@Inject(method = "<init>", at = @At("TAIL"))
 	void init(CallbackInfo ci) {
-		final Entity4 entity4 = (Entity4) this.entity;
-		this.lastSentWRot = Mth.packDegrees(entity4.getWRot());
-		this.lastSentVRot = Mth.packDegrees(entity4.getVRot());
-		this.lastSentWHeadRot = Mth.packDegrees(entity4.getWHeadRot());
+		this.lastSentWRot = Mth.packDegrees(this.entity.getWRot());
+		this.lastSentVRot = Mth.packDegrees(this.entity.getVRot());
+		this.lastSentWHeadRot = Mth.packDegrees(this.entity.getWHeadRot());
 	}
 
 	@Definition(id = "packDegrees", method = "Lnet/minecraft/util/Mth;packDegrees(F)B")
@@ -102,9 +97,8 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 		@Share("wRotn") LocalByteRef wRotn,
 		@Share("vRotn") LocalByteRef vRotn
 	) {
-		final Entity4 entity4 = (Entity4) this.entity;
-		wRotn.set(Mth.packDegrees(entity4.getWRot()));
-		vRotn.set(Mth.packDegrees(entity4.getVRot()));
+		wRotn.set(Mth.packDegrees(this.entity.getWRot()));
+		vRotn.set(Mth.packDegrees(this.entity.getVRot()));
 		return xRotn;
 	}
 	@Definition(id = "abs", method = "Ljava/lang/Math;abs(I)I")
@@ -157,14 +151,14 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 		target = "Lnet/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket;yHeadRot()F"
 	))
 	void sendChanges_lastSentWHeadRotOnPositionSync(CallbackInfo ci, @Local(name = "positionSyncPacket") ClientboundEntityPositionSyncPacket positionSyncPacket) {
-		this.lastSentWHeadRot = Mth.packDegrees(ClientboundEntityPositionSyncPacket4.as(positionSyncPacket).wHeadRot());
+		this.lastSentWHeadRot = Mth.packDegrees(positionSyncPacket.wHeadRot());
 	}
 	@Definition(id = "abs", method = "Ljava/lang/Math;abs(I)I")
 	@Definition(id = "lastSentYHeadRot", field = "Lnet/minecraft/server/level/ServerEntity;lastSentYHeadRot:B")
 	@Expression("abs(? - this.lastSentYHeadRot) >= 1")
 	@ModifyExpressionValue(method = "sendChanges", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean sendChanges_lastSentWHeadRotOnSend(boolean original, @Share("wHeadRot") LocalByteRef wHeadRot) {
-		wHeadRot.set(Mth.packDegrees(((Entity4) this.entity).getWHeadRot()));
+		wHeadRot.set(Mth.packDegrees(this.entity.getWHeadRot()));
 		return original || Math.abs(wHeadRot.get() - this.lastSentWHeadRot) >= 1;
 	}
 	@ModifyExpressionValue(method = "sendChanges", at = @At(
@@ -172,7 +166,7 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 		target = "(Lnet/minecraft/world/entity/Entity;B)Lnet/minecraft/network/protocol/game/ClientboundRotateHeadPacket;"
 	))
 	ClientboundRotateHeadPacket sendChanges_ClientboundRotateHeadPacket(ClientboundRotateHeadPacket packet, @Share("wHeadRot") LocalByteRef wHeadRot) {
-		((ClientboundRotateHeadPacket4) packet).setWHeadRotPacked(wHeadRot.get());
+		packet.setWHeadRotPacked(wHeadRot.get());
 		this.lastSentWHeadRot = wHeadRot.get();
 		return packet;
 	}
@@ -216,7 +210,7 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 		@Local(argsOnly = true, name = "delta") VecDelta delta
 	) {
 		if (this.entity instanceof ItemEntity) {
-			final boolean hasDeltaW = VecDelta4.as(delta).hasDeltaW();
+			final boolean hasDeltaW = delta.hasDeltaW();
 			final boolean losesW = VecDeltaCodec.encodingPrecisionLoss(((Vec4) pos).w) != 0.0;
 			if (this.entity.verticalCollision && hasDeltaW && losesW) {
 				return true;
@@ -248,7 +242,6 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 			boolean positionChanged = this.positionCodec.delta(currentPosition).lengthSqr() >= TOLERANCE_LEVEL_POSITION;
 			boolean shouldSendPosition = positionChanged || this.tickCount % FORCED_POS_UPDATE_PERIOD == 0;
 			if (shouldSendPosition || shouldSendRotation || diff > AABB4.EPSILON) {
-				Entity4 entity4 = (Entity4) this.entity;
 				this.synchronizer
 					.sendToTrackingPlayers(
 						new ClientboundMoveMinecartPacket(
@@ -256,7 +249,7 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 							List.of(
 								NewMinecartBehavior4.MinecartStep.from(
 									this.entity.position(), this.entity.getDeltaMovement(),
-									this.entity.getYRot(), this.entity.getXRot(), entity4.getWRot(), entity4.getVRot(),
+									this.entity.getYRot(), this.entity.getXRot(), this.entity.getWRot(), this.entity.getVRot(),
 									1.0F
 								)
 							)

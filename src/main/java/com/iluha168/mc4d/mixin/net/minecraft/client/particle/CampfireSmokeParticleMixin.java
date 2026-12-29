@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -38,7 +37,7 @@ abstract class CampfireSmokeParticleMixin extends SingleQuadParticleMixin {
 	))
 	void tick_move(CampfireSmokeParticle instance, double x, double y, double z) {
 		this.wd += this.random.nextFloat() / 5000.0F * (this.random.nextBoolean() ? 1 : -1);
-		((Particle4) instance).move(x, y, z, this.wd);
+		instance.move(x, y, z, this.wd);
 	}
 
 	@Mixin(targets = {
@@ -50,7 +49,7 @@ abstract class CampfireSmokeParticleMixin extends SingleQuadParticleMixin {
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
 			//noinspection DataFlowIssue
-			((Particle4) particle).init_finish(w, xAux, yAux, zAux, wAux);
+			particle.init_finish(w, xAux, yAux, zAux, wAux);
 			return particle;
 		}
 	}

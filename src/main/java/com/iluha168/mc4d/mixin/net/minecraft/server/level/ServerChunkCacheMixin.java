@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ServerChunkCache4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk.ChunkSourceMixin;
@@ -238,7 +237,7 @@ class ServerChunkCacheMixin extends ChunkSourceMixin implements ServerChunkCache
 		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
 	))
 	long blockChanged(int x, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		int wc = SectionPos.blockToSectionCoord(Vec4i.getW(pos));
+		int wc = SectionPos.blockToSectionCoord(pos.getW());
 		return ChunkPos4.pack(x, z, wc);
 	}
 }

@@ -1,9 +1,5 @@
 package com.iluha168.mc4d.mixin.net.neoforged.neoforge.common;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -31,8 +27,8 @@ class CommonHooksMixin {
 		@Local(argsOnly = true, name = "entity") LivingEntity entity,
 		@Local(name = "vec3") Vec3 movement
 	) {
-		final double w = ((Entity4) entity).getW() + entity.getRandom().nextDouble() - entity.getRandom().nextDouble();
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, ((Vec4) movement).w);
+		final double w = entity.getW() + entity.getRandom().nextDouble() - entity.getRandom().nextDouble();
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, ((Vec4) movement).w);
 	}
 
 	@Redirect(method = "dispenseUseOnContext", at = @At(
@@ -40,6 +36,6 @@ class CommonHooksMixin {
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
 	private static Vec3 dispenseUseOnContext(double x, double y, double z, @Local(name = "pos") BlockPos pos, @Local(name = "blockFace") Direction blockFace) {
-		return new Vec4(x, y, z, Vec4i.getW(pos) + 0.5 + Direction4.as(blockFace).getStepW() * 0.5);
+		return new Vec4(x, y, z, pos.getW() + 0.5 + blockFace.getStepW() * 0.5);
 	}
 }

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.Direction;
@@ -19,7 +18,7 @@ class CommandBlockEntityMixin {
 			target = "(FF)Lnet/minecraft/world/phys/Vec2;"
 		))
 		Vec2 createCommandSourceStack(float x, float y, @Local(name = "facing") Direction facing) {
-			return new RotationVec(x, y, Direction4.as(facing).toWRot(), 0.0F);
+			return new RotationVec(x, y, facing.toWRot(), 0.0F);
 		}
 	}
 }

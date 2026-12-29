@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.server.commands;
 
+import com.iluha168.mc4d.util.Err4;
 import org.jetbrains.annotations.ApiStatus;
 
 /**
@@ -7,13 +8,13 @@ import org.jetbrains.annotations.ApiStatus;
  */
 public interface ForceLoadCommand4 {
 	/**
-	 * Implemented by {@link ForceLoadCommand.ForceLoadParams}.
+	 * Implemented by {@code ForceLoadCommand.ForceLoadParams}, which is private.
 	 */
 	interface ForceLoadParams {
 		@ApiStatus.Internal
-		void setMinChunkW(int minChunkW);
+		default void setMinChunkW(int minChunkW) { throw Err4.unimplemented(); }
 
 		@ApiStatus.Internal
-		void setMaxChunkW(int maxChunkW);
+		default void setMaxChunkW(int maxChunkW) { throw Err4.unimplemented(); }
 	}
 }

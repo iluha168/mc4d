@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.Block4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
 import net.minecraft.world.level.block.ShelfMushroomBlock;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,6 +21,6 @@ class ShelfMushroomBlockMixin {
 		target = "Lnet/minecraft/world/phys/shapes/VoxelShape;move(DDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
 	))
 	private static VoxelShape SHAPES_move(VoxelShape shape, double dx, double dy, double dz) {
-		return ((VoxelShape4) shape).move(dx, dy, dz, dx);
+		return shape.move(dx, dy, dz, dx);
 	}
 }

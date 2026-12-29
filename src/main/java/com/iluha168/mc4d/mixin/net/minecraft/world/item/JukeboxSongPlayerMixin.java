@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.item;
 
-import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.particles.ParticleOptions;
@@ -22,6 +21,6 @@ class JukeboxSongPlayerMixin {
 		int count, double xDist, double yDist, double zDist, double speed,
 		@Local(name = "pos") Vec3 pos
 	) {
-		return ((ServerLevel4) instance).sendParticles(particle, x, y, z, ((Vec4) pos).w, count, xDist, yDist, zDist, zDist, speed);
+		return instance.sendParticles(particle, x, y, z, ((Vec4) pos).w, count, xDist, yDist, zDist, zDist, speed);
 	}
 }

@@ -3,9 +3,7 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.lighting;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.DataLayer4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.lighting.ChunkSkyLightSources4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.lighting.LightEngine4;
 import com.iluha168.mc4d.util.Err4;
@@ -70,7 +68,7 @@ class SkyLightEngineMixin {
 	@Unique
 	private int getLowestSourceY(int x, int z, int w, int defaultValue) {
 		ChunkSkyLightSources sources = this.getChunkSources(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z), SectionPos.blockToSectionCoord(w));
-		return sources == null ? defaultValue : ((ChunkSkyLightSources4) sources).getLowestSourceY(SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w));
+		return sources == null ? defaultValue : sources.getLowestSourceY(SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w));
 	}
 
 	@Overwrite
@@ -272,14 +270,14 @@ class SkyLightEngineMixin {
 	@Expression("this.getChunkSources(?, ?)")
 	@Redirect(method = { "setLightEnabled", "propagateLightSources" }, at = @At("MIXINEXTRAS:EXPRESSION"))
 	ChunkSkyLightSources setLightEnabled_getChunkSources(SkyLightEngine This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return this.getChunkSources(chunkX, chunkZ, ChunkPos4.as(pos).w());
+		return this.getChunkSources(chunkX, chunkZ, pos.w());
 	}
 	@Redirect(method = { "setLightEnabled", "propagateLightSources" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/SectionPos;getZeroNode(II)J"
 	))
 	long setLightEnabled_getZeroNode(int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return SectionPos4.getZeroNode(x, z, ChunkPos4.as(pos).w());
+		return SectionPos4.getZeroNode(x, z, pos.w());
 	}
 
 	@Definition(id = "eastSources", local = @Local(type = ChunkSkyLightSources.class, name = "eastSources"))
@@ -290,7 +288,7 @@ class SkyLightEngineMixin {
 		@Share("kataSources") LocalRef<ChunkSkyLightSources> kataSources,
 		@Share("anaSources") LocalRef<ChunkSkyLightSources> anaSources
 	) {
-		final int w = ChunkPos4.as(pos).w();
+		final int w = pos.w();
 		kataSources.set(Objects.requireNonNullElse(this.getChunkSources(pos.x(), pos.z(), w - 1), this.emptyChunkSources));
 		anaSources .set(Objects.requireNonNullElse(this.getChunkSources(pos.x(), pos.z(), w + 1), this.emptyChunkSources));
 	}
@@ -298,7 +296,7 @@ class SkyLightEngineMixin {
 	@Expression("sectionMinZ = @(?)")
 	@Inject(method = "propagateLightSources", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void propagateLightSources_sectionMinW(ChunkPos pos, CallbackInfo ci, @Share("sectionMinW") LocalIntRef sectionMinW) {
-		sectionMinW.set(SectionPos.sectionToBlockCoord(ChunkPos4.as(pos).w()));
+		sectionMinW.set(SectionPos.sectionToBlockCoord(pos.w()));
 	}
 	@Definition(id = "x", local = @Local(type = int.class, name = "x"))
 	@Expression("x = @(0)")
@@ -306,7 +304,6 @@ class SkyLightEngineMixin {
 	void propagateLightSources_w(ChunkPos pos, CallbackInfo ci, @Share("w") LocalIntRef w) {
 		w.set(0);
 	}
-	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "x", local = @Local(type = int.class, name = "x"))
 	@Expression("x = x + @(1)")
 	@ModifyExpressionValue(method = "propagateLightSources", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -321,7 +318,7 @@ class SkyLightEngineMixin {
 		target = "Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;getLowestSourceY(II)I"
 	))
 	int propagateLightSources_getLowestSourceY(ChunkSkyLightSources sources, int x, int z, @Share("w") LocalIntRef w){
-		return ((ChunkSkyLightSources4) sources).getLowestSourceY(x, z, w.get());
+		return sources.getLowestSourceY(x, z, w.get());
 	}
 	@Definition(id = "neighborLowestSourceY", local = @Local(type = int.class, name = "neighborLowestSourceY"))
 	@Expression("neighborLowestSourceY = @(?)")
@@ -339,11 +336,11 @@ class SkyLightEngineMixin {
 	) {
 		kataLowestSourceY.set(w.get() == 0
 			? kataSources.get().getLowestSourceY(x, z, SectionPos.SECTION_SIZE - 1)
-			: ((ChunkSkyLightSources4) sources).getLowestSourceY(x, z, w.get() - 1)
+			: sources.getLowestSourceY(x, z, w.get() - 1)
 		);
 		anaLowestSourceY.set(w.get() == SectionPos.SECTION_SIZE - 1
 			? anaSources.get().getLowestSourceY(x, z, 0)
-			: ((ChunkSkyLightSources4) sources).getLowestSourceY(x, z, w.get() + 1)
+			: sources.getLowestSourceY(x, z, w.get() + 1)
 		);
 		return Math.max(neighborXZLowestSourceY, Math.max(kataLowestSourceY.get(), anaLowestSourceY.get()));
 	}
@@ -352,7 +349,7 @@ class SkyLightEngineMixin {
 		target = "Lnet/minecraft/world/level/chunk/DataLayer;set(IIII)V"
 	))
 	void propagateLightSources_dataLayerSet(DataLayer dataLayer, int x, int y, int z, int val, @Share("w") LocalIntRef w) {
-		((DataLayer4) dataLayer).set(x, y, z, w.get(), val);
+		dataLayer.set(x, y, z, w.get(), val);
 	}
 	@Redirect(method = "propagateLightSources", at = @At(
 		value = "INVOKE",

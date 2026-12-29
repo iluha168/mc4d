@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.trunkplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -27,7 +26,7 @@ abstract class GiantTrunkPlacerMixin extends TrunkPlacerMixin {
 	))
 	private static void placeTrunk_placeBelowTrunkBlock(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, BlockPos pos, TreeFeature tree, Operation<Void> original) {
 		original.call(level, trunkSetter, random, pos, tree);
-		original.call(level, trunkSetter, random, ((BlockPos4) pos).ana(), tree);
+		original.call(level, trunkSetter, random, pos.ana(), tree);
 	}
 	@Redirect(method = "placeTrunk", at = @At(
 		value = "INVOKE",
@@ -54,7 +53,7 @@ abstract class GiantTrunkPlacerMixin extends TrunkPlacerMixin {
 		WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random,
 		BlockPos.MutableBlockPos trunkPos, TreeFeature tree, BlockPos treePos, int x, int y, int z, int w
 	) {
-		((BlockPos4.MutableBlockPos) trunkPos).setWithOffset(treePos, x, y, z, w);
+		trunkPos.setWithOffset(treePos, x, y, z, w);
 		this.placeLogIfFree(level, trunkSetter, random, trunkPos, tree);
 	}
 }

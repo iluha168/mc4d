@@ -1,9 +1,7 @@
 package com.iluha168.mc4d.util.client;
 
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.block.BlockAndTintGetter4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.block.dispatch.Variant4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRegion4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import it.unimi.dsi.fastutil.floats.FloatRBTreeSet;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -76,9 +74,9 @@ public class WRangeVariant implements DynamicBlockStateModel {
 	}
 
 	private @NonNull BlockStateModelPart partAt(@NonNull BlockAndTintGetter level, @NonNull BlockPos pos) {
-		final int blockW = Vec4i.getW(pos);
+		final int blockW = pos.getW();
 		// camera's W relative to block pos, scaled to [0;W_SCALE) per block.
-		final double localW = (((BlockAndTintGetter4) level).cameraW() - blockW) * Variant4.W_SCALE;
+		final double localW = (level.cameraW() - blockW) * Variant4.W_SCALE;
 		for (int i = 0; i < this.parts.length; i++)
 			if (localW >= this.edges[i] && localW < this.edges[i + 1]) {
 				if (level instanceof RenderSectionRegion4 region) {

@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.resources.sounds;
 
 import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SimpleSoundInstance4;
-import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SoundInstance4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -23,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 class SimpleSoundInstanceMixin extends AbstractSoundInstanceMixin implements SimpleSoundInstance4 {
 	@Inject(method = "<init>(Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFLnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)V", at = @At("TAIL"))
 	void init(SoundEvent sound, SoundSource source, float volume, float pitch, RandomSource random, BlockPos pos, CallbackInfo ci) {
-		this.setW(Vec4i.getW(pos) + 0.5);
+		this.setW(pos.getW() + 0.5);
 	}
 
 	@ModifyExpressionValue(method = { "forUI(Lnet/minecraft/core/Holder;FF)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;", "forPreview(Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;F)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;", "forMusic", "forLocalAmbience" }, at = @At(
@@ -31,7 +29,7 @@ class SimpleSoundInstanceMixin extends AbstractSoundInstanceMixin implements Sim
 		target = "(Lnet/minecraft/resources/Identifier;Lnet/minecraft/sounds/SoundSource;FFLnet/minecraft/util/RandomSource;ZILnet/minecraft/client/resources/sounds/SoundInstance$Attenuation;DDDZ)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;"
 	))
 	private static SimpleSoundInstance forUI(SimpleSoundInstance original) {
-		((SoundInstance4) original).setW(0.0);
+		original.setW(0.0);
 		return original;
 	}
 
@@ -41,7 +39,7 @@ class SimpleSoundInstanceMixin extends AbstractSoundInstanceMixin implements Sim
 	))
 	private static SimpleSoundInstance forJukeboxSong(SimpleSoundInstance original, @Local(argsOnly = true, name = "pos") Vec3 pos) {
 		if (!(pos instanceof Vec4 pos4)) throw Err4.container3();
-		((SoundInstance4) original).setW(pos4.w);
+		original.setW(pos4.w);
 		return original;
 	}
 

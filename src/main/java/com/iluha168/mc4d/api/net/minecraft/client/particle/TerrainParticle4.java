@@ -12,7 +12,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Implemented by {@link TerrainParticle}.
  */
-public interface TerrainParticle4 {
+public interface TerrainParticle4 extends Particle4 {
 	static TerrainParticle from(
 		ClientLevel level,
 		double x, double y, double z, double w,
@@ -29,7 +29,7 @@ public interface TerrainParticle4 {
 		BlockState blockState, BlockPos pos
 	) {
 		TerrainParticle particle = new TerrainParticle(level, x, y, z, xa, ya, za, blockState, pos);
-		((Particle4) particle).init_finish(w, xa, ya, za, wa);
+		particle.init_finish(w, xa, ya, za, wa);
 		return particle;
 	}
 

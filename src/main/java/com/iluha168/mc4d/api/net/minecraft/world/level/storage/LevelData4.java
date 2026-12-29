@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.storage;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -16,30 +17,19 @@ public interface LevelData4 {
 	 * Implemented by {@link LevelData.RespawnData}.
 	 */
 	interface RespawnData {
-		float wRot();
+		default float wRot() { throw Err4.unimplemented(); }
 		@ApiStatus.Internal
-		void setWRot(float wRot);
+		default void setWRot(float wRot) { throw Err4.unimplemented(); }
 
-		float vRot();
+		default float vRot() { throw Err4.unimplemented(); }
 		@ApiStatus.Internal
-		void setVRot(float vRot);
+		default void setVRot(float vRot) { throw Err4.unimplemented(); }
 
-		static RespawnData as(LevelData.RespawnData respawnData) {
-			return (RespawnData) (Object) respawnData;
-		}
-
-		static float wRot(LevelData.RespawnData respawnData) {
-			return LevelData4.RespawnData.as(respawnData).wRot();
-		}
-		static float vRot(LevelData.RespawnData respawnData) {
-			return LevelData4.RespawnData.as(respawnData).vRot();
-		}
 
 		static LevelData.RespawnData from(GlobalPos globalPos, float yaw, float pitch, float wRot, float vRot) {
 			final LevelData.RespawnData respawnData = new LevelData.RespawnData(globalPos, yaw, pitch);
-			final RespawnData respawnData4 = RespawnData.as(respawnData);
-			respawnData4.setWRot(wRot);
-			respawnData4.setVRot(vRot);
+			respawnData.setWRot(wRot);
+			respawnData.setVRot(vRot);
 			return respawnData;
 		}
 

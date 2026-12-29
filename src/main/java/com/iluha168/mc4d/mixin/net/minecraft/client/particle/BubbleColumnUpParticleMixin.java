@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.BubbleColumnUpParticle;
@@ -32,7 +30,7 @@ abstract class BubbleColumnUpParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/client/multiplayer/ClientLevel;addAlwaysVisibleParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
 	))
 	void tick_addAlwaysVisibleParticle(ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd) {
-		((Level4) instance).addAlwaysVisibleParticle(particle, x, y, z, this.w(), xd, yd, zd, zd);
+		instance.addAlwaysVisibleParticle(particle, x, y, z, this.w(), xd, yd, zd, zd);
 	}
 
 	@Mixin(BubbleColumnUpParticle.Provider.class)
@@ -51,7 +49,7 @@ abstract class BubbleColumnUpParticleMixin extends SingleQuadParticleMixin {
 		@Override
 		public @Nullable Particle createParticle(BubbleColumnUpParticleOptions options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final BubbleColumnUpParticle particle = new BubbleColumnUpParticle(level, x, y, z, xAux, yAux, zAux, this.sprite.get(random), options.popChance());
-			((Particle4) particle).init_finish(w, xAux, yAux, zAux, wAux);
+			particle.init_finish(w, xAux, yAux, zAux, wAux);
 			return particle;
 		}
 	}

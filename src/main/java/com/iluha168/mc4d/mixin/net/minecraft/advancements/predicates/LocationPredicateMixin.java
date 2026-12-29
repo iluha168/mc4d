@@ -71,7 +71,7 @@ class LocationPredicateMixin implements LocationPredicate4 {
 	}
 	@Override
 	public boolean matches(ServerLevel level, double x, double y, double z, double w) {
-		if (this.position.isPresent() && !LocationPredicate4.PositionPredicate.as(this.position.get()).matches(x, y, z, w)) {
+		if (this.position.isPresent() && !this.position.get().matches(x, y, z, w)) {
 			return false;
 		}
 		if (this.dimension.isPresent() && this.dimension.get() != level.dimension()) {
@@ -160,7 +160,7 @@ class LocationPredicateMixin implements LocationPredicate4 {
 						MinMaxBounds.Doubles.CODEC.optionalFieldOf("x", MinMaxBounds.Doubles.ANY).forGetter(LocationPredicate.PositionPredicate::x),
 						MinMaxBounds.Doubles.CODEC.optionalFieldOf("y", MinMaxBounds.Doubles.ANY).forGetter(LocationPredicate.PositionPredicate::y),
 						MinMaxBounds.Doubles.CODEC.optionalFieldOf("z", MinMaxBounds.Doubles.ANY).forGetter(LocationPredicate.PositionPredicate::z),
-						MinMaxBounds.Doubles.CODEC.optionalFieldOf("w", MinMaxBounds.Doubles.ANY).forGetter(predicate -> LocationPredicate4.PositionPredicate.as(predicate).w())
+						MinMaxBounds.Doubles.CODEC.optionalFieldOf("w", MinMaxBounds.Doubles.ANY).forGetter(LocationPredicate.PositionPredicate::w)
 					)
 					.apply(i, PositionPredicate::from)
 			);

@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -25,7 +23,7 @@ class EndPortalBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		final double w = Vec4i.getW(pos) + random.nextDouble();
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w, xd, yd, zd, zd);
+		final double w = pos.getW() + random.nextDouble();
+		instance.addParticle(particle, x, y, z, w, xd, yd, zd, zd);
 	}
 }

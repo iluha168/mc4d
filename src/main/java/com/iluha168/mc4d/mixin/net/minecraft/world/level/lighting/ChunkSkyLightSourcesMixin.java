@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.lighting;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.lighting.ChunkSkyLightSources4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -63,7 +61,6 @@ class ChunkSkyLightSourcesMixin implements ChunkSkyLightSources4 {
 	private void fillFrom_w(ChunkAccess chunk, CallbackInfo ci, @Share("w") LocalIntRef w) {
 		w.set(0);
 	}
-	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "x", local = @Local(type = int.class, name = "x"))
 	@Expression("x = x + @(1)")
 	@ModifyExpressionValue(method = "fillFrom", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -95,7 +92,7 @@ class ChunkSkyLightSourcesMixin implements ChunkSkyLightSources4 {
 	@Unique
 	private int findLowestSourceY(ChunkAccess chunk, int topSectionIndex, int x, int z, int w) {
 		int topY = SectionPos.sectionToBlockCoord(chunk.getSectionYFromSectionIndex(topSectionIndex) + 1);
-		BlockPos.MutableBlockPos topPos = ((BlockPos4.MutableBlockPos) this.mutablePos1).set(x, topY, z, w);
+		BlockPos.MutableBlockPos topPos = this.mutablePos1.set(x, topY, z, w);
 		BlockPos.MutableBlockPos bottomPos = this.mutablePos2.setWithOffset(topPos, Direction.DOWN);
 		BlockState topState = Blocks.AIR.defaultBlockState();
 
@@ -109,7 +106,7 @@ class ChunkSkyLightSourcesMixin implements ChunkSkyLightSources4 {
 			} else {
 				//noinspection ConstantValue
 				for (int y = 15; y >= 0; y--) {
-					BlockState bottomState = ((LevelChunkSection4) section).getBlockState(x, y, z, w);
+					BlockState bottomState = section.getBlockState(x, y, z, w);
 					if (isEdgeOccluded(topState, bottomState)) {
 						return topPos.getY();
 					}
@@ -137,14 +134,14 @@ class ChunkSkyLightSourcesMixin implements ChunkSkyLightSources4 {
 		if (upperEdgeY < currentLowestSourceY) {
 			return false;
 		}
-		BlockPos topPos = ((BlockPos4.MutableBlockPos) this.mutablePos1).set(x, y + 1, z, w);
+		BlockPos topPos = this.mutablePos1.set(x, y + 1, z, w);
 		BlockState topState = level.getBlockState(topPos);
-		BlockPos middlePos = ((BlockPos4.MutableBlockPos) this.mutablePos2).set(x, y, z, w);
+		BlockPos middlePos = this.mutablePos2.set(x, y, z, w);
 		BlockState middleState = level.getBlockState(middlePos);
 		if (this.updateEdge(level, index, currentLowestSourceY, topPos, topState, middlePos, middleState)) {
 			return true;
 		}
-		BlockPos bottomPos = ((BlockPos4.MutableBlockPos) this.mutablePos1).set(x, y - 1, z, w);
+		BlockPos bottomPos = this.mutablePos1.set(x, y - 1, z, w);
 		BlockState bottomState = level.getBlockState(bottomPos);
 		return this.updateEdge(level, index, currentLowestSourceY, middlePos, middleState, bottomPos, bottomState);
 	}

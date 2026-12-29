@@ -1,11 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer;
 
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.block.MovingBlockRenderState4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.state.EntityRenderState4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -40,9 +35,9 @@ class LevelRendererMixin {
 		EntityRenderDispatcher instance, S renderState, CameraRenderState camera, double x, double y, double z, PoseStack poseStack, SubmitNodeCollector submitNodeCollector,
 		@Local(name = "cameraPos") Vec3 cameraPos
 	) {
-		((EntityRenderDispatcher4) instance).submit(
+		instance.submit(
 			renderState, camera,
-			x, y, z, ((EntityRenderState4) renderState).w() - ((Vec4) cameraPos).w,
+			x, y, z, renderState.w() - ((Vec4) cameraPos).w,
 			poseStack, submitNodeCollector
 		);
 	}
@@ -60,9 +55,9 @@ class LevelRendererMixin {
 		@Local(name = "cameraPos") Vec3 cameraPos
 	) {
 		final double cameraW = ((Vec4) cameraPos).w;
-		((MovingBlockRenderState4) block).setCameraW(cameraW);
+		block.setCameraW(cameraW);
 		// Do not render outside camera slice.
-		final double localW = cameraW - Vec4i.getW(block.blockPos);
+		final double localW = cameraW - block.blockPos.getW();
 		return 0.0 <= localW && localW < 1.0;
 	}
 
@@ -75,6 +70,6 @@ class LevelRendererMixin {
 	VoxelShape submitHitOutline(VoxelShape shape, @Local(argsOnly = true, name = "state") BlockOutlineRenderState state) {
 		// Grab the 3D slice of the 4D shape to not render edges outside camera's slice.
 		final double camW = ((Vec4) this.levelRenderState.cameraRenderState.pos).w;
-		return ((VoxelShape4) shape).sliceW(camW - Vec4i.getW(state.pos()));
+		return shape.sliceW(camW - state.pos().getW());
 	}
 }

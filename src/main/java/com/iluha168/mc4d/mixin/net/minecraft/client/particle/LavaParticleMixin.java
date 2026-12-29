@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.LavaParticle;
@@ -48,7 +46,7 @@ abstract class LavaParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
 	))
 	void tick(ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, this.w(), xd, yd, zd, this.wd);
+		instance.addParticle(particle, x, y, z, this.w(), xd, yd, zd, this.wd);
 	}
 
 	@Mixin(LavaParticle.Provider.class)
@@ -67,7 +65,7 @@ abstract class LavaParticleMixin extends SingleQuadParticleMixin {
 		@Override
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			LavaParticle particle = new LavaParticle(level, x, y, z, this.sprite.get(random));
-			((Particle4) particle).init_finish(w, 0.0, 0.0, 0.0, 0.0);
+			particle.init_finish(w, 0.0, 0.0, 0.0, 0.0);
 			return particle;
 		}
 	}

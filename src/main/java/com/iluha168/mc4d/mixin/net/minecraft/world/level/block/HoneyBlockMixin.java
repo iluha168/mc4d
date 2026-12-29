@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -27,7 +25,7 @@ class HoneyBlockMixin extends BlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "entity") Entity entity
 	) {
-		final double dw = Math.abs(Vec4i.getW(pos) + 0.5 - ((Entity4) entity).getW());
+		final double dw = Math.abs(pos.getW() + 0.5 - entity.getW());
 		return original || dw + AABB4.EPSILON > overlapDistance;
 	}
 

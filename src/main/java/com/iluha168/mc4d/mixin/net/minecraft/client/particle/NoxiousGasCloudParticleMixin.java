@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -34,7 +32,7 @@ abstract class NoxiousGasCloudParticleMixin extends ParticleMixin {
 		target = "Lnet/minecraft/world/level/Level;addAlwaysVisibleParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
 	))
 	private static void spawnNoxiousGasParticle(Level instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, @Local(argsOnly = true, name = "pos") Vec3 pos) {
-		((Level4) instance).addAlwaysVisibleParticle(particle, x, y, z, ((Vec4) pos).w, xd, yd, zd, zd);
+		instance.addAlwaysVisibleParticle(particle, x, y, z, ((Vec4) pos).w, xd, yd, zd, zd);
 	}
 
 	@Mixin(NoxiousGasCloudParticle.Provider.class)
@@ -43,7 +41,7 @@ abstract class NoxiousGasCloudParticleMixin extends ParticleMixin {
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
 			//noinspection DataFlowIssue
-			((Particle4) particle).init_finish(w);
+			particle.init_finish(w);
 			return particle;
 		}
 	}

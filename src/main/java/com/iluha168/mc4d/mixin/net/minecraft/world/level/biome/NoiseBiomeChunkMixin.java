@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.biome;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.NoiseBiomeResolver4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.PalettedContainer4;
 import com.iluha168.mc4d.util.Err4;
@@ -53,7 +52,7 @@ abstract class NoiseBiomeChunkMixin implements NoiseBiomeResolver4 {
 
 	@Inject(method = "<init>(Lnet/minecraft/world/level/ChunkPos;Lnet/minecraft/world/level/LevelHeightAccessor;[Lnet/minecraft/world/level/chunk/PalettedContainerRO;)V", at = @At("TAIL"))
 	void init(ChunkPos pos, LevelHeightAccessor levelHeightAccessor, PalettedContainerRO<Holder<Biome>>[] noiseBiomeSections, CallbackInfo ci) {
-		this.minQuartW = QuartPos.fromSection(ChunkPos4.as(pos).w());
+		this.minQuartW = QuartPos.fromSection(pos.w());
 	}
 
 	@Redirect(method = "fillSections", at = @At(

@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.DiscreteVoxelShape4;
@@ -52,7 +49,7 @@ class TreeFeatureMixin {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;setWithOffset(Lnet/minecraft/core/Vec3i;III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	private BlockPos.MutableBlockPos getMaxFreeTreeHeight_posW(BlockPos.MutableBlockPos blockPos, Vec3i pos, int x, int y, int z, @Share("w") LocalIntRef w) {
-		return ((BlockPos4.MutableBlockPos) blockPos).setWithOffset(pos, x, y, z, w.get());
+		return blockPos.setWithOffset(pos, x, y, z, w.get());
 	}
 
 	@Redirect(method = "lambda$place$5", at = @At(
@@ -65,7 +62,7 @@ class TreeFeatureMixin {
 		@Local(argsOnly = true, name = "bounds") BoundingBox bounds,
 		@Share("w") LocalIntRef w
 	) {
-		w.set(Vec4i.getW(pos) - ((BoundingBox4) bounds).minW());
+		w.set(pos.getW() - bounds.minW());
 		return ((DiscreteVoxelShape4) instance).isFull(x, y, z, w.get());
 	}
 	@Redirect(method = "lambda$place$5", at = @At(
@@ -80,7 +77,7 @@ class TreeFeatureMixin {
 		target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;updateShapeAtEdge(Lnet/minecraft/world/level/LevelAccessor;ILnet/minecraft/world/phys/shapes/DiscreteVoxelShape;III)V"
 	))
 	private static void place_updateShapeAtEdge(LevelAccessor level, @Block.UpdateFlags int updateMode, DiscreteVoxelShape shape, int startX, int startY, int startZ, @Local(argsOnly = true, name = "bounds") BoundingBox bounds) {
-		StructureTemplate4.updateShapeAtEdge(level, updateMode, shape, startX, startY, startZ, ((BoundingBox4) bounds).minW());
+		StructureTemplate4.updateShapeAtEdge(level, updateMode, shape, startX, startY, startZ, bounds.minW());
 	}
 
 	@Redirect(method = "updateLeaves", at = @At(
@@ -92,7 +89,7 @@ class TreeFeatureMixin {
 	}
 	@ModifyVariable(method = "updateLeaves", name = "updatedShape", at = @At("STORE"))
 	private static DiscreteVoxelShape updateLeaves_shape(DiscreteVoxelShape updatedShape, @Local(argsOnly = true, name = "bounds") BoundingBox bounds) {
-		return new BitSetDiscreteVoxelShape4(bounds.getXSpan(), bounds.getYSpan(), bounds.getZSpan(), ((BoundingBox4) bounds).getWSpan());
+		return new BitSetDiscreteVoxelShape4(bounds.getXSpan(), bounds.getYSpan(), bounds.getZSpan(), bounds.getWSpan());
 	}
 	@Redirect(method = "lambda$updateLeaves$0", at = @At(
 		value = "INVOKE",
@@ -103,7 +100,7 @@ class TreeFeatureMixin {
 		@Local(argsOnly = true, name = "posx") BlockPos posx,
 		@Local(argsOnly = true, name = "bounds") BoundingBox bounds
 	) {
-		((DiscreteVoxelShape4) instance).fill(x, y, z, Vec4i.getW(posx) - ((BoundingBox4) bounds).minW());
+		((DiscreteVoxelShape4) instance).fill(x, y, z, posx.getW() - bounds.minW());
 	}
 	@Redirect(method = "updateLeaves", at = @At(
 		value = "INVOKE",
@@ -115,7 +112,7 @@ class TreeFeatureMixin {
 		@Local(argsOnly = true, name = "bounds") BoundingBox bounds,
 		@Share("neighborIndexW") LocalIntRef neighborIndexW
 	) {
-		neighborIndexW.set(Vec4i.getW(neighborPos) - ((BoundingBox4) bounds).minW());
+		neighborIndexW.set(neighborPos.getW() - bounds.minW());
 		return ((DiscreteVoxelShape4) instance).isFull(x, y, z, neighborIndexW.get());
 	}
 	@Redirect(method = "updateLeaves", at = @At(

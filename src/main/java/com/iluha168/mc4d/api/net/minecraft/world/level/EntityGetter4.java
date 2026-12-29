@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.player.Player;
@@ -19,7 +18,7 @@ public interface EntityGetter4 {
 
 		for (Player player : ((EntityGetter) this).players()) {
 			if (predicate == null || predicate.test(player)) {
-				double dist = ((Entity4) player).distanceToSqr(x, y, z, w);
+				double dist = player.distanceToSqr(x, y, z, w);
 				if ((range < 0.0 || dist < range * range) && (best == -1.0 || dist < best)) {
 					best = dist;
 					result = player;
@@ -37,7 +36,7 @@ public interface EntityGetter4 {
 	default boolean hasNearbyAlivePlayer(double x, double y, double z, double w, double range) {
 		for (Player player : ((EntityGetter) this).players()) {
 			if (EntitySelector.NO_SPECTATORS.test(player) && EntitySelector.LIVING_ENTITY_STILL_ALIVE.test(player)) {
-				double playerDist = ((Entity4) player).distanceToSqr(x, y, z, w);
+				double playerDist = player.distanceToSqr(x, y, z, w);
 				if (range < 0.0 || playerDist < range * range) {
 					return true;
 				}

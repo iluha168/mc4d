@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.EntityGetter4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -28,7 +27,7 @@ interface EntityGetterMixin extends EntityGetter4 {
 		target = "Lnet/minecraft/world/level/EntityGetter;getNearestPlayer(DDDDZ)Lnet/minecraft/world/entity/player/Player;"
 	))
 	default @Nullable Player getNearestPlayer_source(EntityGetter This, double x, double y, double z, double maxDist, boolean filterOutCreative, @Local(argsOnly = true, name = "source") Entity source) {
-		return ((EntityGetter4) This).getNearestPlayer(x, y, z, ((Entity4) source).getW(), maxDist, filterOutCreative);
+		return This.getNearestPlayer(x, y, z, source.getW(), maxDist, filterOutCreative);
 	}
 
 	@Overwrite

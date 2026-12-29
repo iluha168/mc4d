@@ -96,8 +96,8 @@ interface LevelDataMixin extends LevelData4 {
 			if (!original.call(o)) {
 				return false;
 			}
-			final LevelData4.RespawnData o4 = (LevelData4.RespawnData) o;
-			return this.wRot == o4.wRot() && this.vRot == o4.vRot();
+			final LevelData.RespawnData that = (LevelData.RespawnData) o;
+			return this.wRot == that.wRot() && this.vRot == that.vRot();
 		}
 
 		@WrapMethod(method = "hashCode")

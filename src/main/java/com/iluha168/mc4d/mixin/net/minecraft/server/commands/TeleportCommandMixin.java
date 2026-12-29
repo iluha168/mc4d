@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.server.commands;
 
 import com.iluha168.mc4d.api.net.minecraft.commands.arguments.coordinates.Coordinates4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Relative4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -45,11 +44,10 @@ class TeleportCommandMixin {
 		CommandSourceStack source, Entity victim, ServerLevel level, double x, double y, double z, Set<Relative> relatives, float yRot, float xRot, @Nullable LookAt lookAt,
 		@Local(argsOnly = true, name = "destination") Entity destination
 	) throws CommandSyntaxException {
-		final Entity4 destination4 = (Entity4) destination;
 		performTeleport(
 			source, victim, level,
-			x, y, z, destination4.getW(),
-			relatives, yRot, xRot, destination4.getWRot(), destination4.getVRot(), lookAt
+			x, y, z, destination.getW(),
+			relatives, yRot, xRot, destination.getWRot(), destination.getVRot(), lookAt
 		);
 	}
 
@@ -61,12 +59,11 @@ class TeleportCommandMixin {
 		CommandSourceStack source, Entity victim, ServerLevel level, double x, double y, double z, Set<Relative> relatives, float yRot, float xRot, @Nullable LookAt lookAt,
 		@Local(name = "pos") Vec3 pos
 	) throws CommandSyntaxException {
-		Entity4 victim4 = (Entity4) victim;
 		performTeleport(
 			source, victim, level,
 			x, y, z, ((Vec4) pos).w,
 			relatives,
-			yRot, xRot, victim4.getWRot(), victim4.getVRot(),
+			yRot, xRot, victim.getWRot(), victim.getVRot(),
 			lookAt
 		);
 	}
@@ -164,20 +161,19 @@ class TeleportCommandMixin {
 			throw INVALID_POSITION.create();
 		}
 
-		Entity4 victim4 = (Entity4) victim;
 		double relativeOrAbsoluteX = relatives.contains(Relative.X) ? x - victim.getX() : x;
 		double relativeOrAbsoluteY = relatives.contains(Relative.Y) ? y - victim.getY() : y;
 		double relativeOrAbsoluteZ = relatives.contains(Relative.Z) ? z - victim.getZ() : z;
-		double relativeOrAbsoluteW = relatives.contains(Relative4.W) ? w - victim4.getW() : w;
+		double relativeOrAbsoluteW = relatives.contains(Relative4.W) ? w - victim.getW() : w;
 		float relativeOrAbsoluteYRot = relatives.contains(Relative.Y_ROT) ? yRot - victim.getYRot() : yRot;
 		float relativeOrAbsoluteXRot = relatives.contains(Relative.X_ROT) ? xRot - victim.getXRot() : xRot;
-		float relativeOrAbsoluteWRot = relatives.contains(Relative4.W_ROT) ? wRot - victim4.getWRot() : wRot;
-		float relativeOrAbsoluteVRot = relatives.contains(Relative4.V_ROT) ? vRot - victim4.getVRot() : vRot;
+		float relativeOrAbsoluteWRot = relatives.contains(Relative4.W_ROT) ? wRot - victim.getWRot() : wRot;
+		float relativeOrAbsoluteVRot = relatives.contains(Relative4.V_ROT) ? vRot - victim.getVRot() : vRot;
 		float newYRot = Mth.wrapDegrees(relativeOrAbsoluteYRot);
 		float newXRot = Mth.wrapDegrees(relativeOrAbsoluteXRot);
 		float newWRot = Mth.wrapDegrees(relativeOrAbsoluteWRot);
 		float newVRot = Mth.wrapDegrees(relativeOrAbsoluteVRot);
-		if (victim4.teleportTo(level, relativeOrAbsoluteX, relativeOrAbsoluteY, relativeOrAbsoluteZ, relativeOrAbsoluteW, relatives, newYRot, newXRot, newWRot, newVRot, true)) {
+		if (victim.teleportTo(level, relativeOrAbsoluteX, relativeOrAbsoluteY, relativeOrAbsoluteZ, relativeOrAbsoluteW, relatives, newYRot, newXRot, newWRot, newVRot, true)) {
 			if (lookAt != null) {
 				lookAt.perform(source, victim);
 			}

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.BaseAshSmokeParticle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -40,7 +39,7 @@ abstract class WhiteAshParticleMixin extends BaseAshSmokeParticleMixin {
 			final double za = this.randomDirection(random) * -1.9 * this.randomDirection(random) * 0.1;
 			final double wa = this.randomDirection(random) * -1.9 * this.randomDirection(random) * 0.1;
 			WhiteAshParticle particle = new WhiteAshParticle(level, x, y, z, xa, ya, za, 1.0F, this.sprites);
-			((BaseAshSmokeParticle4) particle).init_finish(w, 0.1F, -0.1F, 0.1F, 0.1F, xa, ya, za, wa);
+			particle.init_finish(w, 0.1F, -0.1F, 0.1F, 0.1F, xa, ya, za, wa);
 			return particle;
 		}
 	}

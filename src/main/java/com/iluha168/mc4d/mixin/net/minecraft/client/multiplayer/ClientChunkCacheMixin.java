@@ -1,11 +1,8 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.multiplayer;
 
 import com.iluha168.mc4d.api.net.minecraft.client.multiplayer.ClientChunkCache4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunk4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -28,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(ClientChunkCache.class)
 abstract
-class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
+class ClientChunkCacheMixin implements ClientChunkCache4 {
 	@Shadow
 	private volatile ClientChunkCache.Storage storage;
 
@@ -60,7 +57,7 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 			return false;
 		}
 		ChunkPos pos = chunk.getPos();
-		return pos.x() == x && pos.z() == z && ChunkPos4.as(pos).w() == w;
+		return pos.x() == x && pos.z() == z && pos.w() == w;
 	}
 
 	@Redirect(method = "drop", at = @At(
@@ -68,21 +65,21 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;inRange(II)Z"
 	))
 	boolean drop_inRange(ClientChunkCache.Storage storage, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ClientChunkCache4.Storage.as(storage).inRange(chunkX, chunkZ, ChunkPos4.as(pos).w());
+		return storage.inRange(chunkX, chunkZ, pos.w());
 	}
 	@Redirect(method = "drop", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;getIndex(II)I"
 	))
 	int drop_getIndex(ClientChunkCache.Storage storage, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ClientChunkCache4.Storage.as(storage).getIndex(chunkX, chunkZ, ChunkPos4.as(pos).w());
+		return storage.getIndex(chunkX, chunkZ, pos.w());
 	}
 	@Redirect(method = "drop", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache;isValidChunk(Lnet/minecraft/world/level/chunk/LevelChunk;II)Z"
 	))
 	boolean drop_isValidChunk(@Nullable LevelChunk chunk, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return isValidChunk(chunk, x, z, ChunkPos4.as(pos).w());
+		return isValidChunk(chunk, x, z, pos.w());
 	}
 
 	@Overwrite
@@ -91,10 +88,9 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 	}
 	@Override
 	public @Nullable LevelChunk getChunk(int x, int z, int w, ChunkStatus targetStatus, boolean loadOrGenerate) {
-		ClientChunkCache4.Storage storage4 = ClientChunkCache4.Storage.as(this.storage);
-		assert storage4 != null;
-		if (storage4.inRange(x, z, w)) {
-			LevelChunk chunk = this.storage.getChunk(storage4.getIndex(x, z, w));
+		assert this.storage != null;
+		if (this.storage.inRange(x, z, w)) {
+			LevelChunk chunk = this.storage.getChunk(this.storage.getIndex(x, z, w));
 			if (isValidChunk(chunk, x, z, w)) {
 				return chunk;
 			}
@@ -110,11 +106,11 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 	}
 	@Override
 	public void replaceBiomes(int chunkX, int chunkZ, int chunkW, FriendlyByteBuf readBuffer) {
-		if (!ClientChunkCache4.Storage.as(this.storage).inRange(chunkX, chunkZ, chunkW)) {
+		if (!this.storage.inRange(chunkX, chunkZ, chunkW)) {
 			//noinspection LoggingSimilarMessage
 			LOGGER.warn("Ignoring chunk since it's not in the view range: {}, {}, {}", chunkX, chunkZ, chunkW);
 		} else {
-			int index = ClientChunkCache4.Storage.as(this.storage).getIndex(chunkX, chunkZ, chunkW);
+			int index = this.storage.getIndex(chunkX, chunkZ, chunkW);
 			LevelChunk chunk = this.storage.getChunk(index);
 			if (!isValidChunk(chunk, chunkX, chunkZ, chunkW)) {
 				LOGGER.warn("Ignoring chunk since it's not present: {}, {}, {}", chunkX, chunkZ, chunkW);
@@ -131,20 +127,19 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 	}
 	@Override
 	public @Nullable LevelChunk replaceWithPacketData(int chunkX, int chunkZ, int chunkW, ClientboundLevelChunkPacketData chunkData) {
-		ClientChunkCache4.Storage storage4 = ClientChunkCache4.Storage.as(this.storage);
-		if (!storage4.inRange(chunkX, chunkZ, chunkW)) {
+		if (!this.storage.inRange(chunkX, chunkZ, chunkW)) {
 			LOGGER.warn("Ignoring chunk since it's not in the view range: {}, {}, {}", chunkX, chunkZ, chunkW);
 			return null;
 		}
-		int index = storage4.getIndex(chunkX, chunkZ, chunkW);
+		int index = this.storage.getIndex(chunkX, chunkZ, chunkW);
 		LevelChunk chunk = this.storage.getChunk(index);
 		ChunkPos pos = ChunkPos4.from(chunkX, chunkZ, chunkW);
 		if (!isValidChunk(chunk, chunkX, chunkZ, chunkW)) {
 			chunk = new LevelChunk(this.level, pos);
-			((LevelChunk4) chunk).replaceWithPacketData(chunkX, chunkZ, chunkW, chunkData);
+			chunk.replaceWithPacketData(chunkX, chunkZ, chunkW, chunkData);
 			this.storage.replace(index, chunk);
 		} else {
-			((LevelChunk4) chunk).replaceWithPacketData(chunkX, chunkZ, chunkW, chunkData);
+			chunk.replaceWithPacketData(chunkX, chunkZ, chunkW, chunkData);
 			this.storage.refreshEmptySections(chunk);
 		}
 
@@ -163,7 +158,7 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 	public void updateViewCenter(int x, int z, int w) {
 		this.storage.viewCenterX = x;
 		this.storage.viewCenterZ = z;
-		ClientChunkCache4.Storage.as(this.storage).setViewCenterW(w);
+		this.storage.setViewCenterW(w);
 	}
 
 	@ModifyExpressionValue(method = "updateViewRadius", at = @At(
@@ -171,7 +166,7 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 		target = "(Lnet/minecraft/client/multiplayer/ClientChunkCache;I)Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;"
 	))
 	ClientChunkCache.Storage updateViewRadius_viewCenterW(ClientChunkCache.Storage newStorage) {
-		ClientChunkCache4.Storage.as(newStorage).setViewCenterW(ClientChunkCache4.Storage.as(this.storage).viewCenterW());
+		newStorage.setViewCenterW(this.storage.viewCenterW());
 		return newStorage;
 	}
 	@Redirect(method = "updateViewRadius", at = @At(
@@ -179,14 +174,14 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;inRange(II)Z"
 	))
 	boolean updateViewRadius_inRange(ClientChunkCache.Storage newStorage, int chunkX, int chunkZ, @Local(name = "pos") ChunkPos pos) {
-		return ClientChunkCache4.Storage.as(newStorage).inRange(chunkX, chunkZ, ChunkPos4.as(pos).w());
+		return newStorage.inRange(chunkX, chunkZ, pos.w());
 	}
 	@Redirect(method = "updateViewRadius", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;getIndex(II)I"
 	))
 	int updateViewRadius_getIndex(ClientChunkCache.Storage newStorage, int chunkX, int chunkZ, @Local(name = "pos") ChunkPos pos) {
-		return ClientChunkCache4.Storage.as(newStorage).getIndex(chunkX, chunkZ, ChunkPos4.as(pos).w());
+		return newStorage.getIndex(chunkX, chunkZ, pos.w());
 	}
 
 	@Redirect(method = "onLightUpdate", at = @At(
@@ -194,7 +189,7 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;setSectionDirty(III)V"
 	))
 	void onLightUpdate(LevelExtractor instance, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") SectionPos pos) {
-		((LevelExtractor4) instance).setSectionDirty(sectionX, sectionY, sectionZ, ((SectionPos4) pos).w());
+		instance.setSectionDirty(sectionX, sectionY, sectionZ, pos.w());
 	}
 
 	@Overwrite
@@ -204,7 +199,7 @@ class ClientChunkCacheMixin implements ClientChunkCache4, ChunkSource4 {
 	}
 	@Override
 	public void onSectionEmptinessChanged(int sectionX, int sectionY, int sectionZ, int sectionW, boolean empty) {
-		ClientChunkCache4.Storage.as(this.storage).onSectionEmptinessChanged(sectionX, sectionY, sectionZ, sectionW, empty);
+		this.storage.onSectionEmptinessChanged(sectionX, sectionY, sectionZ, sectionW, empty);
 	}
 
 	@Mixin(ClientChunkCache.Storage.class)

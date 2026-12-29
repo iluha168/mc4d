@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk.storage;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -21,7 +20,7 @@ public class RegionFileStorageMixin {
 	@Expression("?.resolve(? + pos.getRegionX() + ? + pos.getRegionZ() + @(?))")
 	@ModifyExpressionValue(method = "regionPath", at = @At("MIXINEXTRAS:EXPRESSION"))
 	String regionPath(String suffix, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return "." + ChunkPos4.as(pos).getRegionW() + suffix;
+		return "." + pos.getRegionW() + suffix;
 	}
 
 	@ModifyConstant(method = "cache", constant = @Constant(intValue = 16*16))

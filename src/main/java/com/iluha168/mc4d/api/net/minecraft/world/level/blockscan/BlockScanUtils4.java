@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.blockscan;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.LevelReader;
@@ -26,7 +24,6 @@ public interface BlockScanUtils4 {
 		int maxX, int maxY, int maxZ, int maxW,
 		Predicate<BlockState> predicate, BiPredicate<BlockState, BlockPos> positionPredicate, BlockStateConsumer consumer
 	) {
-		final LevelReader4 level4 = (LevelReader4) level;
 		final int minSectionX = SectionPos.blockToSectionCoord(minX);
 		final int minSectionY = Math.max(level.getMinSectionY(), SectionPos.blockToSectionCoord(minY));
 		final int minSectionZ = SectionPos.blockToSectionCoord(minZ);
@@ -39,7 +36,7 @@ public interface BlockScanUtils4 {
 		for (int x = minSectionX; x <= maxSectionX; x++) {
 			for (int z = minSectionZ; z <= maxSectionZ; z++) {
 				for (int w = minSectionW; w <= maxSectionW; w++) {
-					final ChunkAccess chunk = level4.getChunk(x, z, w);
+					final ChunkAccess chunk = level.getChunk(x, z, w);
 
 					for (int y = minSectionY; y <= maxSectionY; y++) {
 						final LevelChunkSection section = chunk.getSection(chunk.getSectionIndexFromSectionY(y));
@@ -108,16 +105,14 @@ public interface BlockScanUtils4 {
 		Predicate<BlockState> predicate, BiPredicate<BlockState, BlockPos> positionPredicate, BlockStateConsumer consumer
 	) {
 		BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
-		BlockPos4.MutableBlockPos mutablePos4 = (BlockPos4.MutableBlockPos) mutablePos;
-		LevelChunkSection4 section4 = (LevelChunkSection4) section;
 
 		for (int y = fromY; y <= toY; y++) {
 			for (int w = fromW; w <= toW; w++) {
 				for (int z = fromZ; z <= toZ; z++) {
 					for (int x = fromX; x <= toX; x++) {
-						BlockState blockState = section4.getBlockState(x, y, z, w);
+						BlockState blockState = section.getBlockState(x, y, z, w);
 						if (predicate.test(blockState)) {
-							mutablePos4.setWithOffset(origin, x, y, z, w);
+							mutablePos.setWithOffset(origin, x, y, z, w);
 							// Neo: apply position-sensitive predicate
 							if (positionPredicate.test(blockState, mutablePos) && consumer.apply(mutablePos, blockState).shouldAbort()) {
 								return true;

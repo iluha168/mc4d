@@ -1,9 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -58,7 +55,7 @@ abstract class WaterDropParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/client/particle/WaterDropParticle;move(DDD)V"
 	))
 	void tick_move(WaterDropParticle instance, double x, double y, double z) {
-		((Particle4) instance).move(x, y, z, this.wd);
+		instance.move(x, y, z, this.wd);
 		this.wd *= 0.98F;
 	}
 	@Inject(method = "tick", at = @At(
@@ -74,7 +71,7 @@ abstract class WaterDropParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/world/phys/shapes/VoxelShape;max(Lnet/minecraft/core/Direction$Axis;DD)D"
 	))
 	double tick_max(VoxelShape instance, Direction.Axis aAxis, double b, double c, @Local(name = "pos") BlockPos pos) {
-		return ((VoxelShape4) instance).max(aAxis, b, c, this.w - Vec4i.getW(pos));
+		return instance.max(aAxis, b, c, this.w - pos.getW());
 	}
 
 	@Mixin(WaterDropParticle.Provider.class)
@@ -93,7 +90,7 @@ abstract class WaterDropParticleMixin extends SingleQuadParticleMixin {
 		@Override
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			WaterDropParticle particle = new WaterDropParticle(level, x, y, z, this.sprite.get(random));
-			((Particle4) particle).init_finish(w, 0.0, 0.0, 0.0, 0.0);
+			particle.init_finish(w, 0.0, 0.0, 0.0, 0.0);
 			return particle;
 		}
 	}

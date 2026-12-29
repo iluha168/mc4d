@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk;
 
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.PalettedContainer4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.Strategy4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -77,8 +76,7 @@ class PalettedContainerMixin<T> implements PalettedContainer4<T> {
 		target = "Lnet/minecraft/world/level/chunk/PalettedContainer;setUnchecked(IIILjava/lang/Object;)V"
 	))
 	private static <T> void fromInitializer_setUnchecked(PalettedContainer<T> result, int x, int y, int z, T value, @Share("w") LocalIntRef w) {
-		//noinspection unchecked
-		((PalettedContainer4<T>) result).setUnchecked(x, y, z, w.get(), value);
+		result.setUnchecked(x, y, z, w.get(), value);
 	}
 
 	@Overwrite
@@ -89,7 +87,7 @@ class PalettedContainerMixin<T> implements PalettedContainer4<T> {
 	public T getAndSet(int x, int y, int z, int w, T value) {
 		this.acquire();
 		try {
-			return this.getAndSet(((Strategy4<?>) this.strategy).getIndex(x, y, z, w), value);
+			return this.getAndSet(this.strategy.getIndex(x, y, z, w), value);
 		} finally {
 			this.release();
 		}
@@ -101,7 +99,7 @@ class PalettedContainerMixin<T> implements PalettedContainer4<T> {
 	}
 	@Override
 	public T getAndSetUnchecked(int x, int y, int z, int w, T value) {
-		return this.getAndSet(((Strategy4<?>) this.strategy).getIndex(x, y, z, w), value);
+		return this.getAndSet(this.strategy.getIndex(x, y, z, w), value);
 	}
 
 	@Overwrite
@@ -112,7 +110,7 @@ class PalettedContainerMixin<T> implements PalettedContainer4<T> {
 	public void set(int x, int y, int z, int w, T value) {
 		this.acquire();
 		try {
-			this.set(((Strategy4<?>) this.strategy).getIndex(x, y, z, w), value);
+			this.set(this.strategy.getIndex(x, y, z, w), value);
 		} finally {
 			this.release();
 		}
@@ -125,7 +123,7 @@ class PalettedContainerMixin<T> implements PalettedContainer4<T> {
 	}
 	@Override
 	public void setUnchecked(int x, int y, int z, int w, T value) {
-		this.set(((Strategy4<?>) this.strategy).getIndex(x, y, z, w), value);
+		this.set(this.strategy.getIndex(x, y, z, w), value);
 	}
 
 	@Overwrite
@@ -137,12 +135,11 @@ class PalettedContainerMixin<T> implements PalettedContainer4<T> {
 	public void fillUnchecked(int fromX, int fromY, int fromZ, int fromW, int toX, int toY, int toZ, int toW, T value) {
 		@SuppressWarnings("unchecked")
 		final int id = this.data.palette().idFor(value, (PaletteResize<T>) this);
-		final Strategy4<?> strategy4 = (Strategy4<?>) this.strategy;
 		for (int w = fromW; w <= toW; w++)
 			for (int y = fromY; y <= toY; y++)
 				for (int z = fromZ; z <= toZ; z++)
 					for (int x = fromX; x <= toX; x++)
-						this.data.storage().set(strategy4.getIndex(x, y, z, w), id);
+						this.data.storage().set(this.strategy.getIndex(x, y, z, w), id);
 	}
 
 	@Overwrite
@@ -151,6 +148,6 @@ class PalettedContainerMixin<T> implements PalettedContainer4<T> {
 	}
 	@Override
 	public T get(int x, int y, int z, int w) {
-		return this.get(((Strategy4<?>) this.strategy).getIndex(x, y, z, w));
+		return this.get(this.strategy.getIndex(x, y, z, w));
 	}
 }

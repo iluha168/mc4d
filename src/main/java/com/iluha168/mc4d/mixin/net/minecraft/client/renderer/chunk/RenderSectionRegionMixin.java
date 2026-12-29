@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.chunk;
 
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRegion4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.util.Err4;
 import com.iluha168.mc4d.util.client.RenderRangeW;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -65,7 +63,7 @@ class RenderSectionRegionMixin implements RenderSectionRegion4 {
 		target = "Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;getSection(III)Lnet/minecraft/client/renderer/chunk/SectionCopy;"
 	))
 	private SectionCopy getBlockState(RenderSectionRegion self, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.getSection(sectionX, sectionY, sectionZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		return this.getSection(sectionX, sectionY, sectionZ, SectionPos.blockToSectionCoord(pos.getW()));
 	}
 
 	@Overwrite
@@ -83,7 +81,7 @@ class RenderSectionRegionMixin implements RenderSectionRegion4 {
 		target = "Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;getSection(III)Lnet/minecraft/client/renderer/chunk/SectionCopy;"
 	))
 	private SectionCopy getAuxLightManager(RenderSectionRegion self, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return this.getSection(sectionX, sectionY, sectionZ, ChunkPos4.as(pos).w());
+		return this.getSection(sectionX, sectionY, sectionZ, pos.w());
 	}
 
 	@Overwrite

@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client;
 
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.culling.Frustum4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -41,7 +38,7 @@ class CameraMixin {
 		target = "Lnet/minecraft/client/renderer/culling/Frustum;prepare(DDD)V"
 	))
 	void createCullFrustum(Frustum frustum, double camX, double camY, double camZ) {
-		((Frustum4) frustum).prepare(camX, camY, camZ, ((Vec4) this.position).w);
+		frustum.prepare(camX, camY, camZ, ((Vec4) this.position).w);
 	}
 
 	@Redirect(method = "alignWithEntity", at = @At(
@@ -52,9 +49,8 @@ class CameraMixin {
 		Camera This, double x, double y, double z,
 		@Local(argsOnly = true, name = "partialTicks") float partialTicks
 	) {
-		Entity4 entity4 = (Entity4) this.entity;
-		assert entity4 != null;
-		double w = Mth.lerp(partialTicks, entity4.getWO(), entity4.getW());
+		assert this.entity != null;
+		double w = Mth.lerp(partialTicks, this.entity.getWO(), this.entity.getW());
 		this.setPosition(new Vec4(x, y, z, w));
 	}
 
@@ -94,7 +90,7 @@ class CameraMixin {
 		if (!(position instanceof Vec4 pos4)) {
 			throw Err4.container3();
 		}
-		return ((BlockPos4.MutableBlockPos) blockPosition).set(x, y, z, pos4.w);
+		return blockPosition.set(x, y, z, pos4.w);
 	}
 
 	@Redirect(method = "getNearPlane", at = @At(

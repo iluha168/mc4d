@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -119,7 +118,7 @@ abstract class FallingParticleMixin extends SingleQuadParticleMixin {
 	))
 	void tick_move(FallingParticle instance, double x, double y, double z, @Share("wa") LocalDoubleRef wa) {
 		this.wd += wa.get() * 0.0025F;
-		((Particle4) instance).move(x, y, z, this.wd);
+		instance.move(x, y, z, this.wd);
 	}
 	@Definition(id = "zd", field = "Lnet/minecraft/client/particle/FallingParticle;zd:D")
 	@Expression("this.zd == 0.0")

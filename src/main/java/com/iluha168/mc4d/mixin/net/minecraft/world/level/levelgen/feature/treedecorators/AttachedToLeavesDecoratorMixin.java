@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.treedecorators;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.feature.treedecorators.AttachedToLeavesDecorator;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,6 +13,6 @@ class AttachedToLeavesDecoratorMixin {
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos place(BlockPos instance, int x, int y, int z) {
-		return ((BlockPos4) instance).offset(x, y, z, z);
+		return instance.offset(x, y, z, z);
 	}
 }

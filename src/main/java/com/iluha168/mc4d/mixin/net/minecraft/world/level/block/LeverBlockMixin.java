@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,7 +22,7 @@ class LeverBlockMixin {
 		@Local(name = "opposite") Direction opposite,
 		@Local(name = "oppositeConnect") Direction oppositeConnect
 	) {
-		final double w = Vec4i.getW(pos) + 0.5 + 0.1 * Direction4.as(opposite).getStepW() + 0.2 * Direction4.as(oppositeConnect).getStepW();
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, zd);
+		final double w = pos.getW() + 0.5 + 0.1 * opposite.getStepW() + 0.2 * oppositeConnect.getStepW();
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, zd);
 	}
 }

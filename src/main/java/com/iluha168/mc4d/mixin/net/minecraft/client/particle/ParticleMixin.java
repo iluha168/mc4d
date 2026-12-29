@@ -217,7 +217,7 @@ abstract class ParticleMixin implements Particle4 {
 		target = "Lnet/minecraft/client/particle/Particle;move(DDD)V"
 	))
 	void tick_move(Particle instance, double xa, double ya, double za) {
-		((Particle4) (instance)).move(xa, ya, za, this.wd);
+		instance.move(xa, ya, za, this.wd);
 	}
 	@Expression("1.1")
 	@Inject(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))

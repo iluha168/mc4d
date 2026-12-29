@@ -1,10 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.core;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -18,6 +15,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,18 +26,18 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import java.util.stream.Stream;
 
 @Mixin(SectionPos.class)
-class SectionPosMixin implements SectionPos4 {
+abstract class SectionPosMixin implements SectionPos4 {
 	@WrapMethod(method = "of(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/SectionPos;")
 	private static SectionPos of_blockPos(BlockPos pos, Operation<SectionPos> original) {
 		SectionPos sectionPos = original.call(pos);
-		Vec4i.setW(sectionPos, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		sectionPos.setW(SectionPos.blockToSectionCoord(pos.getW()));
 		return sectionPos;
 	}
 
 	@WrapMethod(method = "of(Lnet/minecraft/world/level/ChunkPos;I)Lnet/minecraft/core/SectionPos;")
 	private static SectionPos of_chunkPos(ChunkPos pos, int sectionY, Operation<SectionPos> original) {
 		SectionPos sectionPos = original.call(pos, sectionY);
-		Vec4i.setW(sectionPos, ChunkPos4.as(pos).w());
+		sectionPos.setW(pos.w());
 		return sectionPos;
 	}
 
@@ -47,7 +45,7 @@ class SectionPosMixin implements SectionPos4 {
 	private static SectionPos of_position(Position pos, Operation<SectionPos> original) {
 		SectionPos sectionPos = original.call(pos);
 		if (pos instanceof Vec4 pos4) {
-			Vec4i.setW(sectionPos, SectionPos.blockToSectionCoord(pos4.w));
+			sectionPos.setW(SectionPos.blockToSectionCoord(pos4.w));
 		}
 		return sectionPos;
 	}
@@ -55,7 +53,7 @@ class SectionPosMixin implements SectionPos4 {
 	@WrapMethod(method = "of(J)Lnet/minecraft/core/SectionPos;")
 	private static SectionPos of_long(long sectionNode, Operation<SectionPos> original) {
 		SectionPos sectionPos = original.call(sectionNode);
-		Vec4i.setW(sectionPos, SectionPos4.w(sectionNode));
+		sectionPos.setW(SectionPos4.w(sectionNode));
 		return sectionPos;
 	}
 
@@ -64,7 +62,7 @@ class SectionPosMixin implements SectionPos4 {
 		target = "Lnet/minecraft/core/SectionPos;offset(JIII)J"
 	))
 	private static long offset(long sectionNode, int stepX, int stepY, int stepZ, @Local(argsOnly = true, name = "offset") Direction offset) {
-		final int stepW = Direction4.as(offset).getStepW();
+		final int stepW = offset.getStepW();
 		return SectionPos4.offset(sectionNode, stepX, stepY, stepZ, stepW);
 	}
 
@@ -76,7 +74,7 @@ class SectionPosMixin implements SectionPos4 {
 	@Expression("? | ?")
 	@ModifyExpressionValue(method = "sectionRelativePos", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
 	private static int sectionRelativePos(int original, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int w = SectionPos.sectionRelative(Vec4i.getW(pos));
+		final int w = SectionPos.sectionRelative(pos.getW());
 		return (w << SectionPos4.RELATIVE_W_SHIFT) | original;
 	}
 
@@ -88,7 +86,7 @@ class SectionPosMixin implements SectionPos4 {
 	@WrapMethod(method = "relativeToBlockPos")
 	BlockPos relativeToBlockPos(short relative, Operation<BlockPos> original) {
 		BlockPos pos = original.call(relative);
-		Vec4i.setW(pos, this.relativeToBlockW(relative));
+		pos.setW(this.relativeToBlockW(relative));
 		return pos;
 	}
 
@@ -121,7 +119,7 @@ class SectionPosMixin implements SectionPos4 {
 
 	@Override
 	public int w() {
-		return ((Vec4i) this).getW();
+		return this.getW();
 	}
 
 	@Override
@@ -147,14 +145,14 @@ class SectionPosMixin implements SectionPos4 {
 	@WrapMethod(method = "origin")
 	BlockPos origin(Operation<BlockPos> original) {
 		BlockPos pos = original.call();
-		Vec4i.setW(pos, SectionPos.sectionToBlockCoord(this.w()));
+		pos.setW(SectionPos.sectionToBlockCoord(this.w()));
 		return pos;
 	}
 
 	@WrapMethod(method = "chunk")
 	ChunkPos chunk(Operation<ChunkPos> original) {
 		ChunkPos pos = original.call();
-		ChunkPos4.as(pos).setW(this.w());
+		pos.setW(this.w());
 		return pos;
 	}
 
@@ -168,11 +166,10 @@ class SectionPosMixin implements SectionPos4 {
 		throw Err4.arguments3("SectionPos4#offset");
 	}
 	@Override
-	public SectionPos offset(int x, int y, int z, int w) {
-		SectionPos This = (SectionPos) (Object) this;
+	public @NonNull SectionPos offset(int x, int y, int z, int w) {
 		return x == 0 && y == 0 && z == 0 && w == 0
-			? This
-			: SectionPos4.of(This.x() + x, This.y() + y, This.z() + z, this.w() + w);
+			? (SectionPos) (Object) this
+			: SectionPos4.of(this.getX() + x, this.getY() + y, this.getZ() + z, this.getW() + w);
 	}
 
 	@Redirect(method = "blocksInside", at = @At(
@@ -195,7 +192,7 @@ class SectionPosMixin implements SectionPos4 {
 		@Local(argsOnly = true, name = "center") SectionPos center,
 		@Local(argsOnly = true, name = "radius") int radius
 	) {
-		final int w = ((SectionPos4) center).w();
+		final int w = center.w();
 		return SectionPos4.betweenClosedStream(minX, minY, minZ, w - radius, maxX, maxY, maxZ, w + radius);
 	}
 
@@ -208,7 +205,7 @@ class SectionPosMixin implements SectionPos4 {
 		@Local(argsOnly = true, name = "center") ChunkPos center,
 		@Local(argsOnly = true, name = "radius") int radius
 	) {
-		final int w = ChunkPos4.as(center).w();
+		final int w = center.w();
 		return SectionPos4.betweenClosedStream(minX, minY, minZ, w - radius, maxX, maxY, maxZ, w + radius);
 	}
 
@@ -225,7 +222,7 @@ class SectionPosMixin implements SectionPos4 {
 		int blockX, int blockY, int blockZ, LongConsumer sectionConsumer,
 		@Local(argsOnly = true, name = "blockPos") BlockPos blockPos
 	) {
-		SectionPos4.aroundAndAtBlockPos(blockX, blockY, blockZ, Vec4i.getW(blockPos), sectionConsumer);
+		SectionPos4.aroundAndAtBlockPos(blockX, blockY, blockZ, blockPos.getW(), sectionConsumer);
 	}
 
 	@Redirect(method = "aroundAndAtBlockPos(JLit/unimi/dsi/fastutil/longs/LongConsumer;)V", at = @At(

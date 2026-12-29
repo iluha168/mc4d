@@ -2,8 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.util;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.math.MathHelpers;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -50,7 +48,7 @@ class ParticleUtilsMixin {
 		final boolean stepW = attachedAxis == Direction4.Axis.W;
 		final double w = ((Vec4) centerOfBlock).w + Mth.nextDouble(random, -1.0, 1.0) * (stepW ? 0.5 : radius);
 		final double wBaseSpeed = stepW ? Mth.nextDouble(random, -1.0, 1.0) : 0.0;
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, wBaseSpeed);
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, wBaseSpeed);
 	}
 
 	@Redirect(method = "spawnParticleOnFace", at = @At(
@@ -65,10 +63,10 @@ class ParticleUtilsMixin {
 		@Local(name = "centerOfBlock") Vec3 centerOfBlock,
 		@Local(name = "random") RandomSource random
 	) {
-		final int stepW = Direction4.as(face).getStepW();
+		final int stepW = face.getStepW();
 		final double w = ((Vec4) centerOfBlock).w + (stepW == 0 ? Mth.nextDouble(random, -0.5, 0.5) : stepW * stepFactor);
 		final double wBaseSpeed = stepW == 0 ? ((Vec4) speed).w : 0.0;
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, wBaseSpeed);
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, wBaseSpeed);
 	}
 
 	@Redirect(method = "spawnParticleBelow", at = @At(
@@ -80,8 +78,8 @@ class ParticleUtilsMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		final double w = Vec4i.getW(pos) + random.nextDouble();
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, zd);
+		final double w = pos.getW() + random.nextDouble();
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, zd);
 	}
 
 	@Definition(id = "z", local = @Local(type = double.class, name = "z"))
@@ -95,7 +93,7 @@ class ParticleUtilsMixin {
 		@Share("w") LocalDoubleRef w
 	) {
 		wVelocity.set(random.nextGaussian() * 0.02);
-		w.set(Vec4i.getW(pos) + spreadStartOffset + random.nextDouble() * spreadWidth * 2.0);
+		w.set(pos.getW() + spreadStartOffset + random.nextDouble() * spreadWidth * 2.0);
 	}
 	@Redirect(method = "spawnParticles", at = @At(
 		value = "INVOKE",
@@ -113,7 +111,7 @@ class ParticleUtilsMixin {
 		@Share("w") LocalDoubleRef w,
 		@Share("wVelocity") LocalDoubleRef wVelocity
 	) {
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w.get(), xd, yd, zd, wVelocity.get());
+		level.addParticle(particle, x, y, z, w.get(), xd, yd, zd, wVelocity.get());
 	}
 
 	@Redirect(method = "spawnSmashAttackParticles", at = @At(
@@ -127,7 +125,7 @@ class ParticleUtilsMixin {
 	) {
 		final double w = ((Vec4) center).w + level.getRandom().nextGaussian() / 2.0;
 		final double wd = level.getRandom().nextGaussian() * 0.2F;
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, wd);
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, wd);
 	}
 	@Redirect(method = "spawnSmashAttackParticles", at = @At(
 		value = "INVOKE",
@@ -145,6 +143,6 @@ class ParticleUtilsMixin {
 		final double nz =         center .z + 3.5 * dir.y + level.getRandom().nextGaussian() / 2.0;
 		final double nw = ((Vec4) center).w + 3.5 * dir.z + level.getRandom().nextGaussian() / 2.0;
 		final double wd = level.getRandom().nextGaussian() * 0.05F;
-		((LevelAccessor4) level).addParticle(particle, nx, y, nz, nw, xd, yd, zd, wd);
+		level.addParticle(particle, nx, y, nz, nw, xd, yd, zd, wd);
 	}
 }

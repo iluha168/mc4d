@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -55,7 +52,7 @@ class EntityFluidInteractionMixin {
 	@Expression("eyeBlockZ = @(?)")
 	@Inject(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)Z", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void update_eyeBlockW(Entity entity, Predicate<Fluid> fluidPushPredicate, CallbackInfoReturnable<Boolean> cir, @Share("eyeBlockW") LocalIntRef eyeBlockW) {
-		eyeBlockW.set(((Entity4) entity).getBlockW());
+		eyeBlockW.set(entity.getBlockW());
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "z0", local = @Local(type = int.class, name = "z0"))
@@ -64,7 +61,6 @@ class EntityFluidInteractionMixin {
 	void update_w0(Entity entity, Predicate<Fluid> fluidPushPredicate, CallbackInfoReturnable<Boolean> cir, @Share("w") LocalIntRef w, @Share("w0") LocalIntRef w0) {
 		w.set(w0.get());
 	}
-	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)Z", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -83,7 +79,7 @@ class EntityFluidInteractionMixin {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	BlockPos.MutableBlockPos update_set(BlockPos.MutableBlockPos mutablePos, int x, int y, int z, @Share("w") LocalIntRef w) {
-		return ((BlockPos4.MutableBlockPos) mutablePos).set(x, y, z, w.get());
+		return mutablePos.set(x, y, z, w.get());
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "eyeBlockZ", local = @Local(type = int.class, name = "eyeBlockZ"))
@@ -110,11 +106,10 @@ class EntityFluidInteractionMixin {
 		int sectionW1 = SectionPos.blockToSectionCoord(w1);
 		boolean hasFluid = false;
 
-		LevelReader4 level4 = (LevelReader4) level;
 		for (int chunkZ = sectionZ0; chunkZ <= sectionZ1; chunkZ++)
 			for (int chunkX = sectionX0; chunkX <= sectionX1; chunkX++)
 				for (int chunkW = sectionW0; chunkW <= sectionW1; chunkW++) {
-					ChunkAccess chunk = level4.getChunk(chunkX, chunkZ, chunkW, ChunkStatus.FULL, false);
+					ChunkAccess chunk = level.getChunk(chunkX, chunkZ, chunkW, ChunkStatus.FULL, false);
 					if (chunk == null) {
 						return false;
 					}

@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.network.protocol.game;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -7,46 +8,29 @@ import org.jetbrains.annotations.ApiStatus;
  * Implemented by {@link ClientboundPlayerRotationPacket}.
  */
 public interface ClientboundPlayerRotationPacket4 {
-	float wRot();
+	default float wRot() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setWRot(float wRot);
+	default void setWRot(float wRot) { throw Err4.unimplemented(); }
 
-	boolean relativeW();
+	default boolean relativeW() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setRelativeW(boolean relativeW);
+	default void setRelativeW(boolean relativeW) { throw Err4.unimplemented(); }
 
-	float vRot();
+	default float vRot() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setVRot(float vRot);
+	default void setVRot(float vRot) { throw Err4.unimplemented(); }
 
-	boolean relativeV();
+	default boolean relativeV() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setRelativeV(boolean relativeV);
+	default void setRelativeV(boolean relativeV) { throw Err4.unimplemented(); }
 
-	static ClientboundPlayerRotationPacket4 as(ClientboundPlayerRotationPacket packet) {
-		return (ClientboundPlayerRotationPacket4) (Object) packet;
-	}
-
-	static float wRot(ClientboundPlayerRotationPacket packet) {
-		return ClientboundPlayerRotationPacket4.as(packet).wRot();
-	}
-	static boolean relativeW(ClientboundPlayerRotationPacket packet) {
-		return ClientboundPlayerRotationPacket4.as(packet).relativeW();
-	}
-	static float vRot(ClientboundPlayerRotationPacket packet) {
-		return ClientboundPlayerRotationPacket4.as(packet).vRot();
-	}
-	static boolean relativeV(ClientboundPlayerRotationPacket packet) {
-		return ClientboundPlayerRotationPacket4.as(packet).relativeV();
-	}
 
 	static ClientboundPlayerRotationPacket from(float yRot, boolean relativeY, float xRot, boolean relativeX, float wRot, boolean relativeW, float vRot, boolean relativeV) {
 		final ClientboundPlayerRotationPacket packet = new ClientboundPlayerRotationPacket(yRot, relativeY, xRot, relativeX);
-		final ClientboundPlayerRotationPacket4 packet4 = ClientboundPlayerRotationPacket4.as(packet);
-		packet4.setWRot(wRot);
-		packet4.setRelativeW(relativeW);
-		packet4.setVRot(vRot);
-		packet4.setRelativeV(relativeV);
+		packet.setWRot(wRot);
+		packet.setRelativeW(relativeW);
+		packet.setVRot(vRot);
+		packet.setRelativeV(relativeV);
 		return packet;
 	}
 }

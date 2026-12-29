@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.com.mojang.blaze3d.audio;
 
+import com.iluha168.mc4d.util.Err4;
 import com.mojang.blaze3d.audio.SoundBuffer;
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.BufferUtils;
@@ -17,7 +18,7 @@ public interface SoundBuffer4 {
 	/** Ear decorrelation delay seconds for W sounds. */
 	float DECORRELATION_MS = (float) (7.0 / 1000.0);
 
-	OptionalInt getAlBufferStereo();
+	default OptionalInt getAlBufferStereo() { throw Err4.unimplemented(); }
 
 	/** Converts milliseconds to frames for the given per-second sample rate. */
 	static int decorrelationSamples(float sampleRate) {

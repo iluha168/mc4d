@@ -6,7 +6,6 @@ import org.joml.Vector4i;
 
 /**
  * <b>All {@link com.mojang.math.OctahedralGroup}</b> instances implement {@link OctahedralGroup4}.
- * Use {@link OctahedralGroup4#as} for type-casting.
  * <p>
  * {@link com.mojang.math.OctahedralGroup} represents symmetry group of octahedron and cube;
  * {@link OctahedralGroup4} represents the symmetry group of 16-cell and tesseract (<a href="https://en.wikipedia.org/wiki/B4_polytope">regular B4 polytopes</a>).
@@ -424,10 +423,6 @@ public interface OctahedralGroup4 {
 	OctahedralGroup BLOCK_ROT_YZ_270 = OctahedralGroup4.P4231_INVERT_X___;
 	OctahedralGroup BLOCK_ROT_YZ_180 = OctahedralGroup4.P1234_INVERT_X__W;
 	OctahedralGroup BLOCK_ROT_YZ_90 = OctahedralGroup4.P4231_INVERT____W;
-
-	static OctahedralGroup4 as(OctahedralGroup group) {
-		return (OctahedralGroup4) (Object) group;
-	}
 
 	Matrix4fc transformation4();
 

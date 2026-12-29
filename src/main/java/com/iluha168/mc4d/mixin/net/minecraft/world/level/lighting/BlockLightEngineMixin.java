@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.lighting;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.level.ChunkPos;
@@ -18,6 +17,6 @@ class BlockLightEngineMixin {
 		target = "Lnet/minecraft/world/level/chunk/LightChunkGetter;getChunkForLighting(II)Lnet/minecraft/world/level/chunk/LightChunk;"
 	))
 	LightChunk propagateLightSources(LightChunkGetter chunkSource, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ((ChunkSource4) chunkSource).getChunkForLighting(x, z, ChunkPos4.as(pos).w());
+		return ((ChunkSource4) chunkSource).getChunkForLighting(x, z, pos.w());
 	}
 }

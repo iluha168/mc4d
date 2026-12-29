@@ -62,7 +62,7 @@ class ClientboundMoveEntityPacketMixin implements ClientboundMoveEntityPacket4 {
 	static class PosRotMixin extends ClientboundMoveEntityPacketMixin implements ClientboundMoveEntityPacket4.PosRot {
 		@Inject(method = "read", at = @At("TAIL"))
 		private static void read(FriendlyByteBuf input, CallbackInfoReturnable<ClientboundMoveEntityPacket.PosRot> cir) {
-			final ClientboundMoveEntityPacket4 packet = (ClientboundMoveEntityPacket4) cir.getReturnValue();
+			final ClientboundMoveEntityPacket.PosRot packet = cir.getReturnValue();
 			packet.setWRotPacked(input.readByte());
 			packet.setVRotPacked(input.readByte());
 		}
@@ -78,7 +78,7 @@ class ClientboundMoveEntityPacketMixin implements ClientboundMoveEntityPacket4 {
 	static class RotMixin extends ClientboundMoveEntityPacketMixin implements ClientboundMoveEntityPacket4.Rot {
 		@Inject(method = "read", at = @At("TAIL"))
 		private static void read(FriendlyByteBuf input, CallbackInfoReturnable<ClientboundMoveEntityPacket.Rot> cir) {
-			final ClientboundMoveEntityPacket4 packet = (ClientboundMoveEntityPacket4) cir.getReturnValue();
+			final ClientboundMoveEntityPacket.Rot packet = cir.getReturnValue();
 			packet.setWRotPacked(input.readByte());
 			packet.setVRotPacked(input.readByte());
 		}

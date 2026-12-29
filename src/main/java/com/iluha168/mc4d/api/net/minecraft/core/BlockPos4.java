@@ -2,6 +2,7 @@ package com.iluha168.mc4d.api.net.minecraft.core;
 
 import com.google.common.collect.AbstractIterator;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.AxisCycle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,6 +10,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.apache.commons.lang3.Validate;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -17,13 +19,13 @@ import java.util.stream.StreamSupport;
 /**
  * <b>All {@link net.minecraft.core.BlockPos}</b> instances implement {@link BlockPos4}.
  */
-public interface BlockPos4 {
+public interface BlockPos4 extends Vec4i {
 	long PACKED_W_MASK = (1L << BlockPos.PACKED_HORIZONTAL_LENGTH) - 1L;
 	int W_OFFSET = BlockPos.PACKED_Y_LENGTH + 2 * BlockPos.PACKED_HORIZONTAL_LENGTH;
 
 	static BlockPos from(int x, int y, int z, int w) {
 		BlockPos pos = new BlockPos(x, y, z);
-		Vec4i.setW(pos, w);
+		pos.setW(w);
 		return pos;
 	}
 
@@ -53,17 +55,21 @@ public interface BlockPos4 {
 		return node;
 	}
 
-	default BlockPos offset(int x, int y, int z, int w) {
-		BlockPos This = (BlockPos) this;
+	@Override
+	default @NonNull BlockPos offset(int x, int y, int z, int w) {
 		return x == 0 && y == 0 && z == 0 && w == 0
-			? This
-			: BlockPos4.from(This.getX() + x, This.getY() + y, This.getZ() + z, Vec4i.getW(This) + w);
+			? (BlockPos) this
+			: BlockPos4.from(this.getX() + x, this.getY() + y, this.getZ() + z, this.getW() + w);
 	}
 
-	BlockPos ana();
-	BlockPos ana(int steps);
-	BlockPos kata();
-	BlockPos kata(int steps);
+	@Override
+	@NonNull BlockPos ana();
+	@Override
+	@NonNull BlockPos ana(int steps);
+	@Override
+	@NonNull BlockPos kata();
+	@Override
+	@NonNull BlockPos kata(int steps);
 
 	static Iterable<BlockPos> randomBetweenClosed(
 		RandomSource random, int limit,
@@ -75,7 +81,7 @@ public interface BlockPos4 {
 		int depth = maxZ - minZ + 1;
 		int trength = maxW - minW + 1;
 		return () -> new AbstractIterator<>() {
-			final BlockPos4.MutableBlockPos nextPos = (BlockPos4.MutableBlockPos) new BlockPos.MutableBlockPos();
+			final BlockPos.MutableBlockPos nextPos = new BlockPos.MutableBlockPos();
 			int counter = limit;
 
 			protected BlockPos computeNext() {
@@ -106,9 +112,9 @@ public interface BlockPos4 {
 		int originX = origin.getX();
 		int originY = origin.getY();
 		int originZ = origin.getZ();
-		int originW = Vec4i.getW(origin);
+		int originW = origin.getW();
 		return () -> new AbstractIterator<>() {
-			private final BlockPos4.MutableBlockPos cursor = (BlockPos4.MutableBlockPos) new BlockPos.MutableBlockPos();
+			private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 			private int currentDepth;
 			private int maxX;
 			private int maxY;
@@ -121,9 +127,8 @@ public interface BlockPos4 {
 			protected BlockPos computeNext() {
 				if (this.zMirror) {
 					this.zMirror = false;
-					BlockPos.MutableBlockPos cursor3 = (BlockPos.MutableBlockPos) this.cursor;
-					cursor3.setZ(originZ - (cursor3.getZ() - originZ));
-					return cursor3;
+					this.cursor.setZ(originZ - (this.cursor.getZ() - originZ));
+					return this.cursor;
 				}
 				BlockPos found;
 				for (found = null; found == null; this.w++) {
@@ -180,7 +185,7 @@ public interface BlockPos4 {
 		int trength = maxW - minW + 1;
 		int end = width * height * depth * trength;
 		return () -> new AbstractIterator<>() {
-			private final BlockPos4.MutableBlockPos cursor = (BlockPos4.MutableBlockPos) new BlockPos.MutableBlockPos();
+			private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 			private int index;
 
 			protected BlockPos computeNext() {
@@ -210,7 +215,7 @@ public interface BlockPos4 {
 		};
 		final int stepCount = steps.length * height;
 		return () -> new AbstractIterator<>() {
-			private final BlockPos4.MutableBlockPos cursor = (BlockPos4.MutableBlockPos) new BlockPos.MutableBlockPos();
+			private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 			private int index;
 
 			protected BlockPos computeNext() {
@@ -225,7 +230,7 @@ public interface BlockPos4 {
 					startX + step.getX(),
 					startY + y * yDirection,
 					startZ + step.getZ(),
-					startW + Vec4i.getW(step)
+					startW + step.getW()
 				);
 			}
 		};
@@ -251,16 +256,16 @@ public interface BlockPos4 {
 			private int lastX = this.cursor.getX();
 			private int lastY = this.cursor.getY();
 			private int lastZ = this.cursor.getZ();
-			private int lastW = Vec4i.getW(this.cursor);
+			private int lastW = this.cursor.getW();
 
 			protected BlockPos.MutableBlockPos computeNext() {
-				((BlockPos4.MutableBlockPos) this.cursor)
+				this.cursor
 					.set(this.lastX, this.lastY, this.lastZ, this.lastW)
 					.move(this.directions[(this.leg + directions.length) % directions.length]);
 				this.lastX = this.cursor.getX();
 				this.lastY = this.cursor.getY();
 				this.lastZ = this.cursor.getZ();
-				this.lastW = Vec4i.getW(this.cursor);
+				this.lastW = this.cursor.getW();
 				if (this.legIndex >= this.legSize) {
 					if (this.leg >= this.legs) {
 						return this.endOfData();
@@ -313,10 +318,10 @@ public interface BlockPos4 {
 		Direction visitDir2 = direction.get(visitAxis2) >= 0.0 ? visitAxis2.getPositive() : visitAxis2.getNegative();
 		Direction visitDir3 = direction.get(visitAxis3) >= 0.0 ? visitAxis3.getPositive() : visitAxis3.getNegative();
 
-		int max0 = Direction4.Axis.as(visitAxis0).choose(diffX, diffY, diffZ, diffW);
-		int max1 = Direction4.Axis.as(visitAxis1).choose(diffX, diffY, diffZ, diffW);
-		int max2 = Direction4.Axis.as(visitAxis2).choose(diffX, diffY, diffZ, diffW);
-		int max3 = Direction4.Axis.as(visitAxis3).choose(diffX, diffY, diffZ, diffW);
+		int max0 = visitAxis0.choose(diffX, diffY, diffZ, diffW);
+		int max1 = visitAxis1.choose(diffX, diffY, diffZ, diffW);
+		int max2 = visitAxis2.choose(diffX, diffY, diffZ, diffW);
+		int max3 = visitAxis3.choose(diffX, diffY, diffZ, diffW);
 
 		return () -> new AbstractIterator<>() {
 			private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
@@ -330,29 +335,29 @@ public interface BlockPos4 {
 			private final int dirX0 = visitDir0.getStepX();
 			private final int dirY0 = visitDir0.getStepY();
 			private final int dirZ0 = visitDir0.getStepZ();
-			private final int dirW0 = Direction4.as(visitDir0).getStepW();
+			private final int dirW0 = visitDir0.getStepW();
 
 			private final int dirX1 = visitDir1.getStepX();
 			private final int dirY1 = visitDir1.getStepY();
 			private final int dirZ1 = visitDir1.getStepZ();
-			private final int dirW1 = Direction4.as(visitDir1).getStepW();
+			private final int dirW1 = visitDir1.getStepW();
 
 			private final int dirX2 = visitDir2.getStepX();
 			private final int dirY2 = visitDir2.getStepY();
 			private final int dirZ2 = visitDir2.getStepZ();
-			private final int dirW2 = Direction4.as(visitDir2).getStepW();
+			private final int dirW2 = visitDir2.getStepW();
 
 			private final int dirX3 = visitDir3.getStepX();
 			private final int dirY3 = visitDir3.getStepY();
 			private final int dirZ3 = visitDir3.getStepZ();
-			private final int dirW3 = Direction4.as(visitDir3).getStepW();
+			private final int dirW3 = visitDir3.getStepW();
 
 			protected BlockPos computeNext() {
 				if (this.end) {
 					return this.endOfData();
 				}
 
-				((BlockPos4.MutableBlockPos) this.cursor).set(
+				this.cursor.set(
 					startCornerX + this.dirX0 * this.index0 + this.dirX1 * this.index1 + this.dirX2 * this.index2 + this.dirX3 * this.index3,
 					startCornerY + this.dirY0 * this.index0 + this.dirY1 * this.index1 + this.dirY2 * this.index2 + this.dirY3 * this.index3,
 					startCornerZ + this.dirZ0 * this.index0 + this.dirZ1 * this.index1 + this.dirZ2 * this.index2 + this.dirZ3 * this.index3,
@@ -382,22 +387,15 @@ public interface BlockPos4 {
 		};
 	}
 
-	interface MutableBlockPos {
+	interface MutableBlockPos extends BlockPos4 {
 		static BlockPos.MutableBlockPos from(int x, int y, int z, int w) {
 			BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, y, z);
-			Vec4i.setW(pos, w);
+			pos.setW(w);
 			return pos;
 		}
 
-		BlockPos offset(int x, int y, int z, int w);
-
 		default BlockPos.MutableBlockPos set(int x, int y, int z, int w) {
-			BlockPos.MutableBlockPos This = (BlockPos.MutableBlockPos) this;
-			This.setX(x);
-			This.setY(y);
-			This.setZ(z);
-			Vec4i.setW(This, w);
-			return This;
+			return ((BlockPos.MutableBlockPos) this).setX(x).setY(y).setZ(z).setW(w);
 		}
 
 		default BlockPos.MutableBlockPos set(double x, double y, double z, double w) {
@@ -405,28 +403,23 @@ public interface BlockPos4 {
 		}
 
 		default BlockPos.MutableBlockPos set(AxisCycle transform, int x, int y, int z, int w) {
-			AxisCycle4 transform4 = AxisCycle4.as(transform);
 			return this.set(
-				transform4.cycle(x, y, z, w, Direction.Axis.X),
-				transform4.cycle(x, y, z, w, Direction.Axis.Y),
-				transform4.cycle(x, y, z, w, Direction.Axis.Z),
-				transform4.cycle(x, y, z, w, Direction4.Axis.W)
+				transform.cycle(x, y, z, w, Direction.Axis.X),
+				transform.cycle(x, y, z, w, Direction.Axis.Y),
+				transform.cycle(x, y, z, w, Direction.Axis.Z),
+				transform.cycle(x, y, z, w, Direction4.Axis.W)
 			);
 		}
 
 		default BlockPos.MutableBlockPos setWithOffset(Vec3i pos, int x, int y, int z, int w) {
-			return this.set(pos.getX() + x, pos.getY() + y, pos.getZ() + z, Vec4i.getW(pos) + w);
+			return this.set(pos.getX() + x, pos.getY() + y, pos.getZ() + z, pos.getW() + w);
 		}
 
 		default BlockPos.MutableBlockPos move(int x, int y, int z, int w) {
-			BlockPos.MutableBlockPos This = (BlockPos.MutableBlockPos) this;
-			return this.set(This.getX() + x, This.getY() + y, This.getZ() + z, Vec4i.getW(This) + w);
+			return this.set(this.getX() + x, this.getY() + y, this.getZ() + z, this.getW() + w);
 		}
 
-		default BlockPos.MutableBlockPos setW(int w) {
-			BlockPos.MutableBlockPos This = (BlockPos.MutableBlockPos) this;
-			Vec4i.setW(This, w);
-			return This;
-		}
+		@Override
+		default BlockPos.MutableBlockPos setW(int w) { throw Err4.unimplemented(); }
 	}
 }

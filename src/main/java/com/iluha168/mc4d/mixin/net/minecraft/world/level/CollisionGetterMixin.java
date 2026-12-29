@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.CollisionGetter4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -39,7 +38,7 @@ interface CollisionGetterMixin extends CollisionGetter4 {
 		target = "Lnet/minecraft/world/level/CollisionGetter;noBorderCollision(DDLnet/minecraft/world/phys/AABB;)Z"
 	))
 	default boolean noBorderCollision_entity(CollisionGetter instance, double x, double z, AABB aabb, @Local(argsOnly = true, name = "entity") Entity entity) {
-		return ((CollisionGetter4) instance).noBorderCollision(x, z, ((Entity4) entity).getW(), aabb);
+		return instance.noBorderCollision(x, z, entity.getW(), aabb);
 	}
 	@Overwrite
 	@Deprecated

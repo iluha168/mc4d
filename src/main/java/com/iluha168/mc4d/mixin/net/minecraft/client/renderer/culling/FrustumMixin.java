@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.culling;
 
 import com.iluha168.mc4d.MC4DClient;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.culling.Frustum4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.org.joml.FrustumIntersection4;
 import com.iluha168.mc4d.util.Err4;
@@ -65,8 +64,7 @@ class FrustumMixin implements Frustum4 {
 		target = "Lnet/minecraft/client/renderer/culling/Frustum;cubeInFrustum(DDDDDD)I"
 	))
 	int cubeInFrustum(Frustum instance, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, @Local(argsOnly = true, name = "bb") BoundingBox bb) {
-		final BoundingBox4 bb4 = (BoundingBox4) bb;
-		return this.cubeInFrustum(minX, minY, minZ, bb4.minW(), maxX, maxY, maxZ, bb4.maxW() + 1);
+		return this.cubeInFrustum(minX, minY, minZ, bb.minW(), maxX, maxY, maxZ, bb.maxW() + 1);
 	}
 
 	@Overwrite

@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.api.net.minecraft.util;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.BlockUtil;
 import org.jspecify.annotations.NonNull;
@@ -26,7 +24,7 @@ public interface BlockUtil4 {
 			Math.clamp(testPos.getX() - pos.getX(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
 			Math.clamp(testPos.getY() - pos.getY(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
 			Math.clamp(testPos.getZ() - pos.getZ(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS),
-			Math.clamp(Vec4i.getW(testPos) - Vec4i.getW(pos), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS)
+			Math.clamp(testPos.getW() - pos.getW(), -BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS, BlockUtil.MAX_POSITION_DIFFERENCE_PACKING_RADIUS)
 		);
 	}
 
@@ -39,7 +37,7 @@ public interface BlockUtil4 {
 			final int xDiff = checkDifferenceInBounds(testPos.getX(), pos.getX());
 			final int yDiff = checkDifferenceInBounds(testPos.getY(), pos.getY());
 			final int zDiff = checkDifferenceInBounds(testPos.getZ(), pos.getZ());
-			final int wDiff = checkDifferenceInBounds(Vec4i.getW(testPos), Vec4i.getW(pos));
+			final int wDiff = checkDifferenceInBounds(testPos.getW(), pos.getW());
 			return packDifferenceInPositionInternal(xRadius, yRadius, zRadius, wRadius, xDiff, yDiff, zDiff, wDiff);
 		} else {
 			throw new IllegalArgumentException("The radius cannot be larger than 127 when packing the difference between two positions");
@@ -73,7 +71,7 @@ public interface BlockUtil4 {
 			final int yDiff = (packedDiff >> 8 & 0xFF) - yRadius;
 			final int zDiff = (packedDiff & 0xFF) - zRadius;
 			final int wDiff = (packedDiff >> 24 & 0xFF) - wRadius;
-			return ((BlockPos4) pos).offset(xDiff, yDiff, zDiff, wDiff);
+			return pos.offset(xDiff, yDiff, zDiff, wDiff);
 		} else {
 			throw new IllegalArgumentException("The radius cannot be larger than 127 when unpacking the difference between two positions.");
 		}

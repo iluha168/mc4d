@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -23,6 +22,6 @@ class ShulkerBoxBlockEntityMixin {
 		@Local(name = "aabb") AABB aabb,
 		@Local(name = "direction") Direction direction
 	) {
-		return new Vec4(x, y, z, (((AABB4) aabb).getWsize() + 0.01) * Direction4.as(direction).getStepW());
+		return new Vec4(x, y, z, (((AABB4) aabb).getWsize() + 0.01) * direction.getStepW());
 	}
 }

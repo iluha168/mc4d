@@ -1,9 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -29,7 +25,7 @@ class TestInstanceBlockEntityMixin {
 	@Expression("STRUCTURE_OFFSET = @(?)")
 	@ModifyExpressionValue(method = "<clinit>", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static Vec3i STRUCTURE_OFFSET(Vec3i original) {
-		Vec4i.setW(original, 0);
+		original.setW(0);
 		return original;
 	}
 
@@ -38,7 +34,7 @@ class TestInstanceBlockEntityMixin {
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos getStructureBoundingBox(BlockPos instance, int x, int y, int z) {
-		return ((BlockPos4) instance).offset(x, y, z, z);
+		return instance.offset(x, y, z, z);
 	}
 
 	@ModifyExpressionValue(method = "getRenderableBox", at = @At(
@@ -46,7 +42,7 @@ class TestInstanceBlockEntityMixin {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos getRenderableBox(BlockPos original, @Local(name = "padding") int padding) {
-		Vec4i.setW(original, Vec4i.getW(STRUCTURE_OFFSET) + padding);
+		original.setW(STRUCTURE_OFFSET.getW() + padding);
 		return original;
 	}
 
@@ -55,7 +51,7 @@ class TestInstanceBlockEntityMixin {
 		target = "(III)Lnet/minecraft/core/Vec3i;"
 	))
 	Vec3i getTransformedSize(Vec3i original, @Local(name = "size") Vec3i size) {
-		Vec4i.setW(original, Vec4i.getW(size));
+		original.setW(size.getW());
 		return original;
 	}
 
@@ -68,7 +64,7 @@ class TestInstanceBlockEntityMixin {
 		target = "Lnet/minecraft/server/level/ServerLevel;setChunkForced(IIZ)Z"
 	))
 	private static boolean forceLoadChunks(ServerLevel instance, int chunkX, int chunkZ, boolean forced, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return ((ServerLevel4) instance).setChunkForced(chunkX, chunkZ, ChunkPos4.as(pos).w(), forced);
+		return instance.setChunkForced(chunkX, chunkZ, pos.w(), forced);
 	}
 
 	@Redirect(method = "getStartCorner", at = @At(
@@ -76,7 +72,7 @@ class TestInstanceBlockEntityMixin {
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos getStartCorner(BlockPos instance, int x, int y, int z) {
-		return ((BlockPos4) instance).offset(x, y, z, 0);
+		return instance.offset(x, y, z, 0);
 	}
 
 	@Expression("? == ?")
@@ -88,7 +84,7 @@ class TestInstanceBlockEntityMixin {
 		@Local(name = "high", argsOnly = true) BlockPos high
 	) {
 		return original
-			|| Vec4i.getW(blockPos) == Vec4i.getW(low)
-			|| Vec4i.getW(blockPos) == Vec4i.getW(high);
+			|| blockPos.getW() == low.getW()
+			|| blockPos.getW() == high.getW();
 	}
 }

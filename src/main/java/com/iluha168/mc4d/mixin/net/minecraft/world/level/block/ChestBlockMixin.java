@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.Direction;
@@ -19,7 +18,7 @@ class ChestBlockMixin {
 			target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"
 		))
 		Vec3 createMenu(Vec3 firstCenter, double x, double y, double z, @Local(name = "connectedDirection") Direction connectedDirection) {
-			return ((Vec4) firstCenter).add(x, y, z, Direction4.as(connectedDirection).getStepW() / 2.0);
+			return ((Vec4) firstCenter).add(x, y, z, connectedDirection.getStepW() / 2.0);
 		}
 	}
 }

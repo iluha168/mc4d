@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.commands;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -20,7 +18,7 @@ class FillCommandMixin {
 	@Expression("area = @(?)")
 	@ModifyExpressionValue(method = "fillBlocks", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static long fillBlocks_area(long original, @Local(argsOnly = true, name = "region") BoundingBox region) {
-		return original * ((BoundingBox4) region).getWSpan();
+		return original * region.getWSpan();
 	}
 	@Redirect(method = "fillBlocks", at = @At(
 		value = "INVOKE",
@@ -30,8 +28,7 @@ class FillCommandMixin {
 		int minX, int minY, int minZ, int maxX, int maxY, int maxZ,
 		@Local(argsOnly = true, name = "region") BoundingBox region
 	) {
-		final BoundingBox4 region4 = (BoundingBox4) region;
-		return BlockPos4.betweenClosed(minX, minY, minZ, region4.minW(), maxX, maxY, maxZ, region4.maxW());
+		return BlockPos4.betweenClosed(minX, minY, minZ, region.minW(), maxX, maxY, maxZ, region.maxW());
 	}
 
 	@Mixin(targets = "net.minecraft.server.commands.FillCommand$Mode")
@@ -41,9 +38,8 @@ class FillCommandMixin {
 		@Expression("?.getZ() != ?.maxZ()")
 		@ModifyExpressionValue(method = { "lambda$static$0", "lambda$static$1" }, at = @At("MIXINEXTRAS:EXPRESSION"))
 		private static boolean OUTLINE(boolean original, @Local(argsOnly = true, name = "r") BoundingBox r, @Local(argsOnly = true, name = "p") BlockPos p) {
-			final BoundingBox4 r4 = (BoundingBox4) r;
-			final double pw = Vec4i.getW(p);
-			return original && pw != r4.minW() && pw != r4.maxW();
+			final double pw = p.getW();
+			return original && pw != r.minW() && pw != r.maxW();
 		}
 	}
 }

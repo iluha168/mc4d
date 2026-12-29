@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -24,6 +22,6 @@ class AbstractCandleBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "particlePos") Vec3 particlePos
 	) {
-		((LevelAccessor4) level).addParticle(particle, x, y, z, Vec4i.getW(pos) + ((Vec4) particlePos).w, xd, yd, zd, zd);
+		level.addParticle(particle, x, y, z, pos.getW() + ((Vec4) particlePos).w, xd, yd, zd, zd);
 	}
 }

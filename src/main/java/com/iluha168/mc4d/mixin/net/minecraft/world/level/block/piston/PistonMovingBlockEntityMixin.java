@@ -1,12 +1,9 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.piston;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.piston.PistonMovingBlockEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity.BlockEntityMixin;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -40,7 +37,7 @@ class PistonMovingBlockEntityMixin extends BlockEntityMixin implements PistonMov
 
 	@Override
 	public float getWOff(float a) {
-		return Direction4.as(this.direction).getStepW() * this.getExtendedProgress(this.getProgress(a));
+		return this.direction.getStepW() * this.getExtendedProgress(this.getProgress(a));
 	}
 
 	@Redirect(method = "moveCollidedEntities", at = @At(
@@ -53,7 +50,7 @@ class PistonMovingBlockEntityMixin extends BlockEntityMixin implements PistonMov
 		@Local(name = "deltaMovement") Vec3 deltaMovement
 	) {
 		final double dw = movement.getAxis() == Direction4.Axis.W
-			? Direction4.as(movement).getStepW()
+			? movement.getStepW()
 			: ((Vec4) deltaMovement).w;
 		entity.setDeltaMovement(new Vec4(xd, yd, zd, dw));
 	}
@@ -67,7 +64,7 @@ class PistonMovingBlockEntityMixin extends BlockEntityMixin implements PistonMov
 		@Local(argsOnly = true, name = "delta") double delta,
 		@Local(argsOnly = true, name = "movement") Direction movement
 	) {
-		return new Vec4(x, y, z, delta * Direction4.as(movement).getStepW());
+		return new Vec4(x, y, z, delta * movement.getStepW());
 	}
 
 	@Definition(id = "getZ", method = "Lnet/minecraft/world/entity/Entity;getZ()D")
@@ -79,7 +76,7 @@ class PistonMovingBlockEntityMixin extends BlockEntityMixin implements PistonMov
 		@Local(argsOnly = true, name = "aabb") AABB aabb,
 		@Local(argsOnly = true, name = "entity") Entity entity
 	) {
-		final double entityW = ((Entity4) entity).getW();
+		final double entityW = entity.getW();
 		AABB4 aabb4 = (AABB4) aabb;
 		return original && entityW >= aabb4.minW && entityW <= aabb4.maxW;
 	}
@@ -103,7 +100,7 @@ class PistonMovingBlockEntityMixin extends BlockEntityMixin implements PistonMov
 		@Local(argsOnly = true, name = "entity") PistonMovingBlockEntity entity,
 		@Local(name = "currentPosition") double currentPosition
 	) {
-		return ((AABB4) instance).move(xa, ya, za, Vec4i.getW(pos) + currentPosition * Direction4.as(entity.getDirection()).getStepW());
+		return ((AABB4) instance).move(xa, ya, za, pos.getW() + currentPosition * entity.getDirection().getStepW());
 	}
 
 	@Redirect(method = "getCollisionShape", at = @At(
@@ -111,7 +108,7 @@ class PistonMovingBlockEntityMixin extends BlockEntityMixin implements PistonMov
 		target = "Lnet/minecraft/world/phys/shapes/VoxelShape;move(DDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
 	))
 	VoxelShape getCollisionShape(VoxelShape collisionShape, double dx, double dy, double dz, @Local(name = "extendedProgress") float extendedProgress) {
-		final double dw = Direction4.as(this.direction).getStepW() * extendedProgress;
-		return ((VoxelShape4) collisionShape).move(dx, dy, dz, dw);
+		final double dw = this.direction.getStepW() * extendedProgress;
+		return collisionShape.move(dx, dy, dz, dw);
 	}
 }

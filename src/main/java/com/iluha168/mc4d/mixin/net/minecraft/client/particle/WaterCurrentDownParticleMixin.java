@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -78,7 +77,7 @@ abstract class WaterCurrentDownParticleMixin extends SingleQuadParticleMixin {
 	))
 	void tick_move(WaterCurrentDownParticle instance, double xa, double ya, double za) {
 		this.wd *= 0.07;
-		((Particle4) instance).move(xa, ya, za, this.wd);
+		instance.move(xa, ya, za, this.wd);
 	}
 
 	@Mixin(WaterCurrentDownParticle.Provider.class)
@@ -97,7 +96,7 @@ abstract class WaterCurrentDownParticleMixin extends SingleQuadParticleMixin {
 		@Override
 		public @Nullable Particle createParticle(WaterCurrentDownParticleOptions options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final WaterCurrentDownParticle particle = new WaterCurrentDownParticle(level, x, y, z, this.sprite.get(random), options.radius());
-			((Particle4) particle).init_finish(w);
+			particle.init_finish(w);
 			return particle;
 		}
 	}

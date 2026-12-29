@@ -40,10 +40,9 @@ class InputMixin implements Input4 {
 	static class StreamCodecMixin {
 		@Inject(method = "encode(Lnet/minecraft/network/FriendlyByteBuf;Lnet/minecraft/world/entity/player/Input;)V", at = @At("TAIL"))
 		void encode(FriendlyByteBuf output, Input value, CallbackInfo ci) {
-			Input4 value4 = Input4.as(value);
 			byte flags = 0;
-			flags |= (byte) (value4.ana() ? 1 : 0);
-			flags |= (byte) (value4.kata() ? 2 : 0);
+			flags |= (byte) (value.ana() ? 1 : 0);
+			flags |= (byte) (value.kata() ? 2 : 0);
 			output.writeByte(flags);
 		}
 
@@ -52,10 +51,9 @@ class InputMixin implements Input4 {
 			target = "(ZZZZZZZ)Lnet/minecraft/world/entity/player/Input;"
 		))
 		Input decode(Input result, @Local(argsOnly = true, name = "input") FriendlyByteBuf input) {
-			Input4 result4 = Input4.as(result);
 			byte flags = input.readByte();
-			result4.setAna((flags & 1) != 0);
-			result4.setKata((flags & 2) != 0);
+			result.setAna((flags & 1) != 0);
+			result.setKata((flags & 2) != 0);
 			return result;
 		}
 	}

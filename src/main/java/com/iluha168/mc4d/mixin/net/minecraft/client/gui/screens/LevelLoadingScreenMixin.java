@@ -35,7 +35,6 @@ class LevelLoadingScreenMixin {
 	) {
 		w.set(-TRUNCATE_W_VIEW);
 	}
-	// This does apply properly, IDE is lying. hold on, what?
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "extractChunksForRendering", at = @At("MIXINEXTRAS:EXPRESSION"))

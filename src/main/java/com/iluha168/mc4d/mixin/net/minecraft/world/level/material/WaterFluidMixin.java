@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.material;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -23,6 +21,6 @@ class WaterFluidMixin extends FlowingFluidMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, Vec4i.getW(pos) + random.nextDouble(), xd, yd, zd, zd);
+		instance.addParticle(particle, x, y, z, pos.getW() + random.nextDouble(), xd, yd, zd, zd);
 	}
 }

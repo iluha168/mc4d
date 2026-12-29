@@ -1,11 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.border.WorldBorder4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -93,7 +88,7 @@ class PlayerSpawnFinderMixin {
 		target = "Lnet/minecraft/world/level/border/WorldBorder;getDistanceToBorder(DD)D"
 	))
 	private static double findSpawn(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "spawnSuggestion") BlockPos spawnSuggestion) {
-		return ((WorldBorder4) instance).getDistanceToBorder(x, z, Vec4i.getW(spawnSuggestion));
+		return instance.getDistanceToBorder(x, z, spawnSuggestion.getW());
 	}
 
 	@Definition(id = "deltaZ", local = @Local(type = int.class, name = "deltaZ"))
@@ -112,7 +107,7 @@ class PlayerSpawnFinderMixin {
 		PlayerSpawnFinder This, int candidateX, int candidateZ, int candidateIndex, Supplier<Optional<Vec3>> candidateChecker,
 		@Share("deltaW") LocalIntRef deltaW
 	) {
-		final int targetW = Vec4i.getW(this.spawnSuggestion) + deltaW.get() - this.radius;
+		final int targetW = this.spawnSuggestion.getW() + deltaW.get() - this.radius;
 		this.scheduleCandidate(candidateX, candidateZ, targetW, candidateIndex, () -> {
 			BlockPos spawnPos = getLevelRespawnPos(this.level, candidateX, candidateZ, targetW);
 			//noinspection ConstantValue
@@ -128,7 +123,7 @@ class PlayerSpawnFinderMixin {
 	@Expression("this.scheduleCandidate(this.spawnSuggestion.getX(), ?, ?, ?)")
 	@Redirect(method = "scheduleNext", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void scheduleNext_scheduleCandidateFallback(PlayerSpawnFinder This, int candidateX, int candidateZ, int candidateIndex, Supplier<Optional<Vec3>> candidateChecker) {
-		this.scheduleCandidate(candidateX, candidateZ, Vec4i.getW(this.spawnSuggestion), candidateIndex, candidateChecker);
+		this.scheduleCandidate(candidateX, candidateZ, this.spawnSuggestion.getW(), candidateIndex, candidateChecker);
 	}
 
 	@ModifyConstant(method = "getCoprime", constant = @Constant(intValue = 17))
@@ -183,24 +178,21 @@ class PlayerSpawnFinderMixin {
 	@Unique
 	private static @Nullable BlockPos getLevelRespawnPos(ServerLevel level, int x, int z, int w) {
 		boolean caveWorld = level.dimensionType().hasCeiling();
-		LevelChunk chunk = ((Level4) level).getChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z), SectionPos.blockToSectionCoord(w));
-		if (!(chunk instanceof ChunkAccess4 chunk4)) {
-			throw Err4.container3();
-		}
+		LevelChunk chunk = level.getChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z), SectionPos.blockToSectionCoord(w));
 		int topY = caveWorld
 			? level.getChunkSource().getGenerator().getSpawnHeight(level)
-			: chunk4.getHeight(Heightmap.Types.MOTION_BLOCKING, SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w));
+			: chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w));
 		if (topY < level.getMinY()) {
 			return null;
 		}
-		int surface = chunk4.getHeight(Heightmap.Types.WORLD_SURFACE, SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w));
-		if (surface <= topY && surface > chunk4.getHeight(Heightmap.Types.OCEAN_FLOOR, SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w))) {
+		int surface = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w));
+		if (surface <= topY && surface > chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w))) {
 			return null;
 		}
 
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		for (int y = topY + 1; y >= level.getMinY(); y--) {
-			((BlockPos4.MutableBlockPos) pos).set(x, y, z, w);
+			pos.set(x, y, z, w);
 			BlockState blockState = level.getBlockState(pos);
 			if (!blockState.getFluidState().isEmpty()) {
 				break;
@@ -218,8 +210,7 @@ class PlayerSpawnFinderMixin {
 		target = "Lnet/minecraft/server/level/PlayerSpawnFinder;getLevelRespawnPos(Lnet/minecraft/server/level/ServerLevel;II)Lnet/minecraft/core/BlockPos;"
 	))
 	private static @Nullable BlockPos getSpawnPosInChunk(ServerLevel level, int x, int z, @Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos) {
-		ChunkPos4 chunkPos4 = ChunkPos4.as(chunkPos);
-		for (int w = chunkPos4.getMinBlockW(); w <= chunkPos4.getMaxBlockW(); w++) {
+		for (int w = chunkPos.getMinBlockW(); w <= chunkPos.getMaxBlockW(); w++) {
 			BlockPos validSpawnPosition = getLevelRespawnPos(level, x, z, w);
 			if (validSpawnPosition != null) {
 				return validSpawnPosition;

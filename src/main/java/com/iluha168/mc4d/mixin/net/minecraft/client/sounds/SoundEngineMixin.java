@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.sounds;
 
 import com.iluha168.mc4d.api.com.mojang.blaze3d.audio.Channel4;
-import com.iluha168.mc4d.api.com.mojang.blaze3d.audio.Library4;
 import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SoundInstance4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -66,17 +65,16 @@ abstract class SoundEngineMixin {
 			// we are not modifying pitch
 		SoundInstance.Attenuation attenuation = instance.getAttenuation();
 
-		if (((Library4) this.library).supportsStereoAngles()
+		if (this.library.supportsStereoAngles()
 			&& attenuation == SoundInstance.Attenuation.LINEAR
 			&& dwAbs >= Channel4.W_NEAR
 		) {
 			handle.execute(channel -> {
-				Channel4 channel4 = (Channel4) channel;
 				// AL_POSITION call in setSelfPosition is 3D, so we have to multiply by distance to w to get the same fade effect
 				channel.setVolume(volume * (float) Mth.square(Math.clamp(1.0 - dwAbs / attenuationDistance, 0.0, 1.0)));
-				channel4.setStereoAngle(wOffsetToAngleRadians(dwAbs, sound.getAttenuationDistance()));
+				channel.setStereoAngle(wOffsetToAngleRadians(dwAbs, sound.getAttenuationDistance()));
 
-				if (channel4.setStereoMode(true)) {
+				if (channel.setStereoMode(true)) {
 					// Disables vanilla behavior, we are replacing attenuation with `setStereoAngle` here :P
 					channel.disableAttenuation();
 					channel.setSelfPosition(Vec4.ZERO);
@@ -87,7 +85,7 @@ abstract class SoundEngineMixin {
 			// Restores mono mode - this is a partial copy of vanilla `playWithoutEvent`
 			Vec4 position = new Vec4(instance.getX(), instance.getY(), instance.getZ(), ((SoundInstance4) instance).getW());
 			handle.execute(channel -> {
-				if (((Channel4) channel).setStereoMode(false)) {
+				if (channel.setStereoMode(false)) {
 					channel.setVolume(volume);
 					if (attenuation == SoundInstance.Attenuation.LINEAR) {
 						channel.linearAttenuation(attenuationDistance);

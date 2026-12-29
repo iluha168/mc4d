@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.FireflyParticle;
@@ -36,7 +35,7 @@ abstract class FireflyParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/client/particle/FireflyParticle;setParticleSpeed(DDD)V"
 	))
 	void tick_setParticleSpeed(FireflyParticle instance, double xd, double yd, double zd) {
-		((Particle4) instance).setParticleSpeed(xd, yd, zd, -0.05F + 0.1F * this.random.nextFloat());
+		instance.setParticleSpeed(xd, yd, zd, -0.05F + 0.1F * this.random.nextFloat());
 	}
 
 	@Mixin(FireflyParticle.FireflyProvider.class)
@@ -45,7 +44,7 @@ abstract class FireflyParticleMixin extends SingleQuadParticleMixin {
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
 			//noinspection DataFlowIssue
-			((Particle4) particle).init_finish(w,
+			particle.init_finish(w,
 				0.5 - random.nextDouble(),
 				random.nextBoolean() ? yAux : -yAux,
 				0.5 - random.nextDouble(),

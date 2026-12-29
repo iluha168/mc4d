@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.server.level;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.server.level.ChunkTrackingView;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -7,12 +8,6 @@ import org.jetbrains.annotations.ApiStatus;
  * Extended by {@link ChunkTrackingView}.
  */
 public interface ChunkTrackingView4 {
-	static ChunkTrackingView4 as(ChunkTrackingView view) {
-		return (ChunkTrackingView4) view;
-	}
-	static ChunkTrackingView4 as(ChunkTrackingView.Positioned view) {
-		return (ChunkTrackingView4) (Object) view;
-	}
 
 	default boolean contains(int x, int z, int w) {
 		return this.contains(x, z, w, true);
@@ -58,14 +53,10 @@ public interface ChunkTrackingView4 {
 	/**
 	 * Implemented by {@link ChunkTrackingView.Positioned}.
 	 */
-	interface Positioned {
-		static ChunkTrackingView4.Positioned as(ChunkTrackingView.Positioned view) {
-			return (ChunkTrackingView4.Positioned) (Object) view;
-		}
-
+	interface Positioned extends ChunkTrackingView4 {
 		@ApiStatus.Internal
-		int minW();
+		default int minW() { throw Err4.unimplemented(); }
 		@ApiStatus.Internal
-		int maxW();
+		default int maxW() { throw Err4.unimplemented(); }
 	}
 }

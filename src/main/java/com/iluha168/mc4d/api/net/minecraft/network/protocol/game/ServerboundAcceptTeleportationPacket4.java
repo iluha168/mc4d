@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.network.protocol.game;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -7,19 +8,15 @@ import org.jetbrains.annotations.ApiStatus;
  * Implemented by {@link ServerboundAcceptTeleportationPacket}.
  */
 public interface ServerboundAcceptTeleportationPacket4 {
-	static ServerboundAcceptTeleportationPacket4 as(ServerboundAcceptTeleportationPacket packet) {
-		return (ServerboundAcceptTeleportationPacket4) (Object) packet;
-	}
-
-	double w();
+	default double w() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setW(double w);
+	default void setW(double w) { throw Err4.unimplemented(); }
 
-	float wRot();
+	default float wRot() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setWRot(float wRot);
+	default void setWRot(float wRot) { throw Err4.unimplemented(); }
 
-	float vRot();
+	default float vRot() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
-	void setVRot(float vRot);
+	default void setVRot(float vRot) { throw Err4.unimplemented(); }
 }

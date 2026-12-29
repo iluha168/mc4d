@@ -4,17 +4,9 @@ import com.iluha168.mc4d.api.net.minecraft.CrashReportUtil4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundAddEntityPacket4;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.InterpolationHandler4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.PositionMoveRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Relative4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.portal.TeleportTransition4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
@@ -369,7 +361,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/util/Mth;lengthSquared(DD)D"
 	))
 	double closerThan(double x, double y, @Local(argsOnly = true, name = "other") Entity other) {
-		final double dw = ((Entity4) other).getW() - this.getW();
+		final double dw = other.getW() - this.getW();
 		return Mth.lengthSquared(x, y, dw);
 	}
 
@@ -644,7 +636,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	))
 	void doWaterSplashEffect(Level instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, @Local(name = "movement") Vec3 movement) {
 		final double wo = (this.random.nextDouble() * 2.0 - 1.0) * this.dimensions.width();
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, this.getW() + wo, xd, yd, zd, ((Vec4) movement).w);
+		instance.addParticle(particle, x, y, z, this.getW() + wo, xd, yd, zd, ((Vec4) movement).w);
 	}
 
 	@Redirect(method = "spawnSprintParticle", at = @At(
@@ -658,11 +650,11 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		@Local(name = "movement") Vec3 movement
 	) {
 		double w = this.getW() + (this.random.nextDouble() - 0.5) * this.dimensions.width();
-		final int posW = Vec4i.getW(pos);
-		if (Vec4i.getW(entityPosition) != posW) {
+		final int posW = pos.getW();
+		if (entityPosition.getW() != posW) {
 			w = Math.clamp(w, posW, posW + 1.0);
 		}
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, ((Vec4) movement).w * -4.0);
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, ((Vec4) movement).w * -4.0);
 	}
 
 	@Redirect(method = "moveRelative", at = @At(
@@ -684,7 +676,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/world/level/Level;hasChunkAt(II)Z"
 	))
 	boolean getLightLevelDependentMagicValue_hasChunkAt(Level level, int x, int z) {
-		return ((LevelReader4) level).hasChunk(x, z, this.getBlockW());
+		return level.hasChunk(x, z, this.getBlockW());
 	}
 
 	@Overwrite
@@ -737,7 +729,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDD)V"
 	))
 	void snapTo4(Entity entity, double x, double y, double z, @Local(argsOnly = true, name = "pos") Vec3 pos) {
-		((Entity4) entity).snapTo(x, y, z, ((Vec4) pos).w);
+		entity.snapTo(x, y, z, ((Vec4) pos).w);
 	}
 
 	@Overwrite
@@ -835,7 +827,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/util/Mth;sqrt(F)F"
 	))
 	float distanceTo(float lengthSquared, @Local(argsOnly = true, name = "entity") Entity entity) {
-		final float wd = (float) (this.getW() - ((Entity4) entity).getW());
+		final float wd = (float) (this.getW() - entity.getW());
 		return lengthSquared + wd * wd;
 	}
 
@@ -863,7 +855,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Expression("dd = @(?)")
 	@ModifyExpressionValue(method = "push(Lnet/minecraft/world/entity/Entity;)V", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
 	double push_dd(double dd, @Share("wa") LocalDoubleRef wa, @Local(argsOnly = true, name = "entity") Entity entity) {
-		wa.set(((Entity4) entity).getW() - this.getW());
+		wa.set(entity.getW() - this.getW());
 		return Math.max(dd, Math.abs(wa.get()));
 	}
 	@Definition(id = "isVehicle", method = "Lnet/minecraft/world/entity/Entity;isVehicle()Z")
@@ -881,14 +873,14 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Expression("this.push(?, ?, ?)")
 	@Redirect(method = "push(Lnet/minecraft/world/entity/Entity;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void push_me(Entity instance, double xa, double ya, double za, @Share("wa") LocalDoubleRef wa) {
-		((Entity4) instance).push(xa, ya, za, -wa.get());
+		instance.push(xa, ya, za, -wa.get());
 	}
 	@Definition(id = "entity", local = @Local(type = Entity.class, name = "entity", argsOnly = true))
 	@Definition(id = "push", method = "Lnet/minecraft/world/entity/Entity;push(DDD)V")
 	@Expression("entity.push(?, ?, ?)")
 	@Redirect(method = "push(Lnet/minecraft/world/entity/Entity;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void push_other(Entity instance, double xa, double ya, double za, @Share("wa") LocalDoubleRef wa) {
-		((Entity4) instance).push(xa, ya, za, wa.get());
+		instance.push(xa, ya, za, wa.get());
 	}
 
 	@Redirect(method = "push(Lnet/minecraft/world/phys/Vec3;)V", at = @At(
@@ -896,7 +888,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/world/entity/Entity;push(DDD)V"
 	))
 	void push(Entity instance, double xa, double ya, double za, @Local(argsOnly = true, name = "impulse") Vec3 impulse) {
-		((Entity4) instance).push(xa, ya, za, ((Vec4) impulse).w);
+		instance.push(xa, ya, za, ((Vec4) impulse).w);
 	}
 
 	@Overwrite
@@ -1027,7 +1019,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	))
 	Vec3 saveWithoutId_PosInVehicle(double x, double y, double z) {
 		assert this.vehicle != null;
-		return new Vec4(x, y, z, ((Entity4) this.vehicle).getW());
+		return new Vec4(x, y, z, this.vehicle.getW());
 	}
 	@Redirect(method = { "saveWithoutId", "load" }, at = @At(
 		value = "FIELD",
@@ -1089,14 +1081,14 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/world/entity/Entity;setYHeadRot(F)V"
 	))
 	void load_setYHeadRot(Entity instance, float yHeadRot) {
-		((Entity4) instance).setYHeadRot(yHeadRot, this.getWRot());
+		instance.setYHeadRot(yHeadRot, this.getWRot());
 	}
 	@Redirect(method = "load", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;setYBodyRot(F)V"
 	))
 	void load_setYBodyRot(Entity instance, float yBodyRot) {
-		((Entity4) instance).setYBodyRot(yBodyRot, this.getWRot());
+		instance.setYBodyRot(yBodyRot, this.getWRot());
 	}
 	@Redirect(method = "load", at = @At(
 		value = "INVOKE",
@@ -1158,7 +1150,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/world/entity/Entity;moveOrInterpolateTo(Lnet/minecraft/world/entity/PositionPath;FFZ)V"
 	))
 	void moveOrInterpolateTo_positionOnly(Entity instance, PositionPath position, float yRot, float xRot, boolean hasRotation) {
-		((Entity4) instance).moveOrInterpolateTo(position, yRot, xRot, xRot, yRot, hasRotation);
+		instance.moveOrInterpolateTo(position, yRot, xRot, xRot, yRot, hasRotation);
 	}
 	@Overwrite
 	@Deprecated
@@ -1167,7 +1159,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	}
 	@Override
 	public final void moveOrInterpolateTo(@Nullable PositionPath position, float yRot, float xRot, float wRot, float vRot, boolean hasRotation) {
-		if (((InterpolationHandler4) this.interpolationHandler).interpolateTo(position, yRot, xRot, wRot, vRot, hasRotation)) {
+		if (this.interpolationHandler.interpolateTo(position, yRot, xRot, wRot, vRot, hasRotation)) {
 			return;
 		}
 		if (position != null) {
@@ -1230,8 +1222,8 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(name = "random") RandomSource random
 	) {
-		final double w = Vec4i.getW(pos) + random.nextDouble();
-		return ((ServerLevel4) instance).sendParticles(particle, x, y, z, w, count, xDist, yDist, zDist, zDist, speed);
+		final double w = pos.getW() + random.nextDouble();
+		return instance.sendParticles(particle, x, y, z, w, count, xDist, yDist, zDist, zDist, speed);
 	}
 
 	@Overwrite
@@ -1242,7 +1234,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Override
 	public void moveTowardsClosestSpace(double x, double y, double z, double w) {
 		BlockPos pos = BlockPos4.containing(x, y, z, w);
-		Vec4 delta = new Vec4(x - pos.getX(), y - pos.getY(), z - pos.getZ(), w - Vec4i.getW(pos));
+		Vec4 delta = new Vec4(x - pos.getX(), y - pos.getY(), z - pos.getZ(), w - pos.getW());
 		BlockPos.MutableBlockPos neighborPos = new BlockPos.MutableBlockPos();
 		Direction closestDirection = Direction.UP;
 		double closest = Double.MAX_VALUE;
@@ -1314,8 +1306,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"
 	))
 	void copyPosition(Entity This, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "target") Entity target) {
-		final Entity4 target4 = (Entity4) target;
-		((Entity4) This).snapTo(x, y, z, target4.getW(), yRot, xRot, target4.getWRot(), target4.getVRot());
+		This.snapTo(x, y, z, target.getW(), yRot, xRot, target.getWRot(), target.getVRot());
 	}
 
 	@Redirect(method = "calculatePassengerTransition", at = @At(
@@ -1341,11 +1332,9 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		@Local(argsOnly = true, name = "transition") TeleportTransition transition,
 		@Local(argsOnly = true, name = "passenger") Entity passenger
 	) {
-		final TeleportTransition4 transition4 = TeleportTransition4.as(transition);
-		final Entity4 passenger4 = (Entity4) passenger;
-		final float passengerWRot = transition4.wRot() + (transition.relatives().contains(Relative4.W_ROT) ? 0.0F : passenger4.getWRot() - this.getWRot());
-		final float passengerVRot = transition4.vRot() + (transition.relatives().contains(Relative4.V_ROT) ? 0.0F : passenger4.getVRot() - this.getVRot());
-		return TeleportTransition4.as(instance).withRotation(yRot, xRot, passengerWRot, passengerVRot);
+		final float passengerWRot = transition.wRot() + (transition.relatives().contains(Relative4.W_ROT) ? 0.0F : passenger.getWRot() - this.getWRot());
+		final float passengerVRot = transition.vRot() + (transition.relatives().contains(Relative4.V_ROT) ? 0.0F : passenger.getVRot() - this.getVRot());
+		return instance.withRotation(yRot, xRot, passengerWRot, passengerVRot);
 	}
 
 	@Redirect(method = "teleportSetPosition(Lnet/minecraft/world/entity/PositionMoveRotation;Lnet/minecraft/world/entity/PositionMoveRotation;Ljava/util/Set;)V", at = @At(
@@ -1353,18 +1342,16 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/world/entity/Entity;setPosRaw(DDD)V"
 	))
 	void teleportSetPosition_setPosRaw(Entity entity, double x, double y, double z, @Local(name = "absoluteDestination") PositionMoveRotation absoluteDestination) {
-		((Entity4) entity).setPosRaw(x, y, z, ((Vec4) absoluteDestination.position()).w);
+		entity.setPosRaw(x, y, z, ((Vec4) absoluteDestination.position()).w);
 	}
 	@Redirect(method = "teleportSetPosition(Lnet/minecraft/world/entity/PositionMoveRotation;Lnet/minecraft/world/entity/PositionMoveRotation;Ljava/util/Set;)V", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;setYHeadRot(F)V"
 	))
 	void teleportSetPosition_setYHeadRot(Entity entity, float yHeadRot, @Local(name = "absoluteDestination") PositionMoveRotation absoluteDestination) {
-		final Entity4 entity4 = (Entity4) entity;
-		final PositionMoveRotation4 absoluteDestination4 = PositionMoveRotation4.as(absoluteDestination);
-		entity4.setYHeadRot(yHeadRot, absoluteDestination4.wRot());
-		entity4.setWRot(absoluteDestination4.wRot());
-		entity4.setVRot(absoluteDestination4.vRot());
+		entity.setYHeadRot(yHeadRot, absoluteDestination.wRot());
+		entity.setWRot(absoluteDestination.wRot());
+		entity.setVRot(absoluteDestination.vRot());
 	}
 
 	@Overwrite
@@ -1376,13 +1363,12 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	public void forceSetRotation(float yRot, boolean relativeY, float xRot, boolean relativeX, float wRot, boolean relativeW, float vRot, boolean relativeV) {
 		final Set<Relative> relatives = Relative4.rotation(relativeY, relativeX, relativeW, relativeV);
 		final PositionMoveRotation currentValues = PositionMoveRotation.of((Entity) (Object) this);
-		final PositionMoveRotation destination = PositionMoveRotation4.as(currentValues).withRotation(yRot, xRot, wRot, vRot);
+		final PositionMoveRotation destination = currentValues.withRotation(yRot, xRot, wRot, vRot);
 		final PositionMoveRotation absoluteDestination = PositionMoveRotation.calculateAbsolute(currentValues, destination, relatives);
-		final PositionMoveRotation4 absoluteDestination4 = PositionMoveRotation4.as(absoluteDestination);
 		this.setYRot(absoluteDestination.yRot());
-		this.setWRot(absoluteDestination4.wRot());
-		this.setVRot(absoluteDestination4.vRot());
-		this.setYHeadRot(absoluteDestination.yRot(), absoluteDestination4.wRot());
+		this.setWRot(absoluteDestination.wRot());
+		this.setVRot(absoluteDestination.vRot());
+		this.setYHeadRot(absoluteDestination.yRot(), absoluteDestination.wRot());
 		this.setXRot(absoluteDestination.xRot());
 		this.setOldRot();
 	}
@@ -1507,7 +1493,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	))
 	boolean touchingUnloadedChunk(Level level, int x0, int z0, int x1, int z1, @Local(name = "box") AABB box) {
 		if (!(box instanceof AABB4 box4)) throw Err4.container3();
-		return ((LevelReader4) level).hasChunksAt4(x0, z0, Mth.floor(box4.minW), x1, z1, Mth.ceil(box4.maxW));
+		return level.hasChunksAt4(x0, z0, Mth.floor(box4.minW), x1, z1, Mth.ceil(box4.maxW));
 	}
 
 	@Inject(method = "setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", at = @At("HEAD"))
@@ -1539,7 +1525,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 
 	@Override
 	public int getBlockW() {
-		return Vec4i.getW(this.blockPosition);
+		return this.blockPosition.getW();
 	}
 	@Override
 	public double getW() {
@@ -1567,12 +1553,12 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 			int fy = Mth.floor(y);
 			int fz = Mth.floor(z);
 			int fw = Mth.floor(w);
-			if (fx != this.blockPosition.getX() || fy != this.blockPosition.getY() || fz != this.blockPosition.getZ() || fw != Vec4i.getW(this.blockPosition)) {
+			if (fx != this.blockPosition.getX() || fy != this.blockPosition.getY() || fz != this.blockPosition.getZ() || fw != this.blockPosition.getW()) {
 				this.blockPosition = BlockPos4.from(fx, fy, fz, fw);
 				this.inBlockState = null;
 				if (SectionPos.blockToSectionCoord(fx) != this.chunkPosition.x() ||
 					SectionPos.blockToSectionCoord(fz) != this.chunkPosition.z() ||
-					SectionPos.blockToSectionCoord(fw) != ChunkPos4.as(this.chunkPosition).w()
+					SectionPos.blockToSectionCoord(fw) != this.chunkPosition.w()
 				) {
 					this.chunkPosition = ChunkPos.containing(this.blockPosition);
 				}
@@ -1594,7 +1580,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		}
 		// Neo: ensure target chunk is loaded.
 		if (this.isAddedToLevel() && !this.level.isClientSide() && !this.isRemoved()) {
-			((LevelReader4) this.level).getChunk(
+			this.level.getChunk(
 				SectionPos.blockToSectionCoord(x),
 				SectionPos.blockToSectionCoord(z),
 				SectionPos.blockToSectionCoord(w)
@@ -1607,15 +1593,14 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		target = "Lnet/minecraft/world/entity/Entity;syncPacketPositionCodec(DDD)V"
 	))
 	void recreateFromPacket(Entity instance, double x, double y, double z, @Local(argsOnly = true, name = "packet") ClientboundAddEntityPacket packet) {
-		((Entity4) instance).syncPacketPositionCodec(x, y, z, ((ClientboundAddEntityPacket4) packet).getW());
+		instance.syncPacketPositionCodec(x, y, z, packet.getW());
 	}
 	@Redirect(method = "recreateFromPacket", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"
 	))
 	void recreateFromPacket(Entity instance, double x, double y, double z, float yRot, float xRot, @Local(argsOnly = true, name = "packet") ClientboundAddEntityPacket packet) {
-		final ClientboundAddEntityPacket4 packet4 = (ClientboundAddEntityPacket4) packet;
-		((Entity4) instance).snapTo(x, y, z, packet4.getW(), yRot, xRot, packet4.getWRot(), packet4.getVRot());
+		instance.snapTo(x, y, z, packet.getW(), yRot, xRot, packet.getWRot(), packet.getVRot());
 	}
 
 	@Redirect(method = "storePositionAndRotation", at = @At(

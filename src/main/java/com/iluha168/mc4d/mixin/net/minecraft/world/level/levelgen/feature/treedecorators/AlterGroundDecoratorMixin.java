@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.treedecorators;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -28,9 +27,8 @@ class AlterGroundDecoratorMixin {
 	})
 	@WrapOperation(method = "lambda$place$1", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private void place_placeCircle(AlterGroundDecorator self, TreeDecorator.Context context, BlockPos pos, AlterGroundEvent.StateProvider eventProvider, Operation<Void> original) {
-		final BlockPos4 pos4 = (BlockPos4) pos;
-		original.call(self, context, pos4.kata(), eventProvider);
-		original.call(self, context, pos4.ana(2), eventProvider);
+		original.call(self, context, pos.kata(), eventProvider);
+		original.call(self, context, pos.ana(2), eventProvider);
 	}
 	@ModifyConstant(method = "lambda$place$1", constant = @Constant(intValue = 5))
 	private int place_tries(int tries) {
@@ -58,7 +56,7 @@ class AlterGroundDecoratorMixin {
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos place_offset(BlockPos instance, int x, int y, int z, @Share("ww") LocalIntRef ww) {
-		return ((BlockPos4) instance).offset(x, y, z, -3 + ww.get());
+		return instance.offset(x, y, z, -3 + ww.get());
 	}
 
 	@Definition(id = "zz", local = @Local(type = int.class, name = "zz"))
@@ -89,6 +87,6 @@ class AlterGroundDecoratorMixin {
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private BlockPos placeCircle_offset(BlockPos instance, int x, int y, int z, @Share("ww") LocalIntRef ww) {
-		return ((BlockPos4) instance).offset(x, y, z, ww.get());
+		return instance.offset(x, y, z, ww.get());
 	}
 }

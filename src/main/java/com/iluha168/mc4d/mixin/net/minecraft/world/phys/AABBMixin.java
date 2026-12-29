@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.phys;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -37,10 +35,9 @@ public class AABBMixin {
 		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
 	))
 	private static AABB of(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, @Local(argsOnly = true, name = "box") BoundingBox box) {
-		BoundingBox4 bb4 = (BoundingBox4) box;
 		return new AABB4(
-			minX, minY, minZ, bb4.minW(),
-			maxX, maxY, maxZ, bb4.maxW() + 1
+			minX, minY, minZ, box.minW(),
+			maxX, maxY, maxZ, box.maxW() + 1
 		);
 	}
 
@@ -61,8 +58,8 @@ public class AABBMixin {
 		@Local(argsOnly = true, name = "pos0") BlockPos pos0,
 		@Local(argsOnly = true, name = "pos1") BlockPos pos1
 	) {
-		final int pos0w = Vec4i.getW(pos0);
-		final int pos1w = Vec4i.getW(pos1);
+		final int pos0w = pos0.getW();
+		final int pos1w = pos1.getW();
 		return new AABB4(
 			minX, minY, minZ, Math.min(pos0w, pos1w),
 			maxX, maxY, maxZ, Math.max(pos0w, pos1w) + 1

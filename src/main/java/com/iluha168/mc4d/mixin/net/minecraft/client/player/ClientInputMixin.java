@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.player;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.player.Input4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.HorizontalVec;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -41,10 +40,8 @@ class ClientInputMixin {
 		target = "(ZZZZZZZ)Lnet/minecraft/world/entity/player/Input;"
 	))
 	Input makeJump(Input original) {
-		Input4 keyPresses4 = Input4.as(this.keyPresses);
-		Input4 input4 = Input4.as(original);
-		input4.setAna(keyPresses4.ana());
-		input4.setKata(keyPresses4.kata());
+		original.setAna(this.keyPresses.ana());
+		original.setKata(this.keyPresses.kata());
 		return original;
 	}
 }

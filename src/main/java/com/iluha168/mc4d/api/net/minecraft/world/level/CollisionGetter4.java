@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.border.WorldBorder4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
@@ -38,7 +37,7 @@ public interface CollisionGetter4 {
 
 	private @Nullable VoxelShape borderCollision(double x, double z, double w, AABB box) {
 		final WorldBorder worldBorder = ((CollisionGetter) this).getWorldBorder();
-		return ((WorldBorder4) worldBorder).isInsideCloseToBorder(x, z, w, box) ? worldBorder.getCollisionShape() : null;
+		return worldBorder.isInsideCloseToBorder(x, z, w, box) ? worldBorder.getCollisionShape() : null;
 	}
 
 	default Optional<Vec3> findFreePosition(
@@ -54,7 +53,7 @@ public interface CollisionGetter4 {
 			.stream(This.getBlockCollisions(source, searchArea).spliterator(), false)
 			.filter(shape -> This.getWorldBorder() == null || This.getWorldBorder().isWithinBounds(shape.bounds()))
 			.flatMap(shape -> shape.toAabbs().stream())
-			.map(aabb -> (AABB) ((AABB4) aabb).inflate(sizeX / 2.0, sizeY / 2.0, sizeZ / 2.0, sizeW / 2.0))
+			.map(aabb -> ((AABB4) aabb).inflate(sizeX / 2.0, sizeY / 2.0, sizeZ / 2.0, sizeW / 2.0))
 			.map(Shapes::create)
 			.reduce(Shapes.empty(), Shapes::or);
 		final VoxelShape freeSpots = Shapes.join(allowedCenters, expandedCollisions, BooleanOp.ONLY_FIRST);

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.Direction;
@@ -22,6 +21,6 @@ class DispenserBlockMixin extends BlockMixin {
 		@Local(argsOnly = true, name = "offset") Vec3 offset,
 		@Local(name = "direction") Direction direction
 	) {
-		return ((Vec4) instance).add(x, y, z, scale * Direction4.as(direction).getStepW() + ((Vec4) offset).w);
+		return ((Vec4) instance).add(x, y, z, scale * direction.getStepW() + ((Vec4) offset).w);
 	}
 }

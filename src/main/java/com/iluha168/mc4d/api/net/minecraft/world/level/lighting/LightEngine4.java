@@ -1,6 +1,7 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.lighting;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.chunk.LightChunk;
 import net.minecraft.world.level.lighting.LightEngine;
@@ -10,7 +11,7 @@ import org.jspecify.annotations.Nullable;
  * Implemented by {@link net.minecraft.world.level.lighting.LightEngine}.
  */
 public interface LightEngine4 {
-	@Nullable LightChunk getChunk(int chunkX, int chunkZ, int chunkW);
+	@Nullable default LightChunk getChunk(int chunkX, int chunkZ, int chunkW) { throw Err4.unimplemented(); }
 
 	/**
 	 * Implemented by {@link net.minecraft.world.level.lighting.LightEngine.QueueEntry}.

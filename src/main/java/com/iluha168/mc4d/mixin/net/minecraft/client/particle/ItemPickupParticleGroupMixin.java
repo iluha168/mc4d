@@ -1,10 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.ItemPickupParticle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ItemPickupParticleGroup4;
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.state.EntityRenderState4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -44,10 +40,9 @@ class ItemPickupParticleGroupMixin implements ItemPickupParticleGroup4 {
 			@Local(name = "state") EntityRenderState state,
 			@Local(name = "time") float time
 		) {
-			final ItemPickupParticle4 particle4 = (ItemPickupParticle4) particle;
-			final double wt = Mth.lerp(partialTickTime, particle4.targetWOld(), particle4.targetW());
-			final double ww = Mth.lerp(time, ((Particle4) particle).w(), wt);
-			((EntityRenderState4) state).setW(ww);
+			final double wt = Mth.lerp(partialTickTime, particle.targetWOld(), particle.targetW());
+			final double ww = Mth.lerp(time, particle.w(), wt);
+			state.setW(ww);
 			return ((Vec4) pos).distanceToSqr(xx, yy, zz, ww);
 		}
 		@ModifyExpressionValue(method = "fromParticle", at = @At(
@@ -59,7 +54,7 @@ class ItemPickupParticleGroupMixin implements ItemPickupParticleGroup4 {
 			@Local(name = "state") EntityRenderState state,
 			@Local(name = "pos") Vec3 pos
 		) {
-			((ParticleInstanceMixin) (Object) original).wOffset = ((EntityRenderState4) state).w() - ((Vec4) pos).w;
+			((ParticleInstanceMixin) (Object) original).wOffset = state.w() - ((Vec4) pos).w;
 			return original;
 		}
 	}
@@ -74,7 +69,7 @@ class ItemPickupParticleGroupMixin implements ItemPickupParticleGroup4 {
 			EntityRenderDispatcher entityRenderDispatcher, S renderState, CameraRenderState camera, double x, double y, double z, PoseStack poseStack, SubmitNodeCollector submitNodeCollector,
 			@Local(name = "instance") ItemPickupParticleGroup.ParticleInstance instance
 		) {
-			((EntityRenderDispatcher4) entityRenderDispatcher).submit(renderState, camera, x, y, z, ItemPickupParticleGroup4.ParticleInstance.as(instance).wOffset(), poseStack, submitNodeCollector);
+			entityRenderDispatcher.submit(renderState, camera, x, y, z, instance.wOffset(), poseStack, submitNodeCollector);
 		}
 	}
 }

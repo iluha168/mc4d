@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.DebugLevelSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk.ChunkGeneratorMixin;
@@ -44,7 +41,7 @@ class DebugLevelSourceMixin extends ChunkGeneratorMixin implements DebugLevelSou
 		target = "Lnet/minecraft/world/level/chunk/ChunkAccess;getPos()Lnet/minecraft/world/level/ChunkPos;"
 	))
 	ChunkPos applyBiomeDecoration_chunkW(ChunkPos centerPos, @Share("chunkW") LocalIntRef chunkW) {
-		chunkW.set(ChunkPos4.as(centerPos).w());
+		chunkW.set(centerPos.w());
 		return centerPos;
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
@@ -53,7 +50,6 @@ class DebugLevelSourceMixin extends ChunkGeneratorMixin implements DebugLevelSou
 	void applyBiomeDecoration_w(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager, CallbackInfo ci, @Share("w") LocalIntRef w) {
 		w.set(0);
 	}
-	// This does apply properly, IDE is lying. Hold on, what?
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "applyBiomeDecoration", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -82,7 +78,7 @@ class DebugLevelSourceMixin extends ChunkGeneratorMixin implements DebugLevelSou
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	BlockPos.MutableBlockPos applyBiomeDecoration_set(BlockPos.MutableBlockPos instance, int x, int y, int z, @Share("worldW") LocalIntRef worldW) {
-		return ((BlockPos4.MutableBlockPos) instance).set(x, y, z, worldW.get());
+		return instance.set(x, y, z, worldW.get());
 	}
 	@WrapOperation(method = "applyBiomeDecoration", at = @At(
 		value = "INVOKE",
@@ -104,7 +100,7 @@ class DebugLevelSourceMixin extends ChunkGeneratorMixin implements DebugLevelSou
 
 	@Inject(method = "spawnOriginalMobs", at = @At("HEAD"), cancellable = true)
 	void spawnOriginalMobs(WorldGenRegion worldGenRegion, CallbackInfo ci) {
-		if (ChunkPos4.as(worldGenRegion.getCenter()).w() != SectionPos.blockToSectionCoord(SLICE_W)) ci.cancel();
+		if (worldGenRegion.getCenter().w() != SectionPos.blockToSectionCoord(SLICE_W)) ci.cancel();
 	}
 
 	@Redirect(method = "spawnEntity", at = @At(
@@ -127,8 +123,7 @@ class DebugLevelSourceMixin extends ChunkGeneratorMixin implements DebugLevelSou
 		target = "Lnet/minecraft/world/entity/Entity;setYRot(F)V"
 	))
 	void addEntity(WorldGenRegion worldGenRegion, Entity entity, CallbackInfo ci) {
-		final Entity4 entity4 = (Entity4) entity;
-		entity4.setWRot(0.0F);
-		entity4.setVRot(0.0F);
+		entity.setWRot(0.0F);
+		entity.setVRot(0.0F);
 	}
 }

@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -26,8 +23,8 @@ class SporeBlossomBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		final double wFalling = Vec4i.getW(pos) + random.nextDouble();
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, wFalling, xd, yd, zd, zd);
+		final double wFalling = pos.getW() + random.nextDouble();
+		instance.addParticle(particle, x, y, z, wFalling, xd, yd, zd, zd);
 	}
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",
@@ -38,7 +35,7 @@ class SporeBlossomBlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		return ((BlockPos4.MutableBlockPos) ambientPos).set(x, y, z, Vec4i.getW(pos) + Mth.nextInt(random, -10, 10));
+		return ambientPos.set(x, y, z, pos.getW() + Mth.nextInt(random, -10, 10));
 	}
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",
@@ -50,6 +47,6 @@ class SporeBlossomBlockMixin {
 		@Local(name = "ambientPos") BlockPos.MutableBlockPos ambientPos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, Vec4i.getW(ambientPos) + random.nextDouble(), xd, yd, zd, zd);
+		instance.addParticle(particle, x, y, z, ambientPos.getW() + random.nextDouble(), xd, yd, zd, zd);
 	}
 }

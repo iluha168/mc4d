@@ -39,7 +39,7 @@ public class ChunkGenerationTaskMixin {
 		@Local(argsOnly = true, name = "pos") ChunkPos pos
 	) {
 		return StaticCache3D.create(
-			centerX, centerZ, ChunkPos4.as(pos).w(), range,
+			centerX, centerZ, pos.w(), range,
 			(x, z, w) -> chunkMap.acquireGeneration(ChunkPos4.pack(x, z, w))
 		);
 	}
@@ -53,10 +53,11 @@ public class ChunkGenerationTaskMixin {
 		@Share("w") LocalIntRef w,
 		@Local(name = "range") int range
 	) {
-		w.set(ChunkPos4.as(this.pos).w() - range);
+		w.set(this.pos.w() - range);
 	}
 
 	// This does apply properly, IDE is lying
+	@SuppressWarnings("MixinAnnotationTarget")
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "canLoadWithoutGeneration", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -66,7 +67,7 @@ public class ChunkGenerationTaskMixin {
 		@Local(name = "range") int range
 	) {
 		w.set(w.get() + 1);
-		final int posW = ChunkPos4.as(this.pos).w();
+		final int posW = this.pos.w();
 		if (w.get() <= posW + range) return 0;
 		w.set(posW - range);
 		return 1;
@@ -77,7 +78,7 @@ public class ChunkGenerationTaskMixin {
 		target = "Lnet/minecraft/world/level/ChunkPos;getChessboardDistance(II)I"
 	))
 	int canLoadWithoutGeneration_getChessboardDistance(ChunkPos instance, int x, int z, @Share("w") LocalIntRef w) {
-		return ChunkPos4.as(instance).getChessboardDistance(x, z, w.get());
+		return instance.getChessboardDistance(x, z, w.get());
 	}
 
 	@Redirect(method = { "canLoadWithoutGeneration", "scheduleLayer" }, at = @At(
@@ -97,7 +98,7 @@ public class ChunkGenerationTaskMixin {
 		@Share("w") LocalIntRef w,
 		@Local(name = "radius") int radius
 	) {
-		w.set(ChunkPos4.as(this.pos).w() - radius);
+		w.set(this.pos.w() - radius);
 	}
 
 	// This does apply properly, IDE is lying
@@ -110,7 +111,7 @@ public class ChunkGenerationTaskMixin {
 		@Local(name = "radius") int radius
 	) {
 		w.set(w.get() + 1);
-		final int posW = ChunkPos4.as(this.pos).w();
+		final int posW = this.pos.w();
 		if (w.get() <= posW + radius) return 0;
 		w.set(posW - radius);
 		return 1;

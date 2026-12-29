@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -24,7 +22,7 @@ class SpeleothemBlockMixin extends BlockMixin {
 		@Local(argsOnly = true, name = "stalactiteTipPos") BlockPos stalactiteTipPos,
 		@Local(name = "offset") Vec3 offset
 	) {
-		final double w = Vec4i.getW(stalactiteTipPos) + 0.5 + ((Vec4) offset).w;
-		((LevelAccessor4) level).addParticle(particle, x, y, z, w, xd, yd, zd, zd);
+		final double w = stalactiteTipPos.getW() + 0.5 + ((Vec4) offset).w;
+		level.addParticle(particle, x, y, z, w, xd, yd, zd, zd);
 	}
 }

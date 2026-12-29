@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.Containers4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -24,7 +22,7 @@ class ContainersMixin implements Containers4 {
 		target = "Lnet/minecraft/world/Containers;dropContents(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/Container;)V"
 	))
 	private static void dropContents_blockPos(Level level, double x, double y, double z, Container container, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		dropContents(level, x, y, z, Vec4i.getW(pos), container);
+		dropContents(level, x, y, z, pos.getW(), container);
 	}
 
 	@Redirect(method = "dropContents(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/Container;)V", at = @At(
@@ -32,7 +30,7 @@ class ContainersMixin implements Containers4 {
 		target = "Lnet/minecraft/world/Containers;dropContents(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/Container;)V"
 	))
 	private static void dropContents_entity(Level level, double x, double y, double z, Container container, @Local(argsOnly = true, name = "entity") Entity entity) {
-		dropContents(level, x, y, z, ((Entity4) entity).getW(), container);
+		dropContents(level, x, y, z, entity.getW(), container);
 	}
 
 	@Overwrite

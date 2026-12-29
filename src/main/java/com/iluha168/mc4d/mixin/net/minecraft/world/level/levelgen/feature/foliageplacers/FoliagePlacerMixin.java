@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.foliageplacers;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -82,14 +80,14 @@ abstract class FoliagePlacerMixin implements FoliagePlacer4 {
 		target = "Lnet/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacer;shouldSkipLocationSigned(Lnet/minecraft/util/RandomSource;IIIIZ)Z"
 	))
 	boolean placeLeavesRow_shouldSkipLocationSigned(FoliagePlacer instance, RandomSource random, int dx, int y, int dz, int currentRadius, boolean doubleTrunk, @Share("dw") LocalIntRef dw) {
-		return ((FoliagePlacer4) instance).shouldSkipLocationSigned(random, dx, y, dz, dw.get(), currentRadius, doubleTrunk);
+		return instance.shouldSkipLocationSigned(random, dx, y, dz, dw.get(), currentRadius, doubleTrunk);
 	}
 	@Redirect(method = "placeLeavesRow", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;setWithOffset(Lnet/minecraft/core/Vec3i;III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	BlockPos.MutableBlockPos placeLeavesRow_setWithOffset(BlockPos.MutableBlockPos instance, Vec3i pos, int x, int y, int z, @Share("dw") LocalIntRef dw) {
-		return ((BlockPos4.MutableBlockPos) instance).setWithOffset(pos, x, y, z, dw.get());
+		return instance.setWithOffset(pos, x, y, z, dw.get());
 	}
 
 	@Inject(method = "placeLeavesRowWithHangingLeavesBelow", cancellable = true, at = @At(
@@ -103,19 +101,18 @@ abstract class FoliagePlacerMixin implements FoliagePlacer4 {
 		@Local(name = "pos") final BlockPos.MutableBlockPos pos
 	) {
 		ci.cancel();
-		final BlockPos4.MutableBlockPos pos4 = (BlockPos4.MutableBlockPos) pos;
 
 		for (final Direction alongEdge : Direction.Plane.HORIZONTAL) {
 			// This is 2 directions in 4D.
 			final Direction[] toEdge = Arrays
-				.stream(Direction4.as(alongEdge).getHorizontalPerpendiculars())
+				.stream(alongEdge.getHorizontalPerpendiculars())
 				.filter(direction -> direction.getAxisDirection() == Direction.AxisDirection.POSITIVE)
 				.toArray(Direction[]::new);
 			final int offsetToEdge = alongEdge.getAxisDirection() == Direction.AxisDirection.POSITIVE ? currentRadius + offset : currentRadius;
 
 			for (int offsetAlongEdge0 = -currentRadius; offsetAlongEdge0 < currentRadius + offset; offsetAlongEdge0++)
 				for (int offsetAlongEdge1 = -currentRadius; offsetAlongEdge1 < currentRadius + offset; offsetAlongEdge1++) {
-					pos4.setWithOffset(origin, 0, y - 1, 0, 0)
+					pos.setWithOffset(origin, 0, y - 1, 0, 0)
 						.move(alongEdge, offsetToEdge)
 						.move(toEdge[0], offsetAlongEdge0)
 						.move(toEdge[1], offsetAlongEdge1);

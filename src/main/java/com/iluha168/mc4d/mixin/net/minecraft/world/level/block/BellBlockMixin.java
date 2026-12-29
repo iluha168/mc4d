@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.Block4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -43,9 +42,8 @@ public class BellBlockMixin {
 		if (doubleAttached || axis != Direction4.Axis.W) {
 			return doubleAttached;
 		}
-		final BlockPos4 pos4 = (BlockPos4) pos;
-		final BlockPos kata = pos4.kata();
-		final BlockPos ana = pos4.ana();
+		final BlockPos kata = pos.kata();
+		final BlockPos ana = pos.ana();
 		return level.getBlockState(kata).isFaceSturdy(level, kata, Direction4.ANA)
 			&& level.getBlockState(ana).isFaceSturdy(level, ana, Direction4.KATA);
 	}

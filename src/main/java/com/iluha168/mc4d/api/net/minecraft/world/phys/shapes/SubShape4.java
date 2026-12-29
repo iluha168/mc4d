@@ -44,12 +44,12 @@ public final class SubShape4 extends DiscreteVoxelShape4 {
 
 	@Override
 	public int firstFull(Direction.@NonNull Axis axis) {
-		return this.clampToShape(Direction4.Axis.as(axis), this.parent.firstFull(axis));
+		return this.clampToShape(axis, this.parent.firstFull(axis));
 	}
 
 	@Override
 	public int lastFull(Direction.@NonNull Axis axis) {
-		return this.clampToShape(Direction4.Axis.as(axis), this.parent.lastFull(axis));
+		return this.clampToShape(axis, this.parent.lastFull(axis));
 	}
 
 	private int clampToShape(Direction4.Axis axis, int parentResult) {

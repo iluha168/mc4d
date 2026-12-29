@@ -1,9 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.structure;
 
 import com.google.common.base.MoreObjects;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.BoundingBox4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -64,7 +61,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		return Codec.INT_STREAM
 			.comapFlatMap(
 				input -> Util.fixedSize(input, 8).map(ints -> BoundingBox4.from(ints[0], ints[1], ints[2], ints[3], ints[4], ints[5], ints[6], ints[7])),
-				bb -> IntStream.of(bb.minX(), bb.minY(), bb.minZ(), ((BoundingBox4) bb).minW(), bb.maxX(), bb.maxY(), bb.maxZ(), ((BoundingBox4) bb).maxW())
+				bb -> IntStream.of(bb.minX(), bb.minY(), bb.minZ(), bb.minW(), bb.maxX(), bb.maxY(), bb.maxZ(), bb.maxW())
 			)
 			.stable();
 	}
@@ -74,7 +71,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private static BlockPos STREAM_CODEC_min(BlockPos original, @Local(argsOnly = true, name = "box") BoundingBox box) {
-		Vec4i.setW(original, ((BoundingBox4) box).minW());
+		original.setW(box.minW());
 		return original;
 	}
 	@ModifyExpressionValue(method = "lambda$static$4", at = @At(
@@ -82,7 +79,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private static BlockPos STREAM_CODEC_max(BlockPos original, @Local(argsOnly = true, name = "box") BoundingBox box) {
-		Vec4i.setW(original, ((BoundingBox4) box).maxW());
+		original.setW(box.maxW());
 		return original;
 	}
 	@ModifyExpressionValue(method = "lambda$static$5", at = @At(
@@ -94,9 +91,8 @@ class BoundingBoxMixin implements BoundingBox4 {
 		@Local(argsOnly = true, name = "min") BlockPos min,
 		@Local(argsOnly = true, name = "max") BlockPos max
 	) {
-		BoundingBox4 box4 = (BoundingBox4) original;
-		box4.setMinW(Vec4i.getW(min));
-		box4.setMaxW(Vec4i.getW(max));
+		original.setMinW(min.getW());
+		original.setMaxW(max.getW());
 		return original;
 	}
 
@@ -107,7 +103,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 
 	@Inject(method = "<init>(Lnet/minecraft/core/BlockPos;)V", at = @At("TAIL"))
 	void init_blockPos(BlockPos content, CallbackInfo ci) {
-		final int w = Vec4i.getW(content);
+		final int w = content.getW();
 		this.setMinW(w);
 		this.setMaxW(w);
 	}
@@ -122,11 +118,10 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "(IIIIII)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
 	))
 	private static BoundingBox fromCorners(BoundingBox original, @Local(argsOnly = true, name = "pos0") Vec3i pos0, @Local(argsOnly = true, name = "pos1") Vec3i pos1) {
-		BoundingBox4 box4 = (BoundingBox4) original;
-		final int pos0w = Vec4i.getW(pos0);
-		final int pos1w = Vec4i.getW(pos1);
-		box4.setMinW(Math.min(pos0w, pos1w));
-		box4.setMaxW(Math.max(pos0w, pos1w));
+		final int pos0w = pos0.getW();
+		final int pos1w = pos1.getW();
+		original.setMinW(Math.min(pos0w, pos1w));
+		original.setMaxW(Math.max(pos0w, pos1w));
 		return original;
 	}
 
@@ -135,9 +130,8 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "(IIIIII)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
 	))
 	private static BoundingBox infinite(BoundingBox original) {
-		BoundingBox4 box4 = (BoundingBox4) original;
-		box4.setMinW(Integer.MIN_VALUE);
-		box4.setMaxW(Integer.MAX_VALUE);
+		original.setMinW(Integer.MIN_VALUE);
+		original.setMaxW(Integer.MAX_VALUE);
 		return original;
 	}
 
@@ -154,7 +148,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 	))
 	ChunkPos intersectingChunks_min(ChunkPos original) {
 		int minChunkW = SectionPos.blockToSectionCoord(this.minW());
-		ChunkPos4.as(original).setW(minChunkW);
+		original.setW(minChunkW);
 		return original;
 	}
 	@ModifyExpressionValue(method = "intersectingChunks", at = @At(
@@ -164,7 +158,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 	))
 	ChunkPos intersectingChunks_max(ChunkPos original) {
 		int maxChunkW = SectionPos.blockToSectionCoord(this.maxW());
-		ChunkPos4.as(original).setW(maxChunkW);
+		original.setW(maxChunkW);
 		return original;
 	}
 
@@ -173,8 +167,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;intersects(IIIIII)Z"
 	))
 	boolean intersects(BoundingBox instance, int minX, int minY, int minZ, int maxX, int maxY, int maxZ, @Local(argsOnly = true, name = "other") BoundingBox other) {
-		final BoundingBox4 other4 = (BoundingBox4) other;
-		return ((BoundingBox4) instance).intersects(minX, minY, minZ, other4.minW(), maxX, maxY, maxZ, other4.maxW());
+		return instance.intersects(minX, minY, minZ, other.minW(), maxX, maxY, maxZ, other.maxW());
 	}
 
 	@Overwrite
@@ -205,18 +198,15 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "(IIIIII)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
 	))
 	private static BoundingBox encapsulatingBoxes(BoundingBox original, @Local(name = "first") BoundingBox first) {
-		BoundingBox4 result4 = (BoundingBox4) original;
-		BoundingBox4 first4 = (BoundingBox4) first;
-		result4.setMinW(first4.minW());
-		result4.setMaxW(first4.maxW());
+		original.setMinW(first.minW());
+		original.setMaxW(first.maxW());
 		return original;
 	}
 
 	@Inject(method = "encapsulate(Lnet/minecraft/world/level/levelgen/structure/BoundingBox;)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;", at = @At("HEAD"))
 	void encapsulate(BoundingBox other, CallbackInfoReturnable<BoundingBox> cir) {
-		BoundingBox4 other4 = (BoundingBox4) other;
-		this.setMinW(Math.min(this.minW(), other4.minW()));
-		this.setMaxW(Math.max(this.maxW(), other4.maxW()));
+		this.setMinW(Math.min(this.minW(), other.minW()));
+		this.setMaxW(Math.max(this.maxW(), other.maxW()));
 	}
 
 	@ModifyExpressionValue(method = "encapsulating", at = @At(
@@ -224,17 +214,14 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "(IIIIII)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
 	))
 	private static BoundingBox encapsulating(BoundingBox original, @Local(argsOnly = true, name = "a") BoundingBox a, @Local(argsOnly = true, name = "b") BoundingBox b) {
-		BoundingBox4 bb4 = (BoundingBox4) original;
-		BoundingBox4 a4 = (BoundingBox4) a;
-		BoundingBox4 b4 = (BoundingBox4) b;
-		bb4.setMinW(Math.min(a4.minW(), b4.minW()));
-		bb4.setMaxW(Math.max(a4.maxW(), b4.maxW()));
+		original.setMinW(Math.min(a.minW(), b.minW()));
+		original.setMaxW(Math.max(a.maxW(), b.maxW()));
 		return original;
 	}
 
 	@Inject(method = "encapsulate(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;", at = @At("HEAD"))
 	void encapsulate(BlockPos pos, CallbackInfoReturnable<BoundingBox> cir) {
-		final int w = Vec4i.getW(pos);
+		final int w = pos.getW();
 		this.setMinW(Math.min(this.minW(), w));
 		this.setMaxW(Math.max(this.maxW(), w));
 	}
@@ -262,7 +249,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;move(III)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
 	))
 	BoundingBox move(BoundingBox instance, int dx, int dy, int dz, @Local(argsOnly = true, name = "amount") Vec3i amount) {
-		return ((BoundingBox4) instance).move(dx, dy, dz, Vec4i.getW(amount));
+		return instance.move(dx, dy, dz, amount.getW());
 	}
 
 	@Overwrite
@@ -283,7 +270,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;inflatedBy(III)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
 	))
 	BoundingBox inflatedBy(BoundingBox instance, int inflateX, int inflateY, int inflateZ) {
-		return ((BoundingBox4) instance).inflatedBy(inflateX, inflateY, inflateZ, inflateZ);
+		return instance.inflatedBy(inflateX, inflateY, inflateZ, inflateZ);
 	}
 
 	@Overwrite
@@ -304,7 +291,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;isInside(III)Z"
 	))
 	boolean isInside(BoundingBox instance, int x, int y, int z, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-		return ((BoundingBox4) instance).isInside(x, y, z, Vec4i.getW(pos));
+		return instance.isInside(x, y, z, pos.getW());
 	}
 
 	@Overwrite
@@ -325,7 +312,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "(III)Lnet/minecraft/core/Vec3i;"
 	))
 	Vec3i getLength(Vec3i original) {
-		Vec4i.setW(original, this.maxW() - this.minW());
+		original.setW(this.maxW() - this.minW());
 		return original;
 	}
 
@@ -338,7 +325,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos getCenter(BlockPos original) {
-		Vec4i.setW(original, this.minW() + (this.maxW() - this.minW + 1) / 2);
+		original.setW(this.minW() + (this.maxW() - this.minW + 1) / 2);
 		return original;
 	}
 
@@ -347,37 +334,34 @@ class BoundingBoxMixin implements BoundingBox4 {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	BlockPos.MutableBlockPos forAllCorners(BlockPos.MutableBlockPos instance, int x, int y, int z) {
-		return ((BlockPos4.MutableBlockPos) instance).set(x, y, z, this.maxW());
+		return instance.set(x, y, z, this.maxW());
 	}
 	@Inject(method = "forAllCorners", at = @At("TAIL"))
 	void forAllCorners(Consumer<BlockPos> consumer, CallbackInfo ci, @Local(name = "pos") BlockPos.MutableBlockPos pos) {
-		BlockPos4.MutableBlockPos pos4 = (BlockPos4.MutableBlockPos) pos;
-		consumer.accept(pos4.set(this.maxX, this.maxY, this.maxZ, this.minW()));
-		consumer.accept(pos4.set(this.minX, this.maxY, this.maxZ, this.minW));
-		consumer.accept(pos4.set(this.maxX, this.minY, this.maxZ, this.minW));
-		consumer.accept(pos4.set(this.minX, this.minY, this.maxZ, this.minW));
-		consumer.accept(pos4.set(this.maxX, this.maxY, this.minZ, this.minW));
-		consumer.accept(pos4.set(this.minX, this.maxY, this.minZ, this.minW));
-		consumer.accept(pos4.set(this.maxX, this.minY, this.minZ, this.minW));
-		consumer.accept(pos4.set(this.minX, this.minY, this.minZ, this.minW));
+		consumer.accept(pos.set(this.maxX, this.maxY, this.maxZ, this.minW()));
+		consumer.accept(pos.set(this.minX, this.maxY, this.maxZ, this.minW));
+		consumer.accept(pos.set(this.maxX, this.minY, this.maxZ, this.minW));
+		consumer.accept(pos.set(this.minX, this.minY, this.maxZ, this.minW));
+		consumer.accept(pos.set(this.maxX, this.maxY, this.minZ, this.minW));
+		consumer.accept(pos.set(this.minX, this.maxY, this.minZ, this.minW));
+		consumer.accept(pos.set(this.maxX, this.minY, this.minZ, this.minW));
+		consumer.accept(pos.set(this.minX, this.minY, this.minZ, this.minW));
 	}
 
 	@Inject(method = "forAllTopCorners", at = @At("TAIL"))
 	void forAllTopCorners(Consumer<BlockPos> consumer, CallbackInfo ci, @Local(name = "pos") BlockPos.MutableBlockPos pos) {
-		final BlockPos4.MutableBlockPos pos4 = (BlockPos4.MutableBlockPos) pos;
-		consumer.accept(pos4.set(this.maxX, this.maxY, this.maxZ, this.minW));
-		consumer.accept(pos4.set(this.minX, this.maxY, this.maxZ, this.minW));
-		consumer.accept(pos4.set(this.maxX, this.maxY, this.minZ, this.minW));
-		consumer.accept(pos4.set(this.minX, this.maxY, this.minZ, this.minW));
+		consumer.accept(pos.set(this.maxX, this.maxY, this.maxZ, this.minW));
+		consumer.accept(pos.set(this.minX, this.maxY, this.maxZ, this.minW));
+		consumer.accept(pos.set(this.maxX, this.maxY, this.minZ, this.minW));
+		consumer.accept(pos.set(this.minX, this.maxY, this.minZ, this.minW));
 	}
 
 	@Inject(method = "forAllBottomCorners", at = @At("TAIL"))
 	void forAllBottomCorners(Consumer<BlockPos> consumer, CallbackInfo ci, @Local(name = "pos") BlockPos.MutableBlockPos pos) {
-		BlockPos4.MutableBlockPos pos4 = (BlockPos4.MutableBlockPos) pos;
-		consumer.accept(pos4.set(this.maxX, this.minY, this.maxZ, this.minW));
-		consumer.accept(pos4.set(this.minX, this.minY, this.maxZ, this.minW));
-		consumer.accept(pos4.set(this.maxX, this.minY, this.minZ, this.minW));
-		consumer.accept(pos4.set(this.minX, this.minY, this.minZ, this.minW));
+		consumer.accept(pos.set(this.maxX, this.minY, this.maxZ, this.minW));
+		consumer.accept(pos.set(this.minX, this.minY, this.maxZ, this.minW));
+		consumer.accept(pos.set(this.maxX, this.minY, this.minZ, this.minW));
+		consumer.accept(pos.set(this.minX, this.minY, this.minZ, this.minW));
 	}
 
 	@Definition(id = "add", method = "Lcom/google/common/base/MoreObjects$ToStringHelper;add(Ljava/lang/String;I)Lcom/google/common/base/MoreObjects$ToStringHelper;")
@@ -398,10 +382,9 @@ class BoundingBoxMixin implements BoundingBox4 {
 	@Expression("? == ?")
 	@ModifyExpressionValue(method = "equals", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 2))
 	boolean equals(boolean original, @Local(name = "that") BoundingBox that) {
-		BoundingBox4 that4 = (BoundingBox4) that;
 		return original
-			&& this.minW() == that4.minW()
-			&& this.maxW() == that4.maxW();
+			&& this.minW() == that.minW()
+			&& this.maxW() == that.maxW();
 	}
 
 	@ModifyArg(method = "hashCode", at = @At(

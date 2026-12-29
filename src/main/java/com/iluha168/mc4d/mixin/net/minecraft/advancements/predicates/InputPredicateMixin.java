@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.advancements.predicates;
 
 import com.iluha168.mc4d.api.net.minecraft.advancements.predicates.InputPredicate4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.player.Input4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -56,8 +55,8 @@ class InputPredicateMixin implements InputPredicate4 {
 					Codec.BOOL.optionalFieldOf("backward").forGetter(InputPredicate::backward),
 					Codec.BOOL.optionalFieldOf("left").forGetter(InputPredicate::left),
 					Codec.BOOL.optionalFieldOf("right").forGetter(InputPredicate::right),
-					Codec.BOOL.optionalFieldOf("ana").forGetter(predicate -> InputPredicate4.as(predicate).ana()),
-					Codec.BOOL.optionalFieldOf("kata").forGetter(predicate -> InputPredicate4.as(predicate).kata()),
+					Codec.BOOL.optionalFieldOf("ana").forGetter(InputPredicate::ana),
+					Codec.BOOL.optionalFieldOf("kata").forGetter(InputPredicate::kata),
 					Codec.BOOL.optionalFieldOf("jump").forGetter(InputPredicate::jump),
 					Codec.BOOL.optionalFieldOf("sneak").forGetter(InputPredicate::sneak),
 					Codec.BOOL.optionalFieldOf("sprint").forGetter(InputPredicate::sprint)
@@ -68,9 +67,8 @@ class InputPredicateMixin implements InputPredicate4 {
 
 	@WrapMethod(method = "matches(Lnet/minecraft/world/entity/player/Input;)Z")
 	boolean matches(Input input, Operation<Boolean> original) {
-		Input4 input4 = Input4.as(input);
 		return original.call(input)
-			&& this.matches(this.ana, input4.ana())
-			&& this.matches(this.kata, input4.kata());
+			&& this.matches(this.ana, input.ana())
+			&& this.matches(this.kata, input.kata());
 	}
 }

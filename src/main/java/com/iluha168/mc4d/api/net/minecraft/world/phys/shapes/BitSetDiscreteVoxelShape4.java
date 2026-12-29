@@ -124,12 +124,12 @@ public class BitSetDiscreteVoxelShape4 extends DiscreteVoxelShape4 {
 
 	@Override
 	public int firstFull(Direction.@NonNull Axis axis) {
-		return Direction4.Axis.as(axis).choose(this.xMin, this.yMin, this.zMin, this.wMin);
+		return axis.choose(this.xMin, this.yMin, this.zMin, this.wMin);
 	}
 
 	@Override
 	public int lastFull(Direction.@NonNull Axis axis) {
-		return Direction4.Axis.as(axis).choose(this.xMax, this.yMax, this.zMax, this.wMax);
+		return axis.choose(this.xMax, this.yMax, this.zMax, this.wMax);
 	}
 
 	public static BitSetDiscreteVoxelShape4 join(

@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -44,7 +42,7 @@ public class BlockEntityMixin {
 	@Expression("sectionZ != ?")
 	@ModifyExpressionValue(method = "getPosFromTag", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static boolean getPosFromTag_wrongChunk(boolean wrongChunk, @Local(argsOnly = true, name = "base") ChunkPos base, @Share("w") LocalIntRef w) {
-		return wrongChunk || SectionPos.blockToSectionCoord(w.get()) != ChunkPos4.as(base).w();
+		return wrongChunk || SectionPos.blockToSectionCoord(w.get()) != base.w();
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "base", local = @Local(type = ChunkPos.class, argsOnly = true))
@@ -52,19 +50,19 @@ public class BlockEntityMixin {
 	@Expression("z = base.getBlockZ(?)")
 	@Inject(method = "getPosFromTag", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static void getPosFromTag_correctW(ChunkPos base, CompoundTag entityTag, CallbackInfoReturnable<BlockPos> cir, @Share("w") LocalIntRef w) {
-		w.set(ChunkPos4.as(base).getBlockW(SectionPos.sectionRelative(w.get())));
+		w.set(base.getBlockW(SectionPos.sectionRelative(w.get())));
 	}
 	@ModifyExpressionValue(method = "getPosFromTag", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private static BlockPos getPosFromTag_setW(BlockPos pos, @Share("w") LocalIntRef w) {
-		Vec4i.setW(pos, w.get());
+		pos.setW(w.get());
 		return pos;
 	}
 
 	@Inject(method = "saveMetadata", at = @At("TAIL"))
 	private void saveMetadata(ValueOutput output, CallbackInfo ci) {
-		output.putInt("w", Vec4i.getW(this.worldPosition));
+		output.putInt("w", this.worldPosition.getW());
 	}
 }

@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.network.protocol.game;
 
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -44,8 +43,7 @@ class ClientboundLevelChunkWithLightPacketMixin implements ClientboundLevelChunk
 		return StreamCodec.of(
 			(output, value) -> {
 				original.encode(output, value);
-				final ClientboundLevelChunkWithLightPacket4 value4 = ClientboundLevelChunkWithLightPacket4.as(value);
-				output.writeInt(value4.w());
+				output.writeInt(value.w());
 			},
 			input -> {
 				final ClientboundLevelChunkWithLightPacket value = original.decode(input);
@@ -61,6 +59,6 @@ class ClientboundLevelChunkWithLightPacketMixin implements ClientboundLevelChunk
 		LevelChunk levelChunk, LevelLightEngine lightEngine, BitSet skyChangedLightSectionFilter, BitSet blockChangedLightSectionFilter, CallbackInfo ci,
 		@Local(name = "chunkPos") ChunkPos chunkPos
 	) {
-		this.setW(ChunkPos4.as(chunkPos).w());
+		this.setW(chunkPos.w());
 	}
 }

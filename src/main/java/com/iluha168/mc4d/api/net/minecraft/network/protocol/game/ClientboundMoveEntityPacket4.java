@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.network.protocol.game;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.network.protocol.game.ClientboundMoveEntityPacket;
 import net.minecraft.network.protocol.game.VecDelta;
 import org.jetbrains.annotations.ApiStatus;
@@ -8,13 +9,13 @@ import org.jetbrains.annotations.ApiStatus;
  * Implemented by {@link ClientboundMoveEntityPacket}.
  */
 public interface ClientboundMoveEntityPacket4 {
-	@ApiStatus.Internal	void setWRotPacked(byte wRot);
-	@ApiStatus.Internal	byte getWRotPacked();
-	float getWRot();
+	@ApiStatus.Internal	default void setWRotPacked(byte wRot) { throw Err4.unimplemented(); }
+	@ApiStatus.Internal	default byte getWRotPacked() { throw Err4.unimplemented(); }
+	default float getWRot() { throw Err4.unimplemented(); }
 
-	@ApiStatus.Internal	void setVRotPacked(byte vRot);
-	@ApiStatus.Internal	byte getVRotPacked();
-	float getVRot();
+	@ApiStatus.Internal	default void setVRotPacked(byte vRot) { throw Err4.unimplemented(); }
+	@ApiStatus.Internal	default byte getVRotPacked() { throw Err4.unimplemented(); }
+	default float getVRot() { throw Err4.unimplemented(); }
 
 	/**
 	 * Implemented by {@link ClientboundMoveEntityPacket.PosRot}.
@@ -22,9 +23,8 @@ public interface ClientboundMoveEntityPacket4 {
 	interface PosRot extends ClientboundMoveEntityPacket4 {
 		static ClientboundMoveEntityPacket.PosRot of(int id, VecDelta delta, byte yRot, byte xRot, byte wRot, byte vRot, boolean onGround) {
 			final ClientboundMoveEntityPacket.PosRot packet = new ClientboundMoveEntityPacket.PosRot(id, delta, yRot, xRot, onGround);
-			final ClientboundMoveEntityPacket4 packet4 = (ClientboundMoveEntityPacket4) packet;
-			packet4.setWRotPacked(wRot);
-			packet4.setVRotPacked(vRot);
+			packet.setWRotPacked(wRot);
+			packet.setVRotPacked(vRot);
 			return packet;
 		}
 	}
@@ -35,9 +35,8 @@ public interface ClientboundMoveEntityPacket4 {
 	interface Rot extends ClientboundMoveEntityPacket4 {
 		static ClientboundMoveEntityPacket.Rot of(int id, byte yRot, byte xRot, byte wRot, byte vRot, boolean onGround) {
 			final ClientboundMoveEntityPacket.Rot packet = new ClientboundMoveEntityPacket.Rot(id, yRot, xRot, onGround);
-			final ClientboundMoveEntityPacket4 packet4 = (ClientboundMoveEntityPacket4) packet;
-			packet4.setWRotPacked(wRot);
-			packet4.setVRotPacked(vRot);
+			packet.setWRotPacked(wRot);
+			packet.setVRotPacked(vRot);
 			return packet;
 		}
 	}

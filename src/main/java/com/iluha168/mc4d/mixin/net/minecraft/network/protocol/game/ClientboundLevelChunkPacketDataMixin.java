@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.network.protocol.game;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -35,13 +33,12 @@ class ClientboundLevelChunkPacketDataMixin implements ClientboundLevelChunkPacke
 		final int baseZ = 16 * chunkZ;
 		final int baseW = 16 * chunkW;
 		final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-		final BlockPos4.MutableBlockPos pos4 = (BlockPos4.MutableBlockPos) pos;
 
 		for (final ClientboundLevelChunkPacketData.BlockEntityInfo data : this.blockEntitiesData) {
 			final int unpackedX = baseX + SectionPos.sectionRelative(data.packedXZ() >> 4);
 			final int unpackedZ = baseZ + SectionPos.sectionRelative(data.packedXZ());
-			final int unpackedW = baseW + SectionPos.sectionRelative(ClientboundLevelChunkPacketData4.BlockEntityInfo.as(data).packedW());
-			pos4.set(unpackedX, data.y(), unpackedZ, unpackedW);
+			final int unpackedW = baseW + SectionPos.sectionRelative(data.packedW());
+			pos.set(unpackedX, data.y(), unpackedZ, unpackedW);
 			output.accept(pos, data.type(), data.tag().orElse(null));
 		}
 	}
@@ -69,8 +66,7 @@ class ClientboundLevelChunkPacketDataMixin implements ClientboundLevelChunkPacke
 			return StreamCodec.of(
 				(output, value) -> {
 					original.encode(output, value);
-					final ClientboundLevelChunkPacketData4.BlockEntityInfo value4 = ClientboundLevelChunkPacketData4.BlockEntityInfo.as(value);
-					output.writeByte(value4.packedW());
+					output.writeByte(value.packedW());
 				},
 				input -> {
 					final ClientboundLevelChunkPacketData.BlockEntityInfo value = original.decode(input);
@@ -86,7 +82,7 @@ class ClientboundLevelChunkPacketDataMixin implements ClientboundLevelChunkPacke
 			target = "(BSLnet/minecraft/world/level/block/entity/BlockEntityType;Ljava/util/Optional;)Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData$BlockEntityInfo;"
 		))
 		private static ClientboundLevelChunkPacketData.BlockEntityInfo create(ClientboundLevelChunkPacketData.BlockEntityInfo info, @Local(name = "pos") BlockPos pos) {
-			final byte w = (byte) SectionPos.sectionRelative(Vec4i.getW(pos));
+			final byte w = (byte) SectionPos.sectionRelative(pos.getW());
 			((BlockEntityInfoMixin) (Object) info).setPackedW(w);
 			return info;
 		}

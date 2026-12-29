@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -43,7 +42,7 @@ abstract class FreezingParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/client/particle/FreezingParticle;move(DDD)V"
 	))
 	void tick_move(FreezingParticle instance, double xa, double ya, double za) {
-		((Particle4) instance).move(xa, ya, za, this.wd);
+		instance.move(xa, ya, za, this.wd);
 	}
 
 	@Mixin(FreezingParticle.Provider.class)
@@ -52,7 +51,7 @@ abstract class FreezingParticleMixin extends SingleQuadParticleMixin {
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
 			//noinspection DataFlowIssue
-			((Particle4) particle).init_finish(w, xAux, yAux, zAux, wAux);
+			particle.init_finish(w, xAux, yAux, zAux, wAux);
 			return particle;
 		}
 	}

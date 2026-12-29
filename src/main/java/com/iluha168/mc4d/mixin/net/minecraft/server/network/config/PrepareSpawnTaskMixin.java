@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.network.config;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,8 +20,7 @@ class PrepareSpawnTaskMixin {
 		target = "(FF)Lnet/minecraft/world/phys/Vec2;"
 	))
 	private Vec2 start(float x, float y, @Local(name = "respawnData") LevelData.RespawnData respawnData) {
-		final LevelData4.RespawnData respawnData4 = LevelData4.RespawnData.as(respawnData);
-		return new RotationVec(x, y, respawnData4.wRot(), respawnData4.vRot());
+		return new RotationVec(x, y, respawnData.wRot(), respawnData.vRot());
 	}
 
 	@Mixin(targets = "net.minecraft.server.network.config.PrepareSpawnTask$Ready")
@@ -36,7 +33,7 @@ class PrepareSpawnTaskMixin {
 		))
 		private void spawn(ServerPlayer player, Vec3 spawnPosition, float yRot, float xRot) {
 			final RotationVec spawnAngle = (RotationVec) this.spawnAngle;
-			((Entity4) player).snapTo(spawnPosition, yRot, xRot, spawnAngle.w, spawnAngle.v);
+			player.snapTo(spawnPosition, yRot, xRot, spawnAngle.w, spawnAngle.v);
 		}
 	}
 }

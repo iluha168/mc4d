@@ -69,7 +69,7 @@ class RotatingSectionStorageMixin<T extends RotatingSectionStorage.Value> implem
 	@Expression("lowestZ = ?")
 	@Inject(method = "repositionCenter", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void repositionCenter_lowestW(SectionPos newCenterSectionPos, CallbackInfoReturnable<Boolean> cir, @Share("lowestW") LocalIntRef lowestW) {
-		lowestW.set(((SectionPos4) newCenterSectionPos).w() - this.radius);
+		lowestW.set(newCenterSectionPos.w() - this.radius);
 	}
 	@Definition(id = "gridZ", local = @Local(type = int.class, name = "gridZ"))
 	@Expression("gridZ = @(0)")
@@ -148,7 +148,7 @@ class RotatingSectionStorageMixin<T extends RotatingSectionStorage.Value> implem
 		return sectionY >= this.minY && sectionY <= this.maxY
 			&& Math.abs(sectionX - this.centerSectionPos.x()) <= this.radius
 			&& Math.abs(sectionZ - this.centerSectionPos.z()) <= this.radius
-			&& Math.abs(sectionW - ((SectionPos4) this.centerSectionPos).w()) <= this.radius;
+			&& Math.abs(sectionW - this.centerSectionPos.w()) <= this.radius;
 	}
 
 	@Overwrite

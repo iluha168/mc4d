@@ -2,23 +2,14 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.multiplayer;
 
 import com.iluha168.mc4d.MC4DClient;
 import com.iluha168.mc4d.api.net.minecraft.CrashReportUtil4;
-import com.iluha168.mc4d.api.net.minecraft.client.color.block.BlockTintCache4;
 import com.iluha168.mc4d.api.net.minecraft.client.multiplayer.ClientLevel4;
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
-import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleEngine4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.TerrainParticle4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
 import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SimpleSoundInstance4;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Cursor4D;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.level.LevelMixin;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -111,7 +102,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		target = "Lnet/minecraft/world/entity/player/Player;absSnapTo(DDD)V"
 	))
 	void syncBlockState(Player player, double x, double y, double z, @Local(argsOnly = true, name = "playerPos") Vec3 playerPos) {
-		((Entity4) player).absSnapTo(x, y, z, ((Vec4) playerPos).w);
+		player.absSnapTo(x, y, z, ((Vec4) playerPos).w);
 	}
 
 	@ModifyExpressionValue(method = "<init>", at = @At(
@@ -119,7 +110,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos init_respawnPos(BlockPos respawnPos) {
-		Vec4i.setW(respawnPos, respawnPos.getZ());
+		respawnPos.setW(respawnPos.getZ());
 		return respawnPos;
 	}
 	@Redirect(method = "<init>", at = @At(
@@ -135,7 +126,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		target = "Lnet/minecraft/client/color/block/BlockTintCache;invalidateForChunk(II)V"
 	))
 	private static void onChunkLoaded(BlockTintCache instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		((BlockTintCache4) instance).invalidateForChunk(chunkX, chunkZ, ChunkPos4.as(pos).w());
+		instance.invalidateForChunk(chunkX, chunkZ, pos.w());
 	}
 
 	// TODO tickWeatherEffects
@@ -179,7 +170,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		int y = yt + this.random.nextInt(r) - this.random.nextInt(r);
 		int z = zt + this.random.nextInt(r) - this.random.nextInt(r);
 		int w = wt + this.random.nextInt(r) - this.random.nextInt(r);
-		((BlockPos4.MutableBlockPos) pos).set(x, y, z, w);
+		pos.set(x, y, z, w);
 		BlockState state = this.getBlockState(pos);
 		Level This = (Level) (Object) this;
 		state.getBlock().animateTick(state, This, pos, animateRandom);
@@ -206,7 +197,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 						pos.getX() + this.random.nextDouble(),
 						pos.getY() + this.random.nextDouble(),
 						pos.getZ() + this.random.nextDouble(),
-						Vec4i.getW(pos) + this.random.nextDouble(),
+						pos.getW() + this.random.nextDouble(),
 						0.0,
 						0.0,
 						0.0,
@@ -221,7 +212,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	@Expression("this.spawnFluidParticle(?, ?, ?, ?, ?, ?)")
 	@Redirect(method = "trySpawnDripParticles", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void trySpawnDripParticles(ClientLevel This, double x1, double x2, double z1, double z2, double y, ParticleOptions dripParticle, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final double posW = Vec4i.getW(pos);
+		final double posW = pos.getW();
 		this.spawnFluidParticle(x1, x2, z1, z2, posW, posW + 1, y, dripParticle);
 	}
 
@@ -233,7 +224,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "dripShape") VoxelShape dripShape
 	) {
-		final double posW = Vec4i.getW(pos);
+		final double posW = pos.getW();
 		this.spawnFluidParticle(
 			x1, x2, z1, z2,
 			posW + dripShape.min(Direction4.Axis.W),
@@ -318,8 +309,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		} else {
 			final ParticleEngine particleEngine = this.minecraft.particleEngine;
 			final Particle starter = new FireworkParticles.Starter((ClientLevel) (Object) this, x, y, z, xd, yd, zd, particleEngine, explosions, playSound);
-			//noinspection DataFlowIssue
-			((Particle4) starter).init_finish(w, xd, yd, zd, wd);
+			starter.init_finish(w, xd, yd, zd, wd);
 			particleEngine.add(starter);
 		}
 	}
@@ -331,7 +321,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	}
 	@Override
 	public void setSectionDirtyWithNeighbors(int chunkX, int chunkY, int chunkZ, int chunkW) {
-		((LevelExtractor4) this.levelExtractor).setSectionDirtyWithNeighbors(chunkX, chunkY, chunkZ, chunkW);
+		this.levelExtractor.setSectionDirtyWithNeighbors(chunkX, chunkY, chunkZ, chunkW);
 	}
 
 	@Overwrite
@@ -341,14 +331,14 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	}
 	@Override
 	public void setSectionRangeDirty(int minSectionX, int minSectionY, int minSectionZ, int minSectionW, int maxSectionX, int maxSectionY, int maxSectionZ, int maxSectionW) {
-		((LevelExtractor4) this.levelExtractor).setSectionRangeDirty(minSectionX, minSectionY, minSectionZ, minSectionW, maxSectionX, maxSectionY, maxSectionZ, maxSectionW);
+		this.levelExtractor.setSectionRangeDirty(minSectionX, minSectionY, minSectionZ, minSectionW, maxSectionX, maxSectionY, maxSectionZ, maxSectionW);
 	}
 
 	@Definition(id = "getZ", method = "Lnet/minecraft/core/BlockPos;getZ()I")
 	@Expression("?.getZ() != ?.getZ()")
 	@ModifyExpressionValue(method = "destroyBlockProgress", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean destroyBlockProgress(boolean original, @Local(name = "entry") BlockDestructionProgress entry, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return original || Vec4i.getW(entry.getPos()) != Vec4i.getW(pos);
+		return original || entry.getPos().getW() != pos.getW();
 	}
 
 	@SuppressWarnings({"deprecation", "RedundantMethodOverride"})
@@ -412,10 +402,10 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 			Camera camera = this.minecraft.gameRenderer.mainCamera();
 			ParticleStatus particleLevel = this.calculateParticleLevel(alwaysShowParticles);
 			if (overrideLimiter) {
-				((ParticleEngine4) this.minecraft.particleEngine).createParticle(particle, x, y, z, w, xd, yd, zd, wd);
+				this.minecraft.particleEngine.createParticle(particle, x, y, z, w, xd, yd, zd, wd);
 			} else if (!(((Vec4) camera.position()).distanceToSqr(x, y, z, w) > 1024.0)) {
 				if (particleLevel != ParticleStatus.MINIMAL) {
-					((ParticleEngine4) this.minecraft.particleEngine).createParticle(particle, x, y, z, w, xd, yd, zd, wd);
+					this.minecraft.particleEngine.createParticle(particle, x, y, z, w, xd, yd, zd, wd);
 				}
 			}
 		} catch (Throwable var19) {
@@ -444,7 +434,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		target = "(IIIIII)Lnet/minecraft/core/Cursor3D;"
 	))
 	Cursor3D calculateBlockTint_cursor(int minX, int minY, int minZ, int maxX, int maxY, int maxZ, @Local(argsOnly = true, name = "pos") BlockPos pos, @Local(name = "dist") int dist) {
-		final int posW = Vec4i.getW(pos);
+		final int posW = pos.getW();
 		return new Cursor4D(minX, minY, minZ, posW - dist, maxX, maxY, maxZ, posW + dist);
 	}
 	@Redirect(method = "calculateBlockTint", at = @At(
@@ -452,7 +442,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	BlockPos.MutableBlockPos calculateBlockTint_set(BlockPos.MutableBlockPos nextPos, int x, int y, int z, @Local(name = "cursor") Cursor3D cursor) {
-		return ((BlockPos4.MutableBlockPos) nextPos).set(x, y, z, ((Cursor4D) cursor).nextW());
+		return nextPos.set(x, y, z, ((Cursor4D) cursor).nextW());
 	}
 
 	@Redirect(method = "addDestroyBlockEffect", at = @At(
@@ -464,8 +454,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "blockState") BlockState blockState
 	) {
-		ClientLevel This = (ClientLevel) (Object) this;
-		((VoxelShape4) shape).forAllBoxes((x1, y1, z1, w1, x2, y2, z2, w2) -> {
+		shape.forAllBoxes((x1, y1, z1, w1, x2, y2, z2, w2) -> {
 			double widthX = Math.min(1.0, x2 - x1);
 			double widthY = Math.min(1.0, y2 - y1);
 			double widthZ = Math.min(1.0, z2 - z1);
@@ -489,11 +478,11 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 							double w = relW * widthW + w1;
 							this.minecraft.particleEngine.add(
 								TerrainParticle4.from(
-									This,
+									(ClientLevel) (Object) this,
 									pos.getX() + x,
 									pos.getY() + y,
 									pos.getZ() + z,
-									Vec4i.getW(pos) + w,
+									pos.getW() + w,
 									relX - 0.5,
 									relY - 0.5,
 									relZ - 0.5,
@@ -516,7 +505,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 		@Local(name = "shape") AABB shape
 	) {
 		if (!(shape instanceof AABB4 shape4)) throw Err4.container3();
-		final int w = Vec4i.getW(pos);
+		final int w = pos.getW();
 		double wp = w + this.random.nextDouble() * (shape4.maxW - shape4.minW - 0.2F) + 0.1F + shape4.minW;
 
 		if (direction == Direction4.KATA) {
@@ -527,7 +516,7 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 			wp = w + shape4.maxW + 0.1F;
 		}
 
-		((Particle4) original).init_finish(wp, 0.0, 0.0, 0.0, 0.0);
+		original.init_finish(wp, 0.0, 0.0, 0.0, 0.0);
 		return original;
 	}
 

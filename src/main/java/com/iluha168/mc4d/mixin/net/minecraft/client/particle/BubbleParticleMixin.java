@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -41,7 +40,7 @@ abstract class BubbleParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/client/particle/BubbleParticle;move(DDD)V"
 	))
 	void tick_move(BubbleParticle instance, double x, double y, double z) {
-		((Particle4) instance).move(x, y, z, this.wd);
+		instance.move(x, y, z, this.wd);
 		this.wd *= 0.85F;
 	}
 
@@ -61,7 +60,7 @@ abstract class BubbleParticleMixin extends SingleQuadParticleMixin {
 		@Override
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			BubbleParticle particle = new BubbleParticle(level, x, y, z, xAux, yAux, zAux, this.sprite.get(random));
-			((Particle4) particle).init_finish(w, xAux, yAux, zAux, wAux);
+			particle.init_finish(w, xAux, yAux, zAux, wAux);
 			return particle;
 		}
 	}

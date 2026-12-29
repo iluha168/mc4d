@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.blockentity;
 
 import com.iluha168.mc4d.MC4DClient;
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -32,17 +30,17 @@ class BlockEntityWithBoundingBoxRendererMixin {
 		@Local(name = "startingPos") BlockPos startingPos,
 		@Share("wOffset") LocalIntRef wOffset
 	) {
-		final int offset = Mth.floor(MC4DClient.cameraW()) - Vec4i.getW(startingPos);
+		final int offset = Mth.floor(MC4DClient.cameraW()) - startingPos.getW();
 		wOffset.set(offset);
 		// Do not render invisible blocks outside camera slice.
-		return original && 0 <= offset && offset < Vec4i.getW(size);
+		return original && 0 <= offset && offset < size.getW();
 	}
 	@Redirect(method = "extract", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos;offset(III)Lnet/minecraft/core/BlockPos;"
 	))
 	private static BlockPos extract_offset(BlockPos instance, int x, int y, int z, @Share("wOffset") LocalIntRef wOffset) {
-		return ((BlockPos4) instance).offset(x, y, z, wOffset.get());
+		return instance.offset(x, y, z, wOffset.get());
 	}
 	@Definition(id = "invisibleBlocks", field = "Lnet/minecraft/client/renderer/blockentity/state/BlockEntityWithBoundingBoxRenderState;invisibleBlocks:[Lnet/minecraft/client/renderer/blockentity/state/BlockEntityWithBoundingBoxRenderState$InvisibleBlockType;")
 	@Expression("?.invisibleBlocks[?] = @(?)")
@@ -63,9 +61,9 @@ class BlockEntityWithBoundingBoxRendererMixin {
 		@Local(argsOnly = true, name = "camera") CameraRenderState camera,
 		@Local(name = "size") Vec3i size
 	) {
-		if (original && Vec4i.getW(size) >= 1) {
-			final int minW = Vec4i.getW(state.blockPos) + Vec4i.getW(state.box.localPos());
-			final int maxW = minW + Vec4i.getW(state.box.size());
+		if (original && size.getW() >= 1) {
+			final int minW = state.blockPos.getW() + state.box.localPos().getW();
+			final int maxW = minW + state.box.size().getW();
 			final int cameraW = Mth.floor(((Vec4) camera.pos).w);
 			return minW <= cameraW && cameraW < maxW;
 		}

@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity.item;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundAddEntityPacket4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.FallingBlockEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.mixin.net.minecraft.world.entity.EntityMixin;
@@ -56,7 +54,7 @@ public abstract class FallingBlockEntityMixin extends EntityMixin implements Fal
 		target = "(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/entity/item/FallingBlockEntity;"
 	))
 	private static FallingBlockEntity fall(Level level, double x, double y, double z, BlockState blockState, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return FallingBlockEntity4.from(level, x, y, z, Vec4i.getW(pos) + 0.5, blockState);
+		return FallingBlockEntity4.from(level, x, y, z, pos.getW() + 0.5, blockState);
 	}
 
 	@Redirect(method = "tick", at = @At(
@@ -72,6 +70,6 @@ public abstract class FallingBlockEntityMixin extends EntityMixin implements Fal
 		target = "Lnet/minecraft/world/entity/item/FallingBlockEntity;setPos(DDD)V"
 	))
 	void recreateFromPacket(FallingBlockEntity instance, double x, double y, double z, @Local(argsOnly = true, name = "packet") ClientboundAddEntityPacket packet) {
-		instance.setPos(new Vec4(x, y, z, ((ClientboundAddEntityPacket4) packet).getW()));
+		instance.setPos(new Vec4(x, y, z, packet.getW()));
 	}
 }

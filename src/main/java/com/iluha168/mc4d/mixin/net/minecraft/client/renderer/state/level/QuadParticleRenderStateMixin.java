@@ -39,7 +39,7 @@ abstract class QuadParticleRenderStateMixin implements QuadParticleRenderState4 
 	}
 	@Override
 	public void add(SingleQuadParticle.Layer layer, float x, float y, float z, float w, float xRot, float yRot, float zRot, float wRot, float scale, float u0, float u1, float v0, float v1, int color, int lightCoords) {
-		((QuadParticleRenderState4.Storage) this.particles.computeIfAbsent(layer, ignored -> new QuadParticleRenderState.Storage()))
+		this.particles.computeIfAbsent(layer, ignored -> new QuadParticleRenderState.Storage())
 			.add(x, y, z, w, xRot, yRot, zRot, wRot, scale, u0, u1, v0, v1, color, lightCoords);
 		this.particleCount++;
 	}
@@ -50,7 +50,7 @@ abstract class QuadParticleRenderStateMixin implements QuadParticleRenderState4 
 	))
 	void buildLayer(QuadParticleRenderState.Storage storage, QuadParticleRenderState.ParticleConsumer consumer, @Local(argsOnly = true, name = "bufferBuilder") VertexConsumer bufferBuilder) {
 		this.enableNeighbouringSliceRenderer = Minecraft.getInstance().debugEntries.isCurrentlyEnabled(MC4DClient.NEIGHBOURING_SLICE_PARTICLE_RENDERER);
-		((QuadParticleRenderState4.Storage) storage).forEachParticle(
+		storage.forEachParticle(
 			(x, y, z, w, xRot, yRot, zRot, wRot, scale, u0, u1, v0, v1, color, lightCoords) -> this.renderRotatedQuad(
 				bufferBuilder, x, y, z, w, xRot, yRot, zRot, wRot, scale, u0, u1, v0, v1, color, lightCoords
 			)

@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.particle;
 
-import com.iluha168.mc4d.api.net.minecraft.client.particle.Particle4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.ParticleProvider4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.EntityGetter4;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -43,14 +41,14 @@ abstract class PlayerCloudParticleMixin extends SingleQuadParticleMixin {
 		target = "Lnet/minecraft/client/multiplayer/ClientLevel;getNearestPlayer(DDDDZ)Lnet/minecraft/world/entity/player/Player;"
 	))
 	@Nullable Player tick_getNearestPlayer(ClientLevel instance, double x, double y, double z, double maxDist, boolean filterOutCreative) {
-		return ((EntityGetter4) instance).getNearestPlayer(x, y, z, this.w(), maxDist, filterOutCreative);
+		return instance.getNearestPlayer(x, y, z, this.w(), maxDist, filterOutCreative);
 	}
 	@Redirect(method = "tick", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/particle/PlayerCloudParticle;setPos(DDD)V"
 	))
 	void tick_setPos(PlayerCloudParticle instance, double x, double y, double z) {
-		((Particle4) instance).setPos(x, y, z, this.w);
+		instance.setPos(x, y, z, this.w);
 	}
 
 	@Mixin(targets = {
@@ -62,7 +60,7 @@ abstract class PlayerCloudParticleMixin extends SingleQuadParticleMixin {
 		public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double w, double xAux, double yAux, double zAux, double wAux, RandomSource random) {
 			final Particle particle = this.createParticle(options, level, x, y, z, xAux, yAux, zAux, random);
 			//noinspection DataFlowIssue
-			((Particle4) particle).init_finish(w, xAux, yAux, zAux, wAux);
+			particle.init_finish(w, xAux, yAux, zAux, wAux);
 			return particle;
 		}
 	}

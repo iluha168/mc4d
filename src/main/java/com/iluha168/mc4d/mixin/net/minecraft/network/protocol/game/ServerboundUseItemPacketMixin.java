@@ -44,15 +44,13 @@ class ServerboundUseItemPacketMixin implements ServerboundUseItemPacket4 {
 		return StreamCodec.of(
 			(output, value) -> {
 				original.encode(output, value);
-				final ServerboundUseItemPacket4 value4 = ServerboundUseItemPacket4.as(value);
-				output.writeFloat(value4.wRot());
-				output.writeFloat(value4.vRot());
+				output.writeFloat(value.wRot());
+				output.writeFloat(value.vRot());
 			},
 			input -> {
 				final ServerboundUseItemPacket value = original.decode(input);
-				final ServerboundUseItemPacket4 value4 = ServerboundUseItemPacket4.as(value);
-				value4.setWRot(input.readFloat());
-				value4.setVRot(input.readFloat());
+				value.setWRot(input.readFloat());
+				value.setVRot(input.readFloat());
 				return value;
 			}
 		);

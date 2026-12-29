@@ -1,9 +1,7 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk.status;
 
 import com.iluha168.mc4d.api.net.minecraft.util.StaticCache3D;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.NoiseBiomeResolver4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.QuartPos;
@@ -35,7 +33,7 @@ class ChunkStatusTasksMixin {
 		@Local(argsOnly = true, name = "chunks") StaticCache2D<GenerationChunkHolder> chunks
 	) {
 		final StaticCache3D<GenerationChunkHolder> chunks3 = (StaticCache3D<GenerationChunkHolder>) chunks;
-		return StaticCache3D.create(centerX, centerZ, ChunkPos4.as(pos).w(), range, (x, z, w) -> {
+		return StaticCache3D.create(centerX, centerZ, pos.w(), range, (x, z, w) -> {
 			final ChunkAccess latestChunk = Objects.requireNonNull(chunks3.get(x, z, w).getLatestChunk());
 			if (latestChunk instanceof ProtoChunk protoChunk) {
 				final NoiseBiomeChunk noiseBiomeChunk = protoChunk.getNoiseBiomeChunk();
@@ -44,8 +42,7 @@ class ChunkStatusTasksMixin {
 				}
 			}
 
-			final ChunkAccess4 latestChunk4 = (ChunkAccess4) latestChunk;
-			return (NoiseBiomeResolver4) (quartX, quartY, quartZ, quartW) -> latestChunk4.getBiome(
+			return (NoiseBiomeResolver4) (quartX, quartY, quartZ, quartW) -> latestChunk.getBiome(
 				QuartPos.toBlock(quartX), QuartPos.toBlock(quartY), QuartPos.toBlock(quartZ), QuartPos.toBlock(quartW)
 			);
 		});

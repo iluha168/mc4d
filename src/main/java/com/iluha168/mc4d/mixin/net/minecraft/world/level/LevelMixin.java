@@ -1,13 +1,8 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.border.WorldBorder4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -53,7 +48,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import java.util.List;
 
 @Mixin(Level.class)
-public abstract class LevelMixin implements Level4, LevelAccessor4 {
+public abstract class LevelMixin implements Level4 {
 	@Shadow
 	protected int randValue;
 
@@ -93,7 +88,7 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 	}
 	@WrapMethod(method = "isInWorldBoundsHorizontal")
 	private static boolean isInWorldBoundsHorizontal4(BlockPos pos, Operation<Boolean> original) {
-		final int w = Vec4i.getW(pos);
+		final int w = pos.getW();
 		return original.call(pos) && w >= -Level4.MAX_LEVEL_SIZE && w < Level4.MAX_LEVEL_SIZE;
 	}
 
@@ -102,7 +97,7 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 		target = "Lnet/minecraft/world/level/ChunkPos;isValid(II)Z"
 	))
 	private static boolean isInValidBoundsHorizontal(int x, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int chunkW = SectionPos.blockToSectionCoord(Vec4i.getW(pos));
+		final int chunkW = SectionPos.blockToSectionCoord(pos.getW());
 		return ChunkPos4.isValid(x, z, chunkW);
 	}
 
@@ -110,7 +105,7 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 	@Expression("this.getChunk(?, ?)")
 	@Redirect(method = { "getChunkAt", "getBlockState" }, at = @At("MIXINEXTRAS:EXPRESSION"))
 	LevelChunk getChunkAt(Level This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		return this.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(pos.getW()));
 	}
 
 	@Overwrite
@@ -130,7 +125,7 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 	}
 	@Override
 	public @Nullable ChunkAccess getChunk(int chunkX, int chunkZ, int chunkW, ChunkStatus status, boolean loadOrGenerate) {
-		ChunkAccess chunk = ((ChunkSource4) ((LevelAccessor) this).getChunkSource()).getChunk(chunkX, chunkZ, chunkW, status, loadOrGenerate);
+		ChunkAccess chunk = ((LevelAccessor) this).getChunkSource().getChunk(chunkX, chunkZ, chunkW, status, loadOrGenerate);
 		if (chunk == null && loadOrGenerate) {
 			throw new IllegalStateException("Should always be able to create a chunk!");
 		} else {
@@ -151,8 +146,8 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 			return ((LevelReader) this).getSeaLevel() + 1;
 		}
 		if (this.hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z), SectionPos.blockToSectionCoord(w))) {
-			return ((ChunkAccess4) this
-				.getChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z), SectionPos.blockToSectionCoord(w)))
+			return this
+				.getChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z), SectionPos.blockToSectionCoord(w))
 				.getHeight(type, SectionPos.sectionRelative(x), SectionPos.sectionRelative(z), SectionPos.sectionRelative(w)) + 1;
 		}
 		return ((LevelReader) this).getMinY();
@@ -249,14 +244,14 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 		target = "Lnet/minecraft/world/level/chunk/ChunkSource;hasChunk(II)Z"
 	))
 	boolean isLoaded(ChunkSource instance, int x, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((ChunkSource4) instance).hasChunk(x, z, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		return instance.hasChunk(x, z, SectionPos.blockToSectionCoord(pos.getW()));
 	}
 
 	@Definition(id = "getChunk", method = "Lnet/minecraft/world/level/Level;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;")
 	@Expression("this.getChunk(?, ?, ?, ?)")
 	@Redirect(method = "loadedAndEntityCanStandOnFace", at = @At("MIXINEXTRAS:EXPRESSION"))
 	ChunkAccess loadedAndEntityCanStandOnFace(Level This, int chunkX, int chunkZ, ChunkStatus status, boolean loadOrGenerate, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return this.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)), status, loadOrGenerate);
+		return this.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(pos.getW()), status, loadOrGenerate);
 	}
 
 	@Redirect(method = "getWorldBorderAdjustedRespawnData", at = @At(
@@ -264,7 +259,7 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
 	))
 	BlockPos getWorldBorderAdjustedRespawnData_containing(double x, double y, double z, @Local(name = "worldBorder") WorldBorder worldBorder) {
-		return BlockPos4.containing(x, y, z, ((WorldBorder4) worldBorder).getCenterW());
+		return BlockPos4.containing(x, y, z, worldBorder.getCenterW());
 	}
 	@Redirect(method = "getWorldBorderAdjustedRespawnData", at = @At(
 		value = "INVOKE",
@@ -274,8 +269,7 @@ public abstract class LevelMixin implements Level4, LevelAccessor4 {
 		ResourceKey<Level> dimension, BlockPos pos, float yaw, float pitch,
 		@Local(argsOnly = true, name = "respawnData") LevelData.RespawnData respawnData
 	) {
-		final LevelData4.RespawnData respawnData4 = LevelData4.RespawnData.as(respawnData);
-		return LevelData4.RespawnData.of(dimension, pos, yaw, pitch, respawnData4.wRot(), respawnData4.vRot());
+		return LevelData4.RespawnData.of(dimension, pos, yaw, pitch, respawnData.wRot(), respawnData.vRot());
 	}
 
 	@Overwrite

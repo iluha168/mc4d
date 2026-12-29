@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
@@ -25,6 +24,6 @@ abstract class ImposterProtoChunkMixin extends ProtoChunkMixin {
 	}
 	@Override
 	public Holder<Biome> getBiome(int x, int y, int z, int w) {
-		return ((ChunkAccess4) this.wrapped).getBiome(x, y, z, w);
+		return this.wrapped.getBiome(x, y, z, w);
 	}
 }

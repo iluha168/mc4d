@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.entity;
 
 import com.iluha168.mc4d.MC4DClient;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderer4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.iluha168.mc4d.util.client.TintedSubmitNodeCollector;
@@ -40,8 +39,7 @@ class EntityRenderDispatcherMixin implements EntityRenderDispatcher4 {
 	@Override
 	public <E extends Entity> boolean shouldRender(E entity, Frustum culler, double camX, double camY, double camZ, double camW, float partialTicks) {
 		EntityRenderer<? super E, ?> renderer = this.getRenderer(entity);
-		//noinspection unchecked
-		return ((EntityRenderer4<? super E, ?>) renderer).shouldRender(entity, culler, camX, camY, camZ, camW, partialTicks);
+		return renderer.shouldRender(entity, culler, camX, camY, camZ, camW, partialTicks);
 	}
 
 	@Override

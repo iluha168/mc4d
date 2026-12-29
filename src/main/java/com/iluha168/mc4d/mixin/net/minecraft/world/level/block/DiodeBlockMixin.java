@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -29,7 +28,7 @@ abstract class DiodeBlockMixin extends BlockMixin {
 	) {
 		final boolean sideInputDiodesOnly = this.sideInputDiodesOnly();
 		int signal = 0;
-		for (final Direction side : Direction4.as(direction).getHorizontalPerpendiculars()) {
+		for (final Direction side : direction.getHorizontalPerpendiculars()) {
 			signal = Math.max(
 				signal,
 				level.getControlInputSignal(pos.relative(side), side, sideInputDiodesOnly)

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.biome;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeManager4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.NoiseBiomeResolver4;
@@ -94,7 +93,7 @@ abstract class CachedChunkBiomeResolverMixin implements BiomeResolver4 {
 		opcode = Opcodes.PUTFIELD
 	))
 	void init_minQuartW(ChunkAccess chunk, NoiseBiomeResolver noiseBiomeResolver, long biomeZoomSeed, CallbackInfo ci) {
-		this.minQuartW = QuartPos.fromSection(ChunkPos4.as(chunk.getPos()).w()) - 1;
+		this.minQuartW = QuartPos.fromSection(chunk.getPos().w()) - 1;
 	}
 
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
@@ -216,8 +215,6 @@ abstract class CachedChunkBiomeResolverMixin implements BiomeResolver4 {
 	}
 	@Unique
 	private void fillUpscaledBiomes(PalettedContainer<Holder<Biome>> newBiomes, int minX, int minY, int minZ, int minW) {
-		@SuppressWarnings("unchecked")
-		final PalettedContainer4<Holder<Biome>> newBiomes4 = (PalettedContainer4<Holder<Biome>>) newBiomes;
 		final int minQuartYBelowSection = QuartPos.fromBlock(minY) - this.minQuartY - 1;
 
 		for (int quartX = 0; quartX < SIZE - 1; quartX++) {
@@ -236,13 +233,13 @@ abstract class CachedChunkBiomeResolverMixin implements BiomeResolver4 {
 						final int fromY = getInterpolationCellStart(quartY);
 						final int toY = getInterpolationCellEnd(quartY);
 						if (this.isUniformCell(quartX, minQuartYBelowSection + quartY, quartZ, quartW)) {
-							newBiomes4.fillUnchecked(
+							newBiomes.fillUnchecked(
 								fromX, fromY, fromZ, fromW,
 								toX, toY, toZ, toW,
 								this.getNoiseBiome(quartX, minQuartYBelowSection + quartY, quartZ, quartW)
 							);
 						} else {
-							this.fillWithQuery(newBiomes4, minX, minY, minZ, minW, fromX, fromY, fromZ, fromW, toX, toZ, toY, toW);
+							this.fillWithQuery(newBiomes, minX, minY, minZ, minW, fromX, fromY, fromZ, fromW, toX, toZ, toY, toW);
 						}
 					}
 				}

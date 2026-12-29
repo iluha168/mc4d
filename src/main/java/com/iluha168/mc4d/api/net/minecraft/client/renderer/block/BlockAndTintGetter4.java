@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.client.renderer.block;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 
 /**
@@ -7,5 +8,5 @@ import net.minecraft.client.renderer.block.BlockAndTintGetter;
  */
 public interface BlockAndTintGetter4 {
 	/** The camera W that block models from this getter are viewed at. */
-	double cameraW();
+	default double cameraW() { throw Err4.unimplemented(); }
 }

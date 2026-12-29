@@ -2,12 +2,9 @@ package com.iluha168.mc4d.mixin.net.minecraft.server.level;
 
 import com.iluha168.mc4d.MC4D;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket4;
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket4;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ServerPlayer4;
-import com.iluha168.mc4d.api.net.minecraft.server.network.ServerGamePacketListenerImpl4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.player.Input4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.storage.LevelData4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
@@ -80,8 +77,7 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 		target = "Lnet/minecraft/server/level/ServerPlayer;absSnapTo(DDDFF)V"
 	))
 	void tick(ServerPlayer instance, double x, double y, double z, float yRot, float xRot, @Local(name = "camera") Entity camera) {
-		final Entity4 camera4 = (Entity4) camera;
-		((Entity4) instance).absSnapTo(x, y, z, camera4.getW(), yRot, xRot, camera4.getWRot(), camera4.getVRot());
+		instance.absSnapTo(x, y, z, camera.getW(), yRot, xRot, camera.getWRot(), camera.getVRot());
 	}
 
 	// TODO playShoulderEntityAmbientSound
@@ -123,7 +119,7 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 		target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;teleport(DDDFF)V"
 	))
 	void startSleeping(ServerGamePacketListenerImpl instance, double x, double y, double z, float yRot, float xRot) {
-		((ServerGamePacketListenerImpl4) instance).teleport(x, y, z, this.getW(), yRot, xRot, this.getWRot(), this.getVRot());
+		instance.teleport(x, y, z, this.getW(), yRot, xRot, this.getWRot(), this.getVRot());
 	}
 
 	// TODO isReachableBedBlock
@@ -205,7 +201,7 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 		target = "(Lnet/minecraft/commands/arguments/EntityAnchorArgument$Anchor;DDD)Lnet/minecraft/network/protocol/game/ClientboundPlayerLookAtPacket;"
 	))
 	ClientboundPlayerLookAtPacket lookAt(ClientboundPlayerLookAtPacket packet, @Local(argsOnly = true, name = "pos") Vec3 pos) {
-		((ClientboundPlayerLookAtPacket4) packet).setW(((Vec4) pos).w);
+		packet.setW(((Vec4) pos).w);
 		return packet;
 	}
 
@@ -220,7 +216,7 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 	))
 	boolean setCamera(ServerPlayer instance, ServerLevel level, double x, double y, double z, Set<Relative> relatives, float newYRot, float newXRot, boolean resetCamera) {
 		//noinspection DataFlowIssue
-		return ((Entity4) instance).teleportTo(level, x, y, z, ((Entity4) this.camera).getW(), relatives, newYRot, newXRot, this.getWRot(), this.getVRot(), resetCamera);
+		return instance.teleportTo(level, x, y, z, this.camera.getW(), relatives, newYRot, newXRot, this.getWRot(), this.getVRot(), resetCamera);
 	}
 
 	// TODO indicateDamage
@@ -238,8 +234,7 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
 	))
 	Vec3 getLastClientMoveIntent_anaIntent(double x, double y, double z) {
-		final Input4 lastClientInput4 = Input4.as(this.lastClientInput);
-		final float anaIntent = lastClientInput4.ana() == lastClientInput4.kata() ? 0.0F : (lastClientInput4.ana() ? 1.0F : -1.0F);
+		final float anaIntent = this.lastClientInput.ana() == this.lastClientInput.kata() ? 0.0F : (this.lastClientInput.ana() ? 1.0F : -1.0F);
 		return new Vec4(x, y, z, anaIntent);
 	}
 	@Redirect(method = "getLastClientMoveIntent", at = @At(

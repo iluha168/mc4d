@@ -10,10 +10,6 @@ public interface BiomeSpecialEffects4 {
 	 * Implemented by {@link BiomeSpecialEffects.GrassColorModifier}.
 	 */
 	interface GrassColorModifier {
-		static BiomeSpecialEffects4.GrassColorModifier as(BiomeSpecialEffects.GrassColorModifier modifier) {
-			return (BiomeSpecialEffects4.GrassColorModifier) (Object) modifier;
-		}
-
 		int modifyColor(double x, double z, double w, int baseColor);
 
 		/**

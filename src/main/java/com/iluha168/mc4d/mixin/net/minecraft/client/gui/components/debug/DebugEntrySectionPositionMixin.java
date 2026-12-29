@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.gui.components.debug;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.llamalad7.mixinextras.lib.apache.commons.ArrayUtils;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.gui.components.debug.DebugEntrySectionPosition;
@@ -20,7 +19,7 @@ class DebugEntrySectionPositionMixin {
 	))
 	private static String display(Locale l, String format, Object[] args, @Local(argsOnly = true, name = "feetPos") BlockPos feetPos) {
 		return String.format(l, format+" %02d", ArrayUtils.addAll(args,
-			SectionPos.sectionRelative(Vec4i.getW(feetPos))
+			SectionPos.sectionRelative(feetPos.getW())
 		));
 	}
 }

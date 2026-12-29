@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.state;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.util.Mth4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -33,7 +32,7 @@ class BlockBehaviourMixin {
 			target = "Lnet/minecraft/util/Mth;getSeed(III)J"
 		))
 		private static long offsetType_seed(int x, int y, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-			return Mth4.getSeed(x, y, z, Vec4i.getW(pos));
+			return Mth4.getSeed(x, y, z, pos.getW());
 		}
 		@Redirect(method = {"lambda$offsetType$0", "lambda$offsetType$1"}, at = @At(
 			value = "NEW",

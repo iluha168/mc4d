@@ -40,6 +40,10 @@ neoForge {
     // Specify the version of NeoForge to use.
     version = project.neo_version
 
+    interfaceInjectionData {
+        from file('src/main/resources/META-INF/injected-interfaces.json')
+    }
+
     // This line is optional. Access Transformers are automatically detected
     // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
 

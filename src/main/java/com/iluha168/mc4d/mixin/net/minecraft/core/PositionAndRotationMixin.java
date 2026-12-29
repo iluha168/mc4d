@@ -41,8 +41,8 @@ public interface PositionAndRotationMixin extends PositionAndRotation4 {
 			Vec4.STREAM_CODEC, value -> (Vec4) value.position(),
 			ByteBufCodecs.FLOAT, PositionAndRotation::yRot,
 			ByteBufCodecs.FLOAT, PositionAndRotation::xRot,
-			ByteBufCodecs.FLOAT, value -> ((PositionAndRotation4) value).wRot(),
-			ByteBufCodecs.FLOAT, value -> ((PositionAndRotation4) value).vRot(),
+			ByteBufCodecs.FLOAT, PositionAndRotation::wRot,
+			ByteBufCodecs.FLOAT, PositionAndRotation::vRot,
 			PositionAndRotation4::of
 		);
 	}
@@ -93,8 +93,8 @@ public interface PositionAndRotationMixin extends PositionAndRotation4 {
 			if (!original.call(o)) {
 				return false;
 			}
-			final PositionAndRotation4 o4 = (PositionAndRotation4) o;
-			return this.wRot == o4.wRot() && this.vRot == o4.vRot();
+			final PositionAndRotation.Immutable that = (PositionAndRotation.Immutable) o;
+			return this.wRot == that.wRot() && this.vRot == that.vRot();
 		}
 
 		@WrapMethod(method = "hashCode")

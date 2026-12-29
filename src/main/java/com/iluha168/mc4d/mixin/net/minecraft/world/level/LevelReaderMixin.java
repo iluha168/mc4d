@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.Level4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.LevelReader4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
@@ -64,7 +63,7 @@ interface LevelReaderMixin extends LevelReader4 {
 		target = "(III)Lnet/minecraft/core/BlockPos;"
 	))
 	default BlockPos getHeightmapPos_new(int x, int y, int z, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return BlockPos4.from(x, y, z, Vec4i.getW(pos));
+		return BlockPos4.from(x, y, z, pos.getW());
 	}
 
 	@WrapOperation(method = "canSeeSkyFromBelowWater", at = @At(
@@ -73,7 +72,7 @@ interface LevelReaderMixin extends LevelReader4 {
 	))
 	default BlockPos canSeeSkyFromBelowWater(int x, int y, int z, Operation<BlockPos> original, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		BlockPos res = original.call(x, y, z);
-		Vec4i.setW(res, Vec4i.getW(pos));
+		res.setW(pos.getW());
 		return res;
 	}
 
@@ -82,7 +81,7 @@ interface LevelReaderMixin extends LevelReader4 {
 		target = "Lnet/minecraft/world/level/LevelReader;getChunk(II)Lnet/minecraft/world/level/chunk/ChunkAccess;"
 	))
 	default ChunkAccess getChunk_BlockPos(LevelReader instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((LevelReader4) instance).getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(Vec4i.getW(pos)));
+		return instance.getChunk(chunkX, chunkZ, SectionPos.blockToSectionCoord(pos.getW()));
 	}
 	@Overwrite
 	@Deprecated
@@ -112,7 +111,7 @@ interface LevelReaderMixin extends LevelReader4 {
 	@Expression("? < ?")
 	@ModifyExpressionValue(method = "getMaxLocalRawBrightness(Lnet/minecraft/core/BlockPos;I)I", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
 	private static boolean getMaxLocalRawBrightness(boolean original, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int w = Vec4i.getW(pos);
+		final int w = pos.getW();
 		return original && w >= -Level4.MAX_LEVEL_SIZE && w < Level4.MAX_LEVEL_SIZE;
 	}
 
@@ -138,7 +137,7 @@ interface LevelReaderMixin extends LevelReader4 {
 		target = "Lnet/minecraft/world/level/LevelReader;hasChunkAt(II)Z"
 	))
 	default boolean hasChunkAt_BlockPos(LevelReader instance, int blockX, int blockZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((LevelReader4) instance).hasChunkAt(blockX, blockZ, Vec4i.getW(pos));
+		return instance.hasChunkAt(blockX, blockZ, pos.getW());
 	}
 
 	@Definition(id = "hasChunksAt", method = "Lnet/minecraft/world/level/LevelReader;hasChunksAt(IIIIII)Z")
@@ -149,7 +148,7 @@ interface LevelReaderMixin extends LevelReader4 {
 		@Local(argsOnly = true, name = "pos0") BlockPos pos0,
 		@Local(argsOnly = true, name = "pos1") BlockPos pos1
 	) {
-		return this.hasChunksAt(x0, y0, z0, Vec4i.getW(pos0), x1, y1, z1, Vec4i.getW(pos1));
+		return this.hasChunksAt(x0, y0, z0, pos0.getW(), x1, y1, z1, pos1.getW());
 	}
 
 	@Overwrite

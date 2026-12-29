@@ -2,7 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.phys.shapes;
 
 import com.iluha168.mc4d.api.net.minecraft.core.AxisCycle4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.ArrayVoxelShape4;
@@ -79,7 +78,7 @@ class VoxelShapeMixin implements VoxelShape4 {
 		target = "Lnet/minecraft/world/phys/shapes/VoxelShape;move(DDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
 	))
 	VoxelShape move(VoxelShape instance, double dx, double dy, double dz, @Local(argsOnly = true, name = "delta") Vec3 delta) {
-		return ((VoxelShape4) instance).move(dx, dy, dz, ((Vec4) delta).w);
+		return instance.move(dx, dy, dz, ((Vec4) delta).w);
 	}
 
 	@Redirect(method = "move(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/shapes/VoxelShape;", at = @At(
@@ -87,7 +86,7 @@ class VoxelShapeMixin implements VoxelShape4 {
 		target = "Lnet/minecraft/world/phys/shapes/VoxelShape;move(DDD)Lnet/minecraft/world/phys/shapes/VoxelShape;"
 	))
 	VoxelShape move(VoxelShape instance, double dx, double dy, double dz, @Local(argsOnly = true, name = "delta") Vec3i delta) {
-		return ((VoxelShape4) instance).move(dx, dy, dz, Vec4i.getW(delta));
+		return instance.move(dx, dy, dz, delta.getW());
 	}
 
 	@Overwrite
@@ -175,7 +174,7 @@ class VoxelShapeMixin implements VoxelShape4 {
 		target = "Lnet/minecraft/world/phys/shapes/VoxelShape;forAllBoxes(Lnet/minecraft/world/phys/shapes/Shapes$DoubleLineConsumer;)V"
 	))
 	void toAABBs(VoxelShape instance, Shapes.DoubleLineConsumer consumer, @Local(name = "list") List<AABB> list) {
-		((VoxelShape4) instance).forAllBoxes((
+		instance.forAllBoxes((
 			x1, y1, z1, w1,
 			x2, y2, z2, w2
 		) -> list.add(new AABB4(x1, y1, z1, w1, x2, y2, z2, w2)));
@@ -227,7 +226,7 @@ class VoxelShapeMixin implements VoxelShape4 {
 		if (!(testPoint instanceof Vec4 testPoint4)) {
 			throw Err4.container3();
 		}
-		final int w = this.findIndex(Direction4.Axis.W, testPoint4.w - Vec4i.getW(pos));
+		final int w = this.findIndex(Direction4.Axis.W, testPoint4.w - pos.getW());
 		return ((DiscreteVoxelShape4) shape).isFullWide(x, y, z, w);
 	}
 
@@ -241,7 +240,7 @@ class VoxelShapeMixin implements VoxelShape4 {
 		@Local(name = "closest") MutableObject<Vec3> closest
 	) {
 		Vec4 point4 = (Vec4) point;
-		((VoxelShape4) instance).forAllBoxes((x1, y1, z1, w1, x2, y2, z2, w2) -> {
+		instance.forAllBoxes((x1, y1, z1, w1, x2, y2, z2, w2) -> {
 			final double x = Math.clamp(point4.x, x1, x2);
 			final double y = Math.clamp(point4.y, y1, y2);
 			final double z = Math.clamp(point4.z, z1, z2);

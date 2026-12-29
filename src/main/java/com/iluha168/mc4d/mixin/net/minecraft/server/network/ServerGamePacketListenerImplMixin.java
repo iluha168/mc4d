@@ -1,12 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.network;
 
-import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket4;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ServerboundMovePlayerPacket4;
-import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ServerboundUseItemPacket4;
-import com.iluha168.mc4d.api.net.minecraft.server.level.ServerPlayer4;
 import com.iluha168.mc4d.api.net.minecraft.server.network.ServerGamePacketListenerImpl4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.PositionMoveRotation4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -126,21 +120,19 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 	@Expression("this.player.zo = this.player.getZ()")
 	@Inject(method = "tickPlayer", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void tickPlayer_wo(CallbackInfoReturnable<Boolean> cir) {
-		final Entity4 player4 = (Entity4) this.player;
-		player4.setWO(player4.getW());
+		this.player.setWO(this.player.getW());
 	}
 	@Redirect(method = "tickPlayer", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/server/level/ServerPlayer;absSnapTo(DDDFF)V"
 	))
 	void tickPlayer_absSnapTo(ServerPlayer player, double x, double y, double z, float yRot, float xRot) {
-		final Entity4 player4 = (Entity4) player;
-		player4.absSnapTo(x, y, z, this.firstGoodW, yRot, xRot, player4.getWRot(), player4.getVRot());
+		player.absSnapTo(x, y, z, this.firstGoodW, yRot, xRot, player.getWRot(), player.getVRot());
 	}
 
 	@Inject(method = "resetPosition", at = @At("TAIL"))
 	void resetPosition(CallbackInfo ci) {
-		this.firstGoodW = this.lastGoodW = ((Entity4) this.player).getW();
+		this.firstGoodW = this.lastGoodW = this.player.getW();
 	}
 
 	@Overwrite
@@ -163,8 +155,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		double x, double y, double z, float yRot, float xRot,
 		@Local(name = "movingTo") PositionAndRotation movingTo
 	) {
-		final PositionAndRotation4 movingTo4 = (PositionAndRotation4) movingTo;
-		return containsInvalidValues(x, y, z, ((Vec4) movingTo.position()).w, yRot, xRot, movingTo4.wRot(), movingTo4.vRot());
+		return containsInvalidValues(x, y, z, ((Vec4) movingTo.position()).w, yRot, xRot, movingTo.wRot(), movingTo.vRot());
 	}
 
 	@Inject(method = "resyncPlayerWithVehicle", at = @At(
@@ -177,10 +168,9 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		@Share("wRot") LocalFloatRef wRot,
 		@Share("vRot") LocalFloatRef vRot
 	) {
-		final Entity4 player4 = (Entity4) this.player;
-		wRot.set(player4.getWRot());
-		vRot.set(player4.getVRot());
-		wHeadRot.set(player4.getWHeadRot());
+		wRot.set(this.player.getWRot());
+		vRot.set(this.player.getVRot());
+		wHeadRot.set(this.player.getWHeadRot());
 	}
 	@Redirect(method = "resyncPlayerWithVehicle", at = @At(
 		value = "INVOKE",
@@ -192,10 +182,9 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		@Share("wRot") LocalFloatRef wRot,
 		@Share("vRot") LocalFloatRef vRot
 	) {
-		final Entity4 player4 = (Entity4) instance;
-		player4.setWRot(wRot.get());
-		player4.setVRot(vRot.get());
-		player4.setYHeadRot(yHeadRot, wHeadRot.get());
+		instance.setWRot(wRot.get());
+		instance.setVRot(vRot.get());
+		instance.setYHeadRot(yHeadRot, wHeadRot.get());
 	}
 	@Definition(id = "player", field = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;player:Lnet/minecraft/server/level/ServerPlayer;")
 	@Definition(id = "zo", field = "Lnet/minecraft/server/level/ServerPlayer;zo:D")
@@ -204,8 +193,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 	@Expression("this.player.zo = oldPos.z")
 	@Inject(method = "resyncPlayerWithVehicle", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void resyncPlayerWithVehicle_wo(Entity vehicle, CallbackInfo ci, @Local(name = "oldPos") Vec3 oldPos) {
-		final Entity4 player4 = (Entity4) this.player;
-		player4.setWO(((Vec4) oldPos).w);
+		this.player.setWO(((Vec4) oldPos).w);
 	}
 
 	@Redirect(method = "handleAcceptTeleportPacket", at = @At(
@@ -216,8 +204,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		double x, double y, double z, float yRot, float xRot,
 		@Local(argsOnly = true, name = "packet") ServerboundAcceptTeleportationPacket packet
 	) {
-		final ServerboundAcceptTeleportationPacket4 packet4 = ServerboundAcceptTeleportationPacket4.as(packet);
-		return containsInvalidValues(x, y, z, packet4.w(), yRot, xRot, packet4.wRot(), packet4.vRot());
+		return containsInvalidValues(x, y, z, packet.w(), yRot, xRot, packet.wRot(), packet.vRot());
 	}
 	@Redirect(method = "handleAcceptTeleportPacket", at = @At(
 		value = "INVOKE",
@@ -226,8 +213,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 	void handleAcceptTeleportPacket_absSnapTo(ServerPlayer player, double x, double y, double z, float yRot, float xRot) {
 		assert this.awaitingPositionFromClient != null;
 		final double w = ((Vec4) this.awaitingPositionFromClient).w;
-		final Entity4 player4 = (Entity4) player;
-		player4.absSnapTo(x, y, z, w, yRot, xRot, player4.getWRot(), player4.getVRot());
+		player.absSnapTo(x, y, z, w, yRot, xRot, player.getWRot(), player.getVRot());
 		this.lastGoodW = w;
 	}
 	@Redirect(method = "handleAcceptTeleportPacket", at = @At(
@@ -239,8 +225,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		double requestedX, double requestedY, double requestedZ, float requestedYRot, float requestedXRot, boolean isOnGround, boolean horizontalCollision,
 		@Local(argsOnly = true, name = "packet") ServerboundAcceptTeleportationPacket packet
 	) {
-		final ServerboundAcceptTeleportationPacket4 packet4 = ServerboundAcceptTeleportationPacket4.as(packet);
-		this.handlePlayerPositionChange(requestedX, requestedY, requestedZ, packet4.w(), requestedYRot, requestedXRot, packet4.wRot(), packet4.vRot(), isOnGround, horizontalCollision);
+		this.handlePlayerPositionChange(requestedX, requestedY, requestedZ, packet.w(), requestedYRot, requestedXRot, packet.wRot(), packet.vRot(), isOnGround, horizontalCollision);
 	}
 
 	@Redirect(method = "handleMovePlayer", at = @At(
@@ -251,8 +236,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		double x, double y, double z, float yRot, float xRot,
 		@Local(argsOnly = true, name = "packet") ServerboundMovePlayerPacket packet
 	) {
-		final ServerboundMovePlayerPacket4 packet4 = (ServerboundMovePlayerPacket4) packet;
-		return containsInvalidValues(x, y, z, packet4.getW(0.0), yRot, xRot, packet4.getWRot(0.0F), packet4.getVRot(0.0F));
+		return containsInvalidValues(x, y, z, packet.getW(0.0), yRot, xRot, packet.getWRot(0.0F), packet.getVRot(0.0F));
 	}
 	@Redirect(method = "handleMovePlayer", at = @At(
 		value = "INVOKE",
@@ -262,12 +246,10 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		ServerPlayer player, float yRot, float xRot,
 		@Local(argsOnly = true, name = "packet") ServerboundMovePlayerPacket packet
 	) {
-		final Entity4 player4 = (Entity4) player;
-		final ServerboundMovePlayerPacket4 packet4 = (ServerboundMovePlayerPacket4) packet;
-		player4.absSnapRotationTo(
+		player.absSnapRotationTo(
 			yRot, xRot,
-			Mth.wrapDegrees(packet4.getWRot(player4.getWRot())),
-			Mth.wrapDegrees(packet4.getVRot(player4.getVRot()))
+			Mth.wrapDegrees(packet.getWRot(player.getWRot())),
+			Mth.wrapDegrees(packet.getVRot(player.getVRot()))
 		);
 	}
 	@Redirect(method = "handleMovePlayer", at = @At(
@@ -279,11 +261,9 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		double requestedX, double requestedY, double requestedZ, float requestedYRot, float requestedXRot, boolean isOnGround, boolean horizontalCollision,
 		@Local(argsOnly = true, name = "packet") ServerboundMovePlayerPacket packet
 	) {
-		final Entity4 player4 = (Entity4) this.player;
-		final ServerboundMovePlayerPacket4 packet4 = (ServerboundMovePlayerPacket4) packet;
 		this.handlePlayerPositionChange(
-			requestedX, requestedY, requestedZ, packet4.getW(player4.getW()),
-			requestedYRot, requestedXRot, packet4.getWRot(player4.getWRot()), packet4.getVRot(player4.getVRot()),
+			requestedX, requestedY, requestedZ, packet.getW(this.player.getW()),
+			requestedYRot, requestedXRot, packet.getWRot(this.player.getWRot()), packet.getVRot(this.player.getVRot()),
 			isOnGround, horizontalCollision
 		);
 	}
@@ -310,10 +290,9 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		final float targetWRot = Mth.wrapDegrees(requestedWRot);
 		final float targetVRot = Mth.wrapDegrees(requestedVRot);
 
-		final Entity4 player4 = (Entity4) this.player;
 
 		if (this.player.isPassenger()) {
-			player4.absSnapTo(this.player.getX(), this.player.getY(), this.player.getZ(), player4.getW(), targetYRot, targetXRot, targetWRot, targetVRot);
+			this.player.absSnapTo(this.player.getX(), this.player.getY(), this.player.getZ(), this.player.getW(), targetYRot, targetXRot, targetWRot, targetVRot);
 			//noinspection resource
 			this.player.level().getChunkSource().move(this.player);
 		} else {
@@ -326,7 +305,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 			double movedDist = xDist * xDist + yDist * yDist + zDist * zDist + wDist * wDist;
 			if (this.player.isSleeping()) {
 				if (movedDist > 1.0) {
-					this.teleport(this.player.getX(), this.player.getY(), this.player.getZ(), player4.getW(), targetYRot, targetXRot, targetWRot, targetVRot);
+					this.teleport(this.player.getX(), this.player.getY(), this.player.getZ(), this.player.getW(), targetYRot, targetXRot, targetWRot, targetVRot);
 				}
 			} else {
 				final boolean isFallFlying = this.player.isFallFlying();
@@ -343,7 +322,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 						final float metersPerTick = isFallFlying ? 300.0F : 100.0F;
 						if (movedDist - expectedDist > metersPerTick * deltaPackets) {
 							LOGGER.warn("{} moved too quickly! {},{},{},{}", this.player.getPlainTextName(), xDist, yDist, zDist, wDist);
-							this.teleport(this.player.getX(), this.player.getY(), this.player.getZ(), player4.getW(), this.player.getYRot(), this.player.getXRot(), player4.getWRot(), player4.getVRot());
+							this.teleport(this.player.getX(), this.player.getY(), this.player.getZ(), this.player.getW(), this.player.getYRot(), this.player.getXRot(), this.player.getWRot(), this.player.getVRot());
 							return;
 						}
 					}
@@ -371,7 +350,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 				yDist = targetY - this.player.getY();
 				if (yDist > -0.5 || yDist < 0.5) yDist = 0.0;
 				zDist = targetZ - this.player.getZ();
-				wDist = targetW - player4.getW();
+				wDist = targetW - this.player.getW();
 
 				movedDist = xDist * xDist + yDist * yDist + zDist * zDist + wDist * wDist;
 				@SuppressWarnings("BooleanVariableAlwaysNegated")
@@ -390,7 +369,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 					|| this.player.isSleeping()
 					|| (!fail || !level.noCollision(this.player, oldAABB))
 					&& !this.isEntityCollidingWithAnythingNew(level, this.player, oldAABB, targetX, targetY, targetZ, targetW)) {
-					player4.absSnapTo(targetX, targetY, targetZ, targetW, targetYRot, targetXRot, targetWRot, targetVRot);
+					this.player.absSnapTo(targetX, targetY, targetZ, targetW, targetYRot, targetXRot, targetWRot, targetVRot);
 					final boolean isAutoSpinAttack = this.player.isAutoSpinAttack();
 					this.clientIsFloating = oyDist >= -0.03125
 						&& !playerStandsOnSomething
@@ -420,11 +399,11 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 						this.player.tryResetCurrentImpulseContext();
 					}
 
-					((ServerPlayer4) this.player).checkMovementStatistics(clientDeltaMovement.x, clientDeltaMovement.y, clientDeltaMovement.z, clientDeltaMovement.w);
+					this.player.checkMovementStatistics(clientDeltaMovement.x, clientDeltaMovement.y, clientDeltaMovement.z, clientDeltaMovement.w);
 					this.lastGoodX = this.player.getX();
 					this.lastGoodY = this.player.getY();
 					this.lastGoodZ = this.player.getZ();
-					this.lastGoodW = player4.getW();
+					this.lastGoodW = this.player.getW();
 				} else {
 					this.teleport(start.x, start.y, start.z, start.w, targetYRot, targetXRot, targetWRot, targetVRot);
 					this.player.updateFallDistanceAndCheckFallDamageForClientControlledEntity(this.player.position().subtract(start), isOnGround);
@@ -457,11 +436,10 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;teleport(DDDFF)V"
 	))
 	void updateAwaitingTeleport(ServerGamePacketListenerImpl instance, double x, double y, double z, float yRot, float xRot) {
-		final Entity4 player4 = (Entity4) this.player;
 		//noinspection DataFlowIssue
-		((ServerGamePacketListenerImpl4) instance).teleport(
+		instance.teleport(
 			x, y, z, ((Vec4) this.awaitingPositionFromClient).w,
-			yRot, xRot, player4.getWRot(), player4.getVRot()
+			yRot, xRot, this.player.getWRot(), this.player.getVRot()
 		);
 	}
 
@@ -473,7 +451,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 	@Unique
 	private boolean isEntityCollidingWithAnythingNew(LevelReader level, Entity entity, AABB oldAABB, double newX, double newY, double newZ, double newW) {
 		final AABB4 newAABB = ((AABB4) entity.getBoundingBox()).move(
-			newX - entity.getX(), newY - entity.getY(), newZ - entity.getZ(), newW - ((Entity4) entity).getW()
+			newX - entity.getX(), newY - entity.getY(), newZ - entity.getZ(), newW - entity.getW()
 		);
 		final Iterable<VoxelShape> newCollisions = level.getPreMoveCollisions(entity, newAABB.deflate(Mth.EPSILON), oldAABB.getBottomCenter());
 		final VoxelShape oldShape = Shapes.create(oldAABB.deflate(Mth.EPSILON));
@@ -514,9 +492,8 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		@Share("targetWRot") LocalFloatRef targetWRot,
 		@Share("targetVRot") LocalFloatRef targetVRot
 	) {
-		final ServerboundUseItemPacket4 packet4 = ServerboundUseItemPacket4.as(packet);
-		targetWRot.set(Mth.wrapDegrees(packet4.wRot()));
-		targetVRot.set(Mth.wrapDegrees(packet4.vRot()));
+		targetWRot.set(Mth.wrapDegrees(packet.wRot()));
+		targetVRot.set(Mth.wrapDegrees(packet.vRot()));
 	}
 	@Definition(id = "targetYRot", local = @Local(type = float.class, name = "targetYRot"))
 	@Expression("targetYRot != ?")
@@ -526,8 +503,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		@Share("targetWRot") LocalFloatRef targetWRot,
 		@Share("targetVRot") LocalFloatRef targetVRot
 	) {
-		final Entity4 player4 = (Entity4) this.player;
-		return original || targetWRot.get() != player4.getWRot() || targetVRot.get() != player4.getVRot();
+		return original || targetWRot.get() != this.player.getWRot() || targetVRot.get() != this.player.getVRot();
 	}
 	@Redirect(method = "handleUseItem", at = @At(
 		value = "INVOKE",
@@ -538,7 +514,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		@Share("targetWRot") LocalFloatRef targetWRot,
 		@Share("targetVRot") LocalFloatRef targetVRot
 	) {
-		((Entity4) instance).absSnapRotationTo(yRot, xRot, targetWRot.get(), targetVRot.get());
+		instance.absSnapRotationTo(yRot, xRot, targetWRot.get(), targetVRot.get());
 	}
 
 	// TODO handleTeleportToEntityPacket

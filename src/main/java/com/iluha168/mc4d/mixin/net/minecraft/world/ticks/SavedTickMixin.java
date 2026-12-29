@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.ticks;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.mojang.datafixers.kinds.App;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -27,7 +26,7 @@ class SavedTickMixin {
 					Codec.INT.fieldOf("x").forGetter(Vec3i::getX),
 					Codec.INT.fieldOf("y").forGetter(Vec3i::getY),
 					Codec.INT.fieldOf("z").forGetter(Vec3i::getZ),
-					Codec.INT.fieldOf("w").forGetter(Vec4i::getW)
+					Codec.INT.fieldOf("w").forGetter(Vec3i::getW)
 				)
 				.apply(i, BlockPos4::from)
 		);

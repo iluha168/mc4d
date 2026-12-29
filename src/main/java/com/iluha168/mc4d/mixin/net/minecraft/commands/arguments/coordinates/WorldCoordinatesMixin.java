@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.commands.arguments.coordinates;
 
-import com.iluha168.mc4d.api.net.minecraft.commands.arguments.coordinates.Coordinates4;
 import com.iluha168.mc4d.api.net.minecraft.commands.arguments.coordinates.WorldCoordinates4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -21,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(WorldCoordinates.class)
-class WorldCoordinatesMixin implements Coordinates4, WorldCoordinates4 {
+class WorldCoordinatesMixin implements WorldCoordinates4 {
 	@Shadow
 	@Final
 	private WorldCoordinate z;
@@ -84,7 +83,7 @@ class WorldCoordinatesMixin implements Coordinates4, WorldCoordinates4 {
 	) throws CommandSyntaxException {
 		if (reader.canRead() && reader.peek() == ' ') {
 			reader.skip();
-			WorldCoordinates4.as(coordinates).setW(parserXZ.parse(reader));
+			coordinates.setW(parserXZ.parse(reader));
 			return coordinates;
 		} else {
 			reader.setCursor(start);
@@ -104,7 +103,7 @@ class WorldCoordinatesMixin implements Coordinates4, WorldCoordinates4 {
 	) throws CommandSyntaxException {
 		if (reader.canRead() && reader.peek() == ' ') {
 			reader.skip();
-			WorldCoordinates4.as(coordinates).setW(parser.parse(reader));
+			coordinates.setW(parser.parse(reader));
 			return coordinates;
 		} else {
 			reader.setCursor(start);
@@ -129,7 +128,7 @@ class WorldCoordinatesMixin implements Coordinates4, WorldCoordinates4 {
 		target = "(Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;Lnet/minecraft/commands/arguments/coordinates/WorldCoordinate;)Lnet/minecraft/commands/arguments/coordinates/WorldCoordinates;"
 	))
 	private static WorldCoordinates absolute_vRot(WorldCoordinates coordinates, @Local(argsOnly = true, name = "rotation") Vec2 rotation) {
-		WorldCoordinates4.as(coordinates).setW(new WorldCoordinate(false, ((RotationVec) rotation).v));
+		coordinates.setW(new WorldCoordinate(false, ((RotationVec) rotation).v));
 		return coordinates;
 	}
 }

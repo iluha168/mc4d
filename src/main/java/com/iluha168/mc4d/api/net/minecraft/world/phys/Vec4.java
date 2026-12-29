@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.phys;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.util.Err4;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
@@ -55,7 +54,7 @@ public class Vec4 extends Vec3 {
 	public final double w;
 
 	public static Vec4 atLowerCornerWithOffset(Vec3i pos, double x, double y, double z, double w) {
-		return new Vec4(pos.getX() + x, pos.getY() + y, pos.getZ() + z, Vec4i.getW(pos) + w);
+		return new Vec4(pos.getX() + x, pos.getY() + y, pos.getZ() + z, pos.getW() + w);
 	}
 
 	public Vec4(double x, double y, double z, double w) {
@@ -64,7 +63,7 @@ public class Vec4 extends Vec3 {
 	}
 
 	public Vec4(Vec3i vec) {
-		this(vec.getX(), vec.getY(), vec.getZ(), Vec4i.getW(vec));
+		this(vec.getX(), vec.getY(), vec.getZ(), vec.getW());
 	}
 
 	@Override
@@ -428,7 +427,7 @@ public class Vec4 extends Vec3 {
 
 	@Override
 	public double get(Direction.@NonNull Axis axis) {
-		return Direction4.Axis.as(axis).choose(this.x, this.y, this.z, this.w);
+		return axis.choose(this.x, this.y, this.z, this.w);
 	}
 
 	@Override
@@ -447,7 +446,7 @@ public class Vec4 extends Vec3 {
 			this.x + distance * normal.getX(),
 			this.y + distance * normal.getY(),
 			this.z + distance * normal.getZ(),
-			this.w + distance * Vec4i.getW(normal)
+			this.w + distance * normal.getW()
 		);
 	}
 

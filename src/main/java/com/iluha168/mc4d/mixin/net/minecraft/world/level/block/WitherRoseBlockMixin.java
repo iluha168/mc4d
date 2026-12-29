@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -31,7 +29,7 @@ class WitherRoseBlockMixin {
 		@Share("w") LocalDoubleRef w,
 		@Local(name = "shapeCenter") Vec3 shapeCenter
 	) {
-		w.set(Vec4i.getW(pos) + ((Vec4) shapeCenter).w);
+		w.set(pos.getW() + ((Vec4) shapeCenter).w);
 	}
 	@Redirect(method = "animateTick", at = @At(
 		value = "INVOKE",
@@ -42,6 +40,6 @@ class WitherRoseBlockMixin {
 		@Share("w") LocalDoubleRef w,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, w.get() + random.nextDouble() / 5.0, xd, yd, zd, zd);
+		instance.addParticle(particle, x, y, z, w.get() + random.nextDouble() / 5.0, xd, yd, zd, zd);
 	}
 }

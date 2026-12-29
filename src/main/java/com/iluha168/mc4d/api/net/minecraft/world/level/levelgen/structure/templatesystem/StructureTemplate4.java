@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.templatesystem;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.DiscreteVoxelShape4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelAccessor;
@@ -18,7 +17,7 @@ public interface StructureTemplate4 {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		BlockPos.MutableBlockPos neighborPos = new BlockPos.MutableBlockPos();
 		((DiscreteVoxelShape4) shape).forAllFaces((direction, x, y, z, w) -> {
-			((BlockPos4.MutableBlockPos) pos).set(startX + x, startY + y, startZ + z, startW + w);
+			pos.set(startX + x, startY + y, startZ + z, startW + w);
 			neighborPos.setWithOffset(pos, direction);
 			BlockState state = level.getBlockState(pos);
 			BlockState neighborState = level.getBlockState(neighborPos);
@@ -41,12 +40,11 @@ public interface StructureTemplate4 {
 		int mirrorDeltaX = mirror == Mirror.FRONT_BACK ? sizeX : 0;
 		int mirrorDeltaZ = mirror == Mirror.LEFT_RIGHT ? sizeZ : 0;
 		int mirrorDeltaW = 0; // TODO Mirror W
-		BlockPos4 zeroPos4 = (BlockPos4) zeroPos;
 		return switch (rotation) {
-			case COUNTERCLOCKWISE_90 -> zeroPos4.offset(mirrorDeltaZ, 0, sizeX - mirrorDeltaX, mirrorDeltaW);
-			case CLOCKWISE_90 -> zeroPos4.offset(sizeZ - mirrorDeltaZ, 0, mirrorDeltaX, mirrorDeltaW);
-			case CLOCKWISE_180 -> zeroPos4.offset(sizeX - mirrorDeltaX, 0, sizeZ - mirrorDeltaZ, mirrorDeltaW);
-			case NONE -> zeroPos4.offset(mirrorDeltaX, 0, mirrorDeltaZ, mirrorDeltaW);
+			case COUNTERCLOCKWISE_90 -> zeroPos.offset(mirrorDeltaZ, 0, sizeX - mirrorDeltaX, mirrorDeltaW);
+			case CLOCKWISE_90 -> zeroPos.offset(sizeZ - mirrorDeltaZ, 0, mirrorDeltaX, mirrorDeltaW);
+			case CLOCKWISE_180 -> zeroPos.offset(sizeX - mirrorDeltaX, 0, sizeZ - mirrorDeltaZ, mirrorDeltaW);
+			case NONE -> zeroPos.offset(mirrorDeltaX, 0, mirrorDeltaZ, mirrorDeltaW);
 		};
 	}
 }

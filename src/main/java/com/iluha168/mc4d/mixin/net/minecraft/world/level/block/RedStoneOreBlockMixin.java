@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +26,7 @@ class RedStoneOreBlockMixin extends BlockMixin {
 		@Local(name = "direction") Direction direction,
 		@Local(name = "axis") Direction.Axis axis
 	) {
-		final double dw = axis == Direction4.Axis.W ? 0.5 + offset * Direction4.as(direction).getStepW() : random.nextFloat();
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, Vec4i.getW(pos) + dw, xd, yd, zd, zd);
+		final double dw = axis == Direction4.Axis.W ? 0.5 + offset * direction.getStepW() : random.nextFloat();
+		instance.addParticle(particle, x, y, z, pos.getW() + dw, xd, yd, zd, zd);
 	}
 }

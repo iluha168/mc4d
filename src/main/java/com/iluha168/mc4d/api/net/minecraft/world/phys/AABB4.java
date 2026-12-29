@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.world.phys;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,7 +39,7 @@ public class AABB4 extends AABB {
 	}
 
 	public AABB4(BlockPos pos) {
-		final int posW = Vec4i.getW(pos);
+		final int posW = pos.getW();
 		this(
 			pos.getX(), pos.getY(), pos.getZ(), posW,
 			pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, posW + 1
@@ -94,12 +93,12 @@ public class AABB4 extends AABB {
 
 	@Override
 	public double min(Direction.@NonNull Axis axis) {
-		return Direction4.Axis.as(axis).choose(this.minX, this.minY, this.minZ, this.minW);
+		return axis.choose(this.minX, this.minY, this.minZ, this.minW);
 	}
 
 	@Override
 	public double max(Direction.@NonNull Axis axis) {
-		return Direction4.Axis.as(axis).choose(this.maxX, this.maxY, this.maxZ, this.maxW);
+		return axis.choose(this.maxX, this.maxY, this.maxZ, this.maxW);
 	}
 
 	@Override
@@ -315,8 +314,8 @@ public class AABB4 extends AABB {
 	@Override
 	public @NonNull AABB4 move(BlockPos pos) {
 		return new AABB4(
-			this.minX + pos.getX(), this.minY + pos.getY(), this.minZ + pos.getZ(), this.minW + Vec4i.getW(pos),
-			this.maxX + pos.getX(), this.maxY + pos.getY(), this.maxZ + pos.getZ(), this.maxW + Vec4i.getW(pos)
+			this.minX + pos.getX(), this.minY + pos.getY(), this.minZ + pos.getZ(), this.minW + pos.getW(),
+			this.maxX + pos.getX(), this.maxY + pos.getY(), this.maxZ + pos.getZ(), this.maxW + pos.getW()
 		);
 	}
 
@@ -366,8 +365,8 @@ public class AABB4 extends AABB {
 	@Override
 	public boolean intersects(BlockPos pos) {
 		return this.intersects(
-			pos.getX(), pos.getY(), pos.getZ(), Vec4i.getW(pos),
-			pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, Vec4i.getW(pos) + 1
+			pos.getX(), pos.getY(), pos.getZ(), pos.getW(),
+			pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, pos.getW() + 1
 		);
 	}
 

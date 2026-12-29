@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity.boss.enderdragon;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -33,7 +32,7 @@ class EnderDragonMixin {
 		@Local(name = "i") int i,
 		@Local(name = "oldPos") Vec3[] oldPos
 	) {
-		((Entity4) this.subEntities[i]).setWO(((Vec4) oldPos[i]).w);
+		this.subEntities[i].setWO(((Vec4) oldPos[i]).w);
 	}
 
 	@Definition(id = "subEntities", field = "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;subEntities:[Lnet/minecraft/world/entity/boss/enderdragon/EnderDragonPart;")
@@ -48,7 +47,7 @@ class EnderDragonMixin {
 		@Local(name = "i") int i,
 		@Local(name = "oldPos") Vec3[] oldPos
 	) {
-		((Entity4) this.subEntities[i]).setWOld(((Vec4) oldPos[i]).w);
+		this.subEntities[i].setWOld(((Vec4) oldPos[i]).w);
 	}
 
 	// TODO everything

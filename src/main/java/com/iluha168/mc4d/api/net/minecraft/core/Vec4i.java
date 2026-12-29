@@ -12,7 +12,7 @@ import static com.iluha168.mc4d.math.MathHelpers.det3;
 public interface Vec4i {
 	static Vec3i from(int x, int y, int z, int w) {
 		Vec3i vec =  new Vec3i(x, y, z);
-		Vec4i.setW(vec, w);
+		vec.setW(w);
 		return vec;
 	}
 
@@ -22,14 +22,6 @@ public interface Vec4i {
 	int getW();
 	Vec3i setW(int w);
 
-	/** Helper to not cast all the time. */
-	static int getW(Vec3i vec) {
-		return ((Vec4i) vec).getW();
-	}
-	/** Helper to not cast all the time. */
-	static void setW(Vec3i vec, int w) {
-		((Vec4i) vec).setW(w);
-	}
 
 	default @NonNull Vec3i offset(int x, int y, int z, int w) {
 		return x == 0 && y == 0 && z == 0 && w == 0
@@ -63,9 +55,9 @@ public interface Vec4i {
 	 * {@return the vector perpendicular to the arguments}
 	 */
 	static @NonNull Vec3i cross(Vec3i a, Vec3i b, Vec3i c) {
-		int ax = a.getX(), ay = a.getY(), az = a.getZ(), aw = Vec4i.getW(a);
-		int bx = b.getX(), by = b.getY(), bz = b.getZ(), bw = Vec4i.getW(b);
-		int cx = c.getX(), cy = c.getY(), cz = c.getZ(), cw = Vec4i.getW(c);
+		int ax = a.getX(), ay = a.getY(), az = a.getZ(), aw = a.getW();
+		int bx = b.getX(), by = b.getY(), bz = b.getZ(), bw = b.getW();
+		int cx = c.getX(), cy = c.getY(), cz = c.getZ(), cw = c.getW();
 		return Vec4i.from(
 			-det3(ay, az, aw, by, bz, bw, cy, cz, cw),
 			 det3(ax, az, aw, bx, bz, bw, cx, cz, cw),

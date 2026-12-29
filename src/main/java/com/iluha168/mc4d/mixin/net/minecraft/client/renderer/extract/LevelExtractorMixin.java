@@ -1,18 +1,9 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.extract;
 
-import com.iluha168.mc4d.api.net.minecraft.client.SectionUpdateTracker4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.chunk.RenderSectionRegion4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.culling.Frustum4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.entity.EntityRenderDispatcher4;
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
-import com.iluha168.mc4d.api.net.minecraft.client.renderer.state.level.BlockBreakingRenderState4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.VoxelShape4;
 import com.iluha168.mc4d.util.Err4;
 import com.iluha168.mc4d.util.client.RenderRangeW;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -67,7 +58,7 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache;hasChunk(II)Z"
 	))
 	boolean extract_hasChunk(ClientChunkCache chunkCache, int x, int z, @Local(argsOnly = true, name = "expectedChunk") long expectedChunk) {
-		return ((ChunkSource4) chunkCache).hasChunk(x, z, ChunkPos4.getW(expectedChunk));
+		return chunkCache.hasChunk(x, z, ChunkPos4.getW(expectedChunk));
 	}
 	@ModifyExpressionValue(method = "extract", at = @At(
 		value = "INVOKE",
@@ -78,7 +69,7 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		@Local(name = "dirtyState") SectionUpdateTracker.SectionDirtyState dirtyState,
 		@Local(name = "cameraPos") Vec3 cameraPos
 	) {
-		final RenderRangeW extracted = ((SectionUpdateTracker4.SectionDirtyState) dirtyState).renderRangeW();
+		final RenderRangeW extracted = dirtyState.renderRangeW();
 		return isDirty || extracted != null && extracted.shouldRemesh(new RenderRangeW(((Vec4) cameraPos).w));
 	}
 	@ModifyExpressionValue(method = "extract", at = @At(
@@ -91,8 +82,8 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		@Local(name = "cameraPos") Vec3 cameraPos
 	) {
 		final RenderRangeW renderRangeW = new RenderRangeW(((Vec4) cameraPos).w);
-		((RenderSectionRegion4) region).setRenderRangeW(renderRangeW);
-		((SectionUpdateTracker4.SectionDirtyState) dirtyState).setRenderRangeW(renderRangeW);
+		region.setRenderRangeW(renderRangeW);
+		dirtyState.setRenderRangeW(renderRangeW);
 		return region;
 	}
 
@@ -124,8 +115,7 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		Camera camera, Frustum frustum, DeltaTracker deltaTracker, LevelRenderState output, CallbackInfo ci,
 		@Local(name = "entity") Entity entity
 	) {
-		final Entity4 entity4 = (Entity4) entity;
-		entity4.setWOld(entity4.getW());
+		entity.setWOld(entity.getW());
 	}
 
 	@Overwrite
@@ -138,7 +128,7 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		if (this.level == null) {
 			return false;
 		}
-		if (((EntityRenderDispatcher4) this.levelRenderer.entityRenderDispatcher()).shouldRender(entity, frustum, camX, camY, camZ, camW, partialTicks)
+		if (this.levelRenderer.entityRenderDispatcher().shouldRender(entity, frustum, camX, camY, camZ, camW, partialTicks)
 			|| this.minecraft.player != null && entity.hasIndirectPassenger(this.minecraft.player)
 		) {
 			final BlockPos blockPos = entity.blockPosition();
@@ -167,14 +157,14 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		// TODO when 4D renderer distance to actual camera
 		// Right now we just check for intersections with the camera slice.
 		final VoxelShape shape = this.level.getBlockState(pos).getShape(this.level, pos);
-		return ((VoxelShape4) shape).sliceW(((Vec4) cameraPos).w - Vec4i.getW(pos)).isEmpty();
+		return shape.sliceW(((Vec4) cameraPos).w - pos.getW()).isEmpty();
 	}
 	@ModifyExpressionValue(method = "extractBlockDestroyAnimation", at = @At(
 		value = "NEW",
 		target = "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;ILnet/neoforged/neoforge/model/data/ModelData;)Lnet/minecraft/client/renderer/state/level/BlockBreakingRenderState;"
 	))
 	BlockBreakingRenderState extractBlockDestroyAnimation_cameraW(BlockBreakingRenderState state, @Local(name = "cameraPos") Vec3 cameraPos) {
-		BlockBreakingRenderState4.as(state).setCameraW(((Vec4) cameraPos).w);
+		state.setCameraW(((Vec4) cameraPos).w);
 		return state;
 	}
 
@@ -186,7 +176,7 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		AABB nearPlaneBounds, double xa, double ya, double za,
 		@Local(argsOnly = true, name = "frustum") Frustum frustum
 	) {
-		return ((AABB4) nearPlaneBounds).move(xa, ya, za, ((Frustum4) frustum).getCamW());
+		return ((AABB4) nearPlaneBounds).move(xa, ya, za, frustum.getCamW());
 	}
 
 	@Redirect(method = "setBlockDirty(Lnet/minecraft/core/BlockPos;Z)V", at = @At(
@@ -194,7 +184,7 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;setSectionDirty(IIIZ)V"
 	))
 	void setBlockDirty(LevelExtractor This, int sectionX, int sectionY, int sectionZ, boolean playerChanged, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int blockW = Vec4i.getW(pos);
+		final int blockW = pos.getW();
 		for (int w = blockW - 1; w <= blockW + 1; w++)
 			this.setSectionDirty(sectionX, sectionY, sectionZ, SectionPos.blockToSectionCoord(w), playerChanged);
 	}
@@ -218,7 +208,7 @@ class LevelExtractorMixin implements LevelExtractor4 {
 		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;setBlocksDirty(IIIIII)V"
 	))
 	void setBlockDirty(LevelExtractor This, int x0, int y0, int z0, int x1, int y1, int z1, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int w = Vec4i.getW(pos);
+		final int w = pos.getW();
 		this.setBlocksDirty(x0, y0, z0, w, x1, y1, z1, w);
 	}
 
@@ -264,6 +254,6 @@ class LevelExtractorMixin implements LevelExtractor4 {
 	@Unique
 	private void setSectionDirty(int sectionX, int sectionY, int sectionZ, int sectionW, boolean playerChanged) {
 		//noinspection DataFlowIssue
-		((SectionUpdateTracker4) this.sectionUpdateTracker).setDirty(sectionX, sectionY, sectionZ, sectionW, playerChanged);
+		this.sectionUpdateTracker.setDirty(sectionX, sectionY, sectionZ, sectionW, playerChanged);
 	}
 }

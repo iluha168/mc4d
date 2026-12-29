@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.network.protocol.game;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.LevelChunkSection4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -26,7 +24,7 @@ class ClientboundSectionBlocksUpdatePacketMixin {
 		target = "Lnet/minecraft/world/level/chunk/LevelChunkSection;getBlockState(III)Lnet/minecraft/world/level/block/state/BlockState;"
 	))
 	private BlockState init_getBlockState(LevelChunkSection section, int sectionX, int sectionY, int sectionZ, @Local(name = "packedPos") short packedPos) {
-		return ((LevelChunkSection4) section).getBlockState(sectionX, sectionY, sectionZ, SectionPos4.sectionRelativeW(packedPos));
+		return section.getBlockState(sectionX, sectionY, sectionZ, SectionPos4.sectionRelativeW(packedPos));
 	}
 
 	@ModifyConstant(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;)V", constant = @Constant(longValue = (1L<<12L) - 1L))
@@ -51,6 +49,6 @@ class ClientboundSectionBlocksUpdatePacketMixin {
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
 	))
 	private BlockPos.MutableBlockPos runUpdates(BlockPos.MutableBlockPos cursor, int x, int y, int z, @Local(name = "packedPos") short packedPos) {
-		return ((BlockPos4.MutableBlockPos) cursor).set(x, y, z, ((SectionPos4) this.sectionPos).relativeToBlockW(packedPos));
+		return cursor.set(x, y, z, this.sectionPos.relativeToBlockW(packedPos));
 	}
 }

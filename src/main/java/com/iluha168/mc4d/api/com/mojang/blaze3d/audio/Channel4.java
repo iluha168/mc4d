@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.com.mojang.blaze3d.audio;
 
+import com.iluha168.mc4d.util.Err4;
 import com.mojang.blaze3d.audio.Channel;
 
 /**
@@ -10,7 +11,7 @@ public interface Channel4 {
 	double W_NEAR = 0.5;
 
 	/** @return has the mode changed */
-	boolean setStereoMode(boolean stereo);
+	default boolean setStereoMode(boolean stereo) { throw Err4.unimplemented(); }
 
-	void setStereoAngle(float angleRadians);
+	default void setStereoAngle(float angleRadians) { throw Err4.unimplemented(); }
 }

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.resources.sounds;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import net.minecraft.client.resources.sounds.EntityBoundSoundInstance;
@@ -22,13 +21,13 @@ class EntityBoundSoundInstanceMixin extends AbstractSoundInstanceMixin {
 
 	@Inject(method = "<init>", at = @At("TAIL"))
 	void init(SoundEvent event, SoundSource source, float volume, float pitch, Entity entity, long seed, CallbackInfo ci) {
-		this.setW((float) ((Entity4) this.entity).getW());
+		this.setW((float) this.entity.getW());
 	}
 
 	@Definition(id = "z", field = "Lnet/minecraft/client/resources/sounds/EntityBoundSoundInstance;z:D")
 	@Expression("this.z = @(?)")
 	@Inject(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
 	void tick(CallbackInfo ci) {
-		this.setW((float) ((Entity4) this.entity).getW());
+		this.setW((float) this.entity.getW());
 	}
 }

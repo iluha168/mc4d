@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.blockscan;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.blockscan.BlockScanUtils4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -30,8 +29,8 @@ class BlockScanUtilsMixin implements BlockScanUtils4 {
 		@Local(argsOnly = true, name = "from") BlockPos from,
 		@Local(argsOnly = true, name = "to") BlockPos to
 	) {
-		final int fromW = Vec4i.getW(from);
-		final int toW = Vec4i.getW(to);
+		final int fromW = from.getW();
+		final int toW = to.getW();
 		final int minW = Math.min(fromW, toW);
 		final int maxW = Math.max(fromW, toW);
 		return BlockScanUtils4.sectionBasedScan(

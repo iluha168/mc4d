@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.EntityAttachments4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.EntityType4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
@@ -44,7 +41,7 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 		@Local(argsOnly = true, name = "spawnPos") BlockPos spawnPos,
 		@Local(argsOnly = true, name = "level") ServerLevel level
 	) {
-		((Entity4) entity).snapTo(x, y, z, Vec4i.getW(spawnPos) + 0.5, yRot, xRot, RotationVec.randomWRotDeg(level.getRandom()), xRot);
+		entity.snapTo(x, y, z, spawnPos.getW() + 0.5, yRot, xRot, RotationVec.randomWRotDeg(level.getRandom()), xRot);
 	}
 	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/PostSpawnProcessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
 		value = "FIELD",
@@ -52,8 +49,7 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 		opcode = Opcodes.PUTFIELD
 	))
 	void create_yHeadRot(Mob mob, float yHeadRot) {
-		final Entity4 mob4 = (Entity4) mob;
-		mob4.setYHeadRot(yHeadRot, mob4.getWRot());
+		mob.setYHeadRot(yHeadRot, mob.getWRot());
 	}
 	@Redirect(method = "create(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/PostSpawnProcessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;", at = @At(
 		value = "FIELD",
@@ -61,8 +57,7 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 		opcode = Opcodes.PUTFIELD
 	))
 	void create_yBodyRot(Mob mob, float yBodyRot) {
-		final Entity4 mob4 = (Entity4) mob;
-		mob4.setYBodyRot(yBodyRot, mob4.getWRot());
+		mob.setYBodyRot(yBodyRot, mob.getWRot());
 	}
 
 	@Redirect(method = "getSpawnAABB(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/AABB;", at = @At(
@@ -97,7 +92,7 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 			target = "Lnet/minecraft/world/entity/EntityAttachments$Builder;attach(Lnet/minecraft/world/entity/EntityAttachment;FFF)Lnet/minecraft/world/entity/EntityAttachments$Builder;"
 		))
 		EntityAttachments.Builder passengerAttachments(EntityAttachments.Builder attachments, EntityAttachment attachment, float x, float y, float z) {
-			return ((EntityAttachments4.Builder) attachments).attach(attachment, x, y, z, z);
+			return attachments.attach(attachment, x, y, z, z);
 		}
 
 		@Overwrite
@@ -111,7 +106,7 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 		}
 		@Override
 		public EntityType.Builder<T> attach(EntityAttachment attachment, float x, float y, float z, float w) {
-			this.attachments = ((EntityAttachments4.Builder) this.attachments).attach(attachment, x, y, z, w);
+			this.attachments = this.attachments.attach(attachment, x, y, z, w);
 			//noinspection unchecked
 			return (EntityType.Builder<T>) (Object) this;
 		}

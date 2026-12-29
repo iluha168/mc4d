@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.storage.loot.predicates;
 
-import com.iluha168.mc4d.api.net.minecraft.advancements.predicates.LocationPredicate4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -36,7 +35,7 @@ class LocationCheckMixin {
 					Codec.INT.optionalFieldOf("offsetX", 0).forGetter(Vec3i::getX),
 					Codec.INT.optionalFieldOf("offsetY", 0).forGetter(Vec3i::getY),
 					Codec.INT.optionalFieldOf("offsetZ", 0).forGetter(Vec3i::getZ),
-					Codec.INT.optionalFieldOf("offsetW", 0).forGetter(Vec4i::getW)
+					Codec.INT.optionalFieldOf("offsetW", 0).forGetter(Vec3i::getW)
 				)
 				.apply(i, Vec4i::from)
 		);
@@ -47,6 +46,6 @@ class LocationCheckMixin {
 		target = "Lnet/minecraft/advancements/predicates/LocationPredicate;matches(Lnet/minecraft/server/level/ServerLevel;DDD)Z"
 	))
 	boolean test(LocationPredicate predicate, ServerLevel level, double x, double y, double z, @Local(name = "pos") Vec3 pos) {
-		return LocationPredicate4.as(predicate).matches(level, x, y, z, ((Vec4) pos).w + Vec4i.getW(this.offset));
+		return predicate.matches(level, x, y, z, ((Vec4) pos).w + this.offset.getW());
 	}
 }

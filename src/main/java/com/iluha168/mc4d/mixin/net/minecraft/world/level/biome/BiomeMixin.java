@@ -1,9 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.biome;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.Biome4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeSpecialEffects4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth.Noise4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -38,7 +35,7 @@ class BiomeMixin implements Biome4 {
 		target = "Lnet/minecraft/world/level/levelgen/synth/Noise;get(DD)F"
 	))
 	float getHeightAdjustedTemperature(Noise instance, double x, double z, BlockPos pos, int seaLevel) {
-		return Noise4.as(instance).get4(x, z, Vec4i.getW(pos) / 8.0F);
+		return Noise4.as(instance).get4(x, z, pos.getW() / 8.0F);
 	}
 
 	@ModifyExpressionValue(method = "shouldFreeze(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Z)Z", at = @At(
@@ -47,8 +44,7 @@ class BiomeMixin implements Biome4 {
 		ordinal = 0
 	))
 	boolean shouldFreeze(boolean original, LevelReader level, BlockPos pos, boolean checkNeighbors) {
-		BlockPos4 pos4 = (BlockPos4) pos;
-		return original && level.isWaterAt(pos4.kata()) && level.isWaterAt(pos4.ana());
+		return original && level.isWaterAt(pos.kata()) && level.isWaterAt(pos.ana());
 	}
 
 	@Overwrite
@@ -59,7 +55,7 @@ class BiomeMixin implements Biome4 {
 	@Override
 	public int getGrassColor(double x, double z, double w) {
 		int baseGrassColor = this.getBaseGrassColor();
-		return BiomeSpecialEffects4.GrassColorModifier.as(this.specialEffects.grassColorModifier()).modifyColor(x, z, w, baseGrassColor);
+		return this.specialEffects.grassColorModifier().modifyColor(x, z, w, baseGrassColor);
 	}
 
 	@Mixin(targets = "net/minecraft/world/level/biome/Biome$TemperatureModifier$2")
@@ -69,21 +65,21 @@ class BiomeMixin implements Biome4 {
 		@Expression("FROZEN_TEMPERATURE_NOISE.get(?, ?)")
 		@Redirect(method = "modifyTemperature", at = @At("MIXINEXTRAS:EXPRESSION"))
 		float modifyTemperature_largeVariation(Noise instance, double x, double z, BlockPos pos, float baseTemperature) {
-			return Noise4.as(instance).get4(x, z, Vec4i.getW(pos) * 0.05);
+			return Noise4.as(instance).get4(x, z, pos.getW() * 0.05);
 		}
 		@Definition(id = "BIOME_INFO_NOISE", field = "Lnet/minecraft/world/level/biome/Biome;BIOME_INFO_NOISE:Lnet/minecraft/world/level/levelgen/synth/Noise;")
 		@Definition(id = "get", method = "Lnet/minecraft/world/level/levelgen/synth/Noise;get(DD)F")
 		@Expression("BIOME_INFO_NOISE.get(? * 0.2, ?)")
 		@Redirect(method = "modifyTemperature", at = @At("MIXINEXTRAS:EXPRESSION"))
 		float modifyTemperature_edgeVariation(Noise instance, double x, double z, BlockPos pos, float baseTemperature) {
-			return Noise4.as(instance).get4(x, z, Vec4i.getW(pos) * 0.2);
+			return Noise4.as(instance).get4(x, z, pos.getW() * 0.2);
 		}
 		@Definition(id = "BIOME_INFO_NOISE", field = "Lnet/minecraft/world/level/biome/Biome;BIOME_INFO_NOISE:Lnet/minecraft/world/level/levelgen/synth/Noise;")
 		@Definition(id = "get", method = "Lnet/minecraft/world/level/levelgen/synth/Noise;get(DD)F")
 		@Expression("BIOME_INFO_NOISE.get(? * 0.09, ?)")
 		@Redirect(method = "modifyTemperature", at = @At("MIXINEXTRAS:EXPRESSION"))
 		float modifyTemperature_smallVariation(Noise instance, double x, double z, BlockPos pos, float baseTemperature) {
-			return Noise4.as(instance).get4(x, z, Vec4i.getW(pos) * 0.09);
+			return Noise4.as(instance).get4(x, z, pos.getW() * 0.09);
 		}
 	}
 }

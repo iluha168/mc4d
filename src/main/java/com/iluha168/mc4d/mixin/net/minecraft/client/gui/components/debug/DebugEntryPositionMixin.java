@@ -2,9 +2,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.client.gui.components.debug;
 
 import com.iluha168.mc4d.MC4D;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.ChunkPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyReceiver;
@@ -57,23 +54,23 @@ public class DebugEntryPositionMixin {
 	@Inject(method = "lambda$display$0", at = @At("TAIL"))
 	private static void display_XYZ(Minecraft minecraft, DebugFact fact, CallbackInfo ci) {
 		//noinspection DataFlowIssue
-		fact.text(" / ").formattedValue("%.3f", ((Entity4) minecraft.getCameraEntity()).getW());
+		fact.text(" / ").formattedValue("%.3f", minecraft.getCameraEntity().getW());
 	}
 	@Inject(method = "lambda$display$1", at = @At("TAIL"))
 	private static void display_Block(BlockPos feetPos, DebugFact fact, CallbackInfo ci) {
-		fact.text(" ").value(Vec4i.getW(feetPos));
+		fact.text(" ").value(feetPos.getW());
 	}
 	@Definition(id = "text", method = "Lnet/minecraft/client/gui/components/debug/DebugFact;text(Ljava/lang/String;)Lnet/minecraft/client/gui/components/debug/DebugFact;")
 	@Expression("?.text(' [')")
 	@ModifyReceiver(method = "lambda$display$2", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static DebugFact display_Chunk_w(DebugFact fact, String string, @Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos) {
-		return fact.text(" ").value(ChunkPos4.as(chunkPos).w());
+		return fact.text(" ").value(chunkPos.w());
 	}
 	@Definition(id = "text", method = "Lnet/minecraft/client/gui/components/debug/DebugFact;text(Ljava/lang/String;)Lnet/minecraft/client/gui/components/debug/DebugFact;")
 	@Expression("?.text(' in ')")
 	@ModifyReceiver(method = "lambda$display$2", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static DebugFact display_Chunk_getRegionLocalW(DebugFact fact, String string, @Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos) {
-		return fact.text(" ").value(ChunkPos4.as(chunkPos).getRegionLocalW());
+		return fact.text(" ").value(chunkPos.getRegionLocalW());
 	}
 	@ModifyArgs(method = "lambda$display$2", at = @At(
 		value = "INVOKE",
@@ -81,7 +78,7 @@ public class DebugEntryPositionMixin {
 	))
 	private static void display_Chunk_mca(Args args, @Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos) {
 		args.set(0, args.<String>get(0).replace(".mca", ".%d.mca"));
-		args.set(1, ArrayUtils.addAll((Object[]) args.get(1), ChunkPos4.as(chunkPos).getRegionW()));
+		args.set(1, ArrayUtils.addAll((Object[]) args.get(1), chunkPos.getRegionW()));
 	}
 	@ModifyConstant(method = "display", constant = @Constant(stringValue = "Facing"))
 	String display_ClientFacing(String constant) {
@@ -91,11 +88,10 @@ public class DebugEntryPositionMixin {
 	@Expression("?.addFactToGroup(?, 'Facing', ?)")
 	@Inject(method = "display", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
 	void display_ServerFacing(DebugScreenDisplayer displayer, Level serverOrClientLevel, LevelChunk clientChunk, LevelChunk serverChunk, CallbackInfo ci, @Local(name = "entity") Entity entity) {
-		final Entity4 entity4 = (Entity4) entity;
 		final float yRot = entity.getYRot();
 		final float xRot = entity.getXRot();
-		final float wRot = entity4.getWRot();
-		final float vRot = entity4.getVRot();
+		final float wRot = entity.getWRot();
+		final float vRot = entity.getVRot();
 		final Direction direction = Direction4.fromYRotWRot(yRot, wRot);
 		displayer.addFactToGroup(
 			DebugGroups.POSITION,

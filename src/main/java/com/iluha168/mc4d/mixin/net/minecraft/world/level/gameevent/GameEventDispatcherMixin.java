@@ -1,7 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.gameevent;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkSource4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -36,8 +34,8 @@ class GameEventDispatcherMixin {
 		@Share("sectionMinW") LocalIntRef sectionMinW,
 		@Share("sectionMaxW") LocalIntRef sectionMaxW
 	) {
-		sectionMinW.set(SectionPos.blockToSectionCoord(Vec4i.getW(center) - radius));
-		sectionMaxW.set(SectionPos.blockToSectionCoord(Vec4i.getW(center) + radius));
+		sectionMinW.set(SectionPos.blockToSectionCoord(center.getW() - radius));
+		sectionMaxW.set(SectionPos.blockToSectionCoord(center.getW() + radius));
 		chunkW.set(sectionMinW.get());
 	}
 	// This does apply properly, IDE is lying.
@@ -63,6 +61,6 @@ class GameEventDispatcherMixin {
 		ServerChunkCache source, int x, int z,
 		@Share("chunkW") LocalIntRef chunkW
 	) {
-		return ((ChunkSource4) source).getChunkNow(x, z, chunkW.get());
+		return source.getChunkNow(x, z, chunkW.get());
 	}
 }

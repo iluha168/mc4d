@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.network.protocol.game;
 
 import com.iluha168.mc4d.api.net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket4;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -46,10 +45,9 @@ class ClientboundEntityPositionSyncPacketMixin implements ClientboundEntityPosit
 		return StreamCodec.of(
 			(output, value) -> {
 				original.encode(output, value);
-				final ClientboundEntityPositionSyncPacket4 value4 = ClientboundEntityPositionSyncPacket4.as(value);
-				output.writeFloat(value4.wRot());
-				output.writeFloat(value4.vRot());
-				output.writeFloat(value4.wHeadRot());
+				output.writeFloat(value.wRot());
+				output.writeFloat(value.vRot());
+				output.writeFloat(value.wHeadRot());
 			},
 			input -> {
 				final ClientboundEntityPositionSyncPacket value = original.decode(input);
@@ -68,11 +66,10 @@ class ClientboundEntityPositionSyncPacketMixin implements ClientboundEntityPosit
 	))
 	private static ClientboundEntityPositionSyncPacket of(ClientboundEntityPositionSyncPacket packet, @Local(argsOnly = true, name = "entity") Entity entity) {
 		final ClientboundEntityPositionSyncPacketMixin packet4 = (ClientboundEntityPositionSyncPacketMixin) (Object) packet;
-		final Entity4 entity4 = (Entity4) entity;
 		//noinspection DataFlowIssue
-		packet4.wRot = entity4.getWRot();
-		packet4.vRot = entity4.getVRot();
-		packet4.wHeadRot = entity4.getWHeadRot();
+		packet4.wRot = entity.getWRot();
+		packet4.vRot = entity.getVRot();
+		packet4.wHeadRot = entity.getWHeadRot();
 		return packet;
 	}
 }

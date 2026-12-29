@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.blockentity;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.entity.CampfireBlockEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -32,7 +31,7 @@ class CampfireRendererMixin {
 		@Local(name = "slot") int slot
 	) {
 		if (original) return true;
-		final double w = Vec4i.getW(state.blockPos) + 0.5 + (slot < CampfireBlockEntity4.NUM_SLOTS/2 ? -0.3125F : 0.3125F);
+		final double w = state.blockPos.getW() + 0.5 + (slot < CampfireBlockEntity4.NUM_SLOTS/2 ? -0.3125F : 0.3125F);
 		return Math.abs(((Vec4) camera.pos).w - w) > SIZE / 2.0F;
 	}
 }

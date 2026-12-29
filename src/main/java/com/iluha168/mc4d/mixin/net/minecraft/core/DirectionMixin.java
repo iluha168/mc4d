@@ -3,7 +3,6 @@ package com.iluha168.mc4d.mixin.net.minecraft.core;
 import com.google.common.collect.ImmutableList;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -42,7 +41,7 @@ public enum DirectionMixin implements Direction4 {
 		target = "Lnet/minecraft/world/phys/Vec3;atLowerCornerOf(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/Vec3;"
 	))
 	private Vec3i init(Vec3i normal, @Local(argsOnly = true, name = "axis") Direction.Axis axis) {
-		if (axis != Direction4.Axis.W) Vec4i.setW(normal, 0);
+		if (axis != Direction4.Axis.W) normal.setW(0);
 		return normal;
 	}
 
@@ -69,7 +68,7 @@ public enum DirectionMixin implements Direction4 {
 		@Local(argsOnly = true, name = "entity") Entity entity,
 		@Share("wLook") LocalFloatRef wLook
 	) {
-		final float wRad = ((Entity4) entity).getWRot() * Mth.DEG_TO_RAD;
+		final float wRad = entity.getWRot() * Mth.DEG_TO_RAD;
 		wLook.set(Mth.sin(wRad) * pitchCos);
 		return pitchCos * Mth.cos(wRad);
 	}
@@ -149,7 +148,7 @@ public enum DirectionMixin implements Direction4 {
 
 	@Override
 	public int getStepW() {
-		return Vec4i.getW(this.normal);
+		return this.normal.getW();
 	}
 
 	// TODO step
@@ -189,7 +188,7 @@ public enum DirectionMixin implements Direction4 {
 		target = "Lnet/minecraft/core/Direction;getNearest(IIILnet/minecraft/core/Direction;)Lnet/minecraft/core/Direction;"
 	))
 	private static Direction getNearest(int x, int y, int z, Direction orElse, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-		final int w = Vec4i.getW(vec);
+		final int w = vec.getW();
 		int absX = Math.abs(x);
 		int absY = Math.abs(y);
 		int absZ = Math.abs(z);

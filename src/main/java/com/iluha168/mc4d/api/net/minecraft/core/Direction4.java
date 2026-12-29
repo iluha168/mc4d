@@ -8,7 +8,6 @@ import net.minecraft.util.Mth;
 
 /**
  * <b>All {@link Direction}</b> instances implement {@link Direction4}.
- * Use {@link Direction4#as} for type-casting.
  */
 public interface Direction4 {
 	Direction KATA = Direction.valueOf("KATA");
@@ -28,15 +27,6 @@ public interface Direction4 {
 
 	int getStepW();
 
-	static Direction4 as(Direction direction) {
-		return (Direction4) (Object) direction;
-	}
-
-	/** Mirrors {@link Direction#getYRot}. */
-	static float getWRot(Direction direction) {
-		return Direction4.as(direction).toWRot();
-	}
-
 	static Direction getApproximateNearest(double dx, double dy, double dz, double dw) {
 		return getApproximateNearest((float) dx, (float) dy, (float) dz, (float) dw);
 	}
@@ -50,7 +40,7 @@ public interface Direction4 {
 			float dot = dx * normal.getX()
 				      + dy * normal.getY()
 				      + dz * normal.getZ()
-				      + dw * Vec4i.getW(normal);
+				      + dw * normal.getW();
 			if (dot > highestDot) {
 				highestDot = dot;
 				result = direction;
@@ -83,7 +73,6 @@ public interface Direction4 {
 
 	/**
 	 * <b>All {@link Direction.Axis}</b> instances implement {@link Direction4.Axis}.
-	 * Use {@link Direction4.Axis#as} for type-casting.
 	 */
 	interface Axis {
 		Direction.Axis W = Direction.Axis.valueOf("W");
@@ -91,9 +80,5 @@ public interface Direction4 {
 		int choose(final int x, final int y, final int z, final int w);
 		boolean choose(final boolean x, final boolean y, final boolean z, final boolean w);
 		double choose(final double x, final double y, final double z, final double w);
-
-		static Direction4.Axis as(Direction.Axis axis) {
-			return (Direction4.Axis) (Object) axis;
-		}
 	}
 }

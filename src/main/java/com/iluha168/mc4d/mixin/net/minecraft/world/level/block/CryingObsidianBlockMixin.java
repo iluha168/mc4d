@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.level.LevelAccessor4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,8 +23,8 @@ class CryingObsidianBlockMixin extends BlockMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "random") RandomSource random
 	) {
-		final int stepW = Direction4.as(dir).getStepW();
+		final int stepW = dir.getStepW();
 		final double wOffset = stepW == 0 ? random.nextDouble() : 0.5 + stepW * 0.6;
-		((LevelAccessor4) instance).addParticle(particle, x, y, z, Vec4i.getW(pos) + wOffset, xd, yd, zd, zd);
+		instance.addParticle(particle, x, y, z, pos.getW() + wOffset, xd, yd, zd, zd);
 	}
 }

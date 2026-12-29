@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.neoforged.neoforge.common.extensions;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.server.level.ServerLevel4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -29,7 +28,7 @@ interface IFluidExtensionMixin {
 	) {
 		return ((ServerLevel4) instance).sendParticles(
 			particle,
-			x, y, z, Vec4i.getW(pos),
+			x, y, z, pos.getW(),
 			count,
 			xDist, yDist, zDist, zDist,
 			speed,

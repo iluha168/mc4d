@@ -1,5 +1,6 @@
 package com.iluha168.mc4d.api.net.minecraft.core;
 
+import com.iluha168.mc4d.util.Err4;
 import net.minecraft.core.PositionAndRotation;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.ApiStatus;
@@ -8,17 +9,16 @@ import org.jetbrains.annotations.ApiStatus;
  * Implemented by {@link PositionAndRotation}.
  */
 public interface PositionAndRotation4 {
-	float wRot();
+	default float wRot() { throw Err4.unimplemented(); }
 
-	float vRot();
+	default float vRot() { throw Err4.unimplemented(); }
 
-	boolean is(Vec3 position, float yRot, float xRot, float wRot, float vRot);
+	default boolean is(Vec3 position, float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
 
 	static PositionAndRotation of(Vec3 position, float yRot, float xRot, float wRot, float vRot) {
 		final PositionAndRotation.Immutable value = new PositionAndRotation.Immutable(position, yRot, xRot);
-		final PositionAndRotation4.Immutable value4 = PositionAndRotation4.Immutable.as(value);
-		value4.setWRot(wRot);
-		value4.setVRot(vRot);
+		value.setWRot(wRot);
+		value.setVRot(vRot);
 		return value;
 	}
 
@@ -26,23 +26,19 @@ public interface PositionAndRotation4 {
 	 * Implemented by {@link PositionAndRotation.Immutable}.
 	 */
 	interface Immutable extends PositionAndRotation4 {
-		static PositionAndRotation4.Immutable as(PositionAndRotation.Immutable value) {
-			return (PositionAndRotation4.Immutable) (Object) value;
-		}
+		@ApiStatus.Internal
+		default void setWRot(float wRot) { throw Err4.unimplemented(); }
 
 		@ApiStatus.Internal
-		void setWRot(float wRot);
-
-		@ApiStatus.Internal
-		void setVRot(float vRot);
+		default void setVRot(float vRot) { throw Err4.unimplemented(); }
 	}
 
 	/**
 	 * Implemented by {@link PositionAndRotation.Mutable}.
 	 */
 	interface Mutable extends PositionAndRotation4 {
-		void set(Vec3 position, float yRot, float xRot, float wRot, float vRot);
+		default void set(Vec3 position, float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
 
-		void addRotation(float yRot, float xRot, float wRot, float vRot);
+		default void addRotation(float yRot, float xRot, float wRot, float vRot) { throw Err4.unimplemented(); }
 	}
 }

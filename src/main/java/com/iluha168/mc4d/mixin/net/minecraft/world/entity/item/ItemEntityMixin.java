@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity.item;
 
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -101,7 +100,7 @@ public abstract class ItemEntityMixin extends EntityMixin implements ItemEntity4
 		target = "Lnet/minecraft/world/entity/item/ItemEntity;moveTowardsClosestSpace(DDD)V"
 	))
 	void tick_moveTowardsClosestSpace(ItemEntity instance, double x, double y, double z) {
-		((Entity4) instance).moveTowardsClosestSpace(x, y, z, this.getW());
+		instance.moveTowardsClosestSpace(x, y, z, this.getW());
 	}
 	@Redirect(method = "tick", at = @At(
 		value = "INVOKE",

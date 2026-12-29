@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.core.dispenser;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -40,7 +39,7 @@ class DropItemDispenseBehaviorMixin {
 	) {
 		instance.setDeltaMovement(new Vec4(
 			x, y, z,
-			random.triangle(Direction4.as(direction).getStepW() * pow, 0.0172275 * accuracy)
+			random.triangle(direction.getStepW() * pow, 0.0172275 * accuracy)
 		));
 	}
 }

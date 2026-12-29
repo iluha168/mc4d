@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.entity.Hopper4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.neoforged.neoforge.transfer.item.VanillaInventoryCodeHooks4;
@@ -64,7 +63,7 @@ class HopperBlockEntityMixin extends BlockEntityMixin implements Hopper4 {
 		target = "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;getContainerAt(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;DDD)Lnet/minecraft/world/Container;"
 	))
 	private static Container getContainerAt_getContainerAt(Level level, BlockPos pos, BlockState state, double x, double y, double z) {
-		return getContainerAt(level, pos, state, x, y, z, Vec4i.getW(pos) + 0.5);
+		return getContainerAt(level, pos, state, x, y, z, pos.getW() + 0.5);
 	}
 
 	@Overwrite
@@ -117,7 +116,7 @@ class HopperBlockEntityMixin extends BlockEntityMixin implements Hopper4 {
 		target = "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;getContainerOrHandlerAt(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;DDDLnet/minecraft/core/Direction;)Lnet/neoforged/neoforge/transfer/item/ContainerOrHandler;"
 	))
 	private static ContainerOrHandler getContainerOrHandlerAt_getContainerOrHandlerAt(Level level, BlockPos pos, BlockState state, double x, double y, double z, Direction side) {
-		return getContainerOrHandlerAt(level, pos, state, x, y, z, (double) Vec4i.getW(pos) + 0.5, side);
+		return getContainerOrHandlerAt(level, pos, state, x, y, z, (double) pos.getW() + 0.5, side);
 	}
 
 	@Overwrite
@@ -140,7 +139,7 @@ class HopperBlockEntityMixin extends BlockEntityMixin implements Hopper4 {
 
 	@Override
 	public double getLevelW() {
-		return Vec4i.getW(this.worldPosition) + 0.5;
+		return this.worldPosition.getW() + 0.5;
 	}
 
 	@Redirect(method = "entityInside", at = @At(
@@ -148,6 +147,6 @@ class HopperBlockEntityMixin extends BlockEntityMixin implements Hopper4 {
 		target = "Lnet/minecraft/world/phys/AABB;move(DDD)Lnet/minecraft/world/phys/AABB;"
 	))
 	private static AABB entityInside(AABB instance, double xa, double ya, double za, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		return ((AABB4) instance).move(xa, ya, za, -Vec4i.getW(pos));
+		return ((AABB4) instance).move(xa, ya, za, -pos.getW());
 	}
 }

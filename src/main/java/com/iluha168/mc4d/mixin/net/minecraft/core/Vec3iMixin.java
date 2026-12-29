@@ -41,7 +41,7 @@ public abstract class Vec3iMixin implements Vec4i {
 					.fixedSize(input, 4)
 					.map(ints -> Vec4i.from(ints[0], ints[1], ints[2], ints[3])),
 				pos -> IntStream
-					.of(pos.getX(), pos.getY(), pos.getZ(), Vec4i.getW(pos))
+					.of(pos.getX(), pos.getY(), pos.getZ(), pos.getW())
 			);
 	}
 
@@ -53,7 +53,7 @@ public abstract class Vec3iMixin implements Vec4i {
 			ByteBufCodecs.VAR_INT, Vec3i::getX,
 			ByteBufCodecs.VAR_INT, Vec3i::getY,
 			ByteBufCodecs.VAR_INT, Vec3i::getZ,
-			ByteBufCodecs.VAR_INT, Vec4i::getW,
+			ByteBufCodecs.VAR_INT, Vec3i::getW,
 			Vec4i::from
 		);
 	}
@@ -68,7 +68,7 @@ public abstract class Vec3iMixin implements Vec4i {
 		@Local(argsOnly = true, name = "value") Vec3i value,
 		@Local(argsOnly = true, name = "maxOffsetPerAxis") int maxOffsetPerAxis
 	) {
-		return original && Math.abs(Vec4i.getW(value)) <= maxOffsetPerAxis;
+		return original && Math.abs(value.getW()) <= maxOffsetPerAxis;
 	}
 
 	@Inject(method = "<init>", at = @At("TAIL"))
@@ -80,7 +80,7 @@ public abstract class Vec3iMixin implements Vec4i {
 	@Expression("?.getZ() == ?.getZ()")
 	@ModifyExpressionValue(method = "equals", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean equals(boolean original, @Local(argsOnly = true, name = "o") Object o) {
-		return original && this.getW() == ((Vec4i) o).getW();
+		return original && this.getW() == ((Vec3i) o).getW();
 	}
 
 	@ModifyExpressionValue(method = "hashCode", at = @At(
@@ -96,7 +96,7 @@ public abstract class Vec3iMixin implements Vec4i {
 	@Expression("this.getX() - pos.getX()")
 	@ModifyExpressionValue(method = "compareTo(Lnet/minecraft/core/Vec3i;)I", at = @At("MIXINEXTRAS:EXPRESSION"))
 	int compareTo(int dx, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-		return dx == 0 ? this.getW() - Vec4i.getW(pos) : dx;
+		return dx == 0 ? this.getW() - pos.getW() : dx;
 	}
 
 	@Override
@@ -124,7 +124,7 @@ public abstract class Vec3iMixin implements Vec4i {
 		target = "Lnet/minecraft/core/Vec3i;offset(III)Lnet/minecraft/core/Vec3i;"
 	))
 	Vec3i offset(Vec3i This, int x, int y, int z, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-		return ((Vec4i) This).offset(x, y, z, Vec4i.getW(vec));
+		return This.offset(x, y, z, vec.getW());
 	}
 
 	@Redirect(method = "subtract", at = @At(
@@ -132,14 +132,14 @@ public abstract class Vec3iMixin implements Vec4i {
 		target = "Lnet/minecraft/core/Vec3i;offset(III)Lnet/minecraft/core/Vec3i;"
 	))
 	Vec3i subtract(Vec3i This, int x, int y, int z, @Local(argsOnly = true, name = "vec") Vec3i vec) {
-		return ((Vec4i) This).offset(x, y, z, -Vec4i.getW(vec));
+		return This.offset(x, y, z, -vec.getW());
 	}
 
 	@Redirect(method = "multiply(I)Lnet/minecraft/core/Vec3i;", at = @At(
 		value = "NEW",
 		target = "(III)Lnet/minecraft/core/Vec3i;"
 	))
-	Vec3i multiplyScalar(int x, int y, int z, @Local(argsOnly = true, name = "scale") int scale) {
+	private Vec3i multiplyScalar(int x, int y, int z, @Local(argsOnly = true, name = "scale") int scale) {
 		return Vec4i.from(x, y, z, this.getW() * scale);
 	}
 
@@ -157,7 +157,7 @@ public abstract class Vec3iMixin implements Vec4i {
 		@Local(argsOnly = true, name = "direction") Direction direction,
 		@Local(argsOnly = true, name = "steps") int steps
 	) {
-		return Vec4i.from(x, y, z, this.getW() + Direction4.as(direction).getStepW() * steps);
+		return Vec4i.from(x, y, z, this.getW() + direction.getStepW() * steps);
 	}
 
 	@Redirect(method = "relative(Lnet/minecraft/core/Direction$Axis;I)Lnet/minecraft/core/Vec3i;", at = @At(
@@ -189,7 +189,7 @@ public abstract class Vec3iMixin implements Vec4i {
 		Vec3i This, double x, double y, double z,
 		@Local(argsOnly = true, name = "pos") Vec3i pos
 	) {
-		return ((Vec4i) This).distToLowCornerSqr(x, y, z, Vec4i.getW(pos));
+		return This.distToLowCornerSqr(x, y, z, pos.getW());
 	}
 
 	@Redirect(method = "distToCenterSqr(Lnet/minecraft/core/Position;)D", at = @At(
@@ -214,20 +214,20 @@ public abstract class Vec3iMixin implements Vec4i {
 	@Expression("return (int) (@(?))")
 	@ModifyExpressionValue(method = "distManhattan", at = @At("MIXINEXTRAS:EXPRESSION"))
 	float distManhattan(float d3, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-		final float wd = Math.abs(Vec4i.getW(pos) - this.getW());
+		final float wd = Math.abs(pos.getW() - this.getW());
 		return d3 + wd;
 	}
 
 	@Expression("return @(?)")
 	@ModifyExpressionValue(method = "distChessboard", at = @At("MIXINEXTRAS:EXPRESSION"))
 	int distChessboard(int d3, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-		final int wd = Math.abs(this.getW() - Vec4i.getW(pos));
+		final int wd = Math.abs(this.getW() - pos.getW());
 		return Math.max(d3, wd);
 	}
 
 	@ModifyReturnValue(method = "differsHorizontally", at = @At("RETURN"))
 	boolean differsHorizontally(boolean original, @Local(argsOnly = true, name = "pos") Vec3i pos) {
-		return original || this.getW() != Vec4i.getW(pos);
+		return original || this.getW() != pos.getW();
 	}
 
 	@Redirect(method = "get", at = @At(
@@ -235,7 +235,7 @@ public abstract class Vec3iMixin implements Vec4i {
 		target = "Lnet/minecraft/core/Direction$Axis;choose(III)I"
 	))
 	int get(Direction.Axis axis, int x, int y, int z) {
-		return Direction4.Axis.as(axis).choose(x, y, z, this.getW());
+		return axis.choose(x, y, z, this.getW());
 	}
 
 	@Overwrite

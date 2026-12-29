@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature.treedecorators;
 
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -28,9 +27,9 @@ class ShelfMushroomDecoratorMixin {
 	private static Direction[] perpendicularToFallenLog(List<BlockPos> logs) {
 		final BlockPos first = logs.getFirst();
 		final BlockPos last = logs.getLast();
-		final Direction alongLog = Vec4i.getW(first) != Vec4i.getW(last) ? Direction4.ANA
+		final Direction alongLog = first.getW() != last.getW() ? Direction4.ANA
 			: first.getX() != last.getX() ? Direction.EAST
 			: Direction.SOUTH;
-		return Direction4.as(alongLog).getHorizontalPerpendiculars();
+		return alongLog.getHorizontalPerpendiculars();
 	}
 }

@@ -1,8 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
-import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
-import com.iluha168.mc4d.api.net.minecraft.core.Vec4i;
-import com.iluha168.mc4d.api.net.minecraft.world.entity.Entity4;
 import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.block.Block4;
 import com.iluha168.mc4d.util.Err4;
@@ -39,7 +36,7 @@ public class BlockMixin implements Block4 {
 		target = "Lnet/minecraft/world/entity/Entity;teleportRelative(DDD)V"
 	))
 	private static void pushEntitiesUp_teleportRelative(Entity instance, double dx, double dy, double dz) {
-		((Entity4) instance).teleportRelative(dx, dy, dz, dz);
+		instance.teleportRelative(dx, dy, dz, dz);
 	}
 
 	@Overwrite
@@ -114,7 +111,7 @@ public class BlockMixin implements Block4 {
 		@Local(name = "y") double y,
 		@Local(name = "z") double z
 	) {
-		final double w = Vec4i.getW(pos) + 0.5 + Mth.nextDouble(random, -0.25, 0.25);
+		final double w = pos.getW() + 0.5 + Mth.nextDouble(random, -0.25, 0.25);
 		return () -> ItemEntity4.from(level, x, y, z, w, itemStack);
 	}
 
@@ -137,8 +134,8 @@ public class BlockMixin implements Block4 {
 		@Local(name = "deltaY") double deltaY,
 		@Local(name = "deltaZ") double deltaZ
 	) {
-		final int stepW = Direction4.as(face).getStepW();
-		final double w = Vec4i.getW(pos) + 0.5 + (stepW == 0 ? Mth.nextDouble(random, -0.25, 0.25) : stepW * (0.5 + halfWidth));
+		final int stepW = face.getStepW();
+		final double w = pos.getW() + 0.5 + (stepW == 0 ? Mth.nextDouble(random, -0.25, 0.25) : stepW * (0.5 + halfWidth));
 		final double deltaW = stepW == 0 ? Mth.nextDouble(random, -0.1, 0.1) : stepW * 0.1;
 		return () -> ItemEntity4.from(level, x, y, z, w, itemStack, deltaX, deltaY, deltaZ, deltaW);
 	}

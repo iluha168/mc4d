@@ -45,7 +45,7 @@ class ColumnPosMixin implements ColumnPos4 {
 		target = "(II)Lnet/minecraft/world/level/ChunkPos;"
 	))
 	ChunkPos toChunkPos(ChunkPos original) {
-		ChunkPos4.as(original).setW(SectionPos.blockToSectionCoord(this.w()));
+		original.setW(SectionPos.blockToSectionCoord(this.w()));
 		return original;
 	}
 
@@ -90,6 +90,6 @@ class ColumnPosMixin implements ColumnPos4 {
 
 	@WrapMethod(method = "equals")
 	boolean equals(Object o, Operation<Boolean> original) {
-		return original.call(o) && this.w() == ((ColumnPos4) o).w();
+		return original.call(o) && this.w() == ((ColumnPos) o).w();
 	}
 }

@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.synth;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.synth.GradientNoise4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
@@ -23,7 +22,7 @@ abstract class SimplexNoiseMixin extends GradientNoiseMixin {
 			n0 = 0.0;
 		} else {
 			t0 *= t0;
-			n0 = t0 * t0 * GradientNoise4.Gradient.as(GRADIENT[index]).dot(x, y, z, w);
+			n0 = t0 * t0 * GRADIENT[index].dot(x, y, z, w);
 		}
 
 		return n0;
