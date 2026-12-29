@@ -56,8 +56,6 @@ public class ChunkGenerationTaskMixin {
 		w.set(this.pos.w() - range);
 	}
 
-	// This does apply properly, IDE is lying
-	@SuppressWarnings("MixinAnnotationTarget")
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "canLoadWithoutGeneration", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -101,7 +99,6 @@ public class ChunkGenerationTaskMixin {
 		w.set(this.pos.w() - radius);
 	}
 
-	// This does apply properly, IDE is lying
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "scheduleLayer", at = @At("MIXINEXTRAS:EXPRESSION"))

@@ -38,7 +38,6 @@ class GameEventDispatcherMixin {
 		sectionMaxW.set(SectionPos.blockToSectionCoord(center.getW() + radius));
 		chunkW.set(sectionMinW.get());
 	}
-	// This does apply properly, IDE is lying.
 	@Definition(id = "chunkZ", local = @Local(type = int.class, name = "chunkZ"))
 	@Expression("chunkZ = chunkZ + @(1)")
 	@ModifyExpressionValue(method = "post", at = @At("MIXINEXTRAS:EXPRESSION"))

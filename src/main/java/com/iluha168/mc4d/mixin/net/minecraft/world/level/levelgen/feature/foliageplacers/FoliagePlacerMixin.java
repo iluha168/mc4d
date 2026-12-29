@@ -65,7 +65,6 @@ abstract class FoliagePlacerMixin implements FoliagePlacer4 {
 	) {
 		dw.set(-currentRadius);
 	}
-	// This does apply properly, IDE is lying.
 	@Definition(id = "dx", local = @Local(type = int.class, name = "dx"))
 	@Expression("dx = dx + @(1)")
 	@ModifyExpressionValue(method = "placeLeavesRow", at = @At("MIXINEXTRAS:EXPRESSION"))

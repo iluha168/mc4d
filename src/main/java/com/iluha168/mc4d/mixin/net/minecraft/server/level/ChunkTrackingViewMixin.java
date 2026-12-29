@@ -64,7 +64,6 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 	) {
 		w.set(minW.get());
 	}
-	// This does apply properly, IDE is lying.
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "difference", at = @At("MIXINEXTRAS:EXPRESSION"))

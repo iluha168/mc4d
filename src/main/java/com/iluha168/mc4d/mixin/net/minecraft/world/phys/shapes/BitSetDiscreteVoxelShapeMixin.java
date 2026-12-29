@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BitSetDiscreteVoxelShape.class)
 public class BitSetDiscreteVoxelShapeMixin {
-	@Inject(method = "<init>*", at = @At("TAIL"))
+	@Inject(method = "<init>(III)V", at = @At("TAIL"))
 	void banBaseClass(int xSize, int ySize, int zSize, CallbackInfo ci) {
 		if (!DiscreteVoxelShape4.__unsafe_3DErrorsDisabled()) {
 			throw Err4.arguments3("BitSetDiscreteVoxelShape4::new");

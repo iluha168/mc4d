@@ -104,7 +104,7 @@ abstract class CachedChunkBiomeResolverMixin implements BiomeResolver4 {
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
-	@ModifyExpressionValue(method = "fill", at = @At("MIXINEXTRAS:EXPRESSION")) // IDE is lying
+	@ModifyExpressionValue(method = "fill", at = @At("MIXINEXTRAS:EXPRESSION"))
 	int fill_incrementW(int one, @Share("w") LocalIntRef w) {
 		w.set(w.get() + 1);
 		if (w.get() < SIZE) return 0;
@@ -194,7 +194,7 @@ abstract class CachedChunkBiomeResolverMixin implements BiomeResolver4 {
 	}
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
-	@ModifyExpressionValue(method = "countPossibleBiomesInSection", at = @At("MIXINEXTRAS:EXPRESSION")) // IDE is lying
+	@ModifyExpressionValue(method = "countPossibleBiomesInSection", at = @At("MIXINEXTRAS:EXPRESSION"))
 	int countPossibleBiomesInSection_incrementW(int one, @Share("w") LocalIntRef w) {
 		w.set(w.get() + 1);
 		if (w.get() < SIZE) return 0;

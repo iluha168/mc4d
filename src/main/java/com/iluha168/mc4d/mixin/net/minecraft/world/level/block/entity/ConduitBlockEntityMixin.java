@@ -63,7 +63,6 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	) {
 		ow.set(-2);
 	}
-	// This does apply properly, IDE is lying.
 	@Definition(id = "oz", local = @Local(type = int.class, name = "oz"))
 	@Expression("oz = oz + @(1)")
 	@ModifyExpressionValue(method = "updateShape", at = @At("MIXINEXTRAS:EXPRESSION"), slice = @Slice(from = @At(value = "CONSTANT", args = "intValue=-2")))
@@ -117,6 +116,7 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 		return new AABB4(minX, minY, minZ, w, maxX, maxY, maxZ, w + 1);
 	}
 
+	@SuppressWarnings("UnresolvedLocalCapture") // Mixin after coremod
 	@Redirect(method = "animationTick", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"

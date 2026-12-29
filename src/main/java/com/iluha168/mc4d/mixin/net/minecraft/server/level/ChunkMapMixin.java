@@ -90,7 +90,6 @@ class ChunkMapMixin implements ChunkMap4 {
 		w.set(negRange);
 		return negRange;
 	}
-	// This does apply properly, IDE is lying
 	@Definition(id = "x", local = @Local(type = int.class, name = "x"))
 	@Expression("x = x + @(1)")
 	@ModifyExpressionValue(method = "getChunkRangeFuture", at = @At("MIXINEXTRAS:EXPRESSION"))

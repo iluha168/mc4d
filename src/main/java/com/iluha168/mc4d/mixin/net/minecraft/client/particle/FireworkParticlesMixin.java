@@ -135,7 +135,6 @@ class FireworkParticlesMixin {
 			wStep.set(negSteps);
 			return negSteps;
 		}
-		// This does apply properly, IDE is lying
 		@Definition(id = "yStep", local = @Local(type = int.class, name = "yStep"))
 		@Expression("yStep = yStep + @(1)")
 		@ModifyExpressionValue(method = "createParticleBall", at = @At("MIXINEXTRAS:EXPRESSION"))

@@ -72,7 +72,6 @@ interface VibrationSystemMixin {
 		) {
 			w.set(listenerChunkPos.w() - 1);
 		}
-		// This does apply properly, IDE is lying.
 		@Definition(id = "x", local = @Local(type = int.class, name = "x"))
 		@Expression("x = x + @(1)")
 		@ModifyExpressionValue(method = "areAdjacentChunksTicking", at = @At("MIXINEXTRAS:EXPRESSION"))

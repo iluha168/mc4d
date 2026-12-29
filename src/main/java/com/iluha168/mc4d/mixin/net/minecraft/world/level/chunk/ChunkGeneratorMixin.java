@@ -101,7 +101,6 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 	) {
 		sourceW.set(targetW.get() - range);
 	}
-	// This does apply properly, IDE is lying
 	@Definition(id = "sourceZ", local = @Local(type = int.class, name = "sourceZ"))
 	@Expression("sourceZ = sourceZ + @(1)")
 	@ModifyExpressionValue(method = "createReferences", at = @At("MIXINEXTRAS:EXPRESSION"))

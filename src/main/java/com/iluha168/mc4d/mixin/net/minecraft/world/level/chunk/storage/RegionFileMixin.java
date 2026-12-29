@@ -34,7 +34,7 @@ class RegionFileMixin {
 		return headerSectors * ChunkPos.REGION_SIZE;
 	}
 	@Definition(id = "sectorNumber", local = @Local(type = int.class, name = "sectorNumber"))
-	@Expression("sectorNumber < @(?)") // Ide is lying
+	@Expression("sectorNumber < @(?)")
 	@ModifyExpressionValue(method = "<init>(Lnet/minecraft/world/level/chunk/storage/RegionStorageInfo;Ljava/nio/file/Path;Ljava/nio/file/Path;Lnet/minecraft/world/level/chunk/storage/RegionFileVersion;Z)V", at = @At("MIXINEXTRAS:EXPRESSION"))
 	int init_minDataSector(int minSector) {
 		return minSector * ChunkPos.REGION_SIZE;

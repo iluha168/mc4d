@@ -77,7 +77,6 @@ class RotatingSectionStorageMixin<T extends RotatingSectionStorage.Value> implem
 	void repositionCenter_gridW(SectionPos newCenterSectionPos, CallbackInfoReturnable<Boolean> cir, @Share("gridW") LocalIntRef gridW) {
 		gridW.set(0);
 	}
-	// This does apply properly, IDE is lying.
 	@Definition(id = "gridZ", local = @Local(type = int.class, name = "gridZ"))
 	@Expression("gridZ = gridZ + @(1)")
 	@ModifyExpressionValue(method = "repositionCenter", at = @At("MIXINEXTRAS:EXPRESSION"))

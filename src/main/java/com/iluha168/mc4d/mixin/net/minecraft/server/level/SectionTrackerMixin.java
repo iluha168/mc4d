@@ -46,7 +46,6 @@ class SectionTrackerMixin {
 	void getComputedLevel_offsetW(long node, long knownParent, int knownLevelFromParent, CallbackInfoReturnable<Integer> cir, @Share("offsetW") LocalIntRef offsetW) {
 		offsetW.set(-1);
 	}
-	// This does apply properly, IDE is lying.
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))
 	@Expression("offsetZ = offsetZ + @(1)")
 	@ModifyExpressionValue(method = "getComputedLevel", at = @At("MIXINEXTRAS:EXPRESSION"))

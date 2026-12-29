@@ -50,7 +50,6 @@ class HeightmapMixin implements Heightmap4 {
 	private static void primeHeightmaps_w(ChunkAccess chunk, Set<Heightmap.Types> types, CallbackInfo ci, @Share("w") LocalIntRef w) {
 		w.set(0);
 	}
-	// This does apply properly, IDE is lying.
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("? = z + @(1)")
 	@ModifyExpressionValue(method = "primeHeightmaps", at = @At("MIXINEXTRAS:EXPRESSION"))

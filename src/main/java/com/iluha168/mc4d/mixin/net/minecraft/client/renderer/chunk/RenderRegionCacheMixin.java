@@ -47,7 +47,6 @@ class RenderRegionCacheMixin {
 		minSectionW.set(sectionW - 1);
 		regionSectionW.set(sectionW - 1);
 	}
-	// This does apply properly, IDE is lying.
 	@Definition(id = "regionSectionZ", local = @Local(type = int.class, name = "regionSectionZ"))
 	@Expression("regionSectionZ = regionSectionZ + @(1)")
 	@ModifyExpressionValue(method = "createRegion", at = @At("MIXINEXTRAS:EXPRESSION"))
