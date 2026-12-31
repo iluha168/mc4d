@@ -23,12 +23,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 class MinecraftServerMixin implements MinecraftServer4 {
 	@Mixin(targets = "net/minecraft/server/MinecraftServer$1")
 	static class ChunkLoadStatusViewMixin implements MinecraftServer4.ChunkLoadStatusView {
-		@Shadow private @Nullable ChunkMap chunkMap;
+		@Shadow
+		private @Nullable ChunkMap chunkMap;
 
-		@Shadow private int centerChunkX;
-		@Shadow private int centerChunkZ;
-		@Shadow @Final  int val$radius;
-		@Unique private int centerChunkW;
+		@Shadow
+		private int centerChunkX;
+
+		@Shadow
+		private int centerChunkZ;
+
+		@Shadow
+		@Final
+		int val$radius;
+		@Unique
+		private int centerChunkW;
 
 		@Inject(method = "moveTo", at = @At("TAIL"))
 		void moveTo(ResourceKey<Level> dimension, ChunkPos centerChunk, CallbackInfo ci) {

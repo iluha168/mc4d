@@ -41,7 +41,10 @@ class ClientChunkCacheMixin implements ClientChunkCache4 {
 	@Final
 	public ClientLevel level;
 
-	@Redirect(method = "<init>", at = @At(value = "NEW", target = "(II)Lnet/minecraft/world/level/ChunkPos;"))
+	@Redirect(method = "<init>", at = @At(
+		value = "NEW",
+		target = "(II)Lnet/minecraft/world/level/ChunkPos;"
+	))
 	ChunkPos emptyChunkPos(int x, int z) {
 		assert x == 0 && z == 0;
 		return ChunkPos4.from(x, z, z);
@@ -176,11 +179,21 @@ class ClientChunkCacheMixin implements ClientChunkCache4 {
 
 	@Mixin(ClientChunkCache.Storage.class)
 	private static final class StorageMixin implements ClientChunkCache4.Storage {
-		@Shadow @Final private int viewRange;
-		@Shadow @Final private int chunkRadius;
-		@Shadow public volatile int viewCenterX;
-		@Shadow public volatile int viewCenterZ;
-		@Unique private volatile int viewCenterW;
+		@Shadow
+		@Final
+		private int viewRange;
+
+		@Shadow
+		@Final
+		private int chunkRadius;
+
+		@Shadow
+		public volatile int viewCenterX;
+
+		@Shadow
+		public volatile int viewCenterZ;
+		@Unique
+		private volatile int viewCenterW;
 
 		@Shadow
 		private void markSectionEmpty(long sectionNode) {

@@ -37,7 +37,8 @@ class DistancePredicateMixin implements DistancePredicate4 {
 	@Final
 	private MinMaxBounds.Doubles absolute;
 
-	@Unique private MinMaxBounds.Doubles w;
+	@Unique
+	private MinMaxBounds.Doubles w;
 
 	@Inject(method = "<init>", at = @At("TAIL"))
 	void init(CallbackInfo ci) {

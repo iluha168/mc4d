@@ -38,11 +38,19 @@ public enum SymmetricGroup3Mixin implements SymmetricGroup4 {
 	P3421(2, 3, 1),
 	P4321(3, 2, 1);
 
-	@Final @Shadow private int p0;
-	@Final @Shadow private int p1;
-	@Final @Shadow private int p2;
-	@Unique private int p3;
-	@Unique	private Matrix4f transformation4;
+	@Final
+	@Shadow
+	private int p0;
+	@Final
+	@Shadow
+	private int p1;
+	@Final
+	@Shadow
+	private int p2;
+	@Unique
+	private int p3;
+	@Unique
+	private Matrix4f transformation4;
 
 	@Shadow
 	SymmetricGroup3Mixin(int p0, int p1, int p2) {}

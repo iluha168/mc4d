@@ -65,7 +65,10 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	}
 	@Definition(id = "oz", local = @Local(type = int.class, name = "oz"))
 	@Expression("oz = oz + @(1)")
-	@ModifyExpressionValue(method = "updateShape", at = @At("MIXINEXTRAS:EXPRESSION"), slice = @Slice(from = @At(value = "CONSTANT", args = "intValue=-2")))
+	@ModifyExpressionValue(method = "updateShape", at = @At("MIXINEXTRAS:EXPRESSION"), slice = @Slice(from = @At(
+		value = "CONSTANT",
+		args = "intValue=-2"
+	)))
 	private static int updateShape_incrementOW(int one, @Share("ow") LocalIntRef ow) {
 		ow.set(ow.get() + 1);
 		if (ow.get() <= 2) return 0;
@@ -93,13 +96,19 @@ class ConduitBlockEntityMixin extends BlockEntityMixin {
 	}
 	@Definition(id = "ax", local = @Local(type = int.class, name = "ax"))
 	@Expression("ax == 2")
-	@ModifyExpressionValue(method = "updateShape", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 1))
+	@ModifyExpressionValue(method = "updateShape", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 1
+	))
 	private static boolean updateShape_ring2az(boolean original, @Local(name = "az") int az, @Share("ow") LocalIntRef ow) {
 		return original || (ow.get() == 0 && az == 2);
 	}
 	@Definition(id = "ay", local = @Local(type = int.class, name = "ay"))
 	@Expression("ay == 2")
-	@ModifyExpressionValue(method = "updateShape", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 1))
+	@ModifyExpressionValue(method = "updateShape", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 1
+	))
 	private static boolean updateShape_ring1(boolean original, @Share("aw") LocalIntRef aw) {
 		return original || aw.get() == 2;
 	}

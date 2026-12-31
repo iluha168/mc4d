@@ -11,11 +11,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BaseAshSmokeParticle.class)
 abstract class BaseAshSmokeParticleMixin extends SingleQuadParticleMixin implements BaseAshSmokeParticle4 {
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/BaseAshSmokeParticle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/BaseAshSmokeParticle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(BaseAshSmokeParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/BaseAshSmokeParticle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/BaseAshSmokeParticle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd(BaseAshSmokeParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/BaseAshSmokeParticle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/BaseAshSmokeParticle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(BaseAshSmokeParticle instance, double value) {}
 	@Inject(method = "<init>", at = @At("TAIL"))
 	void init(CallbackInfo ci) {

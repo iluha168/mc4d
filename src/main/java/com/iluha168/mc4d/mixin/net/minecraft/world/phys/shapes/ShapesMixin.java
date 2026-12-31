@@ -51,12 +51,19 @@ public class ShapesMixin {
 		cir.setReturnValue(new CubeVoxelShape(shape));
 	}
 
-	@Redirect(method = "<clinit>", at = @At(value = "NEW", target = "(III)Lnet/minecraft/world/phys/shapes/BitSetDiscreteVoxelShape;", ordinal = 0))
+	@Redirect(method = "<clinit>", at = @At(
+		value = "NEW",
+		target = "(III)Lnet/minecraft/world/phys/shapes/BitSetDiscreteVoxelShape;",
+		ordinal = 0
+	))
 	private static BitSetDiscreteVoxelShape EMPTY(int xSize, int ySize, int zSize) {
 		return BitSetDiscreteVoxelShape4.__unsafe_new3D(xSize, ySize, zSize);
 	}
 
-	@Redirect(method = "<clinit>", at = @At(value = "NEW", target = "(Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;Lit/unimi/dsi/fastutil/doubles/DoubleList;Lit/unimi/dsi/fastutil/doubles/DoubleList;Lit/unimi/dsi/fastutil/doubles/DoubleList;)Lnet/minecraft/world/phys/shapes/ArrayVoxelShape;"))
+	@Redirect(method = "<clinit>", at = @At(
+		value = "NEW",
+		target = "(Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;Lit/unimi/dsi/fastutil/doubles/DoubleList;Lit/unimi/dsi/fastutil/doubles/DoubleList;Lit/unimi/dsi/fastutil/doubles/DoubleList;)Lnet/minecraft/world/phys/shapes/ArrayVoxelShape;"
+	))
 	private static ArrayVoxelShape EMPTY(DiscreteVoxelShape shape, DoubleList xs, DoubleList ys, DoubleList zs) {
 		return new ArrayVoxelShape4(
 			new BitSetDiscreteVoxelShape4(0, 0, 0, 0),
@@ -135,7 +142,8 @@ public class ShapesMixin {
 		);
 		return joinIsNotEmpty(xMerger, yMerger, zMerger, wMerger, first, second, op);
 	}
-	@Unique	private static boolean joinIsNotEmpty(
+	@Unique
+	private static boolean joinIsNotEmpty(
 		IndexMerger xMerger, IndexMerger yMerger, IndexMerger zMerger, IndexMerger wMerger,
 		DiscreteVoxelShape first, DiscreteVoxelShape second, BooleanOp op
 	) {
@@ -154,7 +162,10 @@ public class ShapesMixin {
 
 	@Redirect(
 		method = "rotate(Lnet/minecraft/world/phys/shapes/VoxelShape;Lcom/mojang/math/OctahedralGroup;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/shapes/VoxelShape;",
-		at = @At(value = "NEW", target = "(Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;Lit/unimi/dsi/fastutil/doubles/DoubleList;Lit/unimi/dsi/fastutil/doubles/DoubleList;Lit/unimi/dsi/fastutil/doubles/DoubleList;)Lnet/minecraft/world/phys/shapes/ArrayVoxelShape;")
+		at = @At(
+			value = "NEW",
+			target = "(Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;Lit/unimi/dsi/fastutil/doubles/DoubleList;Lit/unimi/dsi/fastutil/doubles/DoubleList;Lit/unimi/dsi/fastutil/doubles/DoubleList;)Lnet/minecraft/world/phys/shapes/ArrayVoxelShape;"
+		)
 	)
 	private static ArrayVoxelShape rotate(
 		DiscreteVoxelShape newDiscreteShape, DoubleList xs, DoubleList ys, DoubleList zs,

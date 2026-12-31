@@ -36,7 +36,6 @@ public interface Vec4i {
 	default @NonNull Vec3i ana() {
 		return this.ana(1);
 	}
-
 	default @NonNull Vec3i ana(int steps) {
 		return this.relative(Direction4.ANA, steps);
 	}
@@ -44,7 +43,6 @@ public interface Vec4i {
 	default @NonNull Vec3i kata() {
 		return this.kata(1);
 	}
-
 	default @NonNull Vec3i kata(int steps) {
 		return this.relative(Direction4.KATA, steps);
 	}

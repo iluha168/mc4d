@@ -11,7 +11,10 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(MovementTutorialStepInstance.class)
 class MovementTutorialStepInstanceMixin {
 	@Expression("? == ?")
-	@ModifyExpressionValue(method = "onInput", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@ModifyExpressionValue(method = "onInput", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	boolean onInput(boolean original, @Local(argsOnly = true, name = "input") ClientInput input) {
 		return original || input.keyPresses.ana() || input.keyPresses.kata();
 	}

@@ -12,8 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientboundSetChunkCacheCenterPacket.class)
 class ClientboundSetChunkCacheCenterPacketMixin implements ClientboundSetChunkCacheCenterPacket4 {
-	@Unique	private int w;
-	@Unique	private boolean wNotSet;
+	@Unique
+	private int w;
+	@Unique
+	private boolean wNotSet;
 
 	@Inject(method = "<init>(II)V", at = @At("TAIL"))
 	void initXZ(int x, int z, CallbackInfo ci) {

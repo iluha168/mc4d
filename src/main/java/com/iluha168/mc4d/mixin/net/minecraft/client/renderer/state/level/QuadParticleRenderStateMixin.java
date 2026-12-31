@@ -30,7 +30,8 @@ abstract class QuadParticleRenderStateMixin implements QuadParticleRenderState4 
 	@Shadow
 	protected abstract void renderVertex(VertexConsumer builder, Quaternionf rotation, float x, float y, float z, float nx, float ny, float scale, float u, float v, int color, int lightCoords);
 
-	@Unique private boolean enableNeighbouringSliceRenderer;
+	@Unique
+	private boolean enableNeighbouringSliceRenderer;
 
 	@Overwrite
 	@Deprecated

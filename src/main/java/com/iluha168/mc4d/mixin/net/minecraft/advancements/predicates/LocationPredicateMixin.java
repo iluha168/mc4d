@@ -106,7 +106,8 @@ class LocationPredicateMixin implements LocationPredicate4 {
 
 	@Mixin(LocationPredicate.Builder.class)
 	static class BuilderMixin implements LocationPredicate4.Builder {
-		@Unique private MinMaxBounds.Doubles w;
+		@Unique
+		private MinMaxBounds.Doubles w;
 
 		@Inject(method = "<init>", at = @At("TAIL"))
 		void init(CallbackInfo ci) {
@@ -133,13 +134,16 @@ class LocationPredicateMixin implements LocationPredicate4 {
 		@Shadow
 		@Final
 		private MinMaxBounds.Doubles x;
+
 		@Shadow
 		@Final
 		private MinMaxBounds.Doubles y;
+
 		@Shadow
 		@Final
 		private MinMaxBounds.Doubles z;
-		@Unique private MinMaxBounds.Doubles w;
+		@Unique
+		private MinMaxBounds.Doubles w;
 
 		// I am aware about synthetic toString, equals and hashCode, do not think that needs to be done
 		@Override

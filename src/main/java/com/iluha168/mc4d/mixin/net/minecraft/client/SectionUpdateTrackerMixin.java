@@ -42,7 +42,8 @@ class SectionUpdateTrackerMixin implements SectionUpdateTracker4 {
 
 	@Mixin(SectionUpdateTracker.SectionDirtyState.class)
 	static class SectionDirtyStateMixin implements SectionUpdateTracker4.SectionDirtyState {
-		@Unique private @Nullable RenderRangeW renderRangeW;
+		@Unique
+		private @Nullable RenderRangeW renderRangeW;
 
 		@Override
 		public @Nullable RenderRangeW renderRangeW() {

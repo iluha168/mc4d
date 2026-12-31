@@ -17,7 +17,6 @@ public interface ServerLevel4 extends Level4 {
 		double xDist, double yDist, double zDist, double wDist,
 		double speed
 	) { throw Err4.unimplemented(); }
-
 	default <T extends ParticleOptions> int sendParticles(
 		T particle,
 		double x, double y, double z, double w,
@@ -26,7 +25,6 @@ public interface ServerLevel4 extends Level4 {
 		double speed,
 		ClientboundLevelParticlesPacket.RandomizationType randomizationType
 	) { throw Err4.unimplemented(); }
-
 	default <T extends ParticleOptions> int sendParticles(
 		T particle,
 		double x, double y, double z, double w,
@@ -34,7 +32,6 @@ public interface ServerLevel4 extends Level4 {
 		double xDist, double yDist, double zDist, double wDist,
 		double xSpeed, double ySpeed, double zSpeed, double wSpeed
 	) { throw Err4.unimplemented(); }
-
 	default <T extends ParticleOptions> int sendParticles(
 		T particle,
 		double x, double y, double z, double w,
@@ -43,7 +40,6 @@ public interface ServerLevel4 extends Level4 {
 		double xSpeed, double ySpeed, double zSpeed, double wSpeed,
 		ClientboundLevelParticlesPacket.RandomizationType randomizationType
 	) { throw Err4.unimplemented(); }
-
 	default <T extends ParticleOptions> int sendParticles(
 		T particle,
 		boolean overrideLimiter, boolean alwaysShow,
@@ -52,7 +48,6 @@ public interface ServerLevel4 extends Level4 {
 		double xDist, double yDist, double zDist, double wDist,
 		double speed
 	) { throw Err4.unimplemented(); }
-
 	default <T extends ParticleOptions> int sendParticles(
 		T particle,
 		boolean overrideLimiter, boolean alwaysShow,
@@ -62,7 +57,6 @@ public interface ServerLevel4 extends Level4 {
 		double speed,
 		ClientboundLevelParticlesPacket.RandomizationType randomizationType
 	) { throw Err4.unimplemented(); }
-
 	default <T extends ParticleOptions> int sendParticles(
 		T particle,
 		boolean overrideLimiter, boolean alwaysShow,
@@ -72,7 +66,6 @@ public interface ServerLevel4 extends Level4 {
 		double xSpeed, double ySpeed, double zSpeed, double wSpeed,
 		ClientboundLevelParticlesPacket.RandomizationType randomizationType
 	) { throw Err4.unimplemented(); }
-
 	default <T extends ParticleOptions> boolean sendParticles(
 		ServerPlayer player,
 		T particle,

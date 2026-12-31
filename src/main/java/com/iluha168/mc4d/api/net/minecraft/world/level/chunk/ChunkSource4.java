@@ -26,7 +26,8 @@ public interface ChunkSource4 {
 		return this.getChunk(x, z, w, ChunkStatus.FULL, false) != null;
 	}
 
-	@Nullable ChunkAccess getChunk(int x, int z, int w, ChunkStatus targetStatus, boolean loadOrGenerate);
+	@Nullable
+	ChunkAccess getChunk(int x, int z, int w, ChunkStatus targetStatus, boolean loadOrGenerate);
 
 	default void onSectionEmptinessChanged(int sectionX, int sectionY, int sectionZ, int sectionW, boolean empty) {}
 }

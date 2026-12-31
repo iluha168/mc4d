@@ -23,7 +23,6 @@ class StaticCache2DMixin {
 		}
 		return 0; // Cache is created in subclass
 	}
-
 	@Definition(id = "x", local = @Local(type = int.class, name = "x"))
 	@Expression("x < ?")
 	@ModifyExpressionValue(method = "<init>", at = @At("MIXINEXTRAS:EXPRESSION"))

@@ -133,7 +133,6 @@ public class AABB4 extends AABB {
 	public @NonNull AABB4 contract(double xa, double ya, double za) {
 		throw Err4.arguments3("AABB4#contract");
 	}
-
 	public @NonNull AABB4 contract(double xa, double ya, double za, double wa) {
 		double minX = this.minX;
 		double minY = this.minY;
@@ -186,7 +185,6 @@ public class AABB4 extends AABB {
 	public @NonNull AABB4 expandTowards(double xa, double ya, double za) {
 		throw Err4.arguments3("AABB4#expandTowards");
 	}
-
 	public @NonNull AABB4 expandTowards(double xa, double ya, double za, double wa) {
 		double minX = this.minX;
 		double minY = this.minY;
@@ -234,7 +232,6 @@ public class AABB4 extends AABB {
 	public @NonNull AABB4 inflate(double xAdd, double yAdd, double zAdd) {
 		throw Err4.arguments3("AABB4#inflate");
 	}
-
 	public @NonNull AABB4 inflate(double xAdd, double yAdd, double zAdd, double wAdd) {
 		double minX = this.minX - xAdd;
 		double minY = this.minY - yAdd;
@@ -295,7 +292,6 @@ public class AABB4 extends AABB {
 	public @NonNull AABB4 move(double xa, double ya, double za) {
 		throw Err4.arguments3("AABB4#move");
 	}
-
 	public @NonNull AABB4 move(double xa, double ya, double za, double wa) {
 		return new AABB4(
 			this.minX + xa, this.minY + ya, this.minZ + za, this.minW + wa,
@@ -343,7 +339,6 @@ public class AABB4 extends AABB {
 	public boolean intersects(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
 		throw Err4.arguments3("AABB4#intersects");
 	}
-
 	public boolean intersects(double minX, double minY, double minZ, double minW, double maxX, double maxY, double maxZ, double maxW) {
 		return this.minX < maxX && this.maxX > minX && this.minY < maxY && this.maxY > minY && this.minZ < maxZ && this.maxZ > minZ && this.minW < maxW && this.maxW > minW;
 	}
@@ -380,7 +375,6 @@ public class AABB4 extends AABB {
 	public boolean contains(double x, double y, double z) {
 		throw Err4.arguments3("AABB4#contains");
 	}
-
 	public boolean contains(double x, double y, double z, double w) {
 		return x >= this.minX && x < this.maxX && y >= this.minY && y < this.maxY && z >= this.minZ && z < this.maxZ && w >= this.minW && w < this.maxW;
 	}
@@ -412,7 +406,6 @@ public class AABB4 extends AABB {
 	public @NonNull AABB4 deflate(double xSubtract, double ySubtract, double zSubtract) {
 		throw Err4.arguments3("AABB4#deflate");
 	}
-
 	public @NonNull AABB4 deflate(double xSubtract, double ySubtract, double zSubtract, double wSubtract) {
 		return this.inflate(-xSubtract, -ySubtract, -zSubtract, -wSubtract);
 	}

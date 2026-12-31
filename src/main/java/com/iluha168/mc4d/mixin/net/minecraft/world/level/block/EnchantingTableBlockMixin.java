@@ -15,7 +15,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(EnchantingTableBlock.class)
 class EnchantingTableBlockMixin {
 	@Expression("? == 2")
-	@ModifyExpressionValue(method = "lambda$static$0", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@ModifyExpressionValue(method = "lambda$static$0", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	private static boolean BOOKSHELF_OFFSETS_filter(boolean original, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		return original || Math.abs(pos.getW()) == 2;
 	}

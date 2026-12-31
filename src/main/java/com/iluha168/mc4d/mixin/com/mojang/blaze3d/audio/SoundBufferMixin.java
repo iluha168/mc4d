@@ -22,13 +22,19 @@ import java.util.OptionalInt;
 
 @Mixin(SoundBuffer.class)
 class SoundBufferMixin implements SoundBuffer4 {
-	@Shadow private @Nullable ByteBuffer data;
-	@Shadow @Final private AudioFormat format;
+	@Shadow
+	private @Nullable ByteBuffer data;
+
+	@Shadow
+	@Final
+	private AudioFormat format;
 
 	@Shadow
 	private boolean hasAlBuffer;
-	@Unique private boolean hasAlBufferStereo;
-	@Unique private int alBufferStereo;
+	@Unique
+	private boolean hasAlBufferStereo;
+	@Unique
+	private int alBufferStereo;
 
 	@WrapOperation(method = "getAlBuffer", at = @At(
 		value = "FIELD",

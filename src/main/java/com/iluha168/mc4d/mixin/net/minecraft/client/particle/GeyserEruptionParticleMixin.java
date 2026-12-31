@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(GeyserEruptionParticle.class)
 abstract class GeyserEruptionParticleMixin extends ParticleMixin {
-	@Unique private double wa;
+	@Unique
+	private double wa;
 
 	@Override
 	public void init_finish(double w, double xa, double ya, double za, double wa) {

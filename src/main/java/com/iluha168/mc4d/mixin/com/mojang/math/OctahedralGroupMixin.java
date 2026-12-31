@@ -409,11 +409,21 @@ public enum OctahedralGroupMixin implements OctahedralGroup4 {
 	P4321_INVERT_XY_W("p4321_invert_xy_w", SymmetricGroup4.P4321, true , true , false),
 	P4321_INVERT_XYZW("p4321_invert_xyzw", SymmetricGroup4.P4321, true , true , true );
 
-	@Shadow @Final private boolean invertX;
-	@Shadow @Final private boolean invertY;
-	@Shadow @Final private boolean invertZ;
-	@Unique private boolean invertW;
-	@Unique	private Matrix4fc transformation4;
+	@Shadow
+	@Final
+	private boolean invertX;
+
+	@Shadow
+	@Final
+	private boolean invertY;
+
+	@Shadow
+	@Final
+	private boolean invertZ;
+	@Unique
+	private boolean invertW;
+	@Unique
+	private Matrix4fc transformation4;
 
 	@Shadow
 	OctahedralGroupMixin(String name, SymmetricGroup3 permutation, boolean invertX, boolean invertY, boolean invertZ) {}

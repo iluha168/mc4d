@@ -32,7 +32,6 @@ public interface Expression {
 	static Expression of(Consumer<InsnList> emitter) {
 		return of(_ -> true, emitter, () -> {});
 	}
-
 	/** Allows to write all methods as lambdas. The most low-level you can possibly be. */
 	static Expression of(Predicate<AbstractInsnNodeIterator> consumer, Consumer<InsnList> emitter, Runnable resetter) {
 		return new Expression() {
@@ -57,7 +56,6 @@ public interface Expression {
 	static Expression single(Predicate<AbstractInsnNode> consumer, Supplier<AbstractInsnNode> emitter) {
 		return single(consumer, emitter, () -> {});
 	}
-
 	/** Consumes exactly 1 node, and emits exactly 1 node. */
 	static Expression single(Predicate<AbstractInsnNode> consumer, Supplier<AbstractInsnNode> emitter, Runnable resetter) {
 		return of(

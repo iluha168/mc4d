@@ -90,7 +90,6 @@ public interface ChunkPos4 {
 	default int getRegionW() {
 		return this.w() >> ChunkPos.REGION_BITS;
 	}
-
 	static int getRegionW(long pos) {
 		return ChunkPos4.getW(pos) >> ChunkPos.REGION_BITS;
 	}

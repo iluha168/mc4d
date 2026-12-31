@@ -11,7 +11,8 @@ import org.jspecify.annotations.Nullable;
  * Implemented by {@link net.minecraft.world.level.lighting.LightEngine}.
  */
 public interface LightEngine4 {
-	@Nullable default LightChunk getChunk(int chunkX, int chunkZ, int chunkW) { throw Err4.unimplemented(); }
+	@Nullable
+	default LightChunk getChunk(int chunkX, int chunkZ, int chunkW) { throw Err4.unimplemented(); }
 
 	/**
 	 * Implemented by {@link net.minecraft.world.level.lighting.LightEngine.QueueEntry}.

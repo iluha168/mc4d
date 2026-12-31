@@ -58,7 +58,6 @@ public class Vec4 extends Vec3 {
 	public @NonNull Vec4 cross(@NonNull Vec3 vec) {
 		throw Err4.math("No cross product defined for 4D space");
 	}
-
 	/**
 	 * {@return the vector perpendicular to the arguments}
 	 */
@@ -89,7 +88,6 @@ public class Vec4 extends Vec3 {
 	public @NonNull Vec4 subtract(double x, double y, double z) {
 		throw Err4.arguments3("Vec4#subtract");
 	}
-
 	public @NonNull Vec4 subtract(double x, double y, double z, double w) {
 		return this.add(-x, -y, -z, -w);
 	}
@@ -117,7 +115,6 @@ public class Vec4 extends Vec3 {
 	public @NonNull Vec4 add(double x, double y, double z) {
 		throw Err4.arguments3("Vec4#add");
 	}
-
 	public @NonNull Vec4 add(double x, double y, double z, double w) {
 		return new Vec4(this.x + x, this.y + y, this.z + z, this.w + w);
 	}
@@ -154,7 +151,6 @@ public class Vec4 extends Vec3 {
 	public double distanceToSqr(double x, double y, double z) {
 		throw Err4.arguments3("Vec4#distanceToSqr");
 	}
-
 	public double distanceToSqr(double x, double y, double z, double w) {
 		double xd = x - this.x;
 		double yd = y - this.y;
@@ -200,7 +196,6 @@ public class Vec4 extends Vec3 {
 	public @NonNull Vec4 multiply(double xScale, double yScale, double zScale) {
 		throw Err4.arguments3("Vec4#multiply");
 	}
-
 	public @NonNull Vec4 multiply(double xScale, double yScale, double zScale, double wScale) {
 		return new Vec4(this.x * xScale, this.y * yScale, this.z * zScale, this.w * wScale);
 	}

@@ -27,11 +27,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(WaterDropParticle.class)
 abstract class WaterDropParticleMixin extends SingleQuadParticleMixin {
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/WaterDropParticle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/WaterDropParticle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(WaterDropParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/WaterDropParticle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/WaterDropParticle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd(WaterDropParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/WaterDropParticle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/WaterDropParticle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(WaterDropParticle instance, double value) {}
 
 	@Override

@@ -272,7 +272,6 @@ class SkyLightEngineMixin {
 	ChunkSkyLightSources setLightEnabled(SkyLightEngine This, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		return this.getChunkSources(chunkX, chunkZ, pos.w());
 	}
-
 	@Definition(id = "eastSources", local = @Local(type = ChunkSkyLightSources.class, name = "eastSources"))
 	@Expression("eastSources = @(?)")
 	@Inject(method = "propagateLightSources", at = @At("MIXINEXTRAS:EXPRESSION"))

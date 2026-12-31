@@ -41,10 +41,17 @@ class ChunkPosMixin implements ChunkPos4 {
 	@Shadow
 	public abstract int getBlockZ(int offset);
 
-	@Shadow	@Final private int x;
-	@Shadow @Final private int z;
-	@Unique int w;
-	@Unique	private boolean wNotSet;
+	@Shadow
+	@Final
+	private int x;
+
+	@Shadow
+	@Final
+	private int z;
+	@Unique
+	int w;
+	@Unique
+	private boolean wNotSet;
 
 	@Override
 	public int w() {

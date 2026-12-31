@@ -27,7 +27,8 @@ abstract class WaterCurrentDownParticleMixin extends SingleQuadParticleMixin {
 	private float radius;
 
 	// Normal perpendicular vectors U and V that define the random bubbles spin plane.
-	@Unique private float spinUx, spinUz, spinUw, spinVz, spinVw; // Vx == 0
+	@Unique
+	private float spinUx, spinUz, spinUw, spinVz, spinVw; // Vx == 0
 
 	@Override
 	public void init_finish(double w) {

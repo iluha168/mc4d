@@ -22,7 +22,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 class ItemPickupParticleGroupMixin implements ItemPickupParticleGroup4 {
 	@Mixin(ItemPickupParticleGroup.ParticleInstance.class)
 	static class ParticleInstanceMixin implements ItemPickupParticleGroup4.ParticleInstance {
-		@Unique private double wOffset;
+		@Unique
+		private double wOffset;
 
 		@Override
 		public double wOffset() {

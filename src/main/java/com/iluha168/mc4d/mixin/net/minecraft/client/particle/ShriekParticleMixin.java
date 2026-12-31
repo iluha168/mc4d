@@ -15,11 +15,23 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(ShriekParticle.class)
 abstract class ShriekParticleMixin extends SingleQuadParticleMixin {
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/ShriekParticle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/ShriekParticle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(ShriekParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/ShriekParticle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/ShriekParticle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd(ShriekParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/ShriekParticle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/ShriekParticle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(ShriekParticle instance, double value) {}
 
 	@Override

@@ -36,9 +36,11 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 	@Shadow
 	@Final
 	private VecDeltaCodec positionCodec;
+
 	@Shadow
 	@Final
 	private Entity entity;
+
 	@Shadow
 	@Final
 	private ServerEntity.Synchronizer synchronizer;
@@ -53,25 +55,34 @@ abstract class ServerEntityMixin implements ServerEntity4 {
 
 	@Shadow
 	private Vec3 lastSentMovement;
+
 	@Shadow
 	@Final
 	private static double TOLERANCE_LEVEL_POSITION;
+
 	@Shadow
 	private int tickCount;
+
 	@Shadow
 	@Final
 	public static int FORCED_POS_UPDATE_PERIOD;
+
 	@Shadow
 	@Final
 	private static int FORCED_TELEPORT_PERIOD;
+
 	@Shadow
 	private int teleportDelay;
+
 	@Shadow
 	private boolean wasRiding;
+
 	@Shadow
 	private boolean wasOnGround;
+
 	@Shadow
 	private byte lastSentYRot;
+
 	@Shadow
 	private byte lastSentXRot;
 	@Unique

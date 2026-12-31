@@ -15,7 +15,8 @@ import org.jspecify.annotations.Nullable;
  * All implementations of {@link net.minecraft.world.level.LevelReader} also implement {@link LevelReader4}.
  */
 public interface LevelReader4 extends CollisionGetter4, BiomeResolver4 {
-	@Nullable ChunkAccess getChunk(
+	@Nullable
+	ChunkAccess getChunk(
 		final int chunkX, final int chunkZ, final int chunkW,
 		final ChunkStatus targetStatus, final boolean loadOrGenerate
 	);
@@ -55,7 +56,6 @@ public interface LevelReader4 extends CollisionGetter4, BiomeResolver4 {
 	default ChunkAccess getChunk(int chunkX, int chunkZ, int chunkW) {
 		return this.getChunk(chunkX, chunkZ, chunkW, ChunkStatus.FULL, true);
 	}
-
 	default ChunkAccess getChunk(int chunkX, int chunkZ, int chunkW, ChunkStatus status) {
 		return this.getChunk(chunkX, chunkZ, chunkW, status, true);
 	}
@@ -77,7 +77,6 @@ public interface LevelReader4 extends CollisionGetter4, BiomeResolver4 {
 		LevelHeightAccessor This = (LevelHeightAccessor) this;
 		return y1 >= This.getMinY() && y0 <= This.getMaxY() && this.hasChunksAt4(x0, z0, w0, x1, z1, w1);
 	}
-
 	default boolean hasChunksAt4(int x0, int z0, int w0, int x1, int z1, int w1) {
 		int chunkX0 = SectionPos.blockToSectionCoord(x0);
 		int chunkX1 = SectionPos.blockToSectionCoord(x1);

@@ -1,0 +1,91 @@
+class Rules {
+    /** Repeats until nothing changes, because a replacement can produce new matches. */
+    static String replaceRegexAll(String source, String regex, Closure<String> replacement) {
+        String previous
+        do {
+            previous = source
+            source = source.replaceAll(regex, replacement)
+        } while (source != previous)
+        source
+    }
+
+    /**
+     * The replacement receives two neighboring members and the blank lines between them, and returns new blank lines.
+     * Members with a TO.DO between them are skipped.
+     */
+    static String replaceBlankLines(String source, Closure<String> replacement) {
+        def lastLine = /\1(?=\S).*[;}](?:[ \t]*\/\/.*)?\n/
+        def typeHeader = /\1.*\b(?:class|interface|enum|record)\b.*\{\n/ // Skipped to reach the members inside.
+        def member = /(?=\1[@\w<])(?:(?!$lastLine|$typeHeader).*\n)*+(?!$typeHeader)$lastLine/
+        def comment = /(?:\1(?:\/\/(?!\s*TODO)|\/\*|\ \*).*\n)*+/
+        replaceRegexAll(source, /(?m)^(?=(\t*))($member)(\n*)(?=$comment($member))/) { String _, String indent, String first, String blank, String second ->
+            first + replacement(first, blank, second)
+        }
+    }
+
+    /** Null when the member is a statement and not a method. */
+    static String methodName(String member) {
+        member.find(/(?m)^\t*+(?!@|(?:return|throw|new|else)\b)[^\/\n=(]* (\w+)\(/) { String _, String name -> name }
+    }
+
+    static List<String> injectionTargets(String member) {
+        def method = member.find(/@(?!Definition\b)\w+\(\s*method = (?:"[^"]*"|\{[^}]*\})/) ?: ''
+        // Lambdas belong to the method they are written in.
+        method.findAll(/(?<=")[^",]+(?=")/).collect {
+            it.replaceAll(/^lambda\$(.+)\$\d+.*/, '$1').replaceAll(/^static$/, '<clinit>').replaceAll(/^new$/, '<init>')
+        }
+    }
+}
+
+spotless {
+    java {
+        custom 'one annotation per line', { String source ->
+            def annotation = /@(?!interface\b)[\w.]+(?:\((?:"(?:\\.|[^"\\\n])*"|[^"\n])*?\))?/
+            def parameter = /.*,$|.*\n[ \t]*\)/ // Parameter annotations are kept inline.
+            Rules.replaceRegexAll(source, /(?m)^([ \t]*)($annotation)[ \t]+(?=[\w<@])(?!$parameter)/) { String _, String indent, String first ->
+                "$indent$first\n$indent"
+            }
+        }
+        custom 'nested annotations have one argument per line' /* except @Local because IDEA writes them like that */, { String source ->
+            def string = /"(?:\\.|[^"\\\n])*+"/
+            String argument = /(?:$string|[^"(){},\n])++/
+            3.times { argument = /(?:$string|[({](?:$argument,?)*+[)}]|[^"(){},\n])++/ } // Regex cannot recurse.
+            Rules.replaceRegexAll(source, /(?m)^([ \t]*)(.*?@(?!Local\b)[\w.]+\()($argument(?:,$argument)+)\)(?=\s*[,)}])/) { String _, String indent, String start, String arguments ->
+                "$indent$start\n$indent\t" + arguments.findAll(argument)*.trim().join(",\n$indent\t") + "\n$indent)"
+            }
+        }
+        custom '@Local on one line', { String source ->
+            Rules.replaceRegexAll(source, /(@Local\([^()]*?)(,?)\n\s*/) { String _, String start, String comma ->
+                start + (comma ? ', ' : '')
+            }
+        }
+        custom 'no blank line between { and annotation', { String source ->
+            Rules.replaceRegexAll(source, /\{\n\n+(?=[ \t]*@)/) { '{\n' }
+        }
+        custom 'injections are grouped by target method', { String source ->
+            Rules.replaceBlankLines(source) { String first, String blank, String second ->
+                def targets = Rules.injectionTargets(first)
+                def nextTargets = Rules.injectionTargets(second)
+                if (!targets || !nextTargets) return blank
+                if ('<clinit>' in targets && '<clinit>' in nextTargets) return blank // Grouped by field instead.
+                // A target without a descriptor matches every overload.
+                def same = [targets, nextTargets].combinations().any { String a, String b -> "$a(".startsWith("$b(") || "$b(".startsWith("$a(") }
+                same ? '' : '\n'
+            }
+        }
+        custom 'replacement follows the banned method', { String source ->
+            Rules.replaceBlankLines(source) { String first, String blank, String second ->
+                def banned = first.contains('@Deprecated') && first.contains('throw Err4.')
+                def name = Rules.methodName(first)
+                banned && !second.contains('@Deprecated') && Rules.methodName(second) in [name, name + '4'] ? '' : blank
+            }
+        }
+        custom 'interface methods with similar names are grouped', { String source ->
+            if (!(source =~ /(?m)^public interface /)) return source
+            Rules.replaceBlankLines(source) { String first, String blank, String second ->
+                def (name, nextName) = [first, second].collect { Rules.methodName(it)?.replaceAll(/^[gs]et(?=[A-Z])|4$/, '')?.toLowerCase() }
+                name && name == nextName ? '' : blank
+            }
+        }
+    }
+}

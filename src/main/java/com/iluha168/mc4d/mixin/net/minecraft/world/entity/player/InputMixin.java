@@ -13,8 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Input.class)
 class InputMixin implements Input4 {
-	@Unique private boolean ana;
-	@Unique private boolean kata;
+	@Unique
+	private boolean ana;
+	@Unique
+	private boolean kata;
 
 	// probably do not need to override equals and hashCode
 

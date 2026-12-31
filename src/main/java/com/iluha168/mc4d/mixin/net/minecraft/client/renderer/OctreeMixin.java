@@ -90,11 +90,15 @@ class OctreeMixin implements Octree4 {
 		WZXY(2, 1, 4),
 		WZYX(1, 2, 4);
 
-		@Unique private int wShift;
+		@Unique
+		private int wShift;
 
-		@Shadow AxisSortingMixin(int xShift, int yShift, int zShift) {}
+		@Shadow
+		AxisSortingMixin(int xShift, int yShift, int zShift) {}
 
-		@Shadow @Final private int xShift, yShift, zShift;
+		@Shadow
+		@Final
+		private int xShift, yShift, zShift;
 
 		@Inject(method = "<init>", at = @At("TAIL"))
 		void init(String xShift, int yShift, int zShift, int par4, int par5, CallbackInfo ci) {
@@ -115,11 +119,18 @@ class OctreeMixin implements Octree4 {
 
 	@Mixin(Octree.Branch.class)
 	private static final class BranchMixin {
-		@Shadow @Final Octree this$0;
-		@Shadow @Final private BoundingBox boundingBox;
+		@Shadow
+		@Final
+		Octree this$0;
 
-		@Unique private int bbCenterW;
-		@Unique private boolean cameraWDiffNegative;
+		@Shadow
+		@Final
+		private BoundingBox boundingBox;
+
+		@Unique
+		private int bbCenterW;
+		@Unique
+		private boolean cameraWDiffNegative;
 
 		@ModifyConstant(method = "<init>", constant = @Constant(intValue = 8))
 		private static int init_nodes(int childCount) {
@@ -221,7 +232,10 @@ class OctreeMixin implements Octree4 {
 			);
 		}
 
-		@Redirect(method = "getAABB", at = @At(value = "NEW", target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"))
+		@Redirect(method = "getAABB", at = @At(
+			value = "NEW",
+			target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
+		))
 		AABB getAABB(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
 			return new AABB4(
 				minX, minY, minZ, this.boundingBox.minW(),

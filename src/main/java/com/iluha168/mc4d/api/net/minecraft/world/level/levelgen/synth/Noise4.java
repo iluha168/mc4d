@@ -15,7 +15,6 @@ public interface Noise4 {
 
 	/** {@link Noise#get(double, double)} */
 	default float get4(double x, double z, double w) { throw Err4.unimplemented(); }
-
 	default float get(double x, double y, double z, double w) { throw Err4.unimplemented(); }
 
 	// TODO addToVolume

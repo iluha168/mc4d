@@ -15,11 +15,23 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(PlayerCloudParticle.class)
 abstract class PlayerCloudParticleMixin extends SingleQuadParticleMixin {
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/PlayerCloudParticle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/PlayerCloudParticle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(PlayerCloudParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/PlayerCloudParticle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/PlayerCloudParticle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd(PlayerCloudParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/PlayerCloudParticle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/PlayerCloudParticle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(PlayerCloudParticle instance, double value) {}
 
 	@Override

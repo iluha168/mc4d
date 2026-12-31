@@ -34,7 +34,6 @@ class EnderDragonMixin {
 	) {
 		this.subEntities[i].setWO(((Vec4) oldPos[i]).w);
 	}
-
 	@Definition(id = "subEntities", field = "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;subEntities:[Lnet/minecraft/world/entity/boss/enderdragon/EnderDragonPart;")
 	@Definition(id = "zOld", field = "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragonPart;zOld:D")
 	@Definition(id = "oldPos", local = @Local(type = Vec3[].class, name = "oldPos"))

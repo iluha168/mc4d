@@ -111,16 +111,23 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Final
 	protected InterpolationHandler interpolationHandler;
 
-	@Shadow	public double xo, yo, zo;
-	@Unique	public double wo;
+	@Shadow
+	public double xo, yo, zo;
+	@Unique
+	public double wo;
 
-	@Unique	public float wRot, vRot;
+	@Unique
+	public float wRot, vRot;
 
-	@Shadow	public float yRotO, xRotO;
-	@Unique	public float wRotO, vRotO;
+	@Shadow
+	public float yRotO, xRotO;
+	@Unique
+	public float wRotO, vRotO;
 
-	@Shadow	public double xOld, yOld, zOld;
-	@Unique public double wOld;
+	@Shadow
+	public double xOld, yOld, zOld;
+	@Unique
+	public double wOld;
 
 	@Shadow
 	public int tickCount;
@@ -173,7 +180,8 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
-	@Shadow public abstract Vec3 position();
+	@Shadow
+	public abstract Vec3 position();
 
 	@Shadow
 	public abstract double getX();
@@ -261,7 +269,8 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Shadow
 	public boolean syncPosition;
 
-	@Shadow public abstract boolean isPassenger();
+	@Shadow
+	public abstract boolean isPassenger();
 
 	@SuppressWarnings("DeprecatedIsStillUsed")
 	@Shadow
@@ -490,6 +499,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	private void restituteMovementAfterCollisions(BlockState effectState, boolean xCollision, boolean zCollision, Vec3 movement) {
 		throw Err4.arguments2(null);
 	}
+
 	@Overwrite
 	@Deprecated
 	private void restituteMovementAfterCollisions(BlockPos effectPos, BlockState effectState, boolean xCollision, boolean zCollision, Vec3 movement) {
@@ -827,7 +837,10 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 
 	@Definition(id = "dd", local = @Local(type = double.class, name = "dd"))
 	@Expression("dd = @(?)")
-	@ModifyExpressionValue(method = "push(Lnet/minecraft/world/entity/Entity;)V", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@ModifyExpressionValue(method = "push(Lnet/minecraft/world/entity/Entity;)V", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	double push_dd(double dd, @Share("wa") LocalDoubleRef wa, @Local(argsOnly = true, name = "entity") Entity entity) {
 		wa.set(entity.getW() - this.getW());
 		return Math.max(dd, Math.abs(wa.get()));
@@ -1062,6 +1075,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	public final void moveOrInterpolateTo(PositionPath position, float yRot, float xRot, float wRot, float vRot) {
 		this.moveOrInterpolateTo(position, yRot, xRot, wRot, vRot, true);
 	}
+
 	@Overwrite
 	@Deprecated
 	public final void moveOrInterpolateTo(Vec3 position, float yRot, float xRot) {
@@ -1071,6 +1085,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	public final void moveOrInterpolateTo(Vec3 position, float yRot, float xRot, float wRot, float vRot) {
 		this.moveOrInterpolateTo(PositionPath.of(position), yRot, xRot, wRot, vRot, true);
 	}
+
 	@Overwrite
 	@Deprecated
 	public final void moveOrInterpolateTo(float yRot, float xRot) {
@@ -1087,6 +1102,7 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	void moveOrInterpolateTo_positionOnly(Entity instance, PositionPath position, float yRot, float xRot, boolean hasRotation) {
 		instance.moveOrInterpolateTo(position, yRot, xRot, xRot, yRot, hasRotation);
 	}
+
 	@Overwrite
 	@Deprecated
 	public final void moveOrInterpolateTo(@Nullable PositionPath position, float yRot, float xRot, boolean hasRotation) {

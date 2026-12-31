@@ -94,7 +94,8 @@ class FireworkParticlesMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/particle/ParticleEngine;createParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)Lnet/minecraft/client/particle/Particle;"
 		))
-		@Nullable Particle tick_createParticle(ParticleEngine instance, ParticleOptions options, double x, double y, double z, double xa, double ya, double za) {
+		@Nullable
+		Particle tick_createParticle(ParticleEngine instance, ParticleOptions options, double x, double y, double z, double xa, double ya, double za) {
 			return instance.createParticle(options, x, y, z, this.w(), xa, ya, za, za);
 		}
 

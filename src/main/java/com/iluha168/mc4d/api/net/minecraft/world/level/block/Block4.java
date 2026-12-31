@@ -36,12 +36,10 @@ public interface Block4 {
 		double halfW = sizeW / 2.0;
 		return Block4.boxZ(sizeX, sizeY, minZ, maxZ, 8.0 - halfW, 8.0 + halfW);
 	}
-
 	static VoxelShape boxZ(double sizeX, double sizeY, double minZ, double maxZ, double minW, double maxW) {
 		double halfY = sizeY / 2.0;
 		return Block4.boxZ(sizeX, 8.0 - halfY, 8.0 + halfY, minZ, maxZ, minW, maxW);
 	}
-
 	static VoxelShape boxZ(double sizeX, double minY, double maxY, double minZ, double maxZ, double minW, double maxW) {
 		double halfX = sizeX / 2.0;
 		return Block4.box(

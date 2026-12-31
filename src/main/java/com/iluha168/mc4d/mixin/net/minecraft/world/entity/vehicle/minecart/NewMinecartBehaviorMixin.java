@@ -21,7 +21,8 @@ class NewMinecartBehaviorMixin implements NewMinecartBehavior4 {
 
 	@Mixin(NewMinecartBehavior.MinecartStep.class)
 	static class MinecartStepMixin implements NewMinecartBehavior4.MinecartStep {
-		@Unique private float wRot = Float.NaN, vRot = Float.NaN;
+		@Unique
+		private float wRot = Float.NaN, vRot = Float.NaN;
 
 		@Override
 		public float wRot() {

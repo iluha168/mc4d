@@ -18,7 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(GeyserPlumeParticle.class)
 abstract class GeyserPlumeParticleMixin extends SingleQuadParticleMixin {
-	@Unique private float horizontalSprayW;
+	@Unique
+	private float horizontalSprayW;
 
 	@Override
 	public void init_finish(double w, double xa, double ya, double za, double wa) {

@@ -24,9 +24,11 @@ class FilteredSectionCacheMixin implements FilteredSectionCache4 {
 	@Shadow
 	@Final
 	private LevelReader level;
+
 	@Shadow
 	@Final
 	private FilteredSectionCache.@Nullable CacheEntry[] sectionCache;
+
 	@Shadow
 	@Final
 	private Predicate<BlockState> statePredicate;
@@ -40,7 +42,8 @@ class FilteredSectionCacheMixin implements FilteredSectionCache4 {
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/blockscan/FilteredSectionCache;getOrLoad(III)Lnet/minecraft/world/level/chunk/LevelChunkSection;"
 	))
-	@Nullable LevelChunkSection getBlockState_getOrLoad(
+	@Nullable
+	LevelChunkSection getBlockState_getOrLoad(
 		FilteredSectionCache instance, int sectionX, int sectionY, int sectionZ,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {

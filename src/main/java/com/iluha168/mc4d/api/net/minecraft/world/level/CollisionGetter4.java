@@ -20,7 +20,8 @@ import java.util.stream.StreamSupport;
  */
 // TODO: implement by everything that implements CollisionGetter
 public interface CollisionGetter4 {
-	@Nullable BlockGetter getChunkForCollisions(int chunkX, int chunkZ, int chunkW);
+	@Nullable
+	BlockGetter getChunkForCollisions(int chunkX, int chunkZ, int chunkW);
 
 	default boolean noCollision(double x, double z, double w, AABB aabb) {
 		return this.noCollision(x, z, w, aabb, false);
@@ -49,7 +50,8 @@ public interface CollisionGetter4 {
 		}
 		final CollisionGetter This = (CollisionGetter) this;
 		final AABB searchArea = ((AABB4) allowedCenters.bounds()).inflate(sizeX, sizeY, sizeZ, sizeW);
-		@SuppressWarnings("ConstantValue") final VoxelShape expandedCollisions = StreamSupport
+		@SuppressWarnings("ConstantValue")
+		final VoxelShape expandedCollisions = StreamSupport
 			.stream(This.getBlockCollisions(source, searchArea).spliterator(), false)
 			.filter(shape -> This.getWorldBorder() == null || This.getWorldBorder().isWithinBounds(shape.bounds()))
 			.flatMap(shape -> shape.toAabbs().stream())

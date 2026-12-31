@@ -58,22 +58,30 @@ interface VecDeltaMixin extends VecDelta4 {
 	@Definition(id = "writeShort", method = "Lnet/minecraft/network/FriendlyByteBuf;writeShort(I)Lnet/minecraft/network/FriendlyByteBuf;")
 	@Definition(id = "za", local = @Local(type = short.class, name = "za"))
 	@Expression("?.writeShort(za)")
-	@Inject(method = "write", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "write", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	private static void write_linear(FriendlyByteBuf output, VecDelta delta, CallbackInfo ci) {
 		output.writeShort(((VecDelta.Linear) delta).wa());
 	}
 	@Definition(id = "writeShort", method = "Lnet/minecraft/network/FriendlyByteBuf;writeShort(I)Lnet/minecraft/network/FriendlyByteBuf;")
 	@Definition(id = "za", field = "Lnet/minecraft/network/protocol/game/VecDelta$Stepped$DeltaStep;za:S")
 	@Expression("?.writeShort(?.za)")
-	@Inject(method = "write", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "write", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	private static void write_step(FriendlyByteBuf output, VecDelta delta, CallbackInfo ci, @Local(name = "step") VecDelta.Stepped.DeltaStep step) {
 		output.writeShort(step.wa());
 	}
 
 	@Mixin(VecDelta.Linear.class)
 	class LinearMixin implements VecDelta4.Linear {
-		@Unique private short wa;
-		@Unique private boolean waNotSet = true;
+		@Unique
+		private short wa;
+		@Unique
+		private boolean waNotSet = true;
 
 		@Override
 		public short wa() {
@@ -149,8 +157,10 @@ interface VecDeltaMixin extends VecDelta4 {
 
 		@Mixin(VecDelta.Stepped.DeltaStep.class)
 		static class DeltaStepMixin implements VecDelta4.Stepped.DeltaStep {
-			@Unique private short wa;
-			@Unique private boolean waNotSet = true;
+			@Unique
+			private short wa;
+			@Unique
+			private boolean waNotSet = true;
 
 			@Override
 			public short wa() {

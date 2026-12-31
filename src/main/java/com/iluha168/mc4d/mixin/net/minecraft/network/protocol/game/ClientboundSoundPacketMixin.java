@@ -15,8 +15,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientboundSoundPacket.class)
 class ClientboundSoundPacketMixin implements ClientboundSoundPacket4 {
-	@Unique	private int w;
-	@Unique	private boolean wNotSet;
+	@Unique
+	private int w;
+	@Unique
+	private boolean wNotSet;
 
 	@Unique
 	private int w() {

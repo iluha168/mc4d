@@ -22,13 +22,28 @@ abstract class CritParticleMixin extends SingleQuadParticleMixin {
 	@Shadow
 	public abstract void tick();
 
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/CritParticle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/CritParticle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(CritParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/CritParticle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/CritParticle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd(CritParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/CritParticle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/CritParticle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(CritParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/CritParticle;tick()V"))
+	@Redirect(method = "<init>", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/client/particle/CritParticle;tick()V"
+	))
 	void init_postpone_tick(CritParticle instance) {}
 
 	@Override

@@ -86,7 +86,10 @@ public class DebugEntryPositionMixin {
 	}
 	@Definition(id = "addFactToGroup", method = "Lnet/minecraft/client/gui/components/debug/DebugScreenDisplayer;addFactToGroup(Lnet/minecraft/client/gui/components/debug/DebugGroup;Ljava/lang/String;Ljava/util/function/Consumer;)V")
 	@Expression("?.addFactToGroup(?, 'Facing', ?)")
-	@Inject(method = "display", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "display", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	void display_ServerFacing(DebugScreenDisplayer displayer, Level serverOrClientLevel, LevelChunk clientChunk, LevelChunk serverChunk, CallbackInfo ci, @Local(name = "entity") Entity entity) {
 		final float yRot = entity.getYRot();
 		final float xRot = entity.getXRot();

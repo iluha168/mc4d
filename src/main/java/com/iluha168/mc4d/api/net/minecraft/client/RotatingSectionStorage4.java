@@ -8,5 +8,6 @@ import org.jspecify.annotations.Nullable;
  * Implemented by {@link RotatingSectionStorage}.
  */
 public interface RotatingSectionStorage4<T extends RotatingSectionStorage.Value> {
-	@Nullable default T getValue(int sectionX, int sectionY, int sectionZ, int sectionW) { throw Err4.unimplemented(); }
+	@Nullable
+	default T getValue(int sectionX, int sectionY, int sectionZ, int sectionW) { throw Err4.unimplemented(); }
 }

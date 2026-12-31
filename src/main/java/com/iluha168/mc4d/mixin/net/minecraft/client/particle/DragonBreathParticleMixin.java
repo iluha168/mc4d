@@ -35,7 +35,11 @@ abstract class DragonBreathParticleMixin extends SingleQuadParticleMixin {
 	void tick_wo(CallbackInfo ci) {
 		this.wo = this.w();
 	}
-	@Inject(method = "tick", at = @At(value = "CONSTANT", ordinal = 0, args = "doubleValue=1.1"))
+	@Inject(method = "tick", at = @At(
+		value = "CONSTANT",
+		ordinal = 0,
+		args = "doubleValue=1.1"
+	))
 	void tick_wd(CallbackInfo ci) {
 		this.wd *= 1.1;
 	}

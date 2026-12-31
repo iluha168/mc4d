@@ -32,7 +32,6 @@ import java.util.List;
 @Mixin(VoxelShape.class)
 abstract
 class VoxelShapeMixin implements VoxelShape4 {
-
 	@Shadow
 	public abstract DoubleList getCoords(Direction.Axis axis);
 
@@ -55,7 +54,10 @@ class VoxelShapeMixin implements VoxelShape4 {
 	@Shadow
 	protected abstract double get(Direction.Axis axis, int i);
 
-	@Redirect(method = "bounds", at = @At(value = "NEW", target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"))
+	@Redirect(method = "bounds", at = @At(
+		value = "NEW",
+		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
+	))
 	AABB bounds(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
 		double minW = this.min(Direction4.Axis.W);
 		double maxW = this.max(Direction4.Axis.W);

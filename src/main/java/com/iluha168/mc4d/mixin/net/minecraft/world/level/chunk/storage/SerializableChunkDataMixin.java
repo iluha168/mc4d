@@ -20,7 +20,8 @@ class SerializableChunkDataMixin {
 	@Shadow
 	@Final
 	private ChunkPos chunkPos;
-	@Unique	private static final String W_POS_TAG = "wPos";
+	@Unique
+	private static final String W_POS_TAG = "wPos";
 
 	@Definition(id = "chunkPos", local = @Local(type = ChunkPos.class, name = "chunkPos"))
 	@Expression("chunkPos = @(?)")

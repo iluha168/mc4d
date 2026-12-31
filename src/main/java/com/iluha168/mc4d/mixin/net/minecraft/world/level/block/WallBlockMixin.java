@@ -31,7 +31,9 @@ import java.util.Map;
 
 @Mixin(WallBlock.class)
 abstract class WallBlockMixin {
-	@Shadow @Final private static Map<Direction, VoxelShape> TEST_SHAPES_WALL;
+	@Shadow
+	@Final
+	private static Map<Direction, VoxelShape> TEST_SHAPES_WALL;
 
 	@Shadow
 	protected abstract boolean connectsTo(BlockState state, boolean faceSolid, Direction direction);

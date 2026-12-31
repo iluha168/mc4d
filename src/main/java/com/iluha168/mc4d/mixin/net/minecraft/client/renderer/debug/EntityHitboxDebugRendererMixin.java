@@ -36,7 +36,10 @@ class EntityHitboxDebugRendererMixin {
 
 	@Definition(id = "currentPosition", local = @Local(type = Vec3.class, name = "currentPosition"))
 	@Expression("currentPosition = ?")
-	@Inject(method = "showHitboxes", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER), cancellable = true)
+	@Inject(method = "showHitboxes", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	), cancellable = true)
 	void showHitboxes_cull(Entity entity, float partialTicks, boolean isServerEntity, CallbackInfo ci, @Local(name = "currentPosition") Vec3 currentPosition) {
 		final double cameraW = ((Vec4) this.minecraft.gameRenderer.mainCamera().position()).w;
 		final double relativeW = ((Vec4) currentPosition).w - cameraW;

@@ -85,7 +85,6 @@ public class BlockCollisionsMixin {
 	BlockGetter computeNext_getChunk(BlockCollisions<?> This, int x, int z, @Share("w") LocalIntRef w) {
 		return this.getChunk(x, z, w.get());
 	}
-
 	@Redirect(method = "computeNext", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
@@ -93,7 +92,6 @@ public class BlockCollisionsMixin {
 	BlockPos.MutableBlockPos computeNext_set(BlockPos.MutableBlockPos pos, int x, int y, int z, @Share("w") LocalIntRef w) {
 		return pos.set(x, y, z, w.get());
 	}
-
 	@Redirect(method = "computeNext", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;intersects(DDDDDD)Z"

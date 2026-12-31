@@ -49,8 +49,10 @@ public abstract class TeleportTransitionMixin implements TeleportTransition4 {
 	@Shadow
 	public abstract TeleportTransition.PostTeleportTransition postTeleportTransition();
 
-	@Unique	private float wRot = Float.NaN;
-	@Unique private float vRot = Float.NaN;
+	@Unique
+	private float wRot = Float.NaN;
+	@Unique
+	private float vRot = Float.NaN;
 
 	@Override
 	public float wRot() {

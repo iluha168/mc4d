@@ -46,8 +46,10 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 
 	@Shadow
 	private WorldBorder.BorderExtent extent;
+
 	@Shadow
 	private double centerX;
+
 	@Shadow
 	private double centerZ;
 
@@ -57,7 +59,8 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	@Shadow
 	@Final
 	private WorldBorder.Settings settings;
-	@Unique private double centerW;
+	@Unique
+	private double centerW;
 
 	@ModifyConstant(method = "<init>(Lnet/minecraft/world/level/border/WorldBorder$Settings;)V", constant = @Constant(intValue = 29999984))
 	private static int absoluteMaxSize(int constant) {
@@ -79,6 +82,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		if (!(pos instanceof Vec4 pos4)) throw Err4.container3();
 		return instance.isWithinBounds4(x, z, pos4.w);
 	}
+
 	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/level/ChunkPos;)Z", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(DD)Z",
@@ -95,6 +99,7 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	boolean isWithinBounds_chunkPosMax(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		return instance.isWithinBounds4(x, z, pos.getMaxBlockW());
 	}
+
 	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/phys/AABB;)Z", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(DDDD)Z"
@@ -284,7 +289,8 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 
 	@Mixin(WorldBorder.Settings.class)
 	static class SettingsMixin implements WorldBorder4.Settings {
-		@Unique private double centerW;
+		@Unique
+		private double centerW;
 		// equals, hashCode, etc. mixins not necessary
 
 		@Override
@@ -349,8 +355,10 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		@Final
 		private double size;
 
-		@Unique private double minW;
-		@Unique private double maxW;
+		@Unique
+		private double minW;
+		@Unique
+		private double maxW;
 
 		@Override
 		public double getMinW(float deltaPartialTick) {

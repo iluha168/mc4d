@@ -96,10 +96,14 @@ class BoundingBoxMixin implements BoundingBox4 {
 		return original;
 	}
 
-	@Unique	private int minW;
-	@Unique private int maxW;
-	@Unique	private boolean minWNotSet;
-	@Unique	private boolean maxWNotSet;
+	@Unique
+	private int minW;
+	@Unique
+	private int maxW;
+	@Unique
+	private boolean minWNotSet;
+	@Unique
+	private boolean maxWNotSet;
 
 	@Inject(method = "<init>(Lnet/minecraft/core/BlockPos;)V", at = @At("TAIL"))
 	void init_blockPos(BlockPos content, CallbackInfo ci) {
@@ -107,6 +111,7 @@ class BoundingBoxMixin implements BoundingBox4 {
 		this.setMinW(w);
 		this.setMaxW(w);
 	}
+
 	@Inject(method = "<init>(IIIIII)V", at = @At("TAIL"))
 	void init(int minX, int minY, int minZ, int maxX, int maxY, int maxZ, CallbackInfo ci) {
 		this.minWNotSet = true;
@@ -356,7 +361,10 @@ class BoundingBoxMixin implements BoundingBox4 {
 	}
 
 	@Expression("? == ?")
-	@ModifyExpressionValue(method = "equals", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 2))
+	@ModifyExpressionValue(method = "equals", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 2
+	))
 	boolean equals(boolean original, @Local(name = "that") BoundingBox that) {
 		return original
 			&& this.minW() == that.minW()

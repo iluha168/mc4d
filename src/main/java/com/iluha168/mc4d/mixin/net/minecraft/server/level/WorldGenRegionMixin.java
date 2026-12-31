@@ -63,7 +63,8 @@ abstract class WorldGenRegionMixin implements LevelAccessor4 {
 	@Shadow
 	private @Nullable Supplier<String> currentlyGenerating;
 
-	@Shadow	@Final
+	@Shadow
+	@Final
 	private int centerChunkX;
 
 	@Shadow

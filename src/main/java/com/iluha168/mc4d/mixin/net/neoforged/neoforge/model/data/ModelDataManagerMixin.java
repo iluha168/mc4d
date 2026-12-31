@@ -28,6 +28,7 @@ class ModelDataManagerMixin implements ModelDataManager4 {
 
 	@Shadow
 	private void refreshAt(long section) {}
+
 	@Shadow
 	private boolean isOtherThread() { return false; }
 

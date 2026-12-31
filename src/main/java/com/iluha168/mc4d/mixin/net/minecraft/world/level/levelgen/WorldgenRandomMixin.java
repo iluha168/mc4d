@@ -15,7 +15,8 @@ abstract class WorldgenRandomMixin extends LegacyRandomSource implements Worldge
 		super(seed);
 	}
 
-	@Shadow public abstract void setSeed(long seed);
+	@Shadow
+	public abstract void setSeed(long seed);
 
 	@Overwrite
 	@Deprecated

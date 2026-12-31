@@ -21,8 +21,10 @@ abstract class ItemPickupParticleMixin extends ParticleMixin implements ItemPick
 	@Final
 	private Entity target;
 
-	@Unique protected double targetW;
-	@Unique protected double targetWOld;
+	@Unique
+	protected double targetW;
+	@Unique
+	protected double targetWOld;
 
 	@Override
 	public double targetW() {

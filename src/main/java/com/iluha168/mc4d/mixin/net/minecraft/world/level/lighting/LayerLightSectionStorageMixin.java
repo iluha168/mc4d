@@ -75,9 +75,12 @@ class LayerLightSectionStorageMixin {
 
 	@Mixin(LayerLightSectionStorage.SectionState.class)
 	static class SectionStateMixin {
-		@Unique private static final int MAX_NEIGHBORS = 3*3*3*3 - 1;
-		@Unique private static final byte NEIGHBOR_COUNT_MASK = 0b0111_1111;
-		@Unique private static final byte HAS_DATA_BIT = (byte) 0b1000_0000;
+		@Unique
+		private static final int MAX_NEIGHBORS = 3*3*3*3 - 1;
+		@Unique
+		private static final byte NEIGHBOR_COUNT_MASK = 0b0111_1111;
+		@Unique
+		private static final byte HAS_DATA_BIT = (byte) 0b1000_0000;
 
 		@ModifyConstant(method = { "hasData(BZ)B", "hasData(B)Z" }, constant = @Constant(intValue = 32))
 		private static int hasData$0(int constant) {

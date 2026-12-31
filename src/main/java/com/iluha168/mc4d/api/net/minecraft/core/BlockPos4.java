@@ -63,13 +63,17 @@ public interface BlockPos4 extends Vec4i {
 	}
 
 	@Override
-	@NonNull BlockPos ana();
+	@NonNull
+	BlockPos ana();
 	@Override
-	@NonNull BlockPos ana(int steps);
+	@NonNull
+	BlockPos ana(int steps);
 	@Override
-	@NonNull BlockPos kata();
+	@NonNull
+	BlockPos kata();
 	@Override
-	@NonNull BlockPos kata(int steps);
+	@NonNull
+	BlockPos kata(int steps);
 
 	static Iterable<BlockPos> randomBetweenClosed(
 		RandomSource random, int limit,
@@ -397,11 +401,9 @@ public interface BlockPos4 extends Vec4i {
 		default BlockPos.MutableBlockPos set(int x, int y, int z, int w) {
 			return ((BlockPos.MutableBlockPos) this).setX(x).setY(y).setZ(z).setW(w);
 		}
-
 		default BlockPos.MutableBlockPos set(double x, double y, double z, double w) {
 			return this.set(Mth.floor(x), Mth.floor(y), Mth.floor(z), Mth.floor(w));
 		}
-
 		default BlockPos.MutableBlockPos set(AxisCycle transform, int x, int y, int z, int w) {
 			return this.set(
 				transform.cycle(x, y, z, w, Direction.Axis.X),

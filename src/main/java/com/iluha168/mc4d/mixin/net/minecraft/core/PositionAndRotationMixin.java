@@ -64,8 +64,10 @@ public interface PositionAndRotationMixin extends PositionAndRotation4 {
 
 	@Mixin(PositionAndRotation.Immutable.class)
 	abstract class ImmutableMixin implements PositionAndRotation4.Immutable {
-		@Unique private float wRot = Float.NaN;
-		@Unique private float vRot = Float.NaN;
+		@Unique
+		private float wRot = Float.NaN;
+		@Unique
+		private float vRot = Float.NaN;
 
 		@Override
 		public float wRot() {
@@ -104,9 +106,14 @@ public interface PositionAndRotationMixin extends PositionAndRotation4 {
 
 	@Mixin(PositionAndRotation.Mutable.class)
 	abstract class MutableMixin implements PositionAndRotation4.Mutable {
-		@Shadow private Vec3 position;
-		@Shadow private float yRot;
-		@Shadow private float xRot;
+		@Shadow
+		private Vec3 position;
+
+		@Shadow
+		private float yRot;
+
+		@Shadow
+		private float xRot;
 
 		@Shadow
 		public abstract float yRot();
@@ -114,8 +121,10 @@ public interface PositionAndRotationMixin extends PositionAndRotation4 {
 		@Shadow
 		public abstract float xRot();
 
-		@Unique private float wRot;
-		@Unique private float vRot;
+		@Unique
+		private float wRot;
+		@Unique
+		private float vRot;
 
 		@Override
 		public float wRot() {

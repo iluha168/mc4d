@@ -39,7 +39,6 @@ class SectionTrackerMixin {
 	long checkNeighborsAfterUpdate_offset(long sectionNode, int stepX, int stepY, int stepZ, @Share("offsetW") LocalIntRef offsetW) {
 		return SectionPos4.offset(sectionNode, stepX, stepY, stepZ, offsetW.get());
 	}
-
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))
 	@Expression("offsetZ = @(-1)")
 	@Inject(method = "getComputedLevel", at = @At("MIXINEXTRAS:EXPRESSION"))

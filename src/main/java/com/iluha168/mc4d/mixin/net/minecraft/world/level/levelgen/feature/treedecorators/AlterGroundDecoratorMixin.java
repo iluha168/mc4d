@@ -78,7 +78,10 @@ class AlterGroundDecoratorMixin {
 		return 1;
 	}
 	@Expression("? != 2")
-	@ModifyExpressionValue(method = "placeCircle(Lnet/minecraft/world/level/levelgen/feature/treedecorators/TreeDecorator$Context;Lnet/minecraft/core/BlockPos;Lnet/neoforged/neoforge/event/level/AlterGroundEvent$StateProvider;)V", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 1))
+	@ModifyExpressionValue(method = "placeCircle(Lnet/minecraft/world/level/levelgen/feature/treedecorators/TreeDecorator$Context;Lnet/minecraft/core/BlockPos;Lnet/neoforged/neoforge/event/level/AlterGroundEvent$StateProvider;)V", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 1
+	))
 	private boolean placeCircle_if(boolean original, @Share("ww") LocalIntRef ww) {
 		return original || Math.abs(ww.get()) != 2;
 	}

@@ -20,13 +20,31 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(RotatingSectionStorage.class)
 class RotatingSectionStorageMixin<T extends RotatingSectionStorage.Value> implements RotatingSectionStorage4<T> {
-	@Shadow @Final private RotatingSectionStorage.Node<T>[] nodes;
-	@Shadow @Final private int radius;
-	@Shadow @Final private int minY;
-	@Shadow @Final private int maxY;
-	@Shadow @Final private int sectionGridSizeY;
-	@Shadow @Final private int sectionGridSizeXZ; // W too
-	@Shadow private SectionPos centerSectionPos;
+	@Shadow
+	@Final
+	private RotatingSectionStorage.Node<T>[] nodes;
+
+	@Shadow
+	@Final
+	private int radius;
+
+	@Shadow
+	@Final
+	private int minY;
+
+	@Shadow
+	@Final
+	private int maxY;
+
+	@Shadow
+	@Final
+	private int sectionGridSizeY;
+
+	@Shadow
+	@Final
+	private int sectionGridSizeXZ; // W too
+	@Shadow
+	private SectionPos centerSectionPos;
 
 	@Definition(id = "totalSections", local = @Local(type = int.class, name = "totalSections"))
 	@Expression("totalSections = @(?)")

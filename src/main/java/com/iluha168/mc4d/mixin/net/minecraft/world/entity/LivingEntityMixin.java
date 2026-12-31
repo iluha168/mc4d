@@ -52,16 +52,29 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	@Final
 	private static int HEAD_LERP_STEPS;
 
-	@Shadow public float yBodyRot;
-	@Unique public float wBodyRot;
-	@Unique public float wBodyRotO;
-	@Shadow public float yHeadRot;
-	@Unique public float wHeadRot;
-	@Unique public float wHeadRotO;
-	@Unique protected float wwa;
-	@Shadow protected double lerpYHeadRot;
-	@Unique protected double lerpWHeadRot;
-	@Shadow protected int lerpHeadSteps;
+	@Shadow
+	public float yBodyRot;
+	@Unique
+	public float wBodyRot;
+	@Unique
+	public float wBodyRotO;
+
+	@Shadow
+	public float yHeadRot;
+	@Unique
+	public float wHeadRot;
+	@Unique
+	public float wHeadRotO;
+	@Unique
+	protected float wwa;
+
+	@Shadow
+	protected double lerpYHeadRot;
+	@Unique
+	protected double lerpWHeadRot;
+
+	@Shadow
+	protected int lerpHeadSteps;
 
 	@Shadow
 	public abstract boolean hasEffect(Holder<MobEffect> effect);
@@ -72,7 +85,8 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	@Shadow
 	public abstract double getAttributeValue(Holder<Attribute> attribute);
 
-	@Shadow public abstract boolean isFallFlying();
+	@Shadow
+	public abstract boolean isFallFlying();
 
 	@Override
 	public float getWBodyRot() {
@@ -202,6 +216,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 			deltaMovement.w / 2.0 - deltaVector.w
 		));
 	}
+
 	@Overwrite
 	@Deprecated
 	public void knockback(double power, double xd, double zd, DamageSource source, float damage) {
@@ -360,7 +375,10 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	}
 	@Definition(id = "dz", local = @Local(type = double.class, name = "dz"))
 	@Expression("dz = 0.0")
-	@Inject(method = "aiStep", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@Inject(method = "aiStep", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	void aiStep_horizontalEpsilon(CallbackInfo ci, @Share("dw") LocalDoubleRef dw) {
 		dw.set(0);
 	}

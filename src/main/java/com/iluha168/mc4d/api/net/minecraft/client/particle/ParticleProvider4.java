@@ -12,7 +12,8 @@ import org.jspecify.annotations.Nullable;
  * Implemented by the same classes that implement {@link ParticleProvider}.
  */
 public interface ParticleProvider4<T extends ParticleOptions> {
-	@Nullable default Particle createParticle(
+	@Nullable
+	default Particle createParticle(
 		T options, ClientLevel level,
 		double x, double y, double z, double w,
 		double xAux, double yAux, double zAux, double wAux,

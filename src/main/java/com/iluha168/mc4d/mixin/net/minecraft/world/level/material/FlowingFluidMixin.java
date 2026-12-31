@@ -66,8 +66,10 @@ class FlowingFluidMixin {
 		@Final
 		FlowingFluid this$0;
 
-		@Unique private Int2ObjectMap<BlockState> stateCache;
-		@Unique private Int2BooleanMap holeCache;
+		@Unique
+		private Int2ObjectMap<BlockState> stateCache;
+		@Unique
+		private Int2BooleanMap holeCache;
 
 		@Inject(method = "<init>", at = @At("TAIL"))
 		void init(FlowingFluid this$0, BlockGetter level, BlockPos origin, CallbackInfo ci) {
@@ -82,7 +84,6 @@ class FlowingFluidMixin {
 		short getBlockState_getCacheKey(FlowingFluid.SpreadContext instance, BlockPos pos) {
 			return 0;
 		}
-
 		@Definition(id = "getBlockState", method = "Lnet/minecraft/world/level/material/FlowingFluid$SpreadContext;getBlockState(Lnet/minecraft/core/BlockPos;S)Lnet/minecraft/world/level/block/state/BlockState;")
 		@Expression("this.getBlockState(?, ?)")
 		@Redirect(method = "getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;", at = @At("MIXINEXTRAS:EXPRESSION"))

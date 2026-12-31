@@ -27,9 +27,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(SoundEngine.class)
 abstract class SoundEngineMixin {
-	@Shadow	@Final private Library library;
-	@Shadow @Final private Listener listener;
-	@Shadow	protected abstract float calculateVolume(float volume, SoundSource source);
+	@Shadow
+	@Final
+	private Library library;
+
+	@Shadow
+	@Final
+	private Listener listener;
+
+	@Shadow
+	protected abstract float calculateVolume(float volume, SoundSource source);
 
 	/**
 	 * Curve that maps a distance in W from [0; {@code saturateDistance}] to an angle [0deg; 90deg] in radians.

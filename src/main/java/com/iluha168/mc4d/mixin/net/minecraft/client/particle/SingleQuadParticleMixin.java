@@ -38,10 +38,13 @@ abstract class SingleQuadParticleMixin extends ParticleMixin {
 
 	@Shadow
 	protected abstract float getU0();
+
 	@Shadow
 	protected abstract float getU1();
+
 	@Shadow
 	protected abstract float getV0();
+
 	@Shadow
 	protected abstract float getV1();
 

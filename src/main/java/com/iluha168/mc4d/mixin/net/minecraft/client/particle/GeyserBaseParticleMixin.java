@@ -17,7 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(GeyserBaseParticle.class)
 abstract class GeyserBaseParticleMixin extends BaseAshSmokeParticleMixin {
-	@Unique private float burstImpulse;
+	@Unique
+	private float burstImpulse;
 
 	@Inject(method = "<init>", at = @At("TAIL"))
 	void init(CallbackInfo ci, @Local(name = "burstImpulse") float burstImpulse) {

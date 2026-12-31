@@ -8,7 +8,9 @@ import org.jetbrains.annotations.ApiStatus;
  * Implemented by {@link ClientboundRotateHeadPacket}.
  */
 public interface ClientboundRotateHeadPacket4 {
-	@ApiStatus.Internal	default void setWHeadRotPacked(byte wHeadRot) { throw Err4.unimplemented(); }
-	@ApiStatus.Internal	default byte getWHeadRotPacked() { throw Err4.unimplemented(); }
+	@ApiStatus.Internal
+	default void setWHeadRotPacked(byte wHeadRot) { throw Err4.unimplemented(); }
+	@ApiStatus.Internal
+	default byte getWHeadRotPacked() { throw Err4.unimplemented(); }
 	default float getWHeadRot() { throw Err4.unimplemented(); }
 }

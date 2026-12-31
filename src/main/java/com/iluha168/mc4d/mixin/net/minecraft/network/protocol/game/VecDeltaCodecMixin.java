@@ -51,7 +51,8 @@ class VecDeltaCodecMixin implements VecDeltaCodec4 {
 		final double x = xa == 0L ? this.base.x : decode(encode(this.base.x) + xa);
 		final double y = ya == 0L ? this.base.y : decode(encode(this.base.y) + ya);
 		final double z = za == 0L ? this.base.z : decode(encode(this.base.z) + za);
-		@SuppressWarnings("ConstantValue") final double w = wa == 0L ? baseW : decode(encode(baseW) + wa);
+		@SuppressWarnings("ConstantValue")
+		final double w = wa == 0L ? baseW : decode(encode(baseW) + wa);
 		return new Vec4(x, y, z, w);
 	}
 

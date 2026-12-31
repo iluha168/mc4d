@@ -22,8 +22,10 @@ import java.util.BitSet;
 
 @Mixin(ClientboundLevelChunkWithLightPacket.class)
 class ClientboundLevelChunkWithLightPacketMixin implements ClientboundLevelChunkWithLightPacket4 {
-	@Unique private int w;
-	@Unique private boolean wNotSet = true;
+	@Unique
+	private int w;
+	@Unique
+	private boolean wNotSet = true;
 
 	@Override
 	public int w() {

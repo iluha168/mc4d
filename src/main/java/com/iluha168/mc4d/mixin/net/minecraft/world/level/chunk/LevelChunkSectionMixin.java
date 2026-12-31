@@ -36,7 +36,8 @@ class LevelChunkSectionMixin implements LevelChunkSection4 {
 	private PalettedContainerRO<Holder<Biome>> biomes;
 
 	// In 4D a `short` is not enough to count all blocks in a section.
-	@Unique private int nonEmptyBlockCount4, fluidCount4, tickingBlockCount4, tickingFluidCount4;
+	@Unique
+	private int nonEmptyBlockCount4, fluidCount4, tickingBlockCount4, tickingFluidCount4;
 
 	@Inject(method = "<init>(Lnet/minecraft/world/level/chunk/LevelChunkSection;)V", at = @At("TAIL"))
 	void init_copy(LevelChunkSection source, CallbackInfo ci) {

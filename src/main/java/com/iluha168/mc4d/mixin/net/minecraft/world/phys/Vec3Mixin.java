@@ -80,6 +80,7 @@ class Vec3Mixin {
 	private static Vec3 directionFromRotation_fromVec(float rotX, float rotY, @Local(argsOnly = true, name = "rotation") Vec2 rotation) {
 		return Vec4.directionFromRotation(rotX, rotY, ((RotationVec) rotation).w);
 	}
+
 	@Overwrite
 	@Deprecated
 	public static Vec3 directionFromRotation(float rotX, float rotY) {

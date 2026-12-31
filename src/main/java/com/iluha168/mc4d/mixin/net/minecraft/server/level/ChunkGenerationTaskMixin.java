@@ -55,7 +55,6 @@ public class ChunkGenerationTaskMixin {
 	) {
 		w.set(this.pos.w() - range);
 	}
-
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "canLoadWithoutGeneration", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -70,7 +69,6 @@ public class ChunkGenerationTaskMixin {
 		w.set(posW - range);
 		return 1;
 	}
-
 	@Redirect(method = "canLoadWithoutGeneration", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/ChunkPos;getChessboardDistance(II)I"
@@ -78,7 +76,6 @@ public class ChunkGenerationTaskMixin {
 	int canLoadWithoutGeneration_getChessboardDistance(ChunkPos instance, int x, int z, @Share("w") LocalIntRef w) {
 		return instance.getChessboardDistance(x, z, w.get());
 	}
-
 	@Redirect(method = { "canLoadWithoutGeneration", "scheduleLayer" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/util/StaticCache2D;get(II)Ljava/lang/Object;"
@@ -86,7 +83,6 @@ public class ChunkGenerationTaskMixin {
 	<T> T canLoadWithoutGeneration_persistedStatus(StaticCache2D<T> cache, int x, int z, @Share("w") LocalIntRef w) {
 		return ((StaticCache3D<T>) cache).get(x, z, w.get());
 	}
-
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Definition(id = "radius", local = @Local(type = int.class, name = "radius"))
 	@Expression("z = @(? - radius)")
@@ -98,7 +94,6 @@ public class ChunkGenerationTaskMixin {
 	) {
 		w.set(this.pos.w() - radius);
 	}
-
 	@Definition(id = "z", local = @Local(type = int.class, name = "z"))
 	@Expression("z = z + @(1)")
 	@ModifyExpressionValue(method = "scheduleLayer", at = @At("MIXINEXTRAS:EXPRESSION"))

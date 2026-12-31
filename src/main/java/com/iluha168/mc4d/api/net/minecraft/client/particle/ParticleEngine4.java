@@ -10,7 +10,8 @@ import org.jspecify.annotations.Nullable;
  * Implemented by {@link ParticleEngine}.
  */
 public interface ParticleEngine4 {
-	@Nullable default Particle createParticle(
+	@Nullable
+	default Particle createParticle(
 		ParticleOptions options,
 		double x, double y, double z, double w,
 		double xa, double ya, double za, double wa

@@ -31,9 +31,15 @@ import java.util.Objects;
 
 @Mixin(StructureBlockEntity.class)
 abstract class StructureBlockEntityMixin extends BlockEntityMixin {
-	@Shadow @Final private static BlockPos DEFAULT_POS;
-	@Shadow private BlockPos structurePos;
-	@Shadow private Vec3i structureSize;
+	@Shadow
+	@Final
+	private static BlockPos DEFAULT_POS;
+
+	@Shadow
+	private BlockPos structurePos;
+
+	@Shadow
+	private Vec3i structureSize;
 
 	@Shadow
 	@Final

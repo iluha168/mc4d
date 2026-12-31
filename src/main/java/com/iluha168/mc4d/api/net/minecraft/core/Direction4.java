@@ -30,7 +30,6 @@ public interface Direction4 {
 	static Direction getApproximateNearest(double dx, double dy, double dz, double dw) {
 		return getApproximateNearest((float) dx, (float) dy, (float) dz, (float) dw);
 	}
-
 	static Direction getApproximateNearest(float dx, float dy, float dz, float dw) {
 		Direction result = Direction.NORTH;
 		float highestDot = Float.NEGATIVE_INFINITY;
@@ -49,7 +48,6 @@ public interface Direction4 {
 
 		return result;
 	}
-
 	static Direction getApproximateNearest(Vec4 vec) {
 		return Direction4.getApproximateNearest(vec.x, vec.y, vec.z, vec.w);
 	}

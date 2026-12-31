@@ -25,23 +25,43 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class WakeParticleMixin extends SingleQuadParticleMixin {
 	// Proxy [xyz]d as this.[xyz], and stash for later.
 	// Those fields are vacant during construction because of ParticleMixin.
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/WakeParticle;xd:D", opcode = Opcodes.GETFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/WakeParticle;xd:D",
+		opcode = Opcodes.GETFIELD
+	))
 	double init_postpone_xd_read(WakeParticle instance) {
 		return this.x;
 	}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/WakeParticle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/WakeParticle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd_write(WakeParticle instance, double value) {
 		this.x = value;
 	}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/WakeParticle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/WakeParticle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd_write(WakeParticle instance, double value) {
 		this.y = value;
 	}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/WakeParticle;zd:D", opcode = Opcodes.GETFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/WakeParticle;zd:D",
+		opcode = Opcodes.GETFIELD
+	))
 	double init_postpone_zd_read(WakeParticle instance) {
 		return this.z;
 	}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/WakeParticle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/WakeParticle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd_write(WakeParticle instance, double value) {
 		this.z = value;
 	}

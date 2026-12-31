@@ -8,11 +8,23 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(DustParticleBase.class)
 abstract class DustParticleBaseMixin extends SingleQuadParticleMixin {
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/DustParticleBase;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/DustParticleBase;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(DustParticleBase<?> instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/DustParticleBase;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/DustParticleBase;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd(DustParticleBase<?> instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/DustParticleBase;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/DustParticleBase;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(DustParticleBase<?> instance, double value) {}
 
 	@Override

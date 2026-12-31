@@ -39,7 +39,6 @@ interface SuggestionContextMixin extends SuggestionContext4 {
 		fullValue3.set(original);
 		return original + " " + coordinate.w();
 	}
-
 	@Definition(id = "add", method = "Ljava/util/List;add(Ljava/lang/Object;)Z")
 	@Definition(id = "fullValue", local = @Local(type = String.class, name = "fullValue"))
 	@Expression("?.add(fullValue)")
@@ -51,10 +50,12 @@ interface SuggestionContextMixin extends SuggestionContext4 {
 	) {
 		result.add(fullValue3.get());
 	}
-
 	@Definition(id = "fields", local = @Local(type = String[].class, name = "fields"))
 	@Expression("fields.length")
-	@Inject(method = "suggestCoordinates", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@Inject(method = "suggestCoordinates", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	private static void suggestCoordinates_length3(
 		String currentInput, Collection<SuggestionContext.TextCoordinates> allSuggestions, SuggestionsBuilder builder, Predicate<String> validator, CallbackInfoReturnable<CompletableFuture<Suggestions>> cir,
 		@Local(name = "result") List<String> result,
@@ -117,10 +118,12 @@ interface SuggestionContextMixin extends SuggestionContext4 {
 		@Shadow
 		@Final
 		public static SuggestionContext.TextCoordinates DEFAULT_LOCAL;
+
 		@Shadow
 		@Final
 		public static SuggestionContext.TextCoordinates DEFAULT_GLOBAL;
-		@Unique String w;
+		@Unique
+		String w;
 
 		@Override
 		public String w() {

@@ -21,7 +21,10 @@ abstract class DiodeBlockMixin extends BlockMixin {
 
 	@Definition(id = "direction", local = @Local(type = Direction.class, name = "direction"))
 	@Expression("direction = ?")
-	@Inject(method = "getAlternateSignal", cancellable = true, at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "getAlternateSignal", cancellable = true, at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	protected void getAlternateSignal(
 		SignalGetter level, BlockPos pos, BlockState state, CallbackInfoReturnable<Integer> cir,
 		@Local(name = "direction") Direction direction

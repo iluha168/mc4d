@@ -35,7 +35,6 @@ public interface ChunkTrackingView4 {
 	default boolean isInViewDistance(int chunkX, int chunkZ, int chunkW) {
 		return this.contains(chunkX, chunkZ, chunkW, false);
 	}
-
 	static boolean isInViewDistance(int centerX, int centerZ, int centerW, int viewDistance, int chunkX, int chunkZ, int chunkW) {
 		return isWithinDistance(centerX, centerZ, centerW, viewDistance, chunkX, chunkZ, chunkW, false);
 	}

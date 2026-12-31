@@ -8,7 +8,6 @@ import org.jetbrains.annotations.ApiStatus;
  */
 public interface ClientboundSetChunkCacheCenterPacket4 {
 	default int getW() { throw Err4.unimplemented(); }
-
 	@ApiStatus.Internal
 	default void setW(int w) { throw Err4.unimplemented(); }
 }

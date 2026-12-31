@@ -8,8 +8,10 @@ import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(MovingBlockRenderState.class)
 class MovingBlockRenderStateMixin implements MovingBlockRenderState4 {
-	@Unique private double cameraW;
-	@Unique private boolean cameraWNotSet = true;
+	@Unique
+	private double cameraW;
+	@Unique
+	private boolean cameraWNotSet = true;
 
 	@Override
 	public double cameraW() {

@@ -19,8 +19,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ColumnPos.class)
 class ColumnPosMixin implements ColumnPos4 {
-	@Unique	private int w;
-	@Unique	private boolean wNotSet;
+	@Unique
+	private int w;
+	@Unique
+	private boolean wNotSet;
 
 	@Override
 	public int w() {
@@ -67,7 +69,6 @@ class ColumnPosMixin implements ColumnPos4 {
 	private static long getX_mask(long constant) {
 		return ColumnPos4.COORD_MASK;
 	}
-
 	@ModifyConstant(method = "getZ", constant = @Constant(intValue = 32))
 	private static int getZ_bits(int constant) {
 		return ColumnPos4.COORD_BITS;

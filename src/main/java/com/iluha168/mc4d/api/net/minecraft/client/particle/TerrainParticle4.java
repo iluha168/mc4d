@@ -21,7 +21,6 @@ public interface TerrainParticle4 extends Particle4 {
 	) {
 		return from(level, x, y, z, w, xa, ya, za, wa, blockState, BlockPos4.containing(x, y, z, w));
 	}
-
 	static TerrainParticle from(
 		ClientLevel level,
 		double x, double y, double z, double w,

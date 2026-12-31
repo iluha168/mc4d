@@ -58,11 +58,16 @@ public abstract class Vec3iMixin implements Vec4i {
 		);
 	}
 
-	@Unique	private int w;
-	@Unique	private boolean wNotSet;
+	@Unique
+	private int w;
+	@Unique
+	private boolean wNotSet;
 
 	@Expression("? <= ?")
-	@ModifyExpressionValue(method = "lambda$offsetCodec$0", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@ModifyExpressionValue(method = "lambda$offsetCodec$0", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	private static boolean offsetCodec(
 		boolean original,
 		@Local(argsOnly = true, name = "value") Vec3i value,

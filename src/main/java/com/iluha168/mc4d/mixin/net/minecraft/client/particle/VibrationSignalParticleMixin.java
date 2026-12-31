@@ -27,8 +27,12 @@ import java.util.Optional;
 
 @Mixin(VibrationSignalParticle.class)
 abstract class VibrationSignalParticleMixin extends SingleQuadParticleMixin {
-	@Shadow @Final private PositionSource target;
-	@Shadow private float rot, rotO, pitch, pitchO;
+	@Shadow
+	@Final
+	private PositionSource target;
+
+	@Shadow
+	private float rot, rotO, pitch, pitchO;
 
 	@Redirect(method = "<init>", at = @At(
 		value = "INVOKE",

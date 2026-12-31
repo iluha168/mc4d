@@ -21,7 +21,8 @@ public abstract class FallingBlockEntityMixin extends EntityMixin implements Fal
 	@Shadow
 	public abstract void setStartPos(BlockPos pos);
 
-	@Unique	protected byte initIncomplete;
+	@Unique
+	protected byte initIncomplete;
 
 	@Redirect(method = "<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/level/block/state/BlockState;)V", at = @At(
 		value = "INVOKE",

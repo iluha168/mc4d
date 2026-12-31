@@ -45,8 +45,10 @@ class ClientboundLevelChunkPacketDataMixin implements ClientboundLevelChunkPacke
 
 	@Mixin(ClientboundLevelChunkPacketData.BlockEntityInfo.class)
 	static class BlockEntityInfoMixin implements ClientboundLevelChunkPacketData4.BlockEntityInfo {
-		@Unique private byte packedW;
-		@Unique private boolean packedWNotSet = true;
+		@Unique
+		private byte packedW;
+		@Unique
+		private boolean packedWNotSet = true;
 
 		@Override
 		public byte packedW() {

@@ -59,6 +59,7 @@ interface LevelReaderMixin extends LevelReader4 {
 	default ChunkAccess getChunk(int chunkX, int chunkZ) {
 		throw Err4.arguments2("LevelReader4#getChunk");
 	}
+
 	@Overwrite
 	@Deprecated
 	default ChunkAccess getChunk(int chunkX, int chunkZ, ChunkStatus status) {
@@ -80,7 +81,10 @@ interface LevelReaderMixin extends LevelReader4 {
 		return -Level4.MAX_LEVEL_SIZE;
 	}
 	@Expression("? < ?")
-	@ModifyExpressionValue(method = "getMaxLocalRawBrightness(Lnet/minecraft/core/BlockPos;I)I", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@ModifyExpressionValue(method = "getMaxLocalRawBrightness(Lnet/minecraft/core/BlockPos;I)I", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	private static boolean getMaxLocalRawBrightness(boolean original, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		final int w = pos.getW();
 		return original && w >= -Level4.MAX_LEVEL_SIZE && w < Level4.MAX_LEVEL_SIZE;

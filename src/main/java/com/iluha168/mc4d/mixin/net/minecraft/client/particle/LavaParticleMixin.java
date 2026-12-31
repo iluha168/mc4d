@@ -19,13 +19,31 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(LavaParticle.class)
 abstract class LavaParticleMixin extends SingleQuadParticleMixin {
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/LavaParticle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/LavaParticle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(LavaParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/LavaParticle;yd:D", opcode = Opcodes.PUTFIELD, ordinal = 0))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/LavaParticle;yd:D",
+		opcode = Opcodes.PUTFIELD,
+		ordinal = 0
+	))
 	void init_postpone_yd(LavaParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/LavaParticle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/LavaParticle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(LavaParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/LavaParticle;yd:D", opcode = Opcodes.PUTFIELD, ordinal = 1))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/LavaParticle;yd:D",
+		opcode = Opcodes.PUTFIELD,
+		ordinal = 1
+	))
 	void init_postpone_ydLaunch(LavaParticle instance, double value) {
 		this.wd = value; // Yeah, makes no sense, I am just using this field as a quick stash.
 	}

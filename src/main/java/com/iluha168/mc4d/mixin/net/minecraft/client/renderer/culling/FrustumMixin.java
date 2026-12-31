@@ -22,11 +22,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Frustum.class)
 class FrustumMixin implements Frustum4 {
-	@Shadow @Final private FrustumIntersection intersection;
-	@Shadow private double camX;
-	@Shadow private double camY;
-	@Shadow private double camZ;
-	@Unique private double camW;
+	@Shadow
+	@Final
+	private FrustumIntersection intersection;
+
+	@Shadow
+	private double camX;
+
+	@Shadow
+	private double camY;
+
+	@Shadow
+	private double camZ;
+	@Unique
+	private double camW;
 
 	@Inject(method = "set", at = @At("TAIL"))
 	void set(Frustum frustum, CallbackInfo ci) {

@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.Overwrite;
 
 @Mixin(MegaPineFoliagePlacer.class)
 class MegaPineFoliagePlacerMixin extends FoliagePlacerMixin {
-
 	@Overwrite
 	@Deprecated
 	protected boolean shouldSkipLocation(RandomSource random, int dx, int y, int dz, int currentRadius, boolean doubleTrunk) {

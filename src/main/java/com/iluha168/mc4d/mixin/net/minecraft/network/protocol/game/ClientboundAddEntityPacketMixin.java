@@ -17,11 +17,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientboundAddEntityPacket.class)
 class ClientboundAddEntityPacketMixin implements ClientboundAddEntityPacket4 {
-	@Unique private double w;
-	@Unique	private boolean initComplete;
-	@Unique private byte wRot;
-	@Unique private byte vRot;
-	@Unique private byte wHeadRot;
+	@Unique
+	private double w;
+	@Unique
+	private boolean initComplete;
+	@Unique
+	private byte wRot;
+	@Unique
+	private byte vRot;
+	@Unique
+	private byte wHeadRot;
 
 	@Inject(method = "<init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerEntity;I)V", at = @At("TAIL"))
 	void init(Entity entity, ServerEntity serverEntity, int data, CallbackInfo ci) {

@@ -29,12 +29,26 @@ import java.nio.ByteBuffer;
 
 @Mixin(Channel.class)
 abstract class ChannelMixin implements Channel4 {
-	@Shadow @Final private static Logger LOGGER;
-	@Shadow @Final private static int QUEUED_BUFFER_COUNT;
-	@Shadow @Final private int source;
-	@Shadow private int streamingBufferSize;
-	@Shadow private @Nullable AudioStream stream;
-	@Shadow public abstract void play();
+	@Shadow
+	@Final
+	private static Logger LOGGER;
+
+	@Shadow
+	@Final
+	private static int QUEUED_BUFFER_COUNT;
+
+	@Shadow
+	@Final
+	private int source;
+
+	@Shadow
+	private int streamingBufferSize;
+
+	@Shadow
+	private @Nullable AudioStream stream;
+
+	@Shadow
+	public abstract void play();
 
 	@Shadow
 	public abstract boolean playing();
@@ -45,11 +59,14 @@ abstract class ChannelMixin implements Channel4 {
 	@Shadow
 	protected abstract void pumpBuffers(int size);
 
-	@Unique private boolean isInStereoMode;
+	@Unique
+	private boolean isInStereoMode;
 	/** The static buffer last attached, kept so the channel can re-attach its stereo/mono variant. */
-	@Unique private @Nullable SoundBuffer lastStaticBuffer;
+	@Unique
+	private @Nullable SoundBuffer lastStaticBuffer;
 	/** Carry-over of the previous streamed chunk's tail, for delay continuity across stereo buffers. */
-	@Unique private short @Nullable [] delayTail;
+	@Unique
+	private short @Nullable [] delayTail;
 
 	@Override
 	public boolean setStereoMode(boolean stereo) {

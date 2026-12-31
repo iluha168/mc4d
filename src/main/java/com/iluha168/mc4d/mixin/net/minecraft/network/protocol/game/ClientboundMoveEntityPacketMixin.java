@@ -15,10 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ClientboundMoveEntityPacket.class)
 class ClientboundMoveEntityPacketMixin implements ClientboundMoveEntityPacket4 {
-	@Unique private byte wRot;
-	@Unique private boolean wRotNotSet = true;
-	@Unique private byte vRot;
-	@Unique private boolean vRotNotSet = true;
+	@Unique
+	private byte wRot;
+	@Unique
+	private boolean wRotNotSet = true;
+	@Unique
+	private byte vRot;
+	@Unique
+	private boolean vRotNotSet = true;
 
 	@Override
 	public void setWRotPacked(byte wRot) {

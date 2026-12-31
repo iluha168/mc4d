@@ -21,12 +21,15 @@ public class ServerboundMovePlayerPacketMixin implements ServerboundMovePlayerPa
 	@Shadow
 	@Final
 	protected boolean hasPos;
+
 	@Shadow
 	@Final
 	protected boolean hasRot;
 
-	@Unique	private double w = Double.NaN;
-	@Unique protected double w() {
+	@Unique
+	private double w = Double.NaN;
+	@Unique
+	protected double w() {
 		if (Double.isNaN(this.w)) throw Err4.field4missing("w");
 		return this.w;
 	}
@@ -35,8 +38,10 @@ public class ServerboundMovePlayerPacketMixin implements ServerboundMovePlayerPa
 		this.w = w;
 	}
 
-	@Unique	private float wRot = Float.NaN;
-	@Unique protected float wRot() {
+	@Unique
+	private float wRot = Float.NaN;
+	@Unique
+	protected float wRot() {
 		if (Float.isNaN(this.wRot)) throw Err4.field4missing("wRot");
 		return this.wRot;
 	}
@@ -45,8 +50,10 @@ public class ServerboundMovePlayerPacketMixin implements ServerboundMovePlayerPa
 		this.wRot = wRot;
 	}
 
-	@Unique	private float vRot = Float.NaN;
-	@Unique protected float vRot() {
+	@Unique
+	private float vRot = Float.NaN;
+	@Unique
+	protected float vRot() {
 		if (Float.isNaN(this.vRot)) throw Err4.field4missing("vRot");
 		return this.vRot;
 	}

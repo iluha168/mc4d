@@ -9,12 +9,16 @@ import org.jetbrains.annotations.ApiStatus;
  * Implemented by {@link ClientboundMoveEntityPacket}.
  */
 public interface ClientboundMoveEntityPacket4 {
-	@ApiStatus.Internal	default void setWRotPacked(byte wRot) { throw Err4.unimplemented(); }
-	@ApiStatus.Internal	default byte getWRotPacked() { throw Err4.unimplemented(); }
+	@ApiStatus.Internal
+	default void setWRotPacked(byte wRot) { throw Err4.unimplemented(); }
+	@ApiStatus.Internal
+	default byte getWRotPacked() { throw Err4.unimplemented(); }
 	default float getWRot() { throw Err4.unimplemented(); }
 
-	@ApiStatus.Internal	default void setVRotPacked(byte vRot) { throw Err4.unimplemented(); }
-	@ApiStatus.Internal	default byte getVRotPacked() { throw Err4.unimplemented(); }
+	@ApiStatus.Internal
+	default void setVRotPacked(byte vRot) { throw Err4.unimplemented(); }
+	@ApiStatus.Internal
+	default byte getVRotPacked() { throw Err4.unimplemented(); }
 	default float getVRot() { throw Err4.unimplemented(); }
 
 	/**

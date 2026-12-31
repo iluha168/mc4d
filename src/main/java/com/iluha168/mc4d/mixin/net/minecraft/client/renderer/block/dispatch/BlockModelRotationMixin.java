@@ -22,7 +22,6 @@ public class BlockModelRotationMixin {
 	private static boolean strip4D(boolean original, @Local(argsOnly = true, name = "orientation") OctahedralGroup orientation) {
 		return original && orientation.permutation().permute(3) == 3 && !orientation.inverts(Direction4.Axis.W);
 	}
-
 	@Redirect(method = "<init>", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/Direction;values()[Lnet/minecraft/core/Direction;"

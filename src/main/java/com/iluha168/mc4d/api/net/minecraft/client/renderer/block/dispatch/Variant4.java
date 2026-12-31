@@ -80,7 +80,8 @@ public interface Variant4 {
 	 */
 	interface SimpleModelState {
 		/** The W cross-sections in declaration order, or {@code null} for a 3D-only variant (no {@code "w"} field). */
-		@Nullable default List<WRangeModel> wRangeModels() { throw Err4.unimplemented(); }
+		@Nullable
+		default List<WRangeModel> wRangeModels() { throw Err4.unimplemented(); }
 	}
 
 	static void warnWCoverage(BlockStateModel.Unbaked model, String selector, Supplier<String> source) {

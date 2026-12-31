@@ -13,8 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientboundRotateHeadPacket.class)
 class ClientboundRotateHeadPacketMixin implements ClientboundRotateHeadPacket4 {
-	@Unique private byte wHeadRot;
-	@Unique private boolean wHeadRotNotSet = true;
+	@Unique
+	private byte wHeadRot;
+	@Unique
+	private boolean wHeadRotNotSet = true;
 
 	@Inject(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At("TAIL"))
 	void init(FriendlyByteBuf input, CallbackInfo ci) {

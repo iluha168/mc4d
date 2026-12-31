@@ -27,13 +27,28 @@ abstract class SpellParticleMixin extends SingleQuadParticleMixin {
 	@Shadow
 	public abstract void setAlpha(float alpha);
 
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/SpellParticle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/SpellParticle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(SpellParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/SpellParticle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/SpellParticle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd(SpellParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/SpellParticle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/SpellParticle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(SpellParticle instance, double value) {}
-	@Redirect(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/SpellParticle;isCloseToScopingPlayer()Z"))
+	@Redirect(method = "<init>", at = @At(
+		value = "INVOKE",
+		target = "Lnet/minecraft/client/particle/SpellParticle;isCloseToScopingPlayer()Z"
+	))
 	boolean init_postpone_isCloseToScopingPlayer(SpellParticle instance) {
 		return false;
 	}

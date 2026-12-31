@@ -16,11 +16,23 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BreakingItemParticle.class)
 abstract class BreakingItemParticleMixin extends SingleQuadParticleMixin {
-	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/BreakingItemParticle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/BreakingItemParticle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(BreakingItemParticle instance, double value) {}
-	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/BreakingItemParticle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/BreakingItemParticle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd(BreakingItemParticle instance, double value) {}
-	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/BreakingItemParticle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/BreakingItemParticle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(BreakingItemParticle instance, double value) {}
 
 	@Override

@@ -17,8 +17,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerboundSetStructureBlockPacket.class)
 class ServerboundSetStructureBlockPacketMixin {
-	@Shadow @Final private BlockPos offset;
-	@Shadow @Final private Vec3i size;
+	@Shadow
+	@Final
+	private BlockPos offset;
+
+	@Shadow
+	@Final
+	private Vec3i size;
 
 	@ModifyExpressionValue(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At(
 		value = "NEW",
@@ -48,14 +53,20 @@ class ServerboundSetStructureBlockPacketMixin {
 	@Definition(id = "writeByte", method = "Lnet/minecraft/network/FriendlyByteBuf;writeByte(I)Lnet/minecraft/network/FriendlyByteBuf;")
 	@Definition(id = "getZ", method = "Lnet/minecraft/core/BlockPos;getZ()I")
 	@Expression("?.writeByte(?.getZ())")
-	@Inject(method = "write", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "write", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	void write_offsetW(FriendlyByteBuf output, CallbackInfo ci) {
 		output.writeByte(this.offset.getW());
 	}
 	@Definition(id = "writeByte", method = "Lnet/minecraft/network/FriendlyByteBuf;writeByte(I)Lnet/minecraft/network/FriendlyByteBuf;")
 	@Definition(id = "getZ", method = "Lnet/minecraft/core/Vec3i;getZ()I")
 	@Expression("?.writeByte(?.getZ())")
-	@Inject(method = "write", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "write", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	void write_sizeW(FriendlyByteBuf output, CallbackInfo ci) {
 		output.writeByte(this.size.getW());
 	}

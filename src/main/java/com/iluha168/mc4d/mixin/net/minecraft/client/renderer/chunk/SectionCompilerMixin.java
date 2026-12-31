@@ -32,7 +32,9 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(SectionCompiler.class)
 class SectionCompilerMixin {
-	@Shadow @Final private BlockColors blockColors;
+	@Shadow
+	@Final
+	private BlockColors blockColors;
 
 	@ModifyExpressionValue(method = "compile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Ljava/util/List;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;", at = @At(
 		value = "INVOKE",

@@ -12,7 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientboundInitializeBorderPacket.class)
 class ClientboundInitializeBorderPacketMixin implements ClientboundInitializeBorderPacket4 {
-	@Unique	private double newCenterW;
+	@Unique
+	private double newCenterW;
 
 	@Inject(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At("TAIL"))
 	void init(FriendlyByteBuf input, CallbackInfo ci) {

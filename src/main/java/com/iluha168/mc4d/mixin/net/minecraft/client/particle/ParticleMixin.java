@@ -104,10 +104,14 @@ abstract class ParticleMixin implements Particle4 {
 		return x * 4 / 3; // It is used in an x*x+y*y+z*z formula. Here we get value for a single dimension, and then multiply by 4.
 	}
 
-	@Unique protected double wo;
-	@Unique protected double w;
-	@Unique protected double wd;
-	@Unique	protected byte initIncomplete;
+	@Unique
+	protected double wo;
+	@Unique
+	protected double w;
+	@Unique
+	protected double wd;
+	@Unique
+	protected byte initIncomplete;
 
 	@Override
 	public double wo() {
@@ -151,11 +155,23 @@ abstract class ParticleMixin implements Particle4 {
 		}
 	}
 
-	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDD)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/Particle;xd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDD)V", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/Particle;xd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_xd(Particle instance, double value) {}
-	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDD)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/Particle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDD)V", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/Particle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd(Particle instance, double value) {}
-	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDD)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/Particle;zd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDD)V", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/Particle;zd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_zd(Particle instance, double value) {}
 	@Inject(method = "<init>(Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDD)V", at = @At("TAIL"))
 	void init_withInitialVelocity_incompleteByDefault(ClientLevel level, double x, double y, double z, double xa, double ya, double za, CallbackInfo ci) {
@@ -213,13 +229,19 @@ abstract class ParticleMixin implements Particle4 {
 		this.wo = this.w();
 	}
 	@Expression("1.1")
-	@Inject(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@Inject(method = "tick", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	void tick_speedUpWhenYMotionIsBlocked(CallbackInfo ci) {
 		this.wd *= 1.1;
 	}
 	@Definition(id = "friction", field = "Lnet/minecraft/client/particle/Particle;friction:F")
 	@Expression("this.friction")
-	@Inject(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@Inject(method = "tick", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	void tick_friction(CallbackInfo ci) {
 		this.wd *= this.friction;
 	}

@@ -64,7 +64,6 @@ public interface SectionPos4 extends Vec4i {
 	static int w(long sectionNode) {
 		return (int)(sectionNode << (Long.SIZE - SectionPos4.W_OFFSET - SectionPos4.PACKED_W_LENGTH) >> (Long.SIZE - SectionPos4.PACKED_W_LENGTH));
 	}
-
 	default int w() { throw Err4.unimplemented(); }
 	default int minBlockW() { throw Err4.unimplemented(); }
 	default int maxBlockW() { throw Err4.unimplemented(); }

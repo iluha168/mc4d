@@ -21,7 +21,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(PortalParticle.class)
 abstract class PortalParticleMixin extends SingleQuadParticleMixin {
-	@Unique private double wStart;
+	@Unique
+	private double wStart;
 
 	@Override
 	public void init_finish(double w) {

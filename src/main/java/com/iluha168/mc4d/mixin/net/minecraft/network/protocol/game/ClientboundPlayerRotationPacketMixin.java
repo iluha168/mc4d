@@ -15,10 +15,14 @@ import java.util.function.Function;
 
 @Mixin(ClientboundPlayerRotationPacket.class)
 class ClientboundPlayerRotationPacketMixin implements ClientboundPlayerRotationPacket4 {
-	@Unique	private float wRot = Float.NaN;
-	@Unique private float vRot = Float.NaN;
-	@Unique	private boolean relativeW, relativeV;
-	@Unique	private boolean relativeWNotSet = true, relativeVNotSet = true;
+	@Unique
+	private float wRot = Float.NaN;
+	@Unique
+	private float vRot = Float.NaN;
+	@Unique
+	private boolean relativeW, relativeV;
+	@Unique
+	private boolean relativeWNotSet = true, relativeVNotSet = true;
 
 	@Override
 	public float wRot() {

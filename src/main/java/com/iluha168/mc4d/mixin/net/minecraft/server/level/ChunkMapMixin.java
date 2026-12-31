@@ -117,7 +117,8 @@ class ChunkMapMixin implements ChunkMap4 {
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/ai/village/poi/PoiManager;prefetch(II)Ljava/util/concurrent/CompletableFuture;"
 	))
-	@Nullable CompletableFuture<?> scheduleChunkLoad(PoiManager poiManager, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
+	@Nullable
+	CompletableFuture<?> scheduleChunkLoad(PoiManager poiManager, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
 		return poiManager.prefetch(x, z, pos.w());
 	}
 

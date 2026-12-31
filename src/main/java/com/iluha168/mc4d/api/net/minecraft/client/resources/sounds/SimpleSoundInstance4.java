@@ -18,7 +18,6 @@ public interface SimpleSoundInstance4 extends SoundInstance4 {
 	) {
 		return from(sound, source, volume, pitch, random, false, 0, SoundInstance.Attenuation.LINEAR, x, y, z, w);
 	}
-
 	static SimpleSoundInstance from(
 		SoundEvent sound, SoundSource source,
 		float volume, float pitch,

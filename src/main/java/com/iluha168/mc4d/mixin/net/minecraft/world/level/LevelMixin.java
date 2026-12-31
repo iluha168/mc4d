@@ -54,7 +54,9 @@ public abstract class LevelMixin implements Level4 {
 		throw new UnsupportedOperationException("Implemented via mixin");
 	}
 
-	@Shadow @Final protected RandomSource random;
+	@Shadow
+	@Final
+	protected RandomSource random;
 
 	@Shadow
 	public BlockState getBlockState(BlockPos pos) {

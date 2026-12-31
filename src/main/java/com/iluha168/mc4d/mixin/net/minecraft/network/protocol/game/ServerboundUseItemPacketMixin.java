@@ -14,8 +14,10 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ServerboundUseItemPacket.class)
 class ServerboundUseItemPacketMixin implements ServerboundUseItemPacket4 {
-	@Unique private float wRot = Float.NaN;
-	@Unique private float vRot = Float.NaN;
+	@Unique
+	private float wRot = Float.NaN;
+	@Unique
+	private float vRot = Float.NaN;
 
 	@Override
 	public float wRot() {

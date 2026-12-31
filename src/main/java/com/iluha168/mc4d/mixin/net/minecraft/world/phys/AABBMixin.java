@@ -77,7 +77,6 @@ public class AABBMixin {
 	) {
 		dw.set(((Vec4) _to).w - ((Vec4) from).w);
 	}
-
 	@Redirect(method = "clip(Ljava/lang/Iterable;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/BlockHitResult;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/AABB;getDirection(Lnet/minecraft/world/phys/AABB;Lnet/minecraft/world/phys/Vec3;[DLnet/minecraft/core/Direction;DDD)Lnet/minecraft/core/Direction;"
@@ -96,7 +95,6 @@ public class AABBMixin {
 			dx, dy, dz, dw.get()
 		);
 	}
-
 	@Redirect(method = "clip(Ljava/lang/Iterable;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/BlockHitResult;", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;"

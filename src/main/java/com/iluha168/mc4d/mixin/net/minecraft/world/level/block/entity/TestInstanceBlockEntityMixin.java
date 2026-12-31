@@ -58,7 +58,10 @@ class TestInstanceBlockEntityMixin {
 	}
 
 	@Expression("? == ?")
-	@ModifyExpressionValue(method = "lambda$processStructureBoundary$1", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@ModifyExpressionValue(method = "lambda$processStructureBoundary$1", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	private static boolean processStructureBoundary_isNonCeilingEdge(
 		boolean original,
 		@Local(name = "blockPos", argsOnly = true) BlockPos blockPos,

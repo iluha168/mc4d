@@ -21,8 +21,10 @@ import java.util.BitSet;
 
 @Mixin(ClientboundLightUpdatePacket.class)
 class ClientboundLightUpdatePacketMixin implements ClientboundLightUpdatePacket4 {
-	@Unique private int w;
-	@Unique private boolean wNotSet = true;
+	@Unique
+	private int w;
+	@Unique
+	private boolean wNotSet = true;
 
 	@Override
 	public int w() {

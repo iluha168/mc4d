@@ -14,9 +14,12 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ClientboundLevelParticlesPacket.class)
 class ClientboundLevelParticlesPacketMixin implements ClientboundLevelParticlesPacket4 {
-	@Unique private double w = Double.NaN;
-	@Unique private float wDist = Float.NaN;
-	@Unique private float wMaxSpeed = Float.NaN;
+	@Unique
+	private double w = Double.NaN;
+	@Unique
+	private float wDist = Float.NaN;
+	@Unique
+	private float wMaxSpeed = Float.NaN;
 
 	@Override
 	public double w() {

@@ -15,9 +15,17 @@ import org.spongepowered.asm.mixin.injection.*;
 
 @Mixin(ClientboundSectionBlocksUpdatePacket.class)
 class ClientboundSectionBlocksUpdatePacketMixin {
-	@Shadow @Final private SectionPos sectionPos;
-	@Shadow @Final private short[] positions;
-	@Shadow @Final private BlockState[] states;
+	@Shadow
+	@Final
+	private SectionPos sectionPos;
+
+	@Shadow
+	@Final
+	private short[] positions;
+
+	@Shadow
+	@Final
+	private BlockState[] states;
 
 	@Redirect(method = "<init>(Lnet/minecraft/core/SectionPos;Lit/unimi/dsi/fastutil/shorts/ShortSet;Lnet/minecraft/world/level/chunk/LevelChunkSection;)V", at = @At(
 		value = "INVOKE",

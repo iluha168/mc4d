@@ -16,9 +16,12 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ClientboundEntityPositionSyncPacket.class)
 class ClientboundEntityPositionSyncPacketMixin implements ClientboundEntityPositionSyncPacket4 {
-	@Unique private float wRot = Float.NaN;
-	@Unique private float vRot = Float.NaN;
-	@Unique private float wHeadRot = Float.NaN;
+	@Unique
+	private float wRot = Float.NaN;
+	@Unique
+	private float vRot = Float.NaN;
+	@Unique
+	private float wHeadRot = Float.NaN;
 
 	@Override
 	public float wRot() {

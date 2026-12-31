@@ -21,8 +21,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LevelLoadingScreen.class)
 class LevelLoadingScreenMixin {
 	/** How many squares to render to each side? */
-	@Unique	private static final int TRUNCATE_W_VIEW = 7;
-	@Unique	private static final int MARGIN = 3;
+	@Unique
+	private static final int TRUNCATE_W_VIEW = 7;
+	@Unique
+	private static final int MARGIN = 3;
 
 	/** DO NOT USE @Share it introduces so much lag its crazy */
 

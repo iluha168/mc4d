@@ -139,7 +139,10 @@ abstract class CachedChunkBiomeResolverMixin implements BiomeResolver4 {
 	}
 	@Definition(id = "fiddle", field = "Lnet/minecraft/world/level/biome/CachedChunkBiomeResolver;fiddle:[D")
 	@Expression("this.fiddle[? + 2] = ?")
-	@Inject(method = "fill", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "fill", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	void fill_fiddleW(
 		NoiseBiomeResolver noiseBiomeResolver, long seed, CallbackInfo ci,
 		@Local(name = "fiddleIndex") int fiddleIndex, @Local(name = "fiddleSeed") long fiddleSeed

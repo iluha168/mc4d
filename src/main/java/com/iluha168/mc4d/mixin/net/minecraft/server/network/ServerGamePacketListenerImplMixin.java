@@ -64,6 +64,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 	private double firstGoodX, firstGoodY, firstGoodZ;
 	@Unique
 	private double firstGoodW;
+
 	@Shadow
 	private double lastGoodX, lastGoodY, lastGoodZ;
 	@Unique
@@ -77,6 +78,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 
 	@Shadow
 	private int receivedMovePacketCount;
+
 	@Shadow
 	private int knownMovePacketCount;
 

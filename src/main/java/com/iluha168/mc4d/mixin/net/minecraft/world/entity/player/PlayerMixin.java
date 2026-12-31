@@ -34,7 +34,8 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 	@Shadow
 	public abstract float getSpeed();
 
-	@Shadow public abstract boolean isSwimming();
+	@Shadow
+	public abstract boolean isSwimming();
 
 	@Shadow
 	public abstract void awardStat(Identifier location, int count);

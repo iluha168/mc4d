@@ -23,7 +23,10 @@ class PlaceOnGroundDecoratorMixin {
 	@Definition(id = "origin", local = @Local(type = BlockPos.class, name = "origin"))
 	@Definition(id = "getZ", method = "Lnet/minecraft/core/BlockPos;getZ()I")
 	@Expression("origin.getZ()")
-	@Inject(method = "place", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@Inject(method = "place", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	private void place_minW_maxW(
 		TreeDecorator.Context context, CallbackInfo ci,
 		@Local(name = "origin") BlockPos origin,
@@ -37,7 +40,10 @@ class PlaceOnGroundDecoratorMixin {
 	@Definition(id = "position", local = @Local(type = BlockPos.class, name = "position"))
 	@Definition(id = "getZ", method = "Lnet/minecraft/core/BlockPos;getZ()I")
 	@Expression("position.getZ()")
-	@Inject(method = "place", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@Inject(method = "place", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	private void place_expand(
 		TreeDecorator.Context context, CallbackInfo ci,
 		@Local(name = "position") BlockPos position,

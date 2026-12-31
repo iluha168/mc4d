@@ -98,7 +98,6 @@ public abstract class LocalPlayerMixin extends PlayerMixin implements LocalPlaye
 		packet.setVRot(this.getVRot());
 		return packet;
 	}
-
 	@Redirect(method = "sendPosition", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/util/Mth;lengthSquared(DDD)D"

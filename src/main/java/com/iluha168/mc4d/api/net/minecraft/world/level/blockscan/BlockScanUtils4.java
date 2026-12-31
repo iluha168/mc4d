@@ -97,7 +97,6 @@ public interface BlockScanUtils4 {
 	) {
 		return findBlocksInSection(section, origin, fromX, fromY, fromZ, fromW, toX, toY, toZ, toW, predicate, BlockMatcher.NO_POSITION_PREDICATE, consumer);
 	}
-
 	static boolean findBlocksInSection(
 		LevelChunkSection section, BlockPos origin,
 		int fromX, int fromY, int fromZ, int fromW,

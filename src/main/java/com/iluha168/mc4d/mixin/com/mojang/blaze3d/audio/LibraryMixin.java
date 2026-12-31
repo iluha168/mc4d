@@ -10,7 +10,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Library.class)
 class LibraryMixin implements Library4 {
-	@Unique volatile boolean supportsStereoAngles;
+	@Unique
+	volatile boolean supportsStereoAngles;
 
 	@ModifyExpressionValue(method = "init", at = @At(
 		value = "INVOKE",

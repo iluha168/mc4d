@@ -87,7 +87,10 @@ class StructureTemplateMixin implements StructureTemplate4 {
 	}
 
 	@Expression("? >= 1")
-	@ModifyExpressionValue(method = "placeInWorld", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@ModifyExpressionValue(method = "placeInWorld", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	boolean placeInWorld(boolean original) {
 		return original && this.size.getW() >= 1;
 	}
@@ -196,7 +199,6 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		((ListTag) tag).add(DoubleTag.valueOf(((Vec4) pos).w));
 		return tag;
 	}
-
 	@Redirect(method = "lambda$placeEntities$0", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/Entity;snapTo(DDDFF)V"
@@ -301,7 +303,6 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		sizeTag.getInt(3).ifPresent(original::setW);
 		return original;
 	}
-
 	@ModifyExpressionValue(method = "lambda$loadFrom$0", at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"

@@ -53,7 +53,6 @@ class RedstoneWireBlockMixin {
 			.setValue(BlockStateProperties4.ANA_REDSTONE, RedstoneSide.NONE)
 			.setValue(BlockStateProperties4.KATA_REDSTONE, RedstoneSide.NONE);
 	}
-
 	@ModifyExpressionValue(method = "<init>", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/block/RedstoneWireBlock;defaultBlockState()Lnet/minecraft/world/level/block/state/BlockState;"
@@ -93,7 +92,10 @@ class RedstoneWireBlockMixin {
 		return original && anaKataEmpty.get();
 	}
 	@Expression("return @(?)")
-	@ModifyExpressionValue(method = "getConnectionState", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 1))
+	@ModifyExpressionValue(method = "getConnectionState", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 1
+	))
 	BlockState getConnectionState_w(
 		BlockState state,
 		@Share("ana") LocalBooleanRef ana,

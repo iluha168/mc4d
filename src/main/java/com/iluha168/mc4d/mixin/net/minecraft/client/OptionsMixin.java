@@ -18,8 +18,14 @@ class OptionsMixin {
 			@Constant(intValue = Options.RENDER_DISTANCE_FAR)
 		},
 		slice = @Slice(
-			from = @At(value = "INVOKE", target = "Ljava/lang/Runtime;maxMemory()J"),
-			to = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options;load()V")
+			from = @At(
+				value = "INVOKE",
+				target = "Ljava/lang/Runtime;maxMemory()J"
+			),
+			to = @At(
+				value = "INVOKE",
+				target = "Lnet/minecraft/client/Options;load()V"
+			)
 		)
 	)
 	private int init_maxAndDefaultDistances(int distance) {

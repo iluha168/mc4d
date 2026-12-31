@@ -28,7 +28,6 @@ class ChunkTrackerMixin {
 	) {
 		w.set(pos.w());
 	}
-
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))
 	@Expression("offsetZ = @(-1)")
 	@ModifyExpressionValue(method = "checkNeighborsAfterUpdate", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -36,7 +35,6 @@ class ChunkTrackerMixin {
 		offsetW.set(negOne);
 		return negOne;
 	}
-
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))
 	@Expression("? = offsetZ + @(1)")
 	@ModifyExpressionValue(method = "checkNeighborsAfterUpdate", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -46,7 +44,6 @@ class ChunkTrackerMixin {
 		offsetW.set(-1);
 		return 1;
 	}
-
 	@Redirect(method = { "checkNeighborsAfterUpdate", "getComputedLevel" }, at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"
@@ -58,7 +55,6 @@ class ChunkTrackerMixin {
 	) {
 		return ChunkPos4.pack(x, z, w.get() + offsetW.get());
 	}
-
 	@Inject(method = "getComputedLevel", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/ChunkPos;z()I"
@@ -70,7 +66,6 @@ class ChunkTrackerMixin {
 	) {
 		w.set(pos.w());
 	}
-
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))
 	@Expression("offsetZ = @(-1)")
 	@ModifyExpressionValue(method = "getComputedLevel", at = @At("MIXINEXTRAS:EXPRESSION"))
@@ -78,7 +73,6 @@ class ChunkTrackerMixin {
 		offsetW.set(negOne);
 		return negOne;
 	}
-
 	@Definition(id = "offsetZ", local = @Local(type = int.class, name = "offsetZ"))
 	@Expression("? = offsetZ + @(1)")
 	@ModifyExpressionValue(method = "getComputedLevel", at = @At("MIXINEXTRAS:EXPRESSION"))

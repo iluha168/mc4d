@@ -33,7 +33,6 @@ public interface Level4 extends LevelAccessor4 {
 		final float pitch,
 		final long seed
 	);
-
 	void playSeededSound(@Nullable Entity except, double x, double y, double z, double w, SoundEvent sound, SoundSource source, float volume, float pitch, long seed);
 	void playSound(@Nullable Entity except, double x, double y, double z, double w, SoundEvent sound, SoundSource source);
 	void playSound(@Nullable Entity except, double x, double y, double z, double w, SoundEvent sound, SoundSource source, float volume, float pitch);

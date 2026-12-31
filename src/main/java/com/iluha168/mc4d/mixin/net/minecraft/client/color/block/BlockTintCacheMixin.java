@@ -148,7 +148,8 @@ class BlockTintCacheMixin implements BlockTintCache4 {
 
 	@Mixin(BlockTintCache.LatestCacheInfo.class)
 	private static class LatestCacheInfoMixin implements BlockTintCache4.LatestCacheInfo {
-		@Unique private int w = Integer.MIN_VALUE;
+		@Unique
+		private int w = Integer.MIN_VALUE;
 
 		@Inject(method = "<init>", at = @At("TAIL"))
 		void init(CallbackInfo ci) {

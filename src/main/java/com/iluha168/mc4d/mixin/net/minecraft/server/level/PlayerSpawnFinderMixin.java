@@ -81,7 +81,6 @@ class PlayerSpawnFinderMixin {
 		deltaW.set(deltaZW % (this.radius * 2 + 1));
 		return deltaZW / (this.radius * 2 + 1);
 	}
-
 	@Definition(id = "scheduleCandidate", method = "Lnet/minecraft/server/level/PlayerSpawnFinder;scheduleCandidate(IIILjava/util/function/Supplier;)V")
 	@Definition(id = "targetX", local = @Local(type = int.class, name = "targetX"))
 	@Expression("this.scheduleCandidate(targetX, ?, ?, ?)")
@@ -99,7 +98,6 @@ class PlayerSpawnFinderMixin {
 				: Optional.empty();
 		});
 	}
-
 	@Definition(id = "scheduleCandidate", method = "Lnet/minecraft/server/level/PlayerSpawnFinder;scheduleCandidate(IIILjava/util/function/Supplier;)V")
 	@Definition(id = "spawnSuggestion", field = "Lnet/minecraft/server/level/PlayerSpawnFinder;spawnSuggestion:Lnet/minecraft/core/BlockPos;")
 	@Definition(id = "getX", method = "Lnet/minecraft/core/BlockPos;getX()I")

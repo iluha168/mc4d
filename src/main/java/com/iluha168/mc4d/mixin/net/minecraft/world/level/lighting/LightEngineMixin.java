@@ -74,21 +74,25 @@ class LightEngineMixin implements LightEngine4 {
 	@Mixin(LightEngine.QueueEntry.class)
 	static class QueueEntryMixin implements LightEngine4.QueueEntry {
 		// Vanilla: 4
-		@Unique private static final int FROM_LEVEL_BITS = 4;
+		@Unique
+		private static final int FROM_LEVEL_BITS = 4;
 		// Vanilla: 6
-		@Unique private static final int DIRECTION_BITS = 4 * 2;
+		@Unique
+		private static final int DIRECTION_BITS = 4 * 2;
 		// Vanilla: 1008L
-		@Unique private static final long DIRECTIONS_MASK = ((1L << DIRECTION_BITS) - 1) << FROM_LEVEL_BITS;
+		@Unique
+		private static final long DIRECTIONS_MASK = ((1L << DIRECTION_BITS) - 1) << FROM_LEVEL_BITS;
 		// Vanilla: 1024L
-		@Unique private static final long FLAG_FROM_EMPTY_SHAPE = 1L << (FROM_LEVEL_BITS + DIRECTION_BITS);
+		@Unique
+		private static final long FLAG_FROM_EMPTY_SHAPE = 1L << (FROM_LEVEL_BITS + DIRECTION_BITS);
 		// Vanilla: 2048L
-		@Unique private static final long FLAG_INCREASE_FROM_EMISSION = 1L << (FROM_LEVEL_BITS + DIRECTION_BITS + 1);
+		@Unique
+		private static final long FLAG_INCREASE_FROM_EMISSION = 1L << (FROM_LEVEL_BITS + DIRECTION_BITS + 1);
 
 		@ModifyConstant(method = { "decreaseSkipOneDirection", "decreaseAllDirections", "increaseLightFromEmission", "increaseSkipOneDirection" }, constant = @Constant(longValue = 1008L))
 		private static long decreaseSkipOneDirection(long constant) {
 			return DIRECTIONS_MASK;
 		}
-
 		@ModifyConstant(method = { "increaseLightFromEmission", "isIncreaseFromEmission" }, constant = @Constant(longValue = 2048L))
 		private static long increaseLightFromEmission_emission(long constant) {
 			return FLAG_INCREASE_FROM_EMISSION;

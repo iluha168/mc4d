@@ -20,12 +20,23 @@ import java.util.stream.Stream;
 
 @Mixin(GradientNoise.class)
 abstract class GradientNoiseMixin implements GradientNoise4 {
-	@Shadow @Final protected static GradientNoise.Gradient[] GRADIENT;
+	@Shadow
+	@Final
+	protected static GradientNoise.Gradient[] GRADIENT;
 
-	@Shadow @Final protected double offsetX;
-	@Shadow @Final protected double offsetY;
-	@Shadow @Final protected double offsetZ;
-	@Unique protected double offsetW;
+	@Shadow
+	@Final
+	protected double offsetX;
+
+	@Shadow
+	@Final
+	protected double offsetY;
+
+	@Shadow
+	@Final
+	protected double offsetZ;
+	@Unique
+	protected double offsetW;
 
 	@Shadow
 	protected abstract int permute(int x);
@@ -76,11 +87,21 @@ abstract class GradientNoiseMixin implements GradientNoise4 {
 
 	@Mixin(GradientNoise.Gradient.class)
 	static class GradientMixin implements GradientNoise4.Gradient {
-		@Shadow @Final private int x;
-		@Shadow @Final private int y;
-		@Shadow @Final private int z;
-		@Unique private int w;
-		@Unique private boolean wNotSet;
+		@Shadow
+		@Final
+		private int x;
+
+		@Shadow
+		@Final
+		private int y;
+
+		@Shadow
+		@Final
+		private int z;
+		@Unique
+		private int w;
+		@Unique
+		private boolean wNotSet;
 
 		@Override
 		public int w() {

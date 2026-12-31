@@ -24,7 +24,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(StructureBlockEditScreen.class)
 abstract class StructureBlockEditScreenMixin extends Screen {
-	@Unique private static final int COORD_EDIT_WIDTH = 240 / 4;
+	@Unique
+	private static final int COORD_EDIT_WIDTH = 240 / 4;
 
 	@Shadow
 	protected abstract int parseCoordinate(String value);
@@ -33,11 +34,19 @@ abstract class StructureBlockEditScreenMixin extends Screen {
 		super(title);
 	}
 
-	@Shadow @Final private StructureBlockEntity structure;
-	@Shadow private EditBox posXEdit, posYEdit, posZEdit;
-	@Unique private EditBox posWEdit;
-	@Shadow private EditBox sizeXEdit, sizeYEdit, sizeZEdit;
-	@Unique private EditBox sizeWEdit;
+	@Shadow
+	@Final
+	private StructureBlockEntity structure;
+
+	@Shadow
+	private EditBox posXEdit, posYEdit, posZEdit;
+	@Unique
+	private EditBox posWEdit;
+
+	@Shadow
+	private EditBox sizeXEdit, sizeYEdit, sizeZEdit;
+	@Unique
+	private EditBox sizeWEdit;
 
 	// TODO buttons for more Rotation and Mirror variants
 
@@ -61,7 +70,10 @@ abstract class StructureBlockEditScreenMixin extends Screen {
 	@Definition(id = "addWidget", method = "Lnet/minecraft/client/gui/screens/inventory/StructureBlockEditScreen;addWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;")
 	@Definition(id = "posZEdit", field = "Lnet/minecraft/client/gui/screens/inventory/StructureBlockEditScreen;posZEdit:Lnet/minecraft/client/gui/components/EditBox;")
 	@Expression("this.addWidget(this.posZEdit)")
-	@Inject(method = "init", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "init", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	void init_posWEdit(CallbackInfo ci) {
 		this.posWEdit = this.addWEdit(
 			this.posXEdit, this.posYEdit, this.posZEdit,
@@ -72,7 +84,10 @@ abstract class StructureBlockEditScreenMixin extends Screen {
 	@Definition(id = "addWidget", method = "Lnet/minecraft/client/gui/screens/inventory/StructureBlockEditScreen;addWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;")
 	@Definition(id = "sizeZEdit", field = "Lnet/minecraft/client/gui/screens/inventory/StructureBlockEditScreen;sizeZEdit:Lnet/minecraft/client/gui/components/EditBox;")
 	@Expression("this.addWidget(this.sizeZEdit)")
-	@Inject(method = "init", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "init", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	void init_sizeWEdit(CallbackInfo ci) {
 		this.sizeWEdit = this.addWEdit(
 			this.sizeXEdit, this.sizeYEdit, this.sizeZEdit,
@@ -127,13 +142,19 @@ abstract class StructureBlockEditScreenMixin extends Screen {
 
 	@Definition(id = "posZEdit", field = "Lnet/minecraft/client/gui/screens/inventory/StructureBlockEditScreen;posZEdit:Lnet/minecraft/client/gui/components/EditBox;")
 	@Expression("this.posZEdit.?(?)")
-	@Inject(method = "extractRenderState", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "extractRenderState", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	void extractRenderState_posW(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		this.posWEdit.extractRenderState(graphics);
 	}
 	@Definition(id = "sizeZEdit", field = "Lnet/minecraft/client/gui/screens/inventory/StructureBlockEditScreen;sizeZEdit:Lnet/minecraft/client/gui/components/EditBox;")
 	@Expression("this.sizeZEdit.?(?)")
-	@Inject(method = "extractRenderState", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+	@Inject(method = "extractRenderState", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		shift = At.Shift.AFTER
+	))
 	void extractRenderState_sizeW(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		this.sizeWEdit.extractRenderState(graphics);
 	}

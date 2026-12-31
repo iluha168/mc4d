@@ -16,11 +16,19 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(SimpleVerticalParticle.class)
 abstract class SimpleVerticalParticleMixin extends SingleQuadParticleMixin {
 	// Proxy yd as this.y, and stash for later. this.y is vacant during construction because of ParticleMixin.
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/SimpleVerticalParticle;yd:D", opcode = Opcodes.PUTFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/SimpleVerticalParticle;yd:D",
+		opcode = Opcodes.PUTFIELD
+	))
 	void init_postpone_yd_write(SimpleVerticalParticle instance, double value) {
 		this.y = value;
 	}
-	@Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/particle/SimpleVerticalParticle;yd:D", opcode = Opcodes.GETFIELD))
+	@Redirect(method = "<init>", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/client/particle/SimpleVerticalParticle;yd:D",
+		opcode = Opcodes.GETFIELD
+	))
 	double init_postpone_yd_read(SimpleVerticalParticle instance) {
 		return this.y;
 	}

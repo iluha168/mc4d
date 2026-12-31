@@ -13,14 +13,28 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RenderSectionRegion.class)
 class RenderSectionRegionMixin implements RenderSectionRegion4 {
-	@Shadow @Final private int minSectionX;
-	@Shadow @Final private int minSectionY;
-	@Shadow @Final private int minSectionZ;
-	@Shadow @Final private SectionCopy[] sections;
+	@Shadow
+	@Final
+	private int minSectionX;
 
-	@Unique private int minSectionW;
-	@Unique private boolean minSectionWNotSet;
-	@Unique private @Nullable RenderRangeW renderRangeW;
+	@Shadow
+	@Final
+	private int minSectionY;
+
+	@Shadow
+	@Final
+	private int minSectionZ;
+
+	@Shadow
+	@Final
+	private SectionCopy[] sections;
+
+	@Unique
+	private int minSectionW;
+	@Unique
+	private boolean minSectionWNotSet;
+	@Unique
+	private @Nullable RenderRangeW renderRangeW;
 
 	@Override
 	public int minSectionW() {

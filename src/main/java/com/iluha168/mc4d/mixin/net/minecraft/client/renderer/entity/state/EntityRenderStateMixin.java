@@ -15,8 +15,10 @@ import java.util.Locale;
 
 @Mixin(EntityRenderState.class)
 class EntityRenderStateMixin implements EntityRenderState4 {
-	@Unique	private double w;
-	@Unique public boolean wNotSet;
+	@Unique
+	private double w;
+	@Unique
+	public boolean wNotSet;
 
 	@Inject(method = "<init>", at = @At("TAIL"))
 	void init(CallbackInfo ci) {

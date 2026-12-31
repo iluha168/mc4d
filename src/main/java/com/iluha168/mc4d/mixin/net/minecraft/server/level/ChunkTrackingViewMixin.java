@@ -33,7 +33,6 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 		public boolean contains(int chunkX, int chunkZ, boolean includeNeighbors) {
 			throw Err4.arguments2("ChunkTrackingView#contains(ChunkPos)");
 		}
-
 		@Override
 		public boolean contains(int chunkX, int chunkZ, int chunkW, boolean includeNeighbors) {
 			return false;

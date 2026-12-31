@@ -24,9 +24,11 @@ abstract class FallingParticleMixin extends SingleQuadParticleMixin {
 	@Final
 	private float windBig;
 
-	@Unique private double waFlowScale;
+	@Unique
+	private double waFlowScale;
 	// Normal perpendicular vectors U and V that define the random leaves spin plane.
-	@Unique private double spinUx, spinUz, spinUw, spinVz, spinVw; // Vx == 0
+	@Unique
+	private double spinUx, spinUz, spinUw, spinVz, spinVw; // Vx == 0
 
 	@ModifyExpressionValue(method = "<init>", at = @At(
 		value = "INVOKE",
@@ -125,7 +127,10 @@ abstract class FallingParticleMixin extends SingleQuadParticleMixin {
 	}
 	@Definition(id = "friction", field = "Lnet/minecraft/client/particle/FallingParticle;friction:F")
 	@Expression("this.friction")
-	@Inject(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@Inject(method = "tick", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	void tick_friction(CallbackInfo ci) {
 		this.wd *= this.friction;
 	}

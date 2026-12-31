@@ -54,6 +54,7 @@ abstract class AbstractInterpolationHandlerMixin implements AbstractInterpolatio
 		);
 		return true;
 	}
+
 	@Overwrite
 	@Deprecated
 	protected void interpolateTo(PositionPath position, float yRot, float xRot) {

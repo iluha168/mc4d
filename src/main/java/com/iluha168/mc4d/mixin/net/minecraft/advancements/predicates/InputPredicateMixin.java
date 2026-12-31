@@ -24,8 +24,10 @@ class InputPredicateMixin implements InputPredicate4 {
 	@Shadow
 	protected abstract boolean matches(Optional<Boolean> match, boolean value);
 
-	@Unique	private Optional<Boolean> ana;
-	@Unique private Optional<Boolean> kata;
+	@Unique
+	private Optional<Boolean> ana;
+	@Unique
+	private Optional<Boolean> kata;
 
 	@Override
 	public Optional<Boolean> ana() {

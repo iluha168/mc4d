@@ -20,7 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FlyStraightTowardsParticle.class)
 abstract class FlyStraightTowardsParticleMixin extends SingleQuadParticleMixin {
-	@Unique private double wStart;
+	@Unique
+	private double wStart;
 
 	@Override
 	public void init_finish(double w, double xd, double yd, double zd, double wd) {

@@ -78,7 +78,6 @@ class DriedGhastBlockMixin {
 	void animateTick_whiteSmoke(Level instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, @Share("w") LocalDoubleRef w) {
 		instance.addParticle(particle, x, y, z, w.get(), xd, yd, zd, zd);
 	}
-
 	@Definition(id = "addParticle", method = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V")
 	@Definition(id = "HAPPY_VILLAGER", field = "Lnet/minecraft/core/particles/ParticleTypes;HAPPY_VILLAGER:Lnet/minecraft/core/particles/SimpleParticleType;")
 	@Expression("?.addParticle(HAPPY_VILLAGER, ?, ?, ?, ?, ?, ?)")

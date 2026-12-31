@@ -25,7 +25,9 @@ class PrepareSpawnTaskMixin {
 
 	@Mixin(targets = "net.minecraft.server.network.config.PrepareSpawnTask$Ready")
 	static class ReadyMixin {
-		@Shadow @Final private Vec2 spawnAngle;
+		@Shadow
+		@Final
+		private Vec2 spawnAngle;
 
 		@Redirect(method = "spawn", at = @At(
 			value = "INVOKE",

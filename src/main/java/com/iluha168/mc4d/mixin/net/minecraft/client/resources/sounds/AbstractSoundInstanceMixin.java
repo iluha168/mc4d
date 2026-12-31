@@ -14,8 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractSoundInstance.class)
 class AbstractSoundInstanceMixin implements SoundInstance4 {
-	@Unique protected double w;
-	@Unique protected boolean wNotSet;
+	@Unique
+	protected double w;
+	@Unique
+	protected boolean wNotSet;
 
 	@Override
 	public double getW() {

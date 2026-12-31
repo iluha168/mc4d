@@ -19,7 +19,8 @@ public interface SectionUpdateTracker4 {
 		 * Additional field to mark sections dirty when we cross boundaries of W-ranged models. Or entire blocks.
 		 * Stores the slice this section was last extracted for, before it is even compiled. If we (camera) are out of this slice, remesh.
 		 */
-		@Nullable default RenderRangeW renderRangeW() { throw Err4.unimplemented(); }
+		@Nullable
+		default RenderRangeW renderRangeW() { throw Err4.unimplemented(); }
 		default void setRenderRangeW(RenderRangeW renderRangeW) { throw Err4.unimplemented(); }
 	}
 }

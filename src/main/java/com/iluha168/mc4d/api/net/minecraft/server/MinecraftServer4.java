@@ -5,6 +5,7 @@ import org.jspecify.annotations.Nullable;
 
 public interface MinecraftServer4 {
 	interface ChunkLoadStatusView {
-		@Nullable ChunkStatus get(int x, int z, int w);
+		@Nullable
+		ChunkStatus get(int x, int z, int w);
 	}
 }

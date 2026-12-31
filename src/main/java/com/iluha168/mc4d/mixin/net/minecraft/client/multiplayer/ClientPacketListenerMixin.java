@@ -208,7 +208,8 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache;replaceWithPacketData(IILnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData;)Lnet/minecraft/world/level/chunk/LevelChunk;"
 	))
-	@Nullable LevelChunk handleLevelChunkWithLight(
+	@Nullable
+	LevelChunk handleLevelChunkWithLight(
 		ClientChunkCache chunkSource, int chunkX, int chunkZ, ClientboundLevelChunkPacketData chunkData,
 		@Share("w") LocalIntRef w,
 		@Local(argsOnly = true, name = "packet") ClientboundLevelChunkWithLightPacket packet

@@ -14,9 +14,12 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ServerboundAcceptTeleportationPacket.class)
 class ServerboundAcceptTeleportationPacketMixin implements ServerboundAcceptTeleportationPacket4 {
-	@Unique private double w = Double.NaN;
-	@Unique private float wRot = Float.NaN;
-	@Unique private float vRot = Float.NaN;
+	@Unique
+	private double w = Double.NaN;
+	@Unique
+	private float wRot = Float.NaN;
+	@Unique
+	private float vRot = Float.NaN;
 
 	@Override
 	public double w() {

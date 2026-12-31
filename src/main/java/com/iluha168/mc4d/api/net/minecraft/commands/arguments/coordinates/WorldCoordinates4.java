@@ -12,7 +12,8 @@ import org.jspecify.annotations.NonNull;
  * For rotation coordinates, the layout is x:xRot, y:yRot, z:wRot, w:vRot.
  */
 public interface WorldCoordinates4 extends Coordinates4 {
-	@NonNull default WorldCoordinate w() { throw Err4.unimplemented(); }
+	@NonNull
+	default WorldCoordinate w() { throw Err4.unimplemented(); }
 	@ApiStatus.Internal
 	default void setW(WorldCoordinate w) { throw Err4.unimplemented(); }
 }

@@ -9,7 +9,8 @@ import org.jspecify.annotations.Nullable;
 
 public interface ClientChunkCache4 extends ChunkSource4 {
 	default void replaceBiomes(int chunkX, int chunkZ, int chunkW, FriendlyByteBuf readBuffer) { throw Err4.unimplemented(); }
-	@Nullable default LevelChunk replaceWithPacketData(int chunkX, int chunkZ, int chunkW, ClientboundLevelChunkPacketData chunkData) { throw Err4.unimplemented(); }
+	@Nullable
+	default LevelChunk replaceWithPacketData(int chunkX, int chunkZ, int chunkW, ClientboundLevelChunkPacketData chunkData) { throw Err4.unimplemented(); }
 	default void updateViewCenter(int x, int z, int w) { throw Err4.unimplemented(); }
 
 	interface Storage {

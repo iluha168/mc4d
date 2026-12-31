@@ -72,7 +72,10 @@ abstract class SectionPosMixin implements SectionPos4 {
 	}
 
 	@Expression("? | ?")
-	@ModifyExpressionValue(method = "sectionRelativePos", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
+	@ModifyExpressionValue(method = "sectionRelativePos", at = @At(
+		value = "MIXINEXTRAS:EXPRESSION",
+		ordinal = 0
+	))
 	private static int sectionRelativePos(int original, @Local(argsOnly = true, name = "pos") BlockPos pos) {
 		final int w = SectionPos.sectionRelative(pos.getW());
 		return (w << SectionPos4.RELATIVE_W_SHIFT) | original;
