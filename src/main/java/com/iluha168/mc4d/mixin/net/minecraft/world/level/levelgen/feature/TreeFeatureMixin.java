@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.levelgen.feature;
 
-import com.iluha168.mc4d.api.net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.shapes.DiscreteVoxelShape4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -11,8 +10,6 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape;
@@ -71,13 +68,6 @@ class TreeFeatureMixin {
 	))
 	private static void place_fill(DiscreteVoxelShape instance, int x, int y, int z, @Share("w") LocalIntRef w) {
 		((DiscreteVoxelShape4) instance).fill(x, y, z, w.get());
-	}
-	@Redirect(method = "lambda$place$4", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;updateShapeAtEdge(Lnet/minecraft/world/level/LevelAccessor;ILnet/minecraft/world/phys/shapes/DiscreteVoxelShape;III)V"
-	))
-	private static void place_updateShapeAtEdge(LevelAccessor level, @Block.UpdateFlags int updateMode, DiscreteVoxelShape shape, int startX, int startY, int startZ, @Local(argsOnly = true, name = "bounds") BoundingBox bounds) {
-		StructureTemplate4.updateShapeAtEdge(level, updateMode, shape, startX, startY, startZ, bounds.minW());
 	}
 
 	@Redirect(method = "updateLeaves", at = @At(

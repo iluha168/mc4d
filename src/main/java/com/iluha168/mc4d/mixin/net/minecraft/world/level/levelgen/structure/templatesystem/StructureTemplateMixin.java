@@ -78,14 +78,6 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		return original.thenComparingInt(o -> o.pos().getW());
 	}
 
-	@Redirect(method = "fillEntityList", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 fillEntityList(double x, double y, double z, @Local(name = "entity") Entity entity, @Local(argsOnly = true, name = "minCorner") BlockPos minCorner) {
-		return new Vec4(x, y, z, entity.getW() - minCorner.getW());
-	}
-
 	@Expression("? >= 1")
 	@ModifyExpressionValue(method = "placeInWorld", at = @At(
 		value = "MIXINEXTRAS:EXPRESSION",
@@ -175,14 +167,6 @@ class StructureTemplateMixin implements StructureTemplate4 {
 		@Share("minW") LocalIntRef minW
 	) {
 		StructureTemplate4.updateShapeAtEdge(level, updateMode, shape4.get(), startX, startY, startZ, minW.get());
-	}
-
-	@Redirect(method = "updateShapeAtEdge(Lnet/minecraft/world/level/LevelAccessor;ILnet/minecraft/world/phys/shapes/DiscreteVoxelShape;Lnet/minecraft/core/BlockPos;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;updateShapeAtEdge(Lnet/minecraft/world/level/LevelAccessor;ILnet/minecraft/world/phys/shapes/DiscreteVoxelShape;III)V"
-	))
-	private static void updateShapeAtEdge_shortcut(LevelAccessor level, @Block.UpdateFlags int updateMode, DiscreteVoxelShape shape, int startX, int startY, int startZ, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		StructureTemplate4.updateShapeAtEdge(level, updateMode, shape, startX, startY, startZ, pos.getW());
 	}
 
 	@Overwrite

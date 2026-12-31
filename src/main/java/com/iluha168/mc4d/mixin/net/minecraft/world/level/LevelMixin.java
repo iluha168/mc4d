@@ -25,7 +25,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -232,16 +231,9 @@ public abstract class LevelMixin implements Level4 {
 
 	@Redirect(method = "getWorldBorderAdjustedRespawnData", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;containing(DDD)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos getWorldBorderAdjustedRespawnData_containing(double x, double y, double z, @Local(name = "worldBorder") WorldBorder worldBorder) {
-		return BlockPos4.containing(x, y, z, worldBorder.getCenterW());
-	}
-	@Redirect(method = "getWorldBorderAdjustedRespawnData", at = @At(
-		value = "INVOKE",
 		target = "Lnet/minecraft/world/level/storage/LevelData$RespawnData;of(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;FF)Lnet/minecraft/world/level/storage/LevelData$RespawnData;"
 	))
-	LevelData.RespawnData getWorldBorderAdjustedRespawnData_of(
+	LevelData.RespawnData getWorldBorderAdjustedRespawnData(
 		ResourceKey<Level> dimension, BlockPos pos, float yaw, float pitch,
 		@Local(argsOnly = true, name = "respawnData") LevelData.RespawnData respawnData
 	) {

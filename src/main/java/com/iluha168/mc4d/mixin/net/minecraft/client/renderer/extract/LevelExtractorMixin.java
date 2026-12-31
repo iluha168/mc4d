@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer.extract;
 
 import com.iluha168.mc4d.api.net.minecraft.client.renderer.extract.LevelExtractor4;
-import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.iluha168.mc4d.util.client.RenderRangeW;
@@ -25,7 +24,6 @@ import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
@@ -157,17 +155,6 @@ class LevelExtractorMixin implements LevelExtractor4 {
 	BlockBreakingRenderState extractBlockDestroyAnimation_cameraW(BlockBreakingRenderState state, @Local(name = "cameraPos") Vec3 cameraPos) {
 		state.setCameraW(((Vec4) cameraPos).w);
 		return state;
-	}
-
-	@Redirect(method = "getViewBlockingStateAndPos", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/phys/AABB;move(DDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB getViewBlockingStateAndPos(
-		AABB nearPlaneBounds, double xa, double ya, double za,
-		@Local(argsOnly = true, name = "frustum") Frustum frustum
-	) {
-		return ((AABB4) nearPlaneBounds).move(xa, ya, za, frustum.getCamW());
 	}
 
 	@Redirect(method = "setBlockDirty(Lnet/minecraft/core/BlockPos;Z)V", at = @At(

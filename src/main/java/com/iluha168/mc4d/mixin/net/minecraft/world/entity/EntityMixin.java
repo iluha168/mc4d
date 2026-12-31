@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.entity;
 
-import com.iluha168.mc4d.api.net.minecraft.CrashReportUtil4;
 import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.core.PositionAndRotation4;
@@ -40,7 +39,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityInLevelCallback;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -663,14 +661,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		throw Err4.rotation("Entity4#getInputVector");
 	}
 
-	@Redirect(method = "getLightLevelDependentMagicValue", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/Level;hasChunkAt(II)Z"
-	))
-	boolean getLightLevelDependentMagicValue_hasChunkAt(Level level, int x, int z) {
-		return level.hasChunk(x, z, this.getBlockW());
-	}
-
 	@Overwrite
 	@Deprecated
 	public void absSnapTo(double x, double y, double z, float yRot, float xRot) {
@@ -1047,20 +1037,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.setWRot(rot4.w);
 		this.setVRot(rot4.v);
 	}
-	@Redirect(method = "load", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;setYHeadRot(F)V"
-	))
-	void load_setYHeadRot(Entity instance, float yHeadRot) {
-		instance.setYHeadRot(yHeadRot, this.getWRot());
-	}
-	@Redirect(method = "load", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;setYBodyRot(F)V"
-	))
-	void load_setYBodyRot(Entity instance, float yBodyRot) {
-		instance.setYBodyRot(yBodyRot, this.getWRot());
-	}
 
 	// TODO positionRider
 	// TODO getVehicleAttachmentPoint
@@ -1308,13 +1284,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	String fillCrashReportCategory_exactLocation(String original) {
 		return original + String.format(Locale.ROOT, ", %.2f", this.getW());
 	}
-	@Redirect(method = "fillCrashReportCategory", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/CrashReportUtil;formatLocation(Lnet/minecraft/world/level/LevelHeightAccessor;III)Ljava/lang/String;"
-	))
-	String fillCrashReportCategory_blockLocation(LevelHeightAccessor levelHeightAccessor, int x, int y, int z) {
-		return CrashReportUtil4.formatLocation(levelHeightAccessor, x, y, z, Mth.floor(this.getW()));
-	}
 	@Expression("?.?('Entity\\'s Momentum', @(?))")
 	@ModifyExpressionValue(method = "fillCrashReportCategory", at = @At("MIXINEXTRAS:EXPRESSION"))
 	String fillCrashReportCategory_momentum(String original, @Local(name = "movement") Vec3 movement) {
@@ -1364,14 +1333,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 	@Override
 	public void teleportRelative(double dx, double dy, double dz, double dw) {
 		this.teleportTo(this.getX() + dx, this.getY() + dy, this.getZ() + dz, this.getW() + dw);
-	}
-
-	@Redirect(method = "getDirection", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/Direction;fromYRot(D)Lnet/minecraft/core/Direction;"
-	))
-	Direction getDirection(double yRot) {
-		return Direction4.fromYRotWRot(this.getYRot(), this.getWRot());
 	}
 
 	// TODO rotate

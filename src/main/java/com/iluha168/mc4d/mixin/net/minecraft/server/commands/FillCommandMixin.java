@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.server.commands;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -10,7 +9,6 @@ import net.minecraft.server.commands.FillCommand;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(FillCommand.class)
 class FillCommandMixin {
@@ -19,16 +17,6 @@ class FillCommandMixin {
 	@ModifyExpressionValue(method = "fillBlocks", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private static long fillBlocks_area(long original, @Local(argsOnly = true, name = "region") BoundingBox region) {
 		return original * region.getWSpan();
-	}
-	@Redirect(method = "fillBlocks", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;betweenClosed(IIIIII)Ljava/lang/Iterable;"
-	))
-	private static Iterable<BlockPos> fillBlocks_betweenClosed(
-		int minX, int minY, int minZ, int maxX, int maxY, int maxZ,
-		@Local(argsOnly = true, name = "region") BoundingBox region
-	) {
-		return BlockPos4.betweenClosed(minX, minY, minZ, region.minW(), maxX, maxY, maxZ, region.maxW());
 	}
 
 	@Mixin(targets = "net.minecraft.server.commands.FillCommand$Mode")

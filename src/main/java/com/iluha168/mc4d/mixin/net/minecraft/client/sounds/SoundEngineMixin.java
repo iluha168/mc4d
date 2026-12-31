@@ -1,7 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.sounds;
 
 import com.iluha168.mc4d.api.com.mojang.blaze3d.audio.Channel4;
-import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SoundInstance4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -60,7 +59,7 @@ abstract class SoundEngineMixin {
 		Sound sound = instance.getSound();
 		Vec3 listenerPos3 = this.listener.getTransform().position();
 		if (!(listenerPos3 instanceof Vec4 listenerPos4)) throw Err4.field4missing("ListenerTransform#position#w");
-		final double dwAbs = Math.abs(((SoundInstance4) instance).getW() - listenerPos4.w);
+		final double dwAbs = Math.abs(instance.getW() - listenerPos4.w);
 
 		// Copies volume logic from vanilla `playWithoutEvent` method
 		final float instanceVolume = instance.getVolume();
@@ -88,7 +87,7 @@ abstract class SoundEngineMixin {
 			});
 		} else {
 			// Restores mono mode - this is a partial copy of vanilla `playWithoutEvent`
-			Vec4 position = new Vec4(instance.getX(), instance.getY(), instance.getZ(), ((SoundInstance4) instance).getW());
+			Vec4 position = new Vec4(instance.getX(), instance.getY(), instance.getZ(), instance.getW());
 			handle.execute(channel -> {
 				if (channel.setStereoMode(false)) {
 					channel.setVolume(volume);

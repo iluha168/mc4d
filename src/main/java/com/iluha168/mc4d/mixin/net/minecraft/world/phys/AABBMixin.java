@@ -12,7 +12,6 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -28,17 +27,6 @@ public class AABBMixin {
 	@Inject(method = "<init>(Lnet/minecraft/core/BlockPos;)V", at = @At("HEAD"))
 	private static void init_blockPos(BlockPos pos, CallbackInfo ci) {
 		throw Err4.return3("AABB4#new");
-	}
-
-	@Redirect(method = "of", at = @At(
-		value = "NEW",
-		target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
-	))
-	private static AABB of(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, @Local(argsOnly = true, name = "box") BoundingBox box) {
-		return new AABB4(
-			minX, minY, minZ, box.minW(),
-			maxX, maxY, maxZ, box.maxW() + 1
-		);
 	}
 
 	@WrapMethod(method = "unitCubeFromLowerCorner")

@@ -181,14 +181,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		level.playSound(except, x, y, z, this.getW(), sound, source);
 	}
 
-	@Redirect(method = "blockedByItem", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDDLnet/minecraft/world/damagesource/DamageSource;F)V"
-	))
-	void blockedByItem(LivingEntity instance, double power, double xd, double zd, DamageSource source, float damage, @Local(argsOnly = true, name = "defender") LivingEntity defender) {
-		instance.knockback(power, xd, zd, defender.getW() - this.getW(), source, damage);
-	}
-
 	@Overwrite
 	@Deprecated
 	public void knockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
@@ -229,14 +221,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 
 	// TODO indicateDamage when 4D renderer
 	// TODO getHurtDir when 4D renderer
-
-	@Redirect(method = "isLookingAtMe", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 isLookingAtMe(double x, double y, double z, @Local(argsOnly = true, name = "target") LivingEntity target) {
-		return new Vec4(x, y, z, this.getW() - target.getW());
-	}
 
 	@Redirect(method = "playBlockFallSound", at = @At(
 		value = "NEW",

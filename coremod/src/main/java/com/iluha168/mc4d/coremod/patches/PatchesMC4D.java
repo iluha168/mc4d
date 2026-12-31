@@ -2,36 +2,44 @@ package com.iluha168.mc4d.coremod.patches;
 
 import com.iluha168.mc4d.coremod.expression.Expression;
 import com.iluha168.mc4d.coremod.expression.Redirect;
+import com.iluha168.mc4d.coremod.util.BytecodeReader;
+import com.iluha168.mc4d.coremod.util.InsnHelpers;
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.MethodInsnNode;
 
+import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
+import java.util.function.BiFunction;
 
 import static com.iluha168.mc4d.coremod.expression.ExpressionBuilder.*;
 
 public class PatchesMC4D {
-	private static final String API = "com/iluha168/mc4d/api/net/minecraft/";
-	private static final String API_Vec4 = API + "world/phys/Vec4";
-	private static final String API_AABB4 = API + "world/phys/AABB4";
-	private static final String API_Vec4i = API + "core/Vec4i";
-	private static final String API_Direction4 = API + "core/Direction4";
-	private static final String API_BlockPos4 = API + "core/BlockPos4";
-	private static final String API_SectionPos4 = API + "core/SectionPos4";
-	private static final String API_ChunkPos4 = API + "world/level/ChunkPos4";
-	private static final String API_Containers4 = API + "world/Containers4";
-	private static final String API_Shapes4 = API + "world/phys/shapes/Shapes4";
-	private static final String API_ClientboundSoundPacket4 = API + "network/protocol/game/ClientboundSoundPacket4";
-	private static final String API_ColorResolver4 = API + "world/level/ColorResolver4";
-	private static final String API_Particle4 = API + "client/particle/Particle4";
-	private static final String API_SoundInstance4 = API + "client/resources/sounds/SoundInstance4";
-	private static final String API_Block4 = API + "world/level/block/Block4";
-	private static final String API_ItemEntity4 = API + "world/entity/item/ItemEntity4";
-	private static final String API_Mth4 = API + "util/Mth4";
-	private static final String API_CrashReportUtil4 = API + "CrashReportUtil4";
-	private static final String API_RespawnData4 = API + "world/level/storage/LevelData4$RespawnData";
-	private static final String API_BlockUtil4 = API + "util/BlockUtil4";
-	private static final String API_ChunkSource4 = API + "world/level/chunk/ChunkSource4";
+	private static final String API = "com/iluha168/mc4d/api/";
+	private static final String API_MC = API + "net/minecraft/";
+	private static final String API_Vec4 = API_MC + "world/phys/Vec4";
+	private static final String API_AABB4 = API_MC + "world/phys/AABB4";
+	private static final String API_Vec4i = API_MC + "core/Vec4i";
+	private static final String API_Cursor4D = API_MC + "core/Cursor4D";
+	private static final String API_Direction4 = API_MC + "core/Direction4";
+	private static final String API_BlockPos4 = API_MC + "core/BlockPos4";
+	private static final String API_SectionPos4 = API_MC + "core/SectionPos4";
+	private static final String API_ChunkPos4 = API_MC + "world/level/ChunkPos4";
+	private static final String API_Containers4 = API_MC + "world/Containers4";
+	private static final String API_Shapes4 = API_MC + "world/phys/shapes/Shapes4";
+	private static final String API_ColorResolver4 = API_MC + "world/level/ColorResolver4";
+	private static final String API_Particle4 = API_MC + "client/particle/Particle4";
+	private static final String API_Block4 = API_MC + "world/level/block/Block4";
+	private static final String API_ItemEntity4 = API_MC + "world/entity/item/ItemEntity4";
+	private static final String API_Mth4 = API_MC + "util/Mth4";
+	private static final String API_CrashReportUtil4 = API_MC + "CrashReportUtil4";
+	private static final String API_RespawnData4 = API_MC + "world/level/storage/LevelData4$RespawnData";
+	private static final String API_BlockUtil4 = API_MC + "util/BlockUtil4";
+	private static final String API_ChunkSource4 = API_MC + "world/level/chunk/ChunkSource4";
+	private static final String API_BiomeResolver4 = API_MC + "world/level/biome/BiomeResolver4";
+	private static final String API_StructureTemplate4 = API_MC + "world/level/levelgen/structure/templatesystem/StructureTemplate4";
 
 	private static Expression optional_offset_int_to_double(Expression offset) {
 		return or(
@@ -41,77 +49,8 @@ public class PatchesMC4D {
 		);
 	}
 
-	private static Expression Vec3i_getX(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Vec3i", "getX", "()I"));
-	}
-	private static Expression Vec3i_getZ(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Vec3i", "getZ", "()I"));
-	}
-	private static Expression Vec3i_getW(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Vec3i", "getW", "()I"));
-	}
-
-	private static Expression ChunkPos_x(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/ChunkPos", "x", "()I"));
-	}
-	private static Expression ChunkPos_z(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/ChunkPos", "z", "()I"));
-	}
-	private static Expression ChunkPos_w(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/ChunkPos", "w", "()I"));
-	}
-
-	private static Expression ChunkPos_getRegionX(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/ChunkPos", "getRegionX", "()I"));
-	}
-	private static Expression ChunkPos_getRegionZ(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/ChunkPos", "getRegionZ", "()I"));
-	}
-	private static Expression ChunkPos_getRegionW(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/ChunkPos", "getRegionW", "()I"));
-	}
-
-	private static Expression SectionPos_x(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/SectionPos", "x", "()I"));
-	}
-	private static Expression SectionPos_z(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/SectionPos", "z", "()I"));
-	}
-	private static Expression SectionPos_w(Expression pos) {
-		return sequence(pos, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/SectionPos", "w", "()I"));
-	}
-
-	private static Expression SectionPos_x_unpack(Expression node) {
-		return sequence(node, invoke(Opcodes.INVOKESTATIC, "net/minecraft/core/SectionPos", "x", "(J)I"));
-	}
-	private static Expression SectionPos_z_unpack(Expression node) {
-		return sequence(node, invoke(Opcodes.INVOKESTATIC, "net/minecraft/core/SectionPos", "z", "(J)I"));
-	}
-	private static Expression SectionPos4_w_unpack(Expression node) {
-		return sequence(node, invoke(Opcodes.INVOKESTATIC, API_SectionPos4, "w", "(J)I", true));
-	}
 	private static Expression SectionPos_blockToSectionCoord(Expression coord) {
 		return sequence(coord, invoke(Opcodes.INVOKESTATIC, "net/minecraft/core/SectionPos", "blockToSectionCoord", "(I)I"));
-	}
-
-	private static Expression BlockPos_getX_unpack(Expression node) {
-		return sequence(node, invoke(Opcodes.INVOKESTATIC, "net/minecraft/core/BlockPos", "getX", "(J)I"));
-	}
-	private static Expression BlockPos_getZ_unpack(Expression node) {
-		return sequence(node, invoke(Opcodes.INVOKESTATIC, "net/minecraft/core/BlockPos", "getZ", "(J)I"));
-	}
-	private static Expression BlockPos4_getW_unpack(Expression node) {
-		return sequence(node, invoke(Opcodes.INVOKESTATIC, API_BlockPos4, "getW", "(J)I", true));
-	}
-
-	private static Expression Entity_getX(Expression entity) {
-		return sequence(entity, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "getX", "()D"));
-	}
-	private static Expression Entity_getZ(Expression entity) {
-		return sequence(entity, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "getZ", "()D"));
-	}
-	private static Expression Entity_getW(Expression entity) {
-		return sequence(entity, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "getW", "()D"));
 	}
 
 	private static Expression Vec3_x(Expression pos) {
@@ -161,19 +100,6 @@ public class PatchesMC4D {
 		return sequence(box, cast(API_AABB4), getField(API_AABB4, "maxW", "D"));
 	}
 
-	private static Expression ClientboundSoundPacket_getX(Expression packet) {
-		return sequence(packet, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/network/protocol/game/ClientboundSoundPacket", "getX", "()D"));
-	}
-	private static Expression ClientboundSoundPacket_getY(Expression packet) {
-		return sequence(packet, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/network/protocol/game/ClientboundSoundPacket", "getY", "()D"));
-	}
-	private static Expression ClientboundSoundPacket_getZ(Expression packet) {
-		return sequence(packet, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/network/protocol/game/ClientboundSoundPacket", "getZ", "()D"));
-	}
-	private static Expression ClientboundSoundPacket4_getW(Expression packet) {
-		return sequence(packet, invoke(Opcodes.INVOKEINTERFACE, API_ClientboundSoundPacket4, "getW", "()D"));
-	}
-
 	private static Expression Particle_x(Expression particle) {
 		return sequence(particle, getField("net/minecraft/client/particle/Particle", "x", "D"));
 	}
@@ -187,16 +113,6 @@ public class PatchesMC4D {
 		return sequence(particle, invoke(Opcodes.INVOKEINTERFACE, API_Particle4, "w", "()D"));
 	}
 
-	private static Expression Direction_getStepX(Expression direction) {
-		return sequence(direction, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Direction", "getStepX", "()I"));
-	}
-	private static Expression Direction_getStepZ(Expression direction) {
-		return sequence(direction, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Direction", "getStepZ", "()I"));
-	}
-	private static Expression Direction4_getStepW(Expression direction) {
-		return sequence(direction, invoke(Opcodes.INVOKEINTERFACE, API_Direction4, "getStepW", "()I"));
-	}
-
 	private static Expression RandomSource_nextInt(Expression random, Expression bound) {
 		return sequence(random, bound, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextInt", "(I)I"));
 	}
@@ -208,16 +124,6 @@ public class PatchesMC4D {
 	}
 	private static Expression RandomSource_nextGaussian(Expression random) {
 		return sequence(random, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/util/RandomSource", "nextGaussian", "()D"));
-	}
-
-	private static Expression ChunkPos_getX_unpack(Expression it) {
-		return sequence(it, invoke(Opcodes.INVOKESTATIC, "net/minecraft/world/level/ChunkPos", "getX", "(J)I"));
-	}
-	private static Expression ChunkPos_getZ_unpack(Expression it) {
-		return sequence(it, invoke(Opcodes.INVOKESTATIC, "net/minecraft/world/level/ChunkPos", "getZ", "(J)I"));
-	}
-	private static Expression ChunkPos4_getW_unpack(Expression it) {
-		return sequence(it, invoke(Opcodes.INVOKESTATIC, API_ChunkPos4, "getW", "(J)I", true));
 	}
 
 	private static Expression SectionPos_sectionRelative(Expression it) {
@@ -253,26 +159,31 @@ public class PatchesMC4D {
 		return sequence(it, invoke(Opcodes.INVOKEINTERFACE, API_Particle4, "wd", "()D"));
 	}
 
-	private static Expression SoundInstance_getX(Expression it) {
-		return sequence(it, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/client/resources/sounds/SoundInstance", "getX", "()D"));
+	private static Expression Cursor3D_nextX(Expression it) {
+		return sequence(it, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Cursor3D", "nextX", "()I"));
 	}
-	private static Expression SoundInstance_getY(Expression it) {
-		return sequence(it, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/client/resources/sounds/SoundInstance", "getY", "()D"));
+	private static Expression Cursor3D_nextZ(Expression it) {
+		return sequence(it, invoke(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/Cursor3D", "nextZ", "()I"));
 	}
-	private static Expression SoundInstance_getZ(Expression it) {
-		return sequence(it, invoke(Opcodes.INVOKEINTERFACE, "net/minecraft/client/resources/sounds/SoundInstance", "getZ", "()D"));
-	}
-	private static Expression SoundInstance4_getW(Expression it) {
-		return sequence(it, invoke(Opcodes.INVOKEINTERFACE, API_SoundInstance4, "getW", "()D"));
+	private static Expression Cursor4D_nextW(Expression it) {
+		return sequence(it, cast(API_Cursor4D), invoke(Opcodes.INVOKEVIRTUAL, API_Cursor4D, "nextW", "()I"));
 	}
 
 	/** x, any Y, z */
 	private static Expression anyY(Expression x, Expression z, Expression w) {
 		return sequence(x, argument(), z, insert(w));
 	}
+	/** x, any Y, z, but one expression, which must match for both. */
+	private static Expression anyY(Expression xzw) {
+		return anyY(xzw, xzw, xzw);
+	}
 	/** x, z */
 	private static Expression horizontal(Expression x, Expression z, Expression w) {
 		return sequence(x, z, insert(w));
+	}
+	/** x, z, but one expression, which must match for both. */
+	private static Expression horizontal(Expression xzw) {
+		return horizontal(xzw, xzw, xzw);
 	}
 
 	/** Arguments that should be added without a doubt, always, everywhere. */
@@ -290,6 +201,9 @@ public class PatchesMC4D {
 	/** Adds wRot, vRot. */
 	private static final Expression ROTATION_PATTERNS;
 
+	/** Adds wRot to a lone yRot. */
+	private static final Expression HEADING_PATTERNS;
+
 	static {
 		// These anchors must match the same bytecode in any variant.
 		final Expression anchor1 = anchor();
@@ -297,9 +211,11 @@ public class PatchesMC4D {
 		final Expression anchor3 = anchor();
 		final Expression anchorC1 = anchorConstant();
 		final Expression anchorC2 = anchorConstant();
+		final Expression callXZW1 = sequence(anchor1, invokeXZW());
+		final Expression callXZW2 = sequence(anchor2, invokeXZW());
 
 		final Expression intToDoubleOptional = optional(opcodeCastIntToDouble);
-		final Expression directionScale = optional(sequence(anchorC1, opcodeMulInt));
+		final Expression floatToDoubleOptional = optional(opcodeCastFloatToDouble);
 		final Expression nextIntOffset = sequence(RandomSource_nextInt(anchor1, anchorC1), anchorC2, or(opcodeAddInt, opcodeSubInt));
 		final Expression nextIntDifference = sequence(RandomSource_nextInt(anchor1, anchorC1), RandomSource_nextInt(anchor1, anchorC1), opcodeSubInt);
 		final Expression nextDouble = RandomSource_nextDouble(anchor1);
@@ -337,97 +253,44 @@ public class PatchesMC4D {
 			nextFloatScaled, // random.nextFloat() */ scale +- offset
 			nextGaussianScaled // random.nextGaussian() [*/ scale]
 		);
-		final Expression blockPosOffset = or(
+		final Expression callOffset = or(
 			sequence(opcodeCastIntToDouble, RandomSource_nextDouble(anchor2), opcodeAddDouble), // (double)? + random.nextDouble()
 			optional_offset_int_to_double(anchorC1), // (double)? [+- constant]
-			opcodeNegInt, // -?,
+			sequence(anchor3, or(opcodeAddInt, opcodeSubInt), intToDoubleOptional), // [(double)] (? +- variable)
+			sequence(opcodeNegInt, intToDoubleOptional), // [(double)] -?
+			sequence(anchorC1, or(opcodeAddDouble, opcodeSubDouble)), // ? +- constant
 			NOOP
 		);
 
 		ALWAYS_4D_PATTERNS = or(
-			// +-pos.getX() [+- offset], any Y, +-pos.getZ() [+- offset]
-			anyY(
-				sequence(Vec3i_getX(anchor1), blockPosOffset),
-				sequence(Vec3i_getZ(anchor1), blockPosOffset),
-				sequence(Vec3i_getW(anchor1), blockPosOffset)
-			),
-			// pos.getX() + direction.getStepX() [* scale], any Y, pos.getZ() + direction.getStepZ() [* scale]
-			anyY(
-				sequence(Vec3i_getX(anchor1), Direction_getStepX(anchor2), intScaleOptional, opcodeAddInt),
-				sequence(Vec3i_getZ(anchor1), Direction_getStepZ(anchor2), intScaleOptional, opcodeAddInt),
-				sequence(Vec3i_getW(anchor1), Direction4_getStepW(anchor2), intScaleOptional, opcodeAddInt)
-			),
-			// pos.getX() + offset.getX(), any Y, pos.getZ() + offset.getZ()
-			anyY(
-				sequence(Vec3i_getX(anchor1), Vec3i_getX(anchor2), opcodeAddInt),
-				sequence(Vec3i_getZ(anchor1), Vec3i_getZ(anchor2), opcodeAddInt),
-				sequence(Vec3i_getW(anchor1), Vec3i_getW(anchor2), opcodeAddInt)
-			),
-			// pos.getX() * scale, any Y, pos.getZ() * scale
-			anyY(
-				sequence(Vec3i_getX(anchor1), intScale),
-				sequence(Vec3i_getZ(anchor1), intScale),
-				sequence(Vec3i_getW(anchor1), intScale)
-			),
-			// pos.getX() + center + direction.getStepX() * scale, any Y, pos.getZ() + center + direction.getStepZ() * scale
-			anyY(
-				sequence(Vec3i_getX(anchor1), blockCenter, Direction_getStepX(anchor2), faceOffset),
-				sequence(Vec3i_getZ(anchor1), blockCenter, Direction_getStepZ(anchor2), faceOffset),
-				sequence(Vec3i_getW(anchor1), blockCenter, Direction4_getStepW(anchor2), faceOffset)
-			),
+			// cursor.nextX(), any Y, cursor.nextZ()
+			anyY(Cursor3D_nextX(anchor1), Cursor3D_nextZ(anchor1), Cursor4D_nextW(anchor1)),
+			// +-it.getX() [+- offset], any Y, +-it.getZ() [+- offset]
+			anyY(sequence(callXZW1, callOffset)),
+			// it.getX() * scale, any Y, it.getZ() * scale
+			anyY(sequence(callXZW1, intScale)),
+			// Mth.floor(it.getX()), any Y, Mth.floor(it.getZ())
+			anyY(Mth_floor(callXZW1)),
+			// SectionPos.blockToSectionCoord(it.getX()), any Y, SectionPos.blockToSectionCoord(it.getZ())
+			anyY(SectionPos_blockToSectionCoord(callXZW1)),
+			// SectionPos.sectionRelative(?.getX()), any Y, SectionPos.sectionRelative(?.getZ())
+			anyY(SectionPos_sectionRelative(callXZW1)),
+			// it.getX() + other.getX() [* scale], any Y, it.getZ() + other.getZ() [* scale]
+			anyY(sequence(callXZW1, callXZW2, intScaleOptional, opcodeAddInt)),
+			// it.getX() + center + other.getX() * scale, any Y, it.getZ() + center + other.getZ() * scale
+			anyY(sequence(callXZW1, blockCenter, callXZW2, faceOffset)),
 			// Mth.floor(pos.x) + offset, any Y, Mth.floor(pos.z) + offset
 			anyY(
 				sequence(Mth_floor(Vec3_x(anchor1)), blockCenter),
 				sequence(Mth_floor(Vec3_z(anchor1)), blockCenter),
 				sequence(Mth_floor(Vec4_w(anchor1)), blockCenter)
 			),
-			// direction.getStepX() * scale, any Y, direction.getStepZ() * scale
-			sequence(
-				Direction_getStepX(anchor1), directionScale,
-				argument(),
-				Direction_getStepZ(anchor1), directionScale,
-				insert(Direction4_getStepW(anchor1), directionScale)
-			),
-			// chunkPos.x(), any Y, chunkPos.z()
-			anyY(ChunkPos_x(anchor1), ChunkPos_z(anchor1), ChunkPos_w(anchor1)),
-			// sectionPos.x(), any Y, sectionPos.z()
-			anyY(SectionPos_x(anchor1), SectionPos_z(anchor1), SectionPos_w(anchor1)),
-			// SectionPos.x(node), any Y, SectionPos.z(node)
-			anyY(SectionPos_x_unpack(anchor1), SectionPos_z_unpack(anchor1), SectionPos4_w_unpack(anchor1)),
-			// SectionPos.blockToSectionCoord(pos.getX()), any Y, SectionPos.blockToSectionCoord(pos.getZ())
-			anyY(
-				SectionPos_blockToSectionCoord(Vec3i_getX(anchor1)),
-				SectionPos_blockToSectionCoord(Vec3i_getZ(anchor1)),
-				SectionPos_blockToSectionCoord(Vec3i_getW(anchor1))
-			),
-			// SectionPos.blockToSectionCoord(BlockPos.getX(node)), any Y, SectionPos.blockToSectionCoord(BlockPos.getZ(node))
-			anyY(
-				SectionPos_blockToSectionCoord(BlockPos_getX_unpack(anchor1)),
-				SectionPos_blockToSectionCoord(BlockPos_getZ_unpack(anchor1)),
-				SectionPos_blockToSectionCoord(BlockPos4_getW_unpack(anchor1))
-			),
-			// SectionPos.sectionRelative(BlockPos.getX(node)), any Y, SectionPos.sectionRelative(BlockPos.getZ(node))
-			anyY(
-				SectionPos_sectionRelative(BlockPos_getX_unpack(anchor1)),
-				SectionPos_sectionRelative(BlockPos_getZ_unpack(anchor1)),
-				SectionPos_sectionRelative(BlockPos4_getW_unpack(anchor1))
-			),
-			// mob.getX(), any Y, mob.getZ()
-			anyY(Entity_getX(anchor1), Entity_getZ(anchor1), Entity_getW(anchor1)),
-			// packet.getX(), packet.getY(), packet.getZ()
-			sequence(
-				ClientboundSoundPacket_getX(anchor1), ClientboundSoundPacket_getY(anchor1), ClientboundSoundPacket_getZ(anchor1),
-				insert(ClientboundSoundPacket4_getW(anchor1))
-			),
+			// it.getX() - [(double)] other.getX(), any Y, it.getZ() - [(double)] other.getZ()
+			anyY(sequence(callXZW1, callXZW2, intToDoubleOptional, opcodeSubDouble)),
 			// particle.x, particle.y, particle.z
 			sequence(Particle_x(anchor1), Particle_y(anchor1), Particle_z(anchor1), insert(Particle4_w(anchor1))),
 			// particle.xd, particle.yd, particle.zd
 			sequence(Particle_xd(anchor1), Particle_yd(anchor1), Particle_zd(anchor1), insert(Particle4_wd(anchor1))),
-			// sound.getX(), sound.getY(), sound.getZ()
-			sequence(
-				SoundInstance_getX(anchor1), SoundInstance_getY(anchor1), SoundInstance_getZ(anchor1),
-				insert(SoundInstance4_getW(anchor1))
-			),
 			// same, any Y, same
 			sequence(sameHorizontal, argument(), sameHorizontal, insert(sameHorizontal)),
 			// same, same, same
@@ -451,11 +314,13 @@ public class PatchesMC4D {
 			),
 			// pos.x(), any Y, pos.z()
 			anyY(Vec3_X(anchor1), Vec3_Z(anchor1), Vec4_w(anchor1)),
-			// mob.getX() + delta.x, any Y, mob.getZ() + delta.z
+			// Mth.floor(pos.x), any Y, Mth.floor(pos.z)
+			anyY(Mth_floor(Vec3_x(anchor1)), Mth_floor(Vec3_z(anchor1)), Mth_floor(Vec4_w(anchor1))),
+			// it.getX() + delta.x, any Y, it.getZ() + delta.z
 			anyY(
-				sequence(Entity_getX(anchor1), Vec3_x(anchor2), opcodeAddDouble),
-				sequence(Entity_getZ(anchor1), Vec3_z(anchor2), opcodeAddDouble),
-				sequence(Entity_getW(anchor1), Vec4_w(anchor2), opcodeAddDouble)
+				sequence(callXZW1, Vec3_x(anchor2), opcodeAddDouble),
+				sequence(callXZW1, Vec3_z(anchor2), opcodeAddDouble),
+				sequence(callXZW1, Vec4_w(anchor2), opcodeAddDouble)
 			),
 			// box.minX, box.minY, box.minZ
 			sequence(AABB_minX(anchor1), AABB_minY(anchor1), AABB_minZ(anchor1), insert(AABB4_minW(anchor1))),
@@ -464,30 +329,14 @@ public class PatchesMC4D {
 		);
 
 		HORIZONTAL_PATTERNS = or(
-			// [(double)] pos.getX(), [(double)] pos.getZ()
-			horizontal(
-				sequence(Vec3i_getX(anchor1), intToDoubleOptional),
-				sequence(Vec3i_getZ(anchor1), intToDoubleOptional),
-				sequence(Vec3i_getW(anchor1), intToDoubleOptional)
-			),
-			// SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ())
-			horizontal(
-				SectionPos_blockToSectionCoord(Vec3i_getX(anchor1)),
-				SectionPos_blockToSectionCoord(Vec3i_getZ(anchor1)),
-				SectionPos_blockToSectionCoord(Vec3i_getW(anchor1))
-			),
-			// chunkPos.x(), chunkPos.z()
-			horizontal(ChunkPos_x(anchor1), ChunkPos_z(anchor1), ChunkPos_w(anchor1)),
-			// chunkPos.getRegionX(), chunkPos.getRegionZ()
-			horizontal(ChunkPos_getRegionX(anchor1), ChunkPos_getRegionZ(anchor1), ChunkPos_getRegionW(anchor1)),
-			// sectionPos.x(), sectionPos.z()
-			horizontal(SectionPos_x(anchor1), SectionPos_z(anchor1), SectionPos_w(anchor1)),
-			// SectionPos.x(node), SectionPos.z(node)
-			horizontal(SectionPos_x_unpack(anchor1), SectionPos_z_unpack(anchor1), SectionPos4_w_unpack(anchor1)),
-			// ChunkPos.getX(chunk), ChunkPos.getZ(chunk)
-			horizontal(ChunkPos_getX_unpack(anchor1), ChunkPos_getZ_unpack(anchor1), ChunkPos4_getW_unpack(anchor1)),
-			// mob.getX(), mob.getZ()
-			horizontal(Entity_getX(anchor1), Entity_getZ(anchor1), Entity_getW(anchor1))
+			// [(double)] it.getX(), [(double)] it.getZ()
+			horizontal(sequence(callXZW1, intToDoubleOptional)),
+			// SectionPos.blockToSectionCoord(it.getX()), SectionPos.blockToSectionCoord(it.getZ())
+			horizontal(SectionPos_blockToSectionCoord(callXZW1)),
+			// vec.x, vec.z
+			horizontal(Vec3_x(anchor1), Vec3_z(anchor1), Vec4_w(anchor1)),
+			// it.getX() - other.getX(), it.getZ() - other.getZ()
+			horizontal(sequence(callXZW1, callXZW2, opcodeSubDouble))
 		);
 
 		ROTATION_PATTERNS = or(
@@ -496,6 +345,9 @@ public class PatchesMC4D {
 			// constant, constant
 			sequence(anchorC1, anchorC2, insert(anchorC2, anchorC1))
 		);
+
+		// [(double)] mob.getYRot()
+		HEADING_PATTERNS = sequence(Entity_getYRot(anchor1), floatToDoubleOptional, insert(Entity_getWRot(anchor1), floatToDoubleOptional));
 	}
 
 	/**
@@ -1142,6 +994,144 @@ public class PatchesMC4D {
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/chunk/DataLayer", "set", "(IIII)V"),
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/chunk/DataLayer", "set", "(IIIII)V"),
 			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// BlockPos.betweenClosed(x0, y0, z0, x1, y1, z1) -> BlockPos4.betweenClosed(x0, y0, z0, w0, x1, y1, z1, w1)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/core/BlockPos", "betweenClosed", "(IIIIII)Ljava/lang/Iterable;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_BlockPos4, "betweenClosed", "(IIIIIIII)Ljava/lang/Iterable;", true),
+			Map.of(0, ALWAYS_4D_PATTERNS, 3, ALWAYS_4D_PATTERNS)
+		),
+		// BlockPos.randomBetweenClosed(random, limit, x0, y0, z0, x1, y1, z1) -> BlockPos4.randomBetweenClosed(random, limit, x0, y0, z0, w0, x1, y1, z1, w1)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/core/BlockPos", "randomBetweenClosed", "(Lnet/minecraft/util/RandomSource;IIIIIII)Ljava/lang/Iterable;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_BlockPos4, "randomBetweenClosed", "(Lnet/minecraft/util/RandomSource;IIIIIIIII)Ljava/lang/Iterable;", true),
+			Map.of(2, ALWAYS_4D_PATTERNS, 5, ALWAYS_4D_PATTERNS)
+		),
+		// mutable.setWithOffset(pos, x, y, z) -> mutable.setWithOffset(pos, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/BlockPos$MutableBlockPos", "setWithOffset", "(Lnet/minecraft/core/Vec3i;III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/BlockPos$MutableBlockPos", "setWithOffset", "(Lnet/minecraft/core/Vec3i;IIII)Lnet/minecraft/core/BlockPos$MutableBlockPos;"),
+			Map.of(1, ALWAYS_4D_PATTERNS)
+		),
+		// SectionPos.aroundAndAtBlockPos(x, y, z, consumer) -> SectionPos4.aroundAndAtBlockPos(x, y, z, w, consumer)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/core/SectionPos", "aroundAndAtBlockPos", "(IIILit/unimi/dsi/fastutil/longs/LongConsumer;)V"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_SectionPos4, "aroundAndAtBlockPos", "(IIIILit/unimi/dsi/fastutil/longs/LongConsumer;)V", true),
+			Map.of(0, ALWAYS_4D_PATTERNS)
+		),
+		// new Cursor3D(x0, y0, z0, x1, y1, z1) -> new Cursor4D(x0, y0, z0, w0, x1, y1, z1, w1)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESPECIAL, "net/minecraft/core/Cursor3D", "<init>", "(IIIIII)V"),
+			new MethodInsnNode(Opcodes.INVOKESPECIAL, API_Cursor4D, "<init>", "(IIIIIIII)V"),
+			Map.of(0, ALWAYS_4D_PATTERNS, 3, ALWAYS_4D_PATTERNS)
+		),
+		// Direction.fromYRot(yRot) -> Direction4.fromYRotWRot(yRot, wRot)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/core/Direction", "fromYRot", "(D)Lnet/minecraft/core/Direction;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_Direction4, "fromYRotWRot", "(DD)Lnet/minecraft/core/Direction;", true),
+			Map.of(0, HEADING_PATTERNS)
+		),
+		// entity.setYHeadRot(yRot) -> entity.setYHeadRot(yRot, wRot)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "setYHeadRot", "(F)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "setYHeadRot", "(FF)V"),
+			Map.of(0, HEADING_PATTERNS)
+		),
+		// entity.setYBodyRot(yRot) -> entity.setYBodyRot(yRot, wRot)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "setYBodyRot", "(F)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/Entity", "setYBodyRot", "(FF)V"),
+			Map.of(0, HEADING_PATTERNS)
+		),
+		// entity.knockback(power, x, z, ...) -> entity.knockback(power, x, z, w, ...)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/LivingEntity", "knockback", "(DDDLnet/minecraft/world/damagesource/DamageSource;F)V"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/LivingEntity", "knockback", "(DDDDLnet/minecraft/world/damagesource/DamageSource;F)V"),
+			Map.of(1, HORIZONTAL_PATTERNS)
+		),
+		// biomeResolver.getBiome(x, y, z) -> biomeResolver.getBiome(x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEINTERFACE, "net/minecraft/world/level/biome/BiomeResolver", "getBiome", "(III)Lnet/minecraft/core/Holder;"),
+			new MethodInsnNode(Opcodes.INVOKEINTERFACE, API_BiomeResolver4, "getBiome", "(IIII)Lnet/minecraft/core/Holder;"),
+			Map.of(0, SOMETIMES_4D_PATTERNS)
+		),
+		// StructureTemplate.updateShapeAtEdge(level, updateMode, shape, x, y, z) -> StructureTemplate4.updateShapeAtEdge(level, updateMode, shape, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate", "updateShapeAtEdge", "(Lnet/minecraft/world/level/LevelAccessor;ILnet/minecraft/world/phys/shapes/DiscreteVoxelShape;III)V"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, API_StructureTemplate4, "updateShapeAtEdge", "(Lnet/minecraft/world/level/LevelAccessor;ILnet/minecraft/world/phys/shapes/DiscreteVoxelShape;IIII)V", true),
+			Map.of(3, ALWAYS_4D_PATTERNS)
+		),
+		// HopperBlockEntity.getContainerAt(level, pos, state, x, y, z) -> HopperBlockEntity.getContainerAt(level, pos, state, x, y, z, w)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/level/block/entity/HopperBlockEntity", "getContainerAt", "(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;DDD)Lnet/minecraft/world/Container;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/level/block/entity/HopperBlockEntity", "getContainerAt", "(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;DDDD)Lnet/minecraft/world/Container;"),
+			Map.of(3, ALWAYS_4D_PATTERNS)
+		),
+		// HopperBlockEntity.getContainerOrHandlerAt(level, pos, state, x, y, z, side) -> HopperBlockEntity.getContainerOrHandlerAt(level, pos, state, x, y, z, w, side)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/level/block/entity/HopperBlockEntity", "getContainerOrHandlerAt", "(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;DDDLnet/minecraft/core/Direction;)Lnet/neoforged/neoforge/transfer/item/ContainerOrHandler;"),
+			new MethodInsnNode(Opcodes.INVOKESTATIC, "net/minecraft/world/level/block/entity/HopperBlockEntity", "getContainerOrHandlerAt", "(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;DDDDLnet/minecraft/core/Direction;)Lnet/neoforged/neoforge/transfer/item/ContainerOrHandler;"),
+			Map.of(3, ALWAYS_4D_PATTERNS)
+		),
+		// frustum.cubeInFrustum(x0, y0, z0, x1, y1, z1) -> frustum.cubeInFrustum(x0, y0, z0, w0, x1, y1, z1, w1)
+		new Redirect(
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/renderer/culling/Frustum", "cubeInFrustum", "(DDDDDD)I"),
+			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/client/renderer/culling/Frustum", "cubeInFrustum", "(DDDDDDDD)I"),
+			Map.of(0, ALWAYS_4D_PATTERNS, 3, ALWAYS_4D_PATTERNS)
 		)
 	);
+
+	/**
+	 * Creates an expression, that matches a call to somethingX(), then somethingZ(), and emits somethingW() on third use.
+	 * somethingW is actually taken from MC4D API, if it is static (non-static MC4D adds on the class straight up already).
+	 * Stateful, the prefix, owner, etc., must stay the same.
+	 */
+	private static Expression invokeXZW() {
+		final int indexW = 2;
+		final BiFunction<MethodInsnNode, Integer, MethodInsnNode> withAxis = (call, index) -> {
+			final String axes = call.name.endsWith("x") ? "xzw" : "XZW";
+			final String newName = call.name.substring(0, call.name.length() - 1) + axes.charAt(index);
+			final boolean isStaticW = index == indexW && call.getOpcode() == Opcodes.INVOKESTATIC;
+			return new MethodInsnNode(
+				call.getOpcode(),
+				isStaticW ? findAPI(call.owner, newName, call.desc) : call.owner, // The owner could be an interface from MC4D API
+				newName, call.desc,
+				isStaticW || call.itf
+			);
+		};
+		final Queue<MethodInsnNode> toEmit = new ArrayDeque<>();
+		return Expression.of(
+			cursor -> {
+				// This expression only matches calls and only twice.
+				if (toEmit.size() > indexW || !(cursor.next() instanceof MethodInsnNode call)) return false;
+
+				final MethodInsnNode x = toEmit.isEmpty() ? call : toEmit.element();
+				final MethodInsnNode w = withAxis.apply(x, indexW);
+				if (!InsnHelpers.isInvoke(call, withAxis.apply(x, toEmit.size())) // either X or Z, whether this expression is invoked for the first time or the second. This is the match filter.
+					|| findAPI(x.owner, w.name, x.desc) == null // We calculate W even if we are just filtering for X, because we need to exit early if a W version of the method was not found.
+				) return false;
+
+				toEmit.add((MethodInsnNode) call.clone(Map.of())); // Save a copy of the original node to re-emit back
+				return toEmit.size() < indexW || toEmit.add(w); // after adding Z, add W straight away, because this body will not be executed anymore
+			},
+			output -> output.add(toEmit.remove()), // re-emit back
+			toEmit::clear
+		);
+	}
+
+	/**
+	 * Gives an owner, where MC4D API declares a 4D version of the provided method AT RUNTIME.
+	 * Usually it exists on the owner itself, e.g. ChunkPos.x() -> ChunkPos.w().
+	 * Sometimes on a base class of the owner, e.g. BlockPos.getX() -> Vec3i.getW() (and BlockPos extends Vec3i, remember).
+	 * But static methods exist only on interfaces from MC4D API. And when coremod runs, mixin has not attached them to classes yet. So we rely on hardcoded names to find the 4D version...
+	 */
+	private static @Nullable String findAPI(String owner, String name, String desc) {
+		return BytecodeReader.hierarchyOf(owner).stream()
+			.map(
+				parent -> parent.equals("net/minecraft/core/Vec3i") ? API_Vec4i // Vec4i is just a much more fitting name than Vec3i4, sorry. But every other interface follows the rule of suffix "4".
+					: API + parent.replaceFirst("(?=\\$)|$", "4")) // Nested classes have $: Outer$Inner -> Outer4$Inner
+			.filter(companion -> BytecodeReader.declaresMethod(companion, name, desc))
+			.findFirst()
+			.orElse(null);
+	}
 }

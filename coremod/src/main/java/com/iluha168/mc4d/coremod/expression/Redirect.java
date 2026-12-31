@@ -1,6 +1,6 @@
 package com.iluha168.mc4d.coremod.expression;
 
-import com.iluha168.mc4d.coremod.util.BytecodeReader;
+import com.iluha168.mc4d.coremod.util.InsnHelpers;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
@@ -26,11 +26,9 @@ public record Redirect(
 ) {
 	/** {@return whether the call was changed} */
 	public boolean apply(ClassNode classNode, MethodNode method, MethodInsnNode call) throws AnalyzerException {
-		if (!(call.getOpcode() == this.from.getOpcode()
-			&& call.name.equals(this.from.name)
-			&& call.desc.equals(this.from.desc)
-			&& (call.owner.equals(this.from.owner)
-				|| !call.name.equals("<init>") && BytecodeReader.instanceOf(call.owner, this.from.owner)))
+		// Constructors are not inherited
+		if (call.name.equals("<init>") && !call.owner.equals(this.from.owner)
+			|| !InsnHelpers.isInvoke(call, this.from)
 		) {
 			// Wrong call, does not match.
 			return false;

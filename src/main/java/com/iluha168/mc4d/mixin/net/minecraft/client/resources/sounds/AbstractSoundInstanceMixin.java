@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.resources.sounds;
 
-import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SoundInstance4;
 import com.iluha168.mc4d.util.Err4;
 import net.minecraft.client.resources.sounds.AbstractSoundInstance;
 import net.minecraft.resources.Identifier;
@@ -13,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractSoundInstance.class)
-class AbstractSoundInstanceMixin implements SoundInstance4 {
+class AbstractSoundInstanceMixin implements SoundInstanceMixin {
 	@Unique
 	protected double w;
 	@Unique

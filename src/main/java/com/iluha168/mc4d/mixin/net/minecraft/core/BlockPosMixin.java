@@ -185,25 +185,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 		return new Vec4(x, y, z, w);
 	}
 
-	@Redirect(method = "randomInCube", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;randomBetweenClosed(Lnet/minecraft/util/RandomSource;IIIIIII)Ljava/lang/Iterable;"
-	))
-	private static Iterable<BlockPos> randomInCube(
-		RandomSource random, int limit,
-		int minX, int minY, int minZ,
-		int maxX, int maxY, int maxZ,
-		@Local(argsOnly = true, name = "center") BlockPos center,
-		@Local(argsOnly = true, name = "sizeToScanInAllDirections") int sizeToScanInAllDirections
-	) {
-		final int centerW = center.getW();
-		return BlockPos4.randomBetweenClosed(
-			random, limit,
-			minX, minY, minZ, centerW - sizeToScanInAllDirections,
-			maxX, maxY, maxZ, centerW + sizeToScanInAllDirections
-		);
-	}
-
 	@Overwrite
 	public static Iterable<BlockPos> randomBetweenClosed(RandomSource random, int limit, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
 		throw Err4.arguments3("BlockPos4#randomBetweenClosed");
@@ -301,21 +282,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 		throw Err4.arguments3("BlockPos4#neighborColumn");
 	}
 
-	@Mixin(targets = "net/minecraft/core/BlockPos$6")
-	static class HorizontalRaysIteratorMixin {
-		@Redirect(method = "computeNext()Lnet/minecraft/core/BlockPos;", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;setWithOffset(Lnet/minecraft/core/Vec3i;III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-		))
-		BlockPos.MutableBlockPos computeNext(
-			BlockPos.MutableBlockPos cursor, Vec3i pos, int x, int y, int z,
-			@Local(name = "direction") Direction direction,
-			@Local(name = "distance") int distance
-		) {
-			return cursor.setWithOffset(pos, x, y, z, direction.getStepW() * distance);
-		}
-	}
-
 	@Overwrite
 	public static Iterable<BlockPos.MutableBlockPos> spiralAround(BlockPos center, int radius, Direction firstDirection, Direction secondDirection) {
 		throw Err4.arguments2("BlockPos4#spiralAround");
@@ -399,14 +365,6 @@ public abstract class BlockPosMixin extends Vec3iMixin implements BlockPos4 {
 		@Overwrite
 		public BlockPos.MutableBlockPos set(double x, double y, double z) {
 			throw Err4.arguments3("BlockPos4.MutableBlockPos#set");
-		}
-
-		@Redirect(method = "set(J)Lnet/minecraft/core/BlockPos$MutableBlockPos;", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-		))
-		BlockPos.MutableBlockPos set(BlockPos.MutableBlockPos This, int x, int y, int z, @Local(argsOnly = true, name = "pos") long pos) {
-			return This.set(x, y, z, BlockPos4.getW(pos));
 		}
 
 		@Overwrite

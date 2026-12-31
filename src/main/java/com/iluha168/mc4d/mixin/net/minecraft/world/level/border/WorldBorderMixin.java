@@ -16,7 +16,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.border.BorderChangeListener;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -72,32 +71,6 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	))
 	private static double extent(double size) {
 		return 2*Level4.MAX_LEVEL_SIZE - 30;
-	}
-
-	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/phys/Vec3;)Z", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(DD)Z"
-	))
-	boolean isWithinBounds_vec(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "pos") Vec3 pos) {
-		if (!(pos instanceof Vec4 pos4)) throw Err4.container3();
-		return instance.isWithinBounds4(x, z, pos4.w);
-	}
-
-	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/level/ChunkPos;)Z", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(DD)Z",
-		ordinal = 0
-	))
-	boolean isWithinBounds_chunkPosMin(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return instance.isWithinBounds4(x, z, pos.getMinBlockW());
-	}
-	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/level/ChunkPos;)Z", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(DD)Z",
-		ordinal = 1
-	))
-	boolean isWithinBounds_chunkPosMax(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return instance.isWithinBounds4(x, z, pos.getMaxBlockW());
 	}
 
 	@Redirect(method = "isWithinBounds(Lnet/minecraft/world/phys/AABB;)Z", at = @At(

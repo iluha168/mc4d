@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.core;
 
-import com.iluha168.mc4d.api.net.minecraft.core.BlockPos4;
 import com.iluha168.mc4d.api.net.minecraft.core.SectionPos4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
@@ -175,17 +174,6 @@ abstract class SectionPosMixin implements SectionPos4 {
 			: SectionPos4.of(this.getX() + x, this.getY() + y, this.getZ() + z, this.getW() + w);
 	}
 
-	@Redirect(method = "blocksInside", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos;betweenClosedStream(IIIIII)Ljava/util/stream/Stream;"
-	))
-	Stream<BlockPos> blocksInside(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
-		return BlockPos4.betweenClosedStream(
-			minX, minY, minZ, this.minBlockW(),
-			maxX, maxY, maxZ, this.maxBlockW()
-		);
-	}
-
 	@Redirect(method = "cube", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/SectionPos;betweenClosedStream(IIIIII)Ljava/util/stream/Stream;"
@@ -215,28 +203,6 @@ abstract class SectionPosMixin implements SectionPos4 {
 	@Overwrite
 	public static Stream<SectionPos> betweenClosedStream(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
 		throw Err4.arguments3("SectionPos4#betweenClosedStream");
-	}
-
-	@Redirect(method = "aroundAndAtBlockPos(Lnet/minecraft/core/BlockPos;Lit/unimi/dsi/fastutil/longs/LongConsumer;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;aroundAndAtBlockPos(IIILit/unimi/dsi/fastutil/longs/LongConsumer;)V"
-	))
-	private static void aroundAndAtBlockPos(
-		int blockX, int blockY, int blockZ, LongConsumer sectionConsumer,
-		@Local(argsOnly = true, name = "blockPos") BlockPos blockPos
-	) {
-		SectionPos4.aroundAndAtBlockPos(blockX, blockY, blockZ, blockPos.getW(), sectionConsumer);
-	}
-
-	@Redirect(method = "aroundAndAtBlockPos(JLit/unimi/dsi/fastutil/longs/LongConsumer;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/SectionPos;aroundAndAtBlockPos(IIILit/unimi/dsi/fastutil/longs/LongConsumer;)V"
-	))
-	private static void aroundAndAtBlockPos(
-		int blockX, int blockY, int blockZ, LongConsumer sectionConsumer,
-		@Local(argsOnly = true, name = "blockPos") long blockPos
-	) {
-		SectionPos4.aroundAndAtBlockPos(blockX, blockY, blockZ, BlockPos4.getW(blockPos), sectionConsumer);
 	}
 
 	@Overwrite

@@ -267,14 +267,15 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 	// TODO handleExplosion
 	// TODO handleGameEvent
 
-	@Redirect(method = "handleSetEntityPassengersPacket", at = @At(
+	@Inject(method = "handleSetEntityPassengersPacket", at = @At(
 		value = "INVOKE",
-		target = "Lnet/minecraft/client/player/LocalPlayer;setYHeadRot(F)V"
+		target = "Lnet/minecraft/client/player/LocalPlayer;setYRot(F)V"
 	))
-	void handleSetEntityPassengersPacket(LocalPlayer player, float yHeadRot, @Local(name = "vehicle") Entity vehicle) {
+	void handleSetEntityPassengersPacket(ClientboundSetPassengersPacket packet, CallbackInfo ci, @Local(name = "vehicle") Entity vehicle) {
+		final LocalPlayer player = this.minecraft.player;
+		assert player != null;
 		player.setWRotO(vehicle.getWRot());
 		player.setWRot(vehicle.getWRot());
-		player.setYHeadRot(yHeadRot, vehicle.getWRot());
 	}
 
 	// TODO the rest

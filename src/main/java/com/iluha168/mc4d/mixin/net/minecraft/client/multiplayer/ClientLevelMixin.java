@@ -5,7 +5,6 @@ import com.iluha168.mc4d.api.net.minecraft.CrashReportUtil4;
 import com.iluha168.mc4d.api.net.minecraft.client.multiplayer.ClientLevel4;
 import com.iluha168.mc4d.api.net.minecraft.client.particle.TerrainParticle4;
 import com.iluha168.mc4d.api.net.minecraft.client.resources.sounds.SimpleSoundInstance4;
-import com.iluha168.mc4d.api.net.minecraft.core.Cursor4D;
 import com.iluha168.mc4d.api.net.minecraft.core.Direction4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
@@ -29,7 +28,6 @@ import net.minecraft.client.particle.TerrainParticle;
 import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Cursor3D;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -398,21 +396,6 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	@ModifyVariable(method = "calculateBlockTint", at = @At("STORE"), name = "count")
 	int calculateBlockTint_count(int count, @Local(name = "dist") int dist) {
 		return count * (dist * 2 + 1);
-	}
-	@Redirect(method = "calculateBlockTint", at = @At(
-		value = "NEW",
-		target = "(IIIIII)Lnet/minecraft/core/Cursor3D;"
-	))
-	Cursor3D calculateBlockTint_cursor(int minX, int minY, int minZ, int maxX, int maxY, int maxZ, @Local(argsOnly = true, name = "pos") BlockPos pos, @Local(name = "dist") int dist) {
-		final int posW = pos.getW();
-		return new Cursor4D(minX, minY, minZ, posW - dist, maxX, maxY, maxZ, posW + dist);
-	}
-	@Redirect(method = "calculateBlockTint", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/BlockPos$MutableBlockPos;set(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;"
-	))
-	BlockPos.MutableBlockPos calculateBlockTint_set(BlockPos.MutableBlockPos nextPos, int x, int y, int z, @Local(name = "cursor") Cursor3D cursor) {
-		return nextPos.set(x, y, z, ((Cursor4D) cursor).nextW());
 	}
 
 	@SuppressWarnings("ConstantValue")

@@ -11,7 +11,6 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import org.joml.FrustumIntersection;
 import org.spongepowered.asm.mixin.*;
@@ -66,14 +65,6 @@ class FrustumMixin implements Frustum4 {
 			throw Err4.container3();
 		}
 		return this.cubeInFrustum(minX, minY, minZ, bb4.minW, maxX, maxY, maxZ, bb4.maxW);
-	}
-
-	@Redirect(method = "cubeInFrustum(Lnet/minecraft/world/level/levelgen/structure/BoundingBox;)I", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/culling/Frustum;cubeInFrustum(DDDDDD)I"
-	))
-	int cubeInFrustum(Frustum instance, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, @Local(argsOnly = true, name = "bb") BoundingBox bb) {
-		return this.cubeInFrustum(minX, minY, minZ, bb.minW(), maxX, maxY, maxZ, bb.maxW() + 1);
 	}
 
 	@Overwrite

@@ -1,6 +1,7 @@
 package com.iluha168.mc4d.coremod.expression;
 
 import com.iluha168.mc4d.coremod.util.BytecodeReader;
+import com.iluha168.mc4d.coremod.util.InsnHelpers;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.*;
@@ -221,13 +222,10 @@ public final class ExpressionBuilder {
 	}
 
 	public static Expression invoke(int opcode, String owner, String name, String desc, boolean isInterface) {
+		final MethodInsnNode call = new MethodInsnNode(opcode, owner, name, desc, isInterface);
 		return Expression.single(
-			node -> node instanceof MethodInsnNode call
-				&& call.getOpcode() == opcode
-				&& call.name.equals(name)
-				&& call.desc.equals(desc)
-				&& BytecodeReader.instanceOf(call.owner, owner),
-			() -> new MethodInsnNode(opcode, owner, name, desc, isInterface)
+			node -> InsnHelpers.isInvoke(node, call),
+			() -> call.clone(Map.of())
 		);
 	}
 
