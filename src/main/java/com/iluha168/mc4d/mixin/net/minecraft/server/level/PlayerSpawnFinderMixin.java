@@ -98,14 +98,6 @@ class PlayerSpawnFinderMixin {
 				: Optional.empty();
 		});
 	}
-	@Definition(id = "scheduleCandidate", method = "Lnet/minecraft/server/level/PlayerSpawnFinder;scheduleCandidate(IIILjava/util/function/Supplier;)V")
-	@Definition(id = "spawnSuggestion", field = "Lnet/minecraft/server/level/PlayerSpawnFinder;spawnSuggestion:Lnet/minecraft/core/BlockPos;")
-	@Definition(id = "getX", method = "Lnet/minecraft/core/BlockPos;getX()I")
-	@Expression("this.scheduleCandidate(this.spawnSuggestion.getX(), ?, ?, ?)")
-	@Redirect(method = "scheduleNext", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void scheduleNext_scheduleCandidateFallback(PlayerSpawnFinder This, int candidateX, int candidateZ, int candidateIndex, Supplier<Optional<Vec3>> candidateChecker) {
-		this.scheduleCandidate(candidateX, candidateZ, this.spawnSuggestion.getW(), candidateIndex, candidateChecker);
-	}
 
 	@ModifyConstant(method = "getCoprime", constant = @Constant(intValue = 17))
 	private static int getCoprime(int constant) {

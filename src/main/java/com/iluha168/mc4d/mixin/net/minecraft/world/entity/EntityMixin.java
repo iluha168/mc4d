@@ -393,14 +393,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.setBoundingBox(this.makeBoundingBox());
 	}
 
-	@Redirect(method = "reapplyPosition", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/Entity;setPos(DDD)V"
-	))
-	void reapplyPosition4(Entity instance, double x, double y, double z){
-		instance.setPos(new Vec4(x, y, z, ((Vec4) this.position).w));
-	}
-
 	@Overwrite
 	@Deprecated
 	public void turn(double xo, double yo) {
@@ -763,13 +755,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		this.setOldRot(yRot, xRot, wRot, vRot);
 	}
 
-	@Definition(id = "setOldRot", method = "Lnet/minecraft/world/entity/Entity;setOldRot(FF)V")
-	@Expression("this.setOldRot(?, ?)")
-	@Redirect(method = "setOldRot()V", at = @At("MIXINEXTRAS:EXPRESSION"))
-	void setOldRot(Entity This, float yRot, float xRot) {
-		this.setOldRot(yRot, xRot, this.getWRot(), this.getVRot());
-	}
-
 	@Inject(method = "setOldPos(Lnet/minecraft/world/phys/Vec3;)V", at = @At("TAIL"))
 	void setOldPos(Vec3 position, CallbackInfo ci) {
 		this.wo = this.wOld = ((Vec4) position).w;
@@ -974,14 +959,6 @@ public abstract class EntityMixin implements Entity4, IEntityExtension {
 		return this.shouldRenderAtSqrDistance(distance);
 	}
 
-	@Redirect(method = "saveWithoutId", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 saveWithoutId_PosInVehicle(double x, double y, double z) {
-		assert this.vehicle != null;
-		return new Vec4(x, y, z, this.vehicle.getW());
-	}
 	@Redirect(method = { "saveWithoutId", "load" }, at = @At(
 		value = "FIELD",
 		target = "Lnet/minecraft/world/phys/Vec2;CODEC:Lcom/mojang/serialization/Codec;",

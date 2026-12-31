@@ -256,14 +256,6 @@ class ChunkPosMixin implements ChunkPos4 {
 		return this.distanceSquared(x, z, pos.w());
 	}
 
-	@Redirect(method = "distanceSquared(J)I", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/ChunkPos;distanceSquared(II)I"
-	))
-	int distanceSquared(ChunkPos This, int x, int z, @Local(argsOnly = true, name = "pos") long pos) {
-		return this.distanceSquared(x, z, ChunkPos4.getW(pos));
-	}
-
 	@Overwrite
 	private int distanceSquared(int x, int z) {
 		throw Err4.arguments2(null);

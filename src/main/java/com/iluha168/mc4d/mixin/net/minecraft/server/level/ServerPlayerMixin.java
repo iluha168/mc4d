@@ -13,18 +13,14 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.serialization.Codec;
 import net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -35,8 +31,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.Set;
-
 @Mixin(ServerPlayer.class)
 abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 	@Shadow
@@ -44,9 +38,6 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 
 	@Shadow
 	private Input lastClientInput;
-
-	@Shadow
-	private @Nullable Entity camera;
 
 	// TODO playShoulderEntityAmbientSound
 	// TODO respawnEntityOnShoulder
@@ -162,16 +153,6 @@ abstract class ServerPlayerMixin extends PlayerMixin implements ServerPlayer4 {
 	// TODO teleportRelative
 	// TODO teleportTo
 	// TODO snapTo
-
-	@Redirect(method = "setCamera", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerPlayer;teleportTo(Lnet/minecraft/server/level/ServerLevel;DDDLjava/util/Set;FFZ)Z"
-	))
-	boolean setCamera(ServerPlayer instance, ServerLevel level, double x, double y, double z, Set<Relative> relatives, float newYRot, float newXRot, boolean resetCamera) {
-		//noinspection DataFlowIssue
-		return instance.teleportTo(level, x, y, z, this.camera.getW(), relatives, newYRot, newXRot, this.getWRot(), this.getVRot(), resetCamera);
-	}
-
 	// TODO indicateDamage
 	// TODO startRiding
 

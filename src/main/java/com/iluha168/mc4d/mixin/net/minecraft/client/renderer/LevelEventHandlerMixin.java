@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.mixin.net.minecraft.client.renderer;
 
-import com.iluha168.mc4d.api.net.minecraft.util.BlockUtil4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -40,17 +39,6 @@ class LevelEventHandlerMixin {
 			: pos.getW() + (5.0 + random.nextDouble() * 6.0) / 16.0; // END_PORTAL_FRAME_FILL
 		instance.addParticle(particle, x, y, z, w, xd, yd, zd, zd);
 	}
-
-	// TODO levelEvent
-
-	@Redirect(method = "levelEvent", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/util/BlockUtil;unpackDifferenceInPosition(Lnet/minecraft/core/BlockPos;IIII)Lnet/minecraft/core/BlockPos;"
-	))
-	BlockPos levelEvent_unpackDifferenceInPosition(BlockPos pos, int packedDiff, int xRadius, int yRadius, int zRadius) {
-		return BlockUtil4.unpackDifferenceInPosition(pos, packedDiff, xRadius, yRadius, zRadius, zRadius);
-	}
-	// TODO levelEvent 2018
 
 	// TODO levelEvent
 

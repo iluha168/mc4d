@@ -2,22 +2,18 @@ package com.iluha168.mc4d.mixin.net.minecraft.world.level.chunk;
 
 import com.iluha168.mc4d.api.net.minecraft.CrashReportUtil4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.biome.BiomeResolver4;
-import com.iluha168.mc4d.api.net.minecraft.world.level.blockscan.BlockScanUtils4;
 import com.iluha168.mc4d.api.net.minecraft.world.level.chunk.ChunkAccess4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.blockscan.BlockStateConsumer;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -28,9 +24,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
-
-import java.util.function.BiPredicate;
-import java.util.function.Predicate;
 
 @Mixin(ChunkAccess.class)
 public abstract class ChunkAccessMixin implements ChunkAccess4 {
@@ -65,19 +58,6 @@ public abstract class ChunkAccessMixin implements ChunkAccess4 {
 			SectionPos.sectionRelative(z),
 			SectionPos.sectionRelative(w)
 		) - 1;
-	}
-
-	@Redirect(method = "findBlocks(Ljava/util/function/Predicate;Ljava/util/function/BiPredicate;Ljava/util/function/BiConsumer;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/blockscan/BlockScanUtils;findBlocksInSection(Lnet/minecraft/world/level/chunk/LevelChunkSection;Lnet/minecraft/core/BlockPos;IIIIIILjava/util/function/Predicate;Ljava/util/function/BiPredicate;Lnet/minecraft/world/level/blockscan/BlockStateConsumer;)Z"
-	))
-	boolean findBlocks(
-		LevelChunkSection section, BlockPos origin, int fromX, int fromY, int fromZ, int toX, int toY, int toZ,
-		Predicate<BlockState> predicate, BiPredicate<BlockState, BlockPos> positionPredicate, BlockStateConsumer consumer
-	) {
-		return BlockScanUtils4.findBlocksInSection(
-			section, origin, fromX, fromY, fromZ, fromZ, toX, toY, toZ, toZ, predicate, positionPredicate, consumer
-		);
 	}
 
 	@Overwrite

@@ -231,17 +231,6 @@ class OctreeMixin implements Octree4 {
 				closeDistance
 			);
 		}
-
-		@Redirect(method = "getAABB", at = @At(
-			value = "NEW",
-			target = "(DDDDDD)Lnet/minecraft/world/phys/AABB;"
-		))
-		AABB getAABB(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-			return new AABB4(
-				minX, minY, minZ, this.boundingBox.minW(),
-				maxX, maxY, maxZ, this.boundingBox.maxW() + 1
-			);
-		}
 	}
 
 	@Mixin(targets = "net.minecraft.client.renderer.Octree$Leaf")

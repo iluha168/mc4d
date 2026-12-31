@@ -5,10 +5,7 @@ import com.iluha168.mc4d.api.net.minecraft.client.renderer.culling.Frustum4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.org.joml.FrustumIntersection4;
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.world.phys.AABB;
@@ -16,7 +13,6 @@ import org.joml.FrustumIntersection;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Frustum.class)
@@ -55,16 +51,6 @@ class FrustumMixin implements Frustum4 {
 		this.camY = camY;
 		this.camZ = camZ;
 		this.camW = camW;
-	}
-
-	@Definition(id = "cubeInFrustum", method = "Lnet/minecraft/client/renderer/culling/Frustum;cubeInFrustum(DDDDDD)I")
-	@Expression("this.cubeInFrustum(?, ?, ?, ?, ?, ?)")
-	@Redirect(method = "isVisible", at = @At("MIXINEXTRAS:EXPRESSION"))
-	int isVisible(Frustum instance, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, @Local(argsOnly = true, name = "bb") AABB bb) {
-		if (!(bb instanceof AABB4 bb4)) {
-			throw Err4.container3();
-		}
-		return this.cubeInFrustum(minX, minY, minZ, bb4.minW, maxX, maxY, maxZ, bb4.maxW);
 	}
 
 	@Overwrite

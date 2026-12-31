@@ -1,6 +1,5 @@
 package com.iluha168.mc4d.coremod.expression;
 
-import com.iluha168.mc4d.coremod.util.BytecodeReader;
 import com.iluha168.mc4d.coremod.util.InsnHelpers;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
@@ -117,7 +116,7 @@ public final class ExpressionBuilder {
 		final Queue<VarInsnNode> variable = new ArrayDeque<>();
 		return Expression.single(
 			node -> node instanceof VarInsnNode load && load.getOpcode() >= Opcodes.ILOAD && load.getOpcode() <= Opcodes.ALOAD
-				&& (variable.isEmpty() || variable.element().getOpcode() == load.getOpcode() && variable.element().var == load.var)
+				&& (variable.isEmpty() || InsnHelpers.isSame(variable.element(), load))
 				&& variable.add(load),
 			() -> new VarInsnNode(variable.element().getOpcode(), variable.element().var),
 			variable::remove
@@ -206,14 +205,31 @@ public final class ExpressionBuilder {
 		);
 	}
 
-	public static Expression getField(String owner, String name, String desc) {
+	/**
+	 * Creates an expression matching any field read, on any instance, which has to be the same one everywhere the created expression is used.
+	 * Emits the field access it matched.
+	 * <p>
+	 * Does not match the object the field is read from. In bytecode, that is not a thing, use {@link #anchor} before this expression in a {@link #sequence}.
+	 * Does not match static fields.
+	 * <p>
+	 * Stateful! Create a new anchor for every field.
+	 */
+	public static Expression anchorField() {
+		final Queue<FieldInsnNode> expected = new ArrayDeque<>();
 		return Expression.single(
-			node -> node instanceof FieldInsnNode access
-				&& access.getOpcode() == Opcodes.GETFIELD
-				&& access.name.equals(name)
-				&& access.desc.equals(desc)
-				&& BytecodeReader.instanceOf(access.owner, owner),
-			() -> new FieldInsnNode(Opcodes.GETFIELD, owner, name, desc)
+			node -> node instanceof FieldInsnNode actual && actual.getOpcode() == Opcodes.GETFIELD
+				&& (expected.isEmpty() || InsnHelpers.isSame(expected.element(), actual))
+				&& expected.add(actual),
+			() -> new FieldInsnNode(Opcodes.GETFIELD, expected.element().owner, expected.element().name, expected.element().desc),
+			expected::remove
+		);
+	}
+
+	public static Expression getField(String owner, String name, String desc) {
+		final FieldInsnNode access = new FieldInsnNode(Opcodes.GETFIELD, owner, name, desc);
+		return Expression.single(
+			node -> InsnHelpers.isField(node, access),
+			() -> access.clone(Map.of())
 		);
 	}
 
@@ -231,7 +247,7 @@ public final class ExpressionBuilder {
 
 	public static Expression cast(String type) {
 		return Expression.single(
-			node -> node instanceof TypeInsnNode cast && cast.getOpcode() == Opcodes.CHECKCAST && cast.desc.equals(type),
+			node -> InsnHelpers.isCast(node, type),
 			() -> new TypeInsnNode(Opcodes.CHECKCAST, type)
 		);
 	}

@@ -7,11 +7,8 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.extract.LevelExtractor;
-import net.minecraft.core.SectionPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
 import net.minecraft.world.level.ChunkPos;
@@ -61,14 +58,6 @@ class ClientChunkCacheMixin implements ClientChunkCache4 {
 		}
 		ChunkPos pos = chunk.getPos();
 		return pos.x() == x && pos.z() == z && pos.w() == w;
-	}
-
-	@Redirect(method = "drop", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache;isValidChunk(Lnet/minecraft/world/level/chunk/LevelChunk;II)Z"
-	))
-	boolean drop_isValidChunk(@Nullable LevelChunk chunk, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return isValidChunk(chunk, x, z, pos.w());
 	}
 
 	@Overwrite
@@ -157,14 +146,6 @@ class ClientChunkCacheMixin implements ClientChunkCache4 {
 	ClientChunkCache.Storage updateViewRadius_viewCenterW(ClientChunkCache.Storage newStorage) {
 		newStorage.setViewCenterW(this.storage.viewCenterW());
 		return newStorage;
-	}
-
-	@Redirect(method = "onLightUpdate", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;setSectionDirty(III)V"
-	))
-	void onLightUpdate(LevelExtractor instance, int sectionX, int sectionY, int sectionZ, @Local(argsOnly = true, name = "pos") SectionPos pos) {
-		instance.setSectionDirty(sectionX, sectionY, sectionZ, pos.w());
 	}
 
 	@Overwrite

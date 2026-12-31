@@ -35,6 +35,7 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
+import org.objectweb.asm.Opcodes;
 import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -208,15 +209,15 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 	) {
 		return containsInvalidValues(x, y, z, packet.w(), yRot, xRot, packet.wRot(), packet.vRot());
 	}
-	@Redirect(method = "handleAcceptTeleportPacket", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ServerPlayer;absSnapTo(DDDFF)V"
+	@Inject(method = "handleAcceptTeleportPacket", at = @At(
+		value = "FIELD",
+		target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;lastGoodZ:D",
+		opcode = Opcodes.PUTFIELD,
+		shift = At.Shift.AFTER
 	))
-	void handleAcceptTeleportPacket_absSnapTo(ServerPlayer player, double x, double y, double z, float yRot, float xRot) {
+	void handleAcceptTeleportPacket_lastGoodW(ServerboundAcceptTeleportationPacket packet, CallbackInfo ci) {
 		assert this.awaitingPositionFromClient != null;
-		final double w = ((Vec4) this.awaitingPositionFromClient).w;
-		player.absSnapTo(x, y, z, w, yRot, xRot, player.getWRot(), player.getVRot());
-		this.lastGoodW = w;
+		this.lastGoodW = ((Vec4) this.awaitingPositionFromClient).w;
 	}
 	@Redirect(method = "handleAcceptTeleportPacket", at = @At(
 		value = "INVOKE",
@@ -291,7 +292,6 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		final float targetXRot = Mth.wrapDegrees(requestedXRot);
 		final float targetWRot = Mth.wrapDegrees(requestedWRot);
 		final float targetVRot = Mth.wrapDegrees(requestedVRot);
-
 
 		if (this.player.isPassenger()) {
 			this.player.absSnapTo(this.player.getX(), this.player.getY(), this.player.getZ(), this.player.getW(), targetYRot, targetXRot, targetWRot, targetVRot);
@@ -433,18 +433,6 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 		};
 	}
 
-	@Redirect(method = "updateAwaitingTeleport", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;teleport(DDDFF)V"
-	))
-	void updateAwaitingTeleport(ServerGamePacketListenerImpl instance, double x, double y, double z, float yRot, float xRot) {
-		//noinspection DataFlowIssue
-		instance.teleport(
-			x, y, z, ((Vec4) this.awaitingPositionFromClient).w,
-			yRot, xRot, this.player.getWRot(), this.player.getVRot()
-		);
-	}
-
 	@Overwrite
 	@Deprecated
 	private boolean isEntityCollidingWithAnythingNew(LevelReader level, Entity entity, AABB oldAABB, double newX, double newY, double newZ) {
@@ -518,6 +506,4 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 	) {
 		instance.absSnapRotationTo(yRot, xRot, targetWRot.get(), targetVRot.get());
 	}
-
-	// TODO handleTeleportToEntityPacket
 }

@@ -19,7 +19,6 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockTintCache;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.FireworkParticles;
 import net.minecraft.client.particle.Particle;
@@ -46,7 +45,6 @@ import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.FireworkExplosion;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -88,14 +86,6 @@ class ClientLevelMixin extends LevelMixin implements ClientLevel4 {
 	@Override
 	public double cameraW() {
 		return MC4DClient.cameraW();
-	}
-
-	@Redirect(method = "lambda$onChunkLoaded$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/color/block/BlockTintCache;invalidateForChunk(II)V"
-	))
-	private static void onChunkLoaded(BlockTintCache instance, int chunkX, int chunkZ, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		instance.invalidateForChunk(chunkX, chunkZ, pos.w());
 	}
 
 	// TODO tickWeatherEffects

@@ -10,7 +10,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.CrashReportCategory;
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.StructureManager;
@@ -20,7 +19,6 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -33,14 +31,6 @@ public abstract class ChunkGeneratorMixin implements ChunkGenerator4 {
 	// TODO getNearestGeneratedStructure
 	// TODO getNearestGeneratedStructure
 	// TODO getStructureGeneratingAt
-
-	@Redirect(method = "applyBiomeDecoration", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/WorldgenRandom;setDecorationSeed(JII)J"
-	))
-	long applyBiomeDecoration_setDecorationSeed(WorldgenRandom instance, long seed, int chunkX, int chunkZ, @Local(name = "origin") BlockPos origin) {
-		return instance.setDecorationSeed(seed, chunkX, chunkZ, origin.getW());
-	}
 	@Definition(id = "setDetail", method = "Lnet/minecraft/CrashReportCategory;setDetail(Ljava/lang/String;Ljava/lang/Object;)Lnet/minecraft/CrashReportCategory;")
 	@Definition(id = "z", method = "Lnet/minecraft/world/level/ChunkPos;z()I")
 	@Expression("?.setDetail(?, ?.z())")

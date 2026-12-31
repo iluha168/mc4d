@@ -78,14 +78,6 @@ class EntityTypeMixin<T extends Entity> implements EntityType4<T> {
 		@Shadow
 		private EntityAttachments.Builder attachments;
 
-		@Redirect(method = "passengerAttachments([F)Lnet/minecraft/world/entity/EntityType$Builder;", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/entity/EntityAttachments$Builder;attach(Lnet/minecraft/world/entity/EntityAttachment;FFF)Lnet/minecraft/world/entity/EntityAttachments$Builder;"
-		))
-		EntityAttachments.Builder passengerAttachments(EntityAttachments.Builder attachments, EntityAttachment attachment, float x, float y, float z) {
-			return attachments.attach(attachment, x, y, z, z);
-		}
-
 		@Overwrite
 		@Deprecated
 		public EntityType.Builder<T> attach(EntityAttachment attachment, float x, float y, float z) {

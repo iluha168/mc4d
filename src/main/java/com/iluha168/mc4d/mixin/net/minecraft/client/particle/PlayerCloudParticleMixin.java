@@ -47,14 +47,6 @@ abstract class PlayerCloudParticleMixin extends SingleQuadParticleMixin {
 		this.wd += wa;
 	}
 
-	@Redirect(method = "tick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/particle/PlayerCloudParticle;setPos(DDD)V"
-	))
-	void tick(PlayerCloudParticle instance, double x, double y, double z) {
-		instance.setPos(x, y, z, this.w);
-	}
-
 	@Mixin(targets = {
 		"net.minecraft.client.particle.PlayerCloudParticle$Provider",
 		"net.minecraft.client.particle.PlayerCloudParticle$SneezeProvider",

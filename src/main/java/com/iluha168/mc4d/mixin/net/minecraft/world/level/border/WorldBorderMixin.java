@@ -55,9 +55,6 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	@Shadow
 	protected abstract List<BorderChangeListener> getListeners();
 
-	@Shadow
-	@Final
-	private WorldBorder.Settings settings;
 	@Unique
 	private double centerW;
 
@@ -122,15 +119,6 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 	@Override
 	public BlockPos clampToBounds(double x, double y, double z, double w) {
 		return BlockPos.containing(this.clampVec4ToBound(x, y, z, w));
-	}
-
-	@Redirect(method = "clampVec3ToBound(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;clampVec3ToBound(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 clampVec3ToBound(WorldBorder instance, double x, double y, double z, @Local(argsOnly = true, name = "position") Vec3 position) {
-		if (!(position instanceof Vec4 position4)) throw Err4.container3();
-		return instance.clampVec4ToBound(x, y, z, position4.w);
 	}
 
 	@Overwrite
@@ -209,14 +197,6 @@ class WorldBorderMixin extends SavedData implements WorldBorder4 {
 		for (BorderChangeListener listener : this.getListeners()) {
 			((BorderChangeListener4) listener).onSetCenter((WorldBorder) (Object) this, x, z, w);
 		}
-	}
-
-	@Redirect(method = "applyInitialSettings", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;setCenter(DD)V"
-	))
-	void applyInitialSettings(WorldBorder instance, double x, double z) {
-		instance.setCenter(x, z, this.settings.centerW());
 	}
 
 	@Mixin(WorldBorder.MovingBorderExtent.class)

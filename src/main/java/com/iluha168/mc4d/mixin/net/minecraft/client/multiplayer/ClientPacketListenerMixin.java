@@ -22,7 +22,6 @@ import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -280,16 +279,6 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 
 	// TODO the rest
 
-	@Redirect(method = "handleInitializeBorder", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/border/WorldBorder;setCenter(DD)V"
-	))
-	void handleInitializeBorder(WorldBorder instance, double x, double z, @Local(argsOnly = true, name = "packet") ClientboundInitializeBorderPacket packet) {
-		instance.setCenter(x, z, packet.getNewCenterW());
-	}
-
-	// TODO the rest
-
 	@Redirect(method = "handleParticleEvent", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/client/multiplayer/ClientPacketListener;tryAddParticle(Lnet/minecraft/network/protocol/game/ClientboundLevelParticlesPacket;DDDDDD)Z",
@@ -377,16 +366,6 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 		Iterator<byte[]> blockUpdates = lightData.blockUpdates().iterator();
 		this.readSectionList(x, z, w, lightEngine, LightLayer.BLOCK, blockYMask, emptyBlockYMask, blockUpdates, scheduleRebuild);
 		lightEngine.setLightEnabled(ChunkPos4.from(x, z, w), true);
-	}
-
-	// TODO the rest
-
-	@Redirect(method = "handleSetChunkCacheCenter", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/multiplayer/ClientChunkCache;updateViewCenter(II)V"
-	))
-	private void handleSetChunkCacheCenter(ClientChunkCache chunkSource, int x, int z, @Local(argsOnly = true, name = "packet") ClientboundSetChunkCacheCenterPacket packet) {
-		chunkSource.updateViewCenter(x, z, packet.getW());
 	}
 
 	// TODO the rest

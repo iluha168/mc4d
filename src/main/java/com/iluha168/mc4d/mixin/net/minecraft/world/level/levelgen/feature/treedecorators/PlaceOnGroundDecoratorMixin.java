@@ -63,13 +63,6 @@ class PlaceOnGroundDecoratorMixin {
 		bb.setMaxW(maxW.get());
 		return bb;
 	}
-	@Redirect(method = "place", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;inflatedBy(III)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"
-	))
-	private BoundingBox place_inflatedBy(BoundingBox instance, int inflateX, int inflateY, int inflateZ) {
-		return instance.inflatedBy(inflateX, inflateY, inflateZ, inflateZ);
-	}
 	@ModifyExpressionValue(method = "place", at = @At(
 		value = "FIELD",
 		opcode = Opcodes.GETFIELD,

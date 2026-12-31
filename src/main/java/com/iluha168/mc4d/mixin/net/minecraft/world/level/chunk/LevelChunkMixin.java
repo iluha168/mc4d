@@ -17,7 +17,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -119,13 +118,6 @@ abstract class LevelChunkMixin extends ChunkAccessMixin implements LevelChunk4 {
 	))
 	boolean setBlockState_updateHeightmaps(Heightmap heightmap, int localX, int localY, int localZ, BlockState state, @Share("localW") LocalIntRef localW) {
 		return heightmap.update(localX, localY, localZ, localW.get(), state);
-	}
-	@Redirect(method = "setBlockState", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/chunk/ChunkSource;onSectionEmptinessChanged(IIIZ)V"
-	))
-	void setBlockState_onSectionEmptinessChanged(ChunkSource instance, int sectionX, int sectionY, int sectionZ, boolean empty) {
-		instance.onSectionEmptinessChanged(sectionX, sectionY, sectionZ, this.chunkPos.w(), empty);
 	}
 	@Redirect(method = "setBlockState", at = @At(
 		value = "INVOKE",

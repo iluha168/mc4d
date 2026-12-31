@@ -16,7 +16,6 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.core.particles.ColorParticleOption;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
@@ -88,15 +87,6 @@ class FireworkParticlesMixin {
 			this.yd = yd;
 			this.zd = zd;
 			this.wd = wd;
-		}
-
-		@Redirect(method = "tick", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/client/particle/ParticleEngine;createParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)Lnet/minecraft/client/particle/Particle;"
-		))
-		@Nullable
-		Particle tick_createParticle(ParticleEngine instance, ParticleOptions options, double x, double y, double z, double xa, double ya, double za) {
-			return instance.createParticle(options, x, y, z, this.w(), xa, ya, za, za);
 		}
 
 		@Overwrite

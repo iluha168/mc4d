@@ -7,7 +7,6 @@ import net.minecraft.world.entity.AbstractInterpolationHandler;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InterpolationHandler;
 import net.minecraft.world.entity.PositionPath;
-import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -82,13 +81,5 @@ abstract class AbstractInterpolationHandlerMixin implements AbstractInterpolatio
 		interpolationData.addRotation(
 			yRot, xRot, deltaWRotSinceLastInterpolation, deltaVRotSinceLastInterpolation
 		);
-	}
-
-	@Redirect(method = "setLastPositionAndRotation", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/PositionAndRotation$Mutable;set(Lnet/minecraft/world/phys/Vec3;FF)V"
-	))
-	void setLastPositionAndRotation(PositionAndRotation.Mutable last, Vec3 position, float yRot, float xRot) {
-		last.set(position, yRot, xRot, this.entity.getWRot(), this.entity.getVRot());
 	}
 }

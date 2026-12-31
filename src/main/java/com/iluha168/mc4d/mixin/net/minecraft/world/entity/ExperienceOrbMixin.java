@@ -6,10 +6,8 @@ import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ExperienceOrb;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,9 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ExperienceOrb.class)
 abstract class ExperienceOrbMixin extends EntityMixin {
-	@Shadow
-	private @Nullable Player followingPlayer;
-
 	@Shadow
 	@Final
 	private RandomSource synchronizedRandom;
@@ -61,14 +56,5 @@ abstract class ExperienceOrbMixin extends EntityMixin {
 	))
 	Vec3 tick_bounce(Vec3 original) {
 		return new Vec4(original.x, original.y, original.z, ((Vec4) this.getDeltaMovement()).w);
-	}
-
-	@ModifyExpressionValue(method = "followNearbyPlayer", at = @At(
-		value = "NEW",
-		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
-	))
-	Vec3 followNearbyPlayer(Vec3 original) {
-		//noinspection DataFlowIssue
-		return new Vec4(original.x, original.y, original.z, this.followingPlayer.getW() - this.getW());
 	}
 }

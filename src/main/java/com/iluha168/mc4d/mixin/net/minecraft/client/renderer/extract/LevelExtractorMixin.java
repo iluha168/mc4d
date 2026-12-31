@@ -181,15 +181,6 @@ class LevelExtractorMixin implements LevelExtractor4 {
 						this.setSectionDirty(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(y), SectionPos.blockToSectionCoord(z), SectionPos.blockToSectionCoord(w));
 	}
 
-	@Redirect(method = "setBlockDirty(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;)V", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;setBlocksDirty(IIIIII)V"
-	))
-	void setBlockDirty(LevelExtractor This, int x0, int y0, int z0, int x1, int y1, int z1, @Local(argsOnly = true, name = "pos") BlockPos pos) {
-		final int w = pos.getW();
-		this.setBlocksDirty(x0, y0, z0, w, x1, y1, z1, w);
-	}
-
 	@Overwrite
 	@Deprecated
 	public void setSectionDirtyWithNeighbors(int sectionX, int sectionY, int sectionZ) {

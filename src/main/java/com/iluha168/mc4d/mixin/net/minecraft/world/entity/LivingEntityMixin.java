@@ -6,7 +6,6 @@ import com.iluha168.mc4d.api.net.minecraft.world.entity.LivingEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
-import com.iluha168.mc4d.api.net.neoforged.neoforge.common.extensions.ILivingEntityExtension4;
 import com.iluha168.mc4d.math.MathHelpers;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.expression.Definition;
@@ -33,7 +32,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -43,8 +41,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.List;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends EntityMixin implements LivingEntity4 {
@@ -267,14 +263,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 		return new Vec4(x, y, z, 0);
 	}
 
-	@Redirect(method = "jumpInLiquid", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;jumpInLiquid(Ljava/util/List;DDD)V"
-	))
-	void jumpInLiquid(LivingEntity instance, List<Holder<Fluid>> fluidTypes, double xd, double yd, double zd) {
-		((ILivingEntityExtension4) instance).jumpInLiquid(fluidTypes, xd, yd, zd, zd);
-	}
-
 	@Redirect(method = { "travelInWater", "handleRelativeFrictionAndCalculateMovement" }, at = @At(
 		value = "NEW",
 		target = "(DDD)Lnet/minecraft/world/phys/Vec3;"
@@ -289,14 +277,6 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
 	))
 	Vec3 travelInLava(Vec3 instance, double xScale, double yScale, double zScale) {
 		return ((Vec4) instance).multiply(xScale, yScale, zScale, zScale);
-	}
-
-	@Redirect(method = "jumpOutOfFluid", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/LivingEntity;isFree(DDD)Z"
-	))
-	boolean jumpOutOfFluid_isFree(LivingEntity instance, double x, double y, double z, @Local(name = "movement") Vec3 movement) {
-		return instance.isFree(x, y, z, ((Vec4) movement).w);
 	}
 
 	// TODO updateFallFlyingMovement

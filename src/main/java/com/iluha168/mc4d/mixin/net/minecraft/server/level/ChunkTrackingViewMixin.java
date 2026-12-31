@@ -94,14 +94,6 @@ interface ChunkTrackingViewMixin extends ChunkTrackingView4 {
 		return pos;
 	}
 
-	@Redirect(method = "contains(Lnet/minecraft/world/level/ChunkPos;)Z", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ChunkTrackingView;contains(II)Z"
-	))
-	default boolean contains(ChunkTrackingView instance, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return instance.contains(x, z, pos.w());
-	}
-
 	@Overwrite
 	@Deprecated
 	default boolean contains(int x, int z) {

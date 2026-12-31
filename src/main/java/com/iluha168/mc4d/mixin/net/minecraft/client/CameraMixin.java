@@ -7,7 +7,6 @@ import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Camera;
-import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -32,14 +31,6 @@ class CameraMixin {
 
 	@Shadow
 	private Vec3 position;
-
-	@Redirect(method = "createCullFrustum", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/client/renderer/culling/Frustum;prepare(DDD)V"
-	))
-	void createCullFrustum(Frustum frustum, double camX, double camY, double camZ) {
-		frustum.prepare(camX, camY, camZ, ((Vec4) this.position).w);
-	}
 
 	@Redirect(method = "alignWithEntity", at = @At(
 		value = "INVOKE",

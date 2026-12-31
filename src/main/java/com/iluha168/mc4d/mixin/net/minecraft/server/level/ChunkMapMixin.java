@@ -18,19 +18,15 @@ import net.minecraft.network.protocol.game.ClientboundSetChunkCacheCenterPacket;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ChunkTrackingView;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ThreadedLevelLightEngine;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 import java.util.Locale;
-import java.util.concurrent.CompletableFuture;
 
 @Mixin(ChunkMap.class)
 class ChunkMapMixin implements ChunkMap4 {
@@ -113,15 +109,6 @@ class ChunkMapMixin implements ChunkMap4 {
 		return ChunkPos4.pack(x, z, centerPos.w() + w.get());
 	}
 
-	@Redirect(method = "scheduleChunkLoad", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/ai/village/poi/PoiManager;prefetch(II)Ljava/util/concurrent/CompletableFuture;"
-	))
-	@Nullable
-	CompletableFuture<?> scheduleChunkLoad(PoiManager poiManager, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return poiManager.prefetch(x, z, pos.w());
-	}
-
 	@ModifyArgs(method = "applyStep", at = @At(
 		value = "INVOKE",
 		target = "Ljava/lang/String;format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"
@@ -158,30 +145,6 @@ class ChunkMapMixin implements ChunkMap4 {
 		original.setW(to.center().w());
 		return original;
 	}
-
-	@Redirect(method = "getPlayers", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ChunkMap;isChunkOnTrackedBorder(Lnet/minecraft/server/level/ServerPlayer;II)Z"
-	))
-	boolean getPlayers_isChunkOnTrackedBorder(ChunkMap self, ServerPlayer player, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return this.isChunkOnTrackedBorder(player, x, z, pos.w());
-	}
-	@Redirect(method = "getPlayers", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ChunkMap;isChunkTracked(Lnet/minecraft/server/level/ServerPlayer;II)Z"
-	))
-	boolean getPlayers_isChunkTracked(ChunkMap self, ServerPlayer player, int x, int z, @Local(argsOnly = true, name = "pos") ChunkPos pos) {
-		return this.isChunkTracked(player, x, z, pos.w());
-	}
-
-	@Redirect(method = "lambda$waitForLightBeforeSending$0", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/server/level/ThreadedLevelLightEngine;waitForPendingTasks(II)Ljava/util/concurrent/CompletableFuture;"
-	))
-	CompletableFuture<?> waitForLightBeforeSending(ThreadedLevelLightEngine lightEngine, int chunkX, int chunkZ, @Local(argsOnly = true, name = "chunkPos") ChunkPos chunkPos) {
-		return lightEngine.waitForPendingTasks(chunkX, chunkZ, chunkPos.w());
-	}
-
 	@Mixin(targets = "net.minecraft.server.level.ChunkMap$TrackedEntity")
 	static class TrackedEntityMixin {
 		@Shadow

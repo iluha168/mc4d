@@ -150,17 +150,6 @@ public abstract class Vec3iMixin implements Vec4i {
 	// `closerThan` does not need an override.
 	// `closerToCenterThan` does not need an override.
 
-	@Redirect(method = "distSqr", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/core/Vec3i;distToLowCornerSqr(DDD)D"
-	))
-	double distSqr(
-		Vec3i This, double x, double y, double z,
-		@Local(argsOnly = true, name = "pos") Vec3i pos
-	) {
-		return This.distToLowCornerSqr(x, y, z, pos.getW());
-	}
-
 	@Redirect(method = "distToCenterSqr(Lnet/minecraft/core/Position;)D", at = @At(
 		value = "INVOKE",
 		target = "Lnet/minecraft/core/Vec3i;distToCenterSqr(DDD)D"

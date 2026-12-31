@@ -4,7 +4,6 @@ import com.iluha168.mc4d.api.net.minecraft.world.phys.AABB4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.Vec4;
 import com.iluha168.mc4d.util.Err4;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.world.entity.EntityAttachments;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -43,13 +42,5 @@ public class EntityDimensionsMixin {
 	@Deprecated
 	public AABB makeBoundingBox(double x, double y, double z) {
 		throw Err4.arguments3("EntityDimensions#makeBoundingBox(Vec4)");
-	}
-
-	@Redirect(method = "scale(FF)Lnet/minecraft/world/entity/EntityDimensions;", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/entity/EntityAttachments;scale(FFF)Lnet/minecraft/world/entity/EntityAttachments;"
-	))
-	EntityAttachments scale(EntityAttachments attachments, float x, float y, float z) {
-		return attachments.scale(x, y, z, z);
 	}
 }

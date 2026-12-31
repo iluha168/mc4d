@@ -1,8 +1,6 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block;
 
 import com.iluha168.mc4d.util.Err4;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -10,22 +8,9 @@ import net.minecraft.world.level.block.PotentSulfurBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(PotentSulfurBlock.class)
 class PotentSulfurBlockMixin {
-	@Redirect(method = "animateTick", at = @At(
-		value = "INVOKE",
-		target = "Lnet/minecraft/world/level/block/PotentSulfurBlock;spawnBubbleParticlesAt(Lnet/minecraft/world/level/Level;Lnet/minecraft/util/RandomSource;DDD)V"
-	))
-	void animateTick_spawnBubbleParticlesAt(
-		Level level, RandomSource random, double x, double y, double z,
-		@Local(argsOnly = true, name = "pos") BlockPos pos
-	) {
-		spawnBubbleParticlesAt(level, random, x, y, z, pos.getW());
-	}
-
 	@Overwrite
 	@Deprecated
 	private static void spawnBubbleParticlesAt(Level level, RandomSource random, double x, double y, double z) {
