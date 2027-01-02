@@ -1,0 +1,205 @@
+{
+  "variants": {
+    "facing=east,sculk_sensor_phase=active": {
+      "model": "minecraft:block/calibrated_sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_active",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      },
+      "y": 90
+    },
+    "facing=east,sculk_sensor_phase=cooldown": {
+      "model": "minecraft:block/calibrated_sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_active",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      },
+      "y": 90
+    },
+    "facing=east,sculk_sensor_phase=inactive": {
+      "model": "minecraft:block/calibrated_sculk_sensor_inactive",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_inactive",
+        "0;16": "minecraft:block/sculk_sensor_inactive"
+      },
+      "y": 90
+    },
+    "facing=north,sculk_sensor_phase=active": {
+      "model": "minecraft:block/calibrated_sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_active",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      }
+    },
+    "facing=north,sculk_sensor_phase=cooldown": {
+      "model": "minecraft:block/calibrated_sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_active",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      }
+    },
+    "facing=north,sculk_sensor_phase=inactive": {
+      "model": "minecraft:block/calibrated_sculk_sensor_inactive",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_inactive",
+        "0;16": "minecraft:block/sculk_sensor_inactive"
+      }
+    },
+    "facing=south,sculk_sensor_phase=active": {
+      "model": "minecraft:block/calibrated_sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_active",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      },
+      "y": 180
+    },
+    "facing=south,sculk_sensor_phase=cooldown": {
+      "model": "minecraft:block/calibrated_sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_active",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      },
+      "y": 180
+    },
+    "facing=south,sculk_sensor_phase=inactive": {
+      "model": "minecraft:block/calibrated_sculk_sensor_inactive",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_inactive",
+        "0;16": "minecraft:block/sculk_sensor_inactive"
+      },
+      "y": 180
+    },
+    "facing=west,sculk_sensor_phase=active": {
+      "model": "minecraft:block/calibrated_sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_active",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      },
+      "y": 270
+    },
+    "facing=west,sculk_sensor_phase=cooldown": {
+      "model": "minecraft:block/calibrated_sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_active",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      },
+      "y": 270
+    },
+    "facing=west,sculk_sensor_phase=inactive": {
+      "model": "minecraft:block/calibrated_sculk_sensor_inactive",
+      "w": {
+        "6;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_w_6",
+        "4;12": "minecraft:block/calibrated_sculk_sensor_inactive",
+        "0;16": "minecraft:block/sculk_sensor_inactive"
+      },
+      "y": 270
+    },
+    "facing=ana,sculk_sensor_phase=active": {
+      "model": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_0",
+      "w": {
+        "0;2": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_0",
+        "2;3": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_2",
+        "3;4": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_3",
+        "4;5": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_4",
+        "5;6": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_5",
+        "6;7": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_6",
+        "7;8": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_7",
+        "8;9": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_8",
+        "9;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_9",
+        "10;12": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_10",
+        "12;16": "minecraft:block/sculk_sensor_active"
+      }
+    },
+    "facing=ana,sculk_sensor_phase=cooldown": {
+      "model": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_0",
+      "w": {
+        "0;2": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_0",
+        "2;3": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_2",
+        "3;4": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_3",
+        "4;5": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_4",
+        "5;6": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_5",
+        "6;7": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_6",
+        "7;8": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_7",
+        "8;9": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_8",
+        "9;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_9",
+        "10;12": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_10",
+        "12;16": "minecraft:block/sculk_sensor_active"
+      }
+    },
+    "facing=ana,sculk_sensor_phase=inactive": {
+      "model": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_0",
+      "w": {
+        "0;2": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_0",
+        "2;3": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_2",
+        "3;4": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_3",
+        "4;5": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_4",
+        "5;6": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_5",
+        "6;7": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_6",
+        "7;8": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_7",
+        "8;9": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_8",
+        "9;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_9",
+        "10;12": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_10",
+        "12;16": "minecraft:block/sculk_sensor_inactive"
+      }
+    },
+    "facing=kata,sculk_sensor_phase=active": {
+      "model": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_0",
+      "w": {
+        "14;16": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_0",
+        "13;14": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_2",
+        "12;13": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_3",
+        "11;12": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_4",
+        "10;11": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_5",
+        "9;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_6",
+        "8;9": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_7",
+        "7;8": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_8",
+        "6;7": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_9",
+        "4;6": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_10",
+        "0;4": "minecraft:block/sculk_sensor_active"
+      }
+    },
+    "facing=kata,sculk_sensor_phase=cooldown": {
+      "model": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_0",
+      "w": {
+        "14;16": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_0",
+        "13;14": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_2",
+        "12;13": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_3",
+        "11;12": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_4",
+        "10;11": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_5",
+        "9;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_6",
+        "8;9": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_7",
+        "7;8": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_8",
+        "6;7": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_9",
+        "4;6": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_active_along_w_10",
+        "0;4": "minecraft:block/sculk_sensor_active"
+      }
+    },
+    "facing=kata,sculk_sensor_phase=inactive": {
+      "model": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_0",
+      "w": {
+        "14;16": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_0",
+        "13;14": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_2",
+        "12;13": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_3",
+        "11;12": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_4",
+        "10;11": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_5",
+        "9;10": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_6",
+        "8;9": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_7",
+        "7;8": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_8",
+        "6;7": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_along_w_9",
+        "4;6": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_inactive_along_w_10",
+        "0;4": "minecraft:block/sculk_sensor_inactive"
+      }
+    }
+  }
+}

@@ -284,6 +284,7 @@
     "net.minecraft.world.level.block.entity.HopperBlockEntityMixin",
     "net.minecraft.world.level.block.entity.HopperMixin",
     "net.minecraft.world.level.block.entity.LecternBlockEntityMixin",
+    "net.minecraft.world.level.block.entity.SculkShriekerBlockEntityMixin",
     "net.minecraft.world.level.block.entity.ShulkerBoxBlockEntityMixin",
     "net.minecraft.world.level.block.entity.SignBlockEntityMixin",
     "net.minecraft.world.level.block.entity.StructureBlockEntityMixin",

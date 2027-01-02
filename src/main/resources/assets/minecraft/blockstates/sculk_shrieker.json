@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "can_summon=false": {
+      "model": "minecraft:block/sculk_shrieker",
+      "w": {
+        "6;10": "mc4d:block/sculk_shrieker/sculk_shrieker_w_6",
+        "5;11": "mc4d:block/sculk_shrieker/sculk_shrieker_w_5",
+        "1;15": "minecraft:block/sculk_shrieker",
+        "0;16": "mc4d:block/sculk_shrieker/sculk_shrieker_w_0"
+      }
+    },
+    "can_summon=true": {
+      "model": "minecraft:block/sculk_shrieker_can_summon",
+      "w": {
+        "6;10": "mc4d:block/sculk_shrieker/sculk_shrieker_can_summon_w_6",
+        "5;11": "mc4d:block/sculk_shrieker/sculk_shrieker_can_summon_w_5",
+        "1;15": "minecraft:block/sculk_shrieker_can_summon",
+        "0;16": "mc4d:block/sculk_shrieker/sculk_shrieker_can_summon_w_0"
+      }
+    }
+  }
+}

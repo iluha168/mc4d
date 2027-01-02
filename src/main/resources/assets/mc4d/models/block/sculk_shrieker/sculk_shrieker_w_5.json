@@ -1,0 +1,120 @@
+{
+  "parent": "minecraft:block/sculk_shrieker",
+  "elements": [
+    {
+      "from": [ 0, 0, 0 ],
+      "to": [ 16, 8, 16 ],
+      "faces": {
+        "north": {
+          "uv": [ 0, 8, 16, 16 ],
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [ 0, 8, 16, 16 ],
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [ 0, 8, 16, 16 ],
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [ 0, 8, 16, 16 ],
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [ 0, 0, 16, 16 ],
+          "texture": "#inner_top"
+        },
+        "down": {
+          "uv": [ 0, 0, 16, 16 ],
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [ 1, 8, 1 ],
+      "to": [ 15, 11, 1 ],
+      "faces": {
+        "north": {
+          "uv": [ 1, 5, 15, 8 ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [ 1, 8, 1.02 ],
+      "to": [ 15, 11, 1.02 ],
+      "faces": {
+        "south": {
+          "uv": [ 1, 5, 15, 8 ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [ 1, 8, 15 ],
+      "to": [ 15, 11, 15 ],
+      "faces": {
+        "south": {
+          "uv": [ 1, 5, 15, 8 ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [ 1, 8, 14.98 ],
+      "to": [ 15, 11, 14.98 ],
+      "faces": {
+        "north": {
+          "uv": [ 1, 5, 15, 8 ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [ 1, 8, 1 ],
+      "to": [ 1, 11, 15 ],
+      "faces": {
+        "west": {
+          "uv": [ 1, 5, 15, 8 ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [ 1.02, 8, 1 ],
+      "to": [ 1.02, 11, 15 ],
+      "faces": {
+        "east": {
+          "uv": [ 1, 5, 15, 8 ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [ 15, 8, 1 ],
+      "to": [ 15, 11, 15 ],
+      "faces": {
+        "east": {
+          "uv": [ 1, 5, 15, 8 ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [ 14.98, 8, 1 ],
+      "to": [ 14.98, 11, 15 ],
+      "faces": {
+        "west": {
+          "uv": [ 1, 5, 15, 8 ],
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

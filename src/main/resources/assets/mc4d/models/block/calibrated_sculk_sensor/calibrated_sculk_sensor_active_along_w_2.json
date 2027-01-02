@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/sculk_sensor_active",
+  "textures": {
+    "top": "mc4d:block/calibrated_sculk_sensor/calibrated_sculk_sensor_top_along_w_2"
+  }
+}

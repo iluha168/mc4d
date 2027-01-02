@@ -1,0 +1,6 @@
+{
+  "parent": "mc4d:block/sculk_shrieker/sculk_shrieker_w_5",
+  "textures": {
+    "inner_top": "minecraft:block/sculk_shrieker_can_summon_inner_top"
+  }
+}

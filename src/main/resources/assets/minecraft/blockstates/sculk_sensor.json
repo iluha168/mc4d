@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "sculk_sensor_phase=active": {
+      "model": "minecraft:block/sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/sculk_sensor/sculk_sensor_w_6",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      }
+    },
+    "sculk_sensor_phase=cooldown": {
+      "model": "minecraft:block/sculk_sensor_active",
+      "w": {
+        "6;10": "mc4d:block/sculk_sensor/sculk_sensor_w_6",
+        "0;16": "minecraft:block/sculk_sensor_active"
+      }
+    },
+    "sculk_sensor_phase=inactive": {
+      "model": "minecraft:block/sculk_sensor_inactive",
+      "w": {
+        "6;10": "mc4d:block/sculk_sensor/sculk_sensor_w_6",
+        "0;16": "minecraft:block/sculk_sensor_inactive"
+      }
+    }
+  }
+}
