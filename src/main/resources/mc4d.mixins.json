@@ -633,6 +633,7 @@
     "net.minecraft.client.renderer.blockentity.BannerRendererMixin",
     "net.minecraft.client.renderer.blockentity.BlockEntityWithBoundingBoxRendererMixin",
     "net.minecraft.client.renderer.blockentity.CampfireRendererMixin",
+    "net.minecraft.client.renderer.blockentity.LecternRendererMixin",
     "net.minecraft.client.renderer.blockentity.PistonHeadRendererMixin",
     "net.minecraft.client.renderer.blockentity.ShelfRendererMixin",
     "net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderStateMixin",

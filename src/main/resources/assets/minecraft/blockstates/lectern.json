@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "minecraft:block/lectern",
+      "w": {
+        "5;11": "minecraft:block/lectern",
+        "4;12": "mc4d:block/lectern/lectern_plain",
+        "0;16": "mc4d:block/lectern/lectern_side"
+      },
+      "y": 90
+    },
+    "facing=north": {
+      "model": "minecraft:block/lectern",
+      "w": {
+        "5;11": "minecraft:block/lectern",
+        "4;12": "mc4d:block/lectern/lectern_plain",
+        "0;16": "mc4d:block/lectern/lectern_side"
+      }
+    },
+    "facing=south": {
+      "model": "minecraft:block/lectern",
+      "w": {
+        "5;11": "minecraft:block/lectern",
+        "4;12": "mc4d:block/lectern/lectern_plain",
+        "0;16": "mc4d:block/lectern/lectern_side"
+      },
+      "y": 180
+    },
+    "facing=west": {
+      "model": "minecraft:block/lectern",
+      "w": {
+        "5;11": "minecraft:block/lectern",
+        "4;12": "mc4d:block/lectern/lectern_plain",
+        "0;16": "mc4d:block/lectern/lectern_side"
+      },
+      "y": 270
+    },
+    "facing=ana": {
+      "model": "mc4d:block/lectern/lectern_along_w_7",
+      "w": {
+        "15;16": "mc4d:block/lectern/lectern_along_w_0",
+        "14;15": "mc4d:block/lectern/lectern_along_w_1",
+        "13;14": "mc4d:block/lectern/lectern_along_w_2",
+        "12;13": "mc4d:block/lectern/lectern_along_w_3",
+        "11;12": "mc4d:block/lectern/lectern_along_w_4",
+        "10;11": "mc4d:block/lectern/lectern_along_w_5",
+        "9;10": "mc4d:block/lectern/lectern_along_w_6",
+        "8;9": "mc4d:block/lectern/lectern_along_w_7",
+        "7;8": "mc4d:block/lectern/lectern_along_w_8",
+        "6;7": "mc4d:block/lectern/lectern_along_w_9",
+        "5;6": "mc4d:block/lectern/lectern_along_w_10",
+        "4;5": "mc4d:block/lectern/lectern_along_w_11",
+        "3;4": "mc4d:block/lectern/lectern_along_w_12",
+        "2;3": "mc4d:block/lectern/lectern_along_w_13",
+        "0;16": "mc4d:block/lectern/lectern_along_w_base"
+      }
+    },
+    "facing=kata": {
+      "model": "mc4d:block/lectern/lectern_along_w_7",
+      "w": {
+        "0;1": "mc4d:block/lectern/lectern_along_w_0",
+        "1;2": "mc4d:block/lectern/lectern_along_w_1",
+        "2;3": "mc4d:block/lectern/lectern_along_w_2",
+        "3;4": "mc4d:block/lectern/lectern_along_w_3",
+        "4;5": "mc4d:block/lectern/lectern_along_w_4",
+        "5;6": "mc4d:block/lectern/lectern_along_w_5",
+        "6;7": "mc4d:block/lectern/lectern_along_w_6",
+        "7;8": "mc4d:block/lectern/lectern_along_w_7",
+        "8;9": "mc4d:block/lectern/lectern_along_w_8",
+        "9;10": "mc4d:block/lectern/lectern_along_w_9",
+        "10;11": "mc4d:block/lectern/lectern_along_w_10",
+        "11;12": "mc4d:block/lectern/lectern_along_w_11",
+        "12;13": "mc4d:block/lectern/lectern_along_w_12",
+        "13;14": "mc4d:block/lectern/lectern_along_w_13",
+        "0;16": "mc4d:block/lectern/lectern_along_w_base"
+      }
+    }
+  }
+}

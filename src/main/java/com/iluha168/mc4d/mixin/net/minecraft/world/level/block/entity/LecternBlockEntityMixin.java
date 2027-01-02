@@ -1,6 +1,13 @@
 package com.iluha168.mc4d.mixin.net.minecraft.world.level.block.entity;
 
+import com.iluha168.mc4d.api.net.minecraft.world.entity.item.ItemEntity4;
 import com.iluha168.mc4d.api.net.minecraft.world.phys.RotationVec;
+import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.phys.Vec2;
 import org.objectweb.asm.Opcodes;
@@ -19,5 +26,16 @@ class LecternBlockEntityMixin {
 		return RotationVec.ZERO;
 	}
 
-	// TODO preRemoveSideEffects
+	@Redirect(method = "preRemoveSideEffects", at = @At(
+		value = "NEW",
+		target = "(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"
+	))
+	ItemEntity preRemoveSideEffects(
+		Level level, double x, double y, double z, ItemStack itemStack,
+		@Local(argsOnly = true, name = "pos") BlockPos pos,
+		@Local(name = "direction") Direction direction
+	) {
+		final float wo = 0.25F * direction.getStepW();
+		return ItemEntity4.from(level, x, y, z, pos.getW() + 0.5 + wo, itemStack);
+	}
 }

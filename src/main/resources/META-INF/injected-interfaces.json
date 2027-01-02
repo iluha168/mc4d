@@ -152,6 +152,7 @@
 	"net/minecraft/client/renderer/block/MovingBlockRenderState": ["com/iluha168/mc4d/api/net/minecraft/client/renderer/block/MovingBlockRenderState4"],
 	"net/minecraft/client/renderer/block/dispatch/Variant": ["com/iluha168/mc4d/api/net/minecraft/client/renderer/block/dispatch/Variant4"],
 	"net/minecraft/client/renderer/block/dispatch/Variant$SimpleModelState": ["com/iluha168/mc4d/api/net/minecraft/client/renderer/block/dispatch/Variant4$SimpleModelState"],
+	"net/minecraft/client/renderer/blockentity/state/LecternRenderState": ["com/iluha168/mc4d/api/net/minecraft/client/renderer/blockentity/state/LecternRenderState4"],
 	"net/minecraft/client/renderer/chunk/RenderSectionRegion": ["com/iluha168/mc4d/api/net/minecraft/client/renderer/chunk/RenderSectionRegion4"],
 	"net/minecraft/client/renderer/culling/Frustum": ["com/iluha168/mc4d/api/net/minecraft/client/renderer/culling/Frustum4"],
 	"net/minecraft/client/renderer/entity/EntityRenderDispatcher": ["com/iluha168/mc4d/api/net/minecraft/client/renderer/entity/EntityRenderDispatcher4"],
