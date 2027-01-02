@@ -1,0 +1,116 @@
+{
+  "variants": {
+    "facing=east,lit=false": {
+      "model": "minecraft:block/redstone_wall_torch_off",
+      "w": {
+        "7;9": "minecraft:block/redstone_wall_torch_off",
+        "0;16": "mc4d:block/torch/redstone_torch_off_empty"
+      }
+    },
+    "facing=east,lit=true": {
+      "model": "minecraft:block/redstone_wall_torch",
+      "w": {
+        "7;9": "minecraft:block/redstone_wall_torch",
+        "6.5;9.5": "mc4d:block/torch/redstone_wall_torch_glow",
+        "0;16": "mc4d:block/torch/redstone_torch_empty"
+      }
+    },
+    "facing=north,lit=false": {
+      "model": "minecraft:block/redstone_wall_torch_off",
+      "w": {
+        "7;9": "minecraft:block/redstone_wall_torch_off",
+        "0;16": "mc4d:block/torch/redstone_torch_off_empty"
+      },
+      "y": 270
+    },
+    "facing=north,lit=true": {
+      "model": "minecraft:block/redstone_wall_torch",
+      "w": {
+        "7;9": "minecraft:block/redstone_wall_torch",
+        "6.5;9.5": "mc4d:block/torch/redstone_wall_torch_glow",
+        "0;16": "mc4d:block/torch/redstone_torch_empty"
+      },
+      "y": 270
+    },
+    "facing=south,lit=false": {
+      "model": "minecraft:block/redstone_wall_torch_off",
+      "w": {
+        "7;9": "minecraft:block/redstone_wall_torch_off",
+        "0;16": "mc4d:block/torch/redstone_torch_off_empty"
+      },
+      "y": 90
+    },
+    "facing=south,lit=true": {
+      "model": "minecraft:block/redstone_wall_torch",
+      "w": {
+        "7;9": "minecraft:block/redstone_wall_torch",
+        "6.5;9.5": "mc4d:block/torch/redstone_wall_torch_glow",
+        "0;16": "mc4d:block/torch/redstone_torch_empty"
+      },
+      "y": 90
+    },
+    "facing=west,lit=false": {
+      "model": "minecraft:block/redstone_wall_torch_off",
+      "w": {
+        "7;9": "minecraft:block/redstone_wall_torch_off",
+        "0;16": "mc4d:block/torch/redstone_torch_off_empty"
+      },
+      "y": 180
+    },
+    "facing=west,lit=true": {
+      "model": "minecraft:block/redstone_wall_torch",
+      "w": {
+        "7;9": "minecraft:block/redstone_wall_torch",
+        "6.5;9.5": "mc4d:block/torch/redstone_wall_torch_glow",
+        "0;16": "mc4d:block/torch/redstone_torch_empty"
+      },
+      "y": 180
+    },
+    "facing=ana,lit=false": {
+      "model": "mc4d:block/torch/redstone_torch_off_along_w_3",
+      "w": {
+        "0;1": "mc4d:block/torch/redstone_torch_off_along_w_1",
+        "1;2": "mc4d:block/torch/redstone_torch_off_along_w_2",
+        "2;3": "mc4d:block/torch/redstone_torch_off_along_w_3",
+        "3;4": "mc4d:block/torch/redstone_torch_off_along_w_4",
+        "4;5": "mc4d:block/torch/redstone_torch_off_along_w_5",
+        "0;16": "mc4d:block/torch/redstone_torch_off_empty"
+      }
+    },
+    "facing=ana,lit=true": {
+      "model": "mc4d:block/torch/redstone_torch_along_w_3",
+      "w": {
+        "0;1": "mc4d:block/torch/redstone_torch_along_w_1",
+        "1;2": "mc4d:block/torch/redstone_torch_along_w_2",
+        "2;3": "mc4d:block/torch/redstone_torch_along_w_3",
+        "3;4": "mc4d:block/torch/redstone_torch_along_w_4",
+        "4;5": "mc4d:block/torch/redstone_torch_along_w_5",
+        "5;5.4": "mc4d:block/torch/redstone_torch_along_w_6",
+        "0;16": "mc4d:block/torch/redstone_torch_empty"
+      }
+    },
+    "facing=kata,lit=false": {
+      "model": "mc4d:block/torch/redstone_torch_off_along_w_3",
+      "w": {
+        "15;16": "mc4d:block/torch/redstone_torch_off_along_w_1",
+        "14;15": "mc4d:block/torch/redstone_torch_off_along_w_2",
+        "13;14": "mc4d:block/torch/redstone_torch_off_along_w_3",
+        "12;13": "mc4d:block/torch/redstone_torch_off_along_w_4",
+        "11;12": "mc4d:block/torch/redstone_torch_off_along_w_5",
+        "0;16": "mc4d:block/torch/redstone_torch_off_empty"
+      }
+    },
+    "facing=kata,lit=true": {
+      "model": "mc4d:block/torch/redstone_torch_along_w_3",
+      "w": {
+        "15;16": "mc4d:block/torch/redstone_torch_along_w_1",
+        "14;15": "mc4d:block/torch/redstone_torch_along_w_2",
+        "13;14": "mc4d:block/torch/redstone_torch_along_w_3",
+        "12;13": "mc4d:block/torch/redstone_torch_along_w_4",
+        "11;12": "mc4d:block/torch/redstone_torch_along_w_5",
+        "10.6;11": "mc4d:block/torch/redstone_torch_along_w_6",
+        "0;16": "mc4d:block/torch/redstone_torch_empty"
+      }
+    }
+  }
+}

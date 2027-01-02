@@ -1,0 +1,74 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "#torch"
+  },
+  "elements": [
+    {
+      "from": [ 6.5, 12, 6.5 ],
+      "to": [ 9.5, 12, 9.5 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "up": {
+          "uv": [ 6, 5, 7, 6 ],
+          "texture": "#torch"
+        }
+      }
+    },
+    {
+      "from": [ 6.5, 13, 6.5 ],
+      "to": [ 9.5, 13, 9.5 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "down": {
+          "uv": [ 6, 5, 7, 6 ],
+          "texture": "#torch"
+        }
+      }
+    },
+    {
+      "from": [ 6.5, 12, 6.5 ],
+      "to": [ 9.5, 13, 6.5 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "south": {
+          "uv": [ 6, 5, 7, 6 ],
+          "texture": "#torch"
+        }
+      }
+    },
+    {
+      "from": [ 9.5, 12, 6.5 ],
+      "to": [ 9.5, 13, 9.5 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {
+          "uv": [ 6, 5, 7, 6 ],
+          "texture": "#torch"
+        }
+      }
+    },
+    {
+      "from": [ 6.5, 12, 9.5 ],
+      "to": [ 9.5, 13, 9.5 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "north": {
+          "uv": [ 6, 5, 7, 6 ],
+          "texture": "#torch"
+        }
+      }
+    },
+    {
+      "from": [ 6.5, 12, 6.5 ],
+      "to": [ 6.5, 13, 9.5 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "east": {
+          "uv": [ 6, 5, 7, 6 ],
+          "texture": "#torch"
+        }
+      }
+    }
+  ]
+}

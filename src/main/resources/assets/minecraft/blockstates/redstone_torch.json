@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "minecraft:block/redstone_torch_off",
+      "w": {
+        "7;9": "minecraft:block/redstone_torch_off",
+        "0;16": "mc4d:block/torch/redstone_torch_off_empty"
+      }
+    },
+    "lit=true": {
+      "model": "minecraft:block/redstone_torch",
+      "w": {
+        "7;9": "minecraft:block/redstone_torch",
+        "6.5;9.5": "mc4d:block/torch/redstone_torch_glow",
+        "0;16": "mc4d:block/torch/redstone_torch_empty"
+      }
+    }
+  }
+}

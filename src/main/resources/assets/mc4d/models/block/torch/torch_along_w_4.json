@@ -1,0 +1,6 @@
+{
+  "parent": "mc4d:block/torch/template_torch_along_w_4",
+  "textures": {
+    "torch": "minecraft:block/torch"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/soul_torch",
+      "w": {
+        "7;9": "minecraft:block/soul_torch",
+        "0;16": "mc4d:block/torch/soul_torch_empty"
+      }
+    }
+  }
+}

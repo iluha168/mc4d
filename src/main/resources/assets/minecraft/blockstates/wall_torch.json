@@ -1,0 +1,57 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "minecraft:block/wall_torch",
+      "w": {
+        "7;9": "minecraft:block/wall_torch",
+        "0;16": "mc4d:block/torch/torch_empty"
+      }
+    },
+    "facing=north": {
+      "model": "minecraft:block/wall_torch",
+      "w": {
+        "7;9": "minecraft:block/wall_torch",
+        "0;16": "mc4d:block/torch/torch_empty"
+      },
+      "y": 270
+    },
+    "facing=south": {
+      "model": "minecraft:block/wall_torch",
+      "w": {
+        "7;9": "minecraft:block/wall_torch",
+        "0;16": "mc4d:block/torch/torch_empty"
+      },
+      "y": 90
+    },
+    "facing=west": {
+      "model": "minecraft:block/wall_torch",
+      "w": {
+        "7;9": "minecraft:block/wall_torch",
+        "0;16": "mc4d:block/torch/torch_empty"
+      },
+      "y": 180
+    },
+    "facing=ana": {
+      "model": "mc4d:block/torch/torch_along_w_3",
+      "w": {
+        "0;1": "mc4d:block/torch/torch_along_w_1",
+        "1;2": "mc4d:block/torch/torch_along_w_2",
+        "2;3": "mc4d:block/torch/torch_along_w_3",
+        "3;4": "mc4d:block/torch/torch_along_w_4",
+        "4;5": "mc4d:block/torch/torch_along_w_5",
+        "0;16": "mc4d:block/torch/torch_empty"
+      }
+    },
+    "facing=kata": {
+      "model": "mc4d:block/torch/torch_along_w_3",
+      "w": {
+        "15;16": "mc4d:block/torch/torch_along_w_1",
+        "14;15": "mc4d:block/torch/torch_along_w_2",
+        "13;14": "mc4d:block/torch/torch_along_w_3",
+        "12;13": "mc4d:block/torch/torch_along_w_4",
+        "11;12": "mc4d:block/torch/torch_along_w_5",
+        "0;16": "mc4d:block/torch/torch_empty"
+      }
+    }
+  }
+}
