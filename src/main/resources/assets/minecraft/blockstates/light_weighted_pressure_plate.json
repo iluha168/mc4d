@@ -1,0 +1,116 @@
+{
+  "variants": {
+    "power=0": {
+      "model": "minecraft:block/light_weighted_pressure_plate",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=1": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=10": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=11": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=12": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=13": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=14": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=15": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=2": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=3": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=4": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=5": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=6": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=7": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=8": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    },
+    "power=9": {
+      "model": "minecraft:block/light_weighted_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/light_weighted_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/light_weighted_pressure_plate_empty"
+      }
+    }
+  }
+}

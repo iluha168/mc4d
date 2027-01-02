@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "minecraft:block/stone_pressure_plate",
+      "w": {
+        "1;15": "minecraft:block/stone_pressure_plate",
+        "0;16": "mc4d:block/pressure_plate/stone_pressure_plate_empty"
+      }
+    },
+    "powered=true": {
+      "model": "minecraft:block/stone_pressure_plate_down",
+      "w": {
+        "1;15": "minecraft:block/stone_pressure_plate_down",
+        "0;16": "mc4d:block/pressure_plate/stone_pressure_plate_empty"
+      }
+    }
+  }
+}
