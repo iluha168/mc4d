@@ -1,0 +1,82 @@
+{
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "hook": "minecraft:block/tripwire_hook"
+  },
+  "elements": [
+    {
+      "from": [ 6.2, 6.52, 6.2 ],
+      "to": [ 7.4, 7.32, 9.8 ],
+      "faces": {
+        "down": {
+          "uv": [ 5, 3, 7, 9 ],
+          "texture": "#hook"
+        },
+        "up": {
+          "uv": [ 5, 3, 7, 9 ],
+          "texture": "#hook"
+        },
+        "north": {
+          "uv": [ 5, 3, 7, 4 ],
+          "texture": "#hook"
+        },
+        "south": {
+          "uv": [ 5, 3, 7, 4 ],
+          "texture": "#hook"
+        },
+        "west": {
+          "uv": [ 5, 3, 11, 4 ],
+          "texture": "#hook"
+        }
+      }
+    },
+    {
+      "from": [ 7.4, 6.52, 6.2 ],
+      "to": [ 8.6, 7.32, 9.8 ],
+      "faces": {
+        "down": {
+          "uv": [ 5, 3, 7, 9 ],
+          "texture": "#hook"
+        },
+        "up": {
+          "uv": [ 5, 3, 7, 9 ],
+          "texture": "#hook"
+        },
+        "north": {
+          "uv": [ 7, 3, 9, 4 ],
+          "texture": "#hook"
+        },
+        "south": {
+          "uv": [ 7, 3, 9, 4 ],
+          "texture": "#hook"
+        }
+      }
+    },
+    {
+      "from": [ 8.6, 6.52, 6.2 ],
+      "to": [ 9.8, 7.32, 9.8 ],
+      "faces": {
+        "down": {
+          "uv": [ 9, 3, 11, 9 ],
+          "texture": "#hook"
+        },
+        "up": {
+          "uv": [ 9, 3, 11, 9 ],
+          "texture": "#hook"
+        },
+        "north": {
+          "uv": [ 9, 3, 11, 4 ],
+          "texture": "#hook"
+        },
+        "south": {
+          "uv": [ 9, 3, 11, 4 ],
+          "texture": "#hook"
+        },
+        "east": {
+          "uv": [ 5, 3, 11, 4 ],
+          "texture": "#hook"
+        }
+      }
+    }
+  ]
+}

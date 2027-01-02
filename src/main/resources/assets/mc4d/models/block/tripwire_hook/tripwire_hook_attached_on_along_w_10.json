@@ -1,0 +1,22 @@
+{
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "tripwire": "minecraft:block/tripwire"
+  },
+  "elements": [
+    {
+      "from": [ 7.75, 2.45, 7.75 ],
+      "to": [ 8.25, 2.45, 8.25 ],
+      "faces": {
+        "down": {
+          "uv": [ 2, 6, 3, 8 ],
+          "texture": "#tripwire"
+        },
+        "up": {
+          "uv": [ 2, 6, 3, 8 ],
+          "texture": "#tripwire"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "wood": "minecraft:block/oak_planks"
+  },
+  "elements": [
+    {
+      "from": [ 7.4, 4.51, 7.4 ],
+      "to": [ 8.8, 6.24, 8.8 ],
+      "faces": {
+        "down": {
+          "uv": [ 7, 9, 9, 11 ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [ 7, 9, 9, 11 ],
+          "texture": "#wood"
+        },
+        "north": {
+          "uv": [ 7, 9, 9, 11.16 ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [ 7, 9, 9, 11.16 ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [ 7, 9, 9, 11.16 ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [ 7, 9, 9, 11.16 ],
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

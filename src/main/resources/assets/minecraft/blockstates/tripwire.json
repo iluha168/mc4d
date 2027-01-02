@@ -1,0 +1,464 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/tripwire_ns",
+        "w": {
+          "7.75;8.25": "minecraft:block/tripwire_ns",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "false",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_side",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_side",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "false",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_side",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_side",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "attached": "false",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_side",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_side",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 180
+      },
+      "when": {
+        "attached": "false",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_side",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_side",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 270
+      },
+      "when": {
+        "attached": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_along_w_0",
+        "w": {
+          "8;9": "mc4d:block/tripwire/tripwire_along_w_0",
+          "9;10": "mc4d:block/tripwire/tripwire_along_w_1",
+          "10;11": "mc4d:block/tripwire/tripwire_along_w_2",
+          "11;12": "mc4d:block/tripwire/tripwire_along_w_3",
+          "12;13": "mc4d:block/tripwire/tripwire_along_w_0",
+          "13;14": "mc4d:block/tripwire/tripwire_along_w_1",
+          "14;15": "mc4d:block/tripwire/tripwire_along_w_2",
+          "15;16": "mc4d:block/tripwire/tripwire_along_w_3",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "false",
+        "ana": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_along_w_0",
+        "w": {
+          "0;1": "mc4d:block/tripwire/tripwire_along_w_0",
+          "1;2": "mc4d:block/tripwire/tripwire_along_w_1",
+          "2;3": "mc4d:block/tripwire/tripwire_along_w_2",
+          "3;4": "mc4d:block/tripwire/tripwire_along_w_3",
+          "4;5": "mc4d:block/tripwire/tripwire_along_w_0",
+          "5;6": "mc4d:block/tripwire/tripwire_along_w_1",
+          "6;7": "mc4d:block/tripwire/tripwire_along_w_2",
+          "7;8": "mc4d:block/tripwire/tripwire_along_w_3",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "false",
+        "kata": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_stub",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_stub",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "false",
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_stub",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_stub",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "attached": "false",
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "false",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_stub",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_stub",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 180
+      },
+      "when": {
+        "attached": "false",
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "false",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_stub",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_stub",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 270
+      },
+      "when": {
+        "attached": "false",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "true",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_along_w_0",
+        "w": {
+          "4;5": "mc4d:block/tripwire/tripwire_along_w_0",
+          "5;6": "mc4d:block/tripwire/tripwire_along_w_1",
+          "6;7": "mc4d:block/tripwire/tripwire_along_w_2",
+          "7;8": "mc4d:block/tripwire/tripwire_along_w_3",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "false",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "ana": "true",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_along_w_0",
+        "w": {
+          "8;9": "mc4d:block/tripwire/tripwire_along_w_0",
+          "9;10": "mc4d:block/tripwire/tripwire_along_w_1",
+          "10;11": "mc4d:block/tripwire/tripwire_along_w_2",
+          "11;12": "mc4d:block/tripwire/tripwire_along_w_3",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "false",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "ana": "false",
+        "kata": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/tripwire_attached_ns",
+        "w": {
+          "7.75;8.25": "minecraft:block/tripwire_attached_ns",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "true",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_side",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_attached_side",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "true",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_side",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_attached_side",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "attached": "true",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_side",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_attached_side",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 180
+      },
+      "when": {
+        "attached": "true",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_side",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_attached_side",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 270
+      },
+      "when": {
+        "attached": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+        "w": {
+          "8;9": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+          "9;10": "mc4d:block/tripwire/tripwire_attached_along_w_1",
+          "10;11": "mc4d:block/tripwire/tripwire_attached_along_w_2",
+          "11;12": "mc4d:block/tripwire/tripwire_attached_along_w_3",
+          "12;13": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+          "13;14": "mc4d:block/tripwire/tripwire_attached_along_w_1",
+          "14;15": "mc4d:block/tripwire/tripwire_attached_along_w_2",
+          "15;16": "mc4d:block/tripwire/tripwire_attached_along_w_3",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "true",
+        "ana": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+        "w": {
+          "0;1": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+          "1;2": "mc4d:block/tripwire/tripwire_attached_along_w_1",
+          "2;3": "mc4d:block/tripwire/tripwire_attached_along_w_2",
+          "3;4": "mc4d:block/tripwire/tripwire_attached_along_w_3",
+          "4;5": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+          "5;6": "mc4d:block/tripwire/tripwire_attached_along_w_1",
+          "6;7": "mc4d:block/tripwire/tripwire_attached_along_w_2",
+          "7;8": "mc4d:block/tripwire/tripwire_attached_along_w_3",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "true",
+        "kata": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_stub",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_attached_stub",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "true",
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_stub",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_attached_stub",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 90
+      },
+      "when": {
+        "attached": "true",
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "false",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_stub",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_attached_stub",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 180
+      },
+      "when": {
+        "attached": "true",
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "false",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_stub",
+        "w": {
+          "7.75;8.25": "mc4d:block/tripwire/tripwire_attached_stub",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        },
+        "y": 270
+      },
+      "when": {
+        "attached": "true",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "true",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+        "w": {
+          "4;5": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+          "5;6": "mc4d:block/tripwire/tripwire_attached_along_w_1",
+          "6;7": "mc4d:block/tripwire/tripwire_attached_along_w_2",
+          "7;8": "mc4d:block/tripwire/tripwire_attached_along_w_3",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "true",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "ana": "true",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+        "w": {
+          "8;9": "mc4d:block/tripwire/tripwire_attached_along_w_0",
+          "9;10": "mc4d:block/tripwire/tripwire_attached_along_w_1",
+          "10;11": "mc4d:block/tripwire/tripwire_attached_along_w_2",
+          "11;12": "mc4d:block/tripwire/tripwire_attached_along_w_3",
+          "0;16": "mc4d:block/tripwire/tripwire_empty"
+        }
+      },
+      "when": {
+        "attached": "true",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "ana": "false",
+        "kata": "true"
+      }
+    }
+  ]
+}

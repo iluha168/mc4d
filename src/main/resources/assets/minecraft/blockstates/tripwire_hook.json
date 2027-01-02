@@ -1,0 +1,304 @@
+{
+  "variants": {
+    "attached=false,facing=east,powered=false": {
+      "model": "minecraft:block/tripwire_hook",
+      "w": {
+        "7.4;8.6": "minecraft:block/tripwire_hook",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 90
+    },
+    "attached=false,facing=east,powered=true": {
+      "model": "minecraft:block/tripwire_hook_on",
+      "w": {
+        "7.4;8.6": "minecraft:block/tripwire_hook_on",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_on_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 90
+    },
+    "attached=false,facing=north,powered=false": {
+      "model": "minecraft:block/tripwire_hook",
+      "w": {
+        "7.4;8.6": "minecraft:block/tripwire_hook",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      }
+    },
+    "attached=false,facing=north,powered=true": {
+      "model": "minecraft:block/tripwire_hook_on",
+      "w": {
+        "7.4;8.6": "minecraft:block/tripwire_hook_on",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_on_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      }
+    },
+    "attached=false,facing=south,powered=false": {
+      "model": "minecraft:block/tripwire_hook",
+      "w": {
+        "7.4;8.6": "minecraft:block/tripwire_hook",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 180
+    },
+    "attached=false,facing=south,powered=true": {
+      "model": "minecraft:block/tripwire_hook_on",
+      "w": {
+        "7.4;8.6": "minecraft:block/tripwire_hook_on",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_on_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 180
+    },
+    "attached=false,facing=west,powered=false": {
+      "model": "minecraft:block/tripwire_hook",
+      "w": {
+        "7.4;8.6": "minecraft:block/tripwire_hook",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 270
+    },
+    "attached=false,facing=west,powered=true": {
+      "model": "minecraft:block/tripwire_hook_on",
+      "w": {
+        "7.4;8.6": "minecraft:block/tripwire_hook_on",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_on_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 270
+    },
+    "attached=false,facing=ana,powered=false": {
+      "model": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+      "w": {
+        "0;2": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+        "2;3": "mc4d:block/tripwire_hook/tripwire_hook_along_w_1",
+        "3;4": "mc4d:block/tripwire_hook/tripwire_hook_along_w_2",
+        "4;5": "mc4d:block/tripwire_hook/tripwire_hook_along_w_3",
+        "5;6": "mc4d:block/tripwire_hook/tripwire_hook_along_w_4",
+        "6;7": "mc4d:block/tripwire_hook/tripwire_hook_along_w_5",
+        "7;8": "mc4d:block/tripwire_hook/tripwire_hook_along_w_6",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      }
+    },
+    "attached=false,facing=ana,powered=true": {
+      "model": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+      "w": {
+        "0;2": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+        "2;3": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_1",
+        "3;4": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_2",
+        "4;5": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_3",
+        "5;6": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_4",
+        "6;7": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_5",
+        "7;8": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_6",
+        "8;9": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_7",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      }
+    },
+    "attached=false,facing=kata,powered=false": {
+      "model": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+      "w": {
+        "14;16": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+        "13;14": "mc4d:block/tripwire_hook/tripwire_hook_along_w_1",
+        "12;13": "mc4d:block/tripwire_hook/tripwire_hook_along_w_2",
+        "11;12": "mc4d:block/tripwire_hook/tripwire_hook_along_w_3",
+        "10;11": "mc4d:block/tripwire_hook/tripwire_hook_along_w_4",
+        "9;10": "mc4d:block/tripwire_hook/tripwire_hook_along_w_5",
+        "8;9": "mc4d:block/tripwire_hook/tripwire_hook_along_w_6",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 180
+    },
+    "attached=false,facing=kata,powered=true": {
+      "model": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+      "w": {
+        "14;16": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+        "13;14": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_1",
+        "12;13": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_2",
+        "11;12": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_3",
+        "10;11": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_4",
+        "9;10": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_5",
+        "8;9": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_6",
+        "7;8": "mc4d:block/tripwire_hook/tripwire_hook_on_along_w_7",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 180
+    },
+    "attached=true,facing=east,powered=false": {
+      "model": "minecraft:block/tripwire_hook_attached",
+      "w": {
+        "7.75;8.25": "minecraft:block/tripwire_hook_attached",
+        "7.4;8.6": "mc4d:block/tripwire_hook/tripwire_hook_attached_no_wire",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_attached_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 90
+    },
+    "attached=true,facing=east,powered=true": {
+      "model": "minecraft:block/tripwire_hook_attached_on",
+      "w": {
+        "7.75;8.25": "minecraft:block/tripwire_hook_attached_on",
+        "7.4;8.6": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_no_wire",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 90
+    },
+    "attached=true,facing=north,powered=false": {
+      "model": "minecraft:block/tripwire_hook_attached",
+      "w": {
+        "7.75;8.25": "minecraft:block/tripwire_hook_attached",
+        "7.4;8.6": "mc4d:block/tripwire_hook/tripwire_hook_attached_no_wire",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_attached_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      }
+    },
+    "attached=true,facing=north,powered=true": {
+      "model": "minecraft:block/tripwire_hook_attached_on",
+      "w": {
+        "7.75;8.25": "minecraft:block/tripwire_hook_attached_on",
+        "7.4;8.6": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_no_wire",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      }
+    },
+    "attached=true,facing=south,powered=false": {
+      "model": "minecraft:block/tripwire_hook_attached",
+      "w": {
+        "7.75;8.25": "minecraft:block/tripwire_hook_attached",
+        "7.4;8.6": "mc4d:block/tripwire_hook/tripwire_hook_attached_no_wire",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_attached_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 180
+    },
+    "attached=true,facing=south,powered=true": {
+      "model": "minecraft:block/tripwire_hook_attached_on",
+      "w": {
+        "7.75;8.25": "minecraft:block/tripwire_hook_attached_on",
+        "7.4;8.6": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_no_wire",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 180
+    },
+    "attached=true,facing=west,powered=false": {
+      "model": "minecraft:block/tripwire_hook_attached",
+      "w": {
+        "7.75;8.25": "minecraft:block/tripwire_hook_attached",
+        "7.4;8.6": "mc4d:block/tripwire_hook/tripwire_hook_attached_no_wire",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_attached_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 270
+    },
+    "attached=true,facing=west,powered=true": {
+      "model": "minecraft:block/tripwire_hook_attached_on",
+      "w": {
+        "7.75;8.25": "minecraft:block/tripwire_hook_attached_on",
+        "7.4;8.6": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_no_wire",
+        "6.2;9.8": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_ring_side",
+        "6;10": "mc4d:block/tripwire_hook/tripwire_hook_base",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 270
+    },
+    "attached=true,facing=ana,powered=false": {
+      "model": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+      "w": {
+        "0;2": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+        "2;6": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_1",
+        "6;7": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_2",
+        "7;8": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_3",
+        "8;9": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_4",
+        "9;10": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_5",
+        "10;11": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_6",
+        "11;12": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_7",
+        "12;13": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_8",
+        "13;14": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_9",
+        "14;15": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_10",
+        "15;16": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_11",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      }
+    },
+    "attached=true,facing=ana,powered=true": {
+      "model": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+      "w": {
+        "0;2": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+        "2;3": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_1",
+        "3;4": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_2",
+        "4;5": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_3",
+        "5;6": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_4",
+        "6;7": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_5",
+        "7;8": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_6",
+        "8;9": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_7",
+        "9;10": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_8",
+        "10;11": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_9",
+        "11;12": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_10",
+        "12;13": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_11",
+        "13;14": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_12",
+        "14;15": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_13",
+        "15;16": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_14",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      }
+    },
+    "attached=true,facing=kata,powered=false": {
+      "model": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+      "w": {
+        "14;16": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+        "10;14": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_1",
+        "9;10": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_2",
+        "8;9": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_3",
+        "7;8": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_4",
+        "6;7": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_5",
+        "5;6": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_6",
+        "4;5": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_7",
+        "3;4": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_8",
+        "2;3": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_9",
+        "1;2": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_10",
+        "0;1": "mc4d:block/tripwire_hook/tripwire_hook_attached_along_w_11",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 180
+    },
+    "attached=true,facing=kata,powered=true": {
+      "model": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+      "w": {
+        "14;16": "mc4d:block/tripwire_hook/tripwire_hook_along_w_base",
+        "13;14": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_1",
+        "12;13": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_2",
+        "11;12": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_3",
+        "10;11": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_4",
+        "9;10": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_5",
+        "8;9": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_6",
+        "7;8": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_7",
+        "6;7": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_8",
+        "5;6": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_9",
+        "4;5": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_10",
+        "3;4": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_11",
+        "2;3": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_12",
+        "1;2": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_13",
+        "0;1": "mc4d:block/tripwire_hook/tripwire_hook_attached_on_along_w_14",
+        "0;16": "mc4d:block/tripwire_hook/tripwire_hook_empty"
+      },
+      "y": 180
+    }
+  }
+}
