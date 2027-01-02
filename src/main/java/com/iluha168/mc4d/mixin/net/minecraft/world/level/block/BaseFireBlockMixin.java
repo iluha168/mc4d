@@ -60,4 +60,7 @@ class BaseFireBlockMixin extends BlockMixin {
 			}
 		}
 	}
+
+	// TODO onPlace
+	// TODO isPortal
 }

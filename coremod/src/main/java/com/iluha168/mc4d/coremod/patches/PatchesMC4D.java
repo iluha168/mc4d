@@ -198,6 +198,12 @@ public class PatchesMC4D {
 	 */
 	private static final Expression SOMETIMES_4D_PATTERNS;
 
+	/**
+	 * {@link #SOMETIMES_4D_PATTERNS} plus a lone scalar.
+	 * Vanilla's code has hacks, where it passes a scalar when the signature expects a vector. E.g. NoteBlock#triggerEvent.
+	 */
+	private static final Expression SCALAR_PATTERNS;
+
 	/** For when the method accepts horizontal dimensions only. */
 	private static final Expression HORIZONTAL_PATTERNS;
 
@@ -222,7 +228,7 @@ public class PatchesMC4D {
 
 		final Expression intToDoubleOptional = optional(opcodeCastIntToDouble);
 		final Expression floatToDoubleOptional = optional(opcodeCastFloatToDouble);
-		final Expression nextIntOffset = sequence(RandomSource_nextInt(anchor1, anchorC1), anchorC2, or(opcodeAddInt, opcodeSubInt));
+		final Expression nextIntOffset = sequence(RandomSource_nextInt(receiver1, anchorC1), anchorC2, or(opcodeAddInt, opcodeSubInt));
 		final Expression nextIntDifference = sequence(RandomSource_nextInt(anchor1, anchorC1), RandomSource_nextInt(anchor1, anchorC1), opcodeSubInt);
 		final Expression nextDouble = RandomSource_nextDouble(anchor1);
 		final Expression nextDoubleOffset = sequence(nextDouble, anchorC1, or(opcodeAddDouble, opcodeSubDouble));
@@ -339,6 +345,12 @@ public class PatchesMC4D {
 			sequence(AABB_minX(anchor1), AABB_minY(anchor1), AABB_minZ(anchor1), insert(AABB4_minW(anchor1))),
 			// box.maxX, box.maxY, box.maxZ
 			sequence(AABB_maxX(anchor1), AABB_maxY(anchor1), AABB_maxZ(anchor1), insert(AABB4_maxW(anchor1)))
+		);
+
+		SCALAR_PATTERNS = or(
+			SOMETIMES_4D_PATTERNS,
+			// scalar, 0.0, 0.0
+			sequence(argument(), constant0d, constant0d, insert(constant0d))
 		);
 
 		HORIZONTAL_PATTERNS = or(
@@ -623,7 +635,7 @@ public class PatchesMC4D {
 		new Redirect(
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "addParticle", "(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"),
 			new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/level/Level", "addParticle", "(Lnet/minecraft/core/particles/ParticleOptions;DDDDDDDD)V"),
-			Map.of(1, SOMETIMES_4D_PATTERNS, 4, SOMETIMES_4D_PATTERNS)
+			Map.of(1, SOMETIMES_4D_PATTERNS, 4, SCALAR_PATTERNS)
 		),
 		// sendParticles(particle, x, y, z, count, xDist, yDist, zDist, speed) -> sendParticles(particle, x, y, z, w, count, xDist, yDist, zDist, wDist, speed)
 		new Redirect(

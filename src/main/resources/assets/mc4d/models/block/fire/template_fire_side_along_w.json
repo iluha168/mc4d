@@ -1,0 +1,44 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "#fire"
+  },
+  "elements": [
+    {
+      "from": [ 0, 0, 0.02 ],
+      "to": [ 16, 22.4, 0.02 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "south": { "uv": [ 0, 0, 16, 16 ], "texture": "#fire" },
+        "north": { "uv": [ 0, 0, 16, 16 ], "texture": "#fire" }
+      }
+    },
+    {
+      "from": [ 0, 0, 15.98 ],
+      "to": [ 16, 22.4, 15.98 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "south": { "uv": [ 0, 0, 16, 16 ], "texture": "#fire" },
+        "north": { "uv": [ 0, 0, 16, 16 ], "texture": "#fire" }
+      }
+    },
+    {
+      "from": [ 0.02, 0, 0 ],
+      "to": [ 0.02, 22.4, 16 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "west": { "uv": [ 0, 0, 16, 16 ], "texture": "#fire" },
+        "east": { "uv": [ 0, 0, 16, 16 ], "texture": "#fire" }
+      }
+    },
+    {
+      "from": [ 15.98, 0, 0 ],
+      "to": [ 15.98, 22.4, 16 ],
+      "shade_direction_override": "up",
+      "faces": {
+        "west": { "uv": [ 0, 0, 16, 16 ], "texture": "#fire" },
+        "east": { "uv": [ 0, 0, 16, 16 ], "texture": "#fire" }
+      }
+    }
+  ]
+}

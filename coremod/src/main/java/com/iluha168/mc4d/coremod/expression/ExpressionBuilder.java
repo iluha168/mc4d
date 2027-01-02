@@ -153,6 +153,7 @@ public final class ExpressionBuilder {
 			() -> new LdcInsnNode(value)
 		);
 	}
+	public static final Expression constant0d = constant(0.0);
 
 	/** {@return constant pushed by the instruction} */
 	private static @Nullable Object getConstant(AbstractInsnNode node) {

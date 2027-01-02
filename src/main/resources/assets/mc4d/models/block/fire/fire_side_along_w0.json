@@ -1,0 +1,6 @@
+{
+  "parent": "mc4d:block/fire/template_fire_side_along_w",
+  "textures": {
+    "fire": "minecraft:block/fire_0"
+  }
+}

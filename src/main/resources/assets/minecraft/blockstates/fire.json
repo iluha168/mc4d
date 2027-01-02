@@ -1,0 +1,290 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_floor0",
+          "w": {
+            "0;16": "minecraft:block/fire_floor0"
+          }
+        },
+        {
+          "model": "minecraft:block/fire_floor1",
+          "w": {
+            "0;16": "minecraft:block/fire_floor1"
+          }
+        }
+      ],
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "ana": "false",
+        "kata": "false"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_side0",
+          "w": {
+            "0;16": "minecraft:block/fire_side0"
+          }
+        },
+        {
+          "model": "minecraft:block/fire_side1",
+          "w": {
+            "0;16": "minecraft:block/fire_side1"
+          }
+        },
+        {
+          "model": "minecraft:block/fire_side_alt0",
+          "w": {
+            "0;16": "minecraft:block/fire_side_alt0"
+          }
+        },
+        {
+          "model": "minecraft:block/fire_side_alt1",
+          "w": {
+            "0;16": "minecraft:block/fire_side_alt1"
+          }
+        }
+      ],
+      "when": {
+        "OR": [
+          {
+            "north": "true"
+          },
+          {
+            "east": "false",
+            "north": "false",
+            "south": "false",
+            "up": "false",
+            "west": "false",
+            "ana": "false",
+            "kata": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_side0",
+          "w": {
+            "0;16": "minecraft:block/fire_side0"
+          },
+          "y": 90
+        },
+        {
+          "model": "minecraft:block/fire_side1",
+          "w": {
+            "0;16": "minecraft:block/fire_side1"
+          },
+          "y": 90
+        },
+        {
+          "model": "minecraft:block/fire_side_alt0",
+          "w": {
+            "0;16": "minecraft:block/fire_side_alt0"
+          },
+          "y": 90
+        },
+        {
+          "model": "minecraft:block/fire_side_alt1",
+          "w": {
+            "0;16": "minecraft:block/fire_side_alt1"
+          },
+          "y": 90
+        }
+      ],
+      "when": {
+        "OR": [
+          {
+            "east": "true"
+          },
+          {
+            "east": "false",
+            "north": "false",
+            "south": "false",
+            "up": "false",
+            "west": "false",
+            "ana": "false",
+            "kata": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_side0",
+          "w": {
+            "0;16": "minecraft:block/fire_side0"
+          },
+          "y": 180
+        },
+        {
+          "model": "minecraft:block/fire_side1",
+          "w": {
+            "0;16": "minecraft:block/fire_side1"
+          },
+          "y": 180
+        },
+        {
+          "model": "minecraft:block/fire_side_alt0",
+          "w": {
+            "0;16": "minecraft:block/fire_side_alt0"
+          },
+          "y": 180
+        },
+        {
+          "model": "minecraft:block/fire_side_alt1",
+          "w": {
+            "0;16": "minecraft:block/fire_side_alt1"
+          },
+          "y": 180
+        }
+      ],
+      "when": {
+        "OR": [
+          {
+            "south": "true"
+          },
+          {
+            "east": "false",
+            "north": "false",
+            "south": "false",
+            "up": "false",
+            "west": "false",
+            "ana": "false",
+            "kata": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_side0",
+          "w": {
+            "0;16": "minecraft:block/fire_side0"
+          },
+          "y": 270
+        },
+        {
+          "model": "minecraft:block/fire_side1",
+          "w": {
+            "0;16": "minecraft:block/fire_side1"
+          },
+          "y": 270
+        },
+        {
+          "model": "minecraft:block/fire_side_alt0",
+          "w": {
+            "0;16": "minecraft:block/fire_side_alt0"
+          },
+          "y": 270
+        },
+        {
+          "model": "minecraft:block/fire_side_alt1",
+          "w": {
+            "0;16": "minecraft:block/fire_side_alt1"
+          },
+          "y": 270
+        }
+      ],
+      "when": {
+        "OR": [
+          {
+            "west": "true"
+          },
+          {
+            "east": "false",
+            "north": "false",
+            "south": "false",
+            "up": "false",
+            "west": "false",
+            "ana": "false",
+            "kata": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_up0",
+          "w": {
+            "0;16": "minecraft:block/fire_up0"
+          }
+        },
+        {
+          "model": "minecraft:block/fire_up1",
+          "w": {
+            "0;16": "minecraft:block/fire_up1"
+          }
+        },
+        {
+          "model": "minecraft:block/fire_up_alt0",
+          "w": {
+            "0;16": "minecraft:block/fire_up_alt0"
+          }
+        },
+        {
+          "model": "minecraft:block/fire_up_alt1",
+          "w": {
+            "0;16": "minecraft:block/fire_up_alt1"
+          }
+        }
+      ],
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "mc4d:block/fire/fire_side_along_w0",
+          "w": {
+            "15;16": "mc4d:block/fire/fire_side_along_w0",
+            "0;16": "mc4d:block/fire/fire_empty"
+          }
+        },
+        {
+          "model": "mc4d:block/fire/fire_side_along_w1",
+          "w": {
+            "15;16": "mc4d:block/fire/fire_side_along_w1",
+            "0;16": "mc4d:block/fire/fire_empty"
+          }
+        }
+      ],
+      "when": {
+        "ana": "true"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "mc4d:block/fire/fire_side_along_w0",
+          "w": {
+            "0;1": "mc4d:block/fire/fire_side_along_w0",
+            "0;16": "mc4d:block/fire/fire_empty"
+          }
+        },
+        {
+          "model": "mc4d:block/fire/fire_side_along_w1",
+          "w": {
+            "0;1": "mc4d:block/fire/fire_side_along_w1",
+            "0;16": "mc4d:block/fire/fire_empty"
+          }
+        }
+      ],
+      "when": {
+        "kata": "true"
+      }
+    }
+  ]
+}
