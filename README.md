@@ -35,7 +35,7 @@ The entire mod's philosophy is that there is nothing special about the 4th dimen
 - The **4th axis**, labeled "**W**". It is the 3rd **horizontal** axis.
 - 2 new directions: "**ana**" for W+ and "**kata**" for W-. Remember the south-east rule? It is _anth_-south-east now.
 - All entities, blocks and chunk sections have **4D positions**.
-- All entities have 2 more rotations. See [alternative mouse look keybind](#alternative-mouse-look-keybind).
+- All entities have 2 more rotations. See [alternative mouse look keybind](#second-crosshair--alternative-mouse-look-keybind).
 - **Horizontal** sizes are capped at `±100000` in **all 3 directions**, compared to vanilla's `±30000000` in 2 directions.
   - This means vanilla world has area of `36e14` square meters, but in this mod the area is `8e15` cubic meters.
   - The horizontal world limits are enforced by a **4D world border**.
@@ -47,7 +47,7 @@ The entire mod's philosophy is that there is nothing special about the 4th dimen
 - A **4D sound engine**. Sounds outside your 3D slice do not have a definite "left" or "right", they are played as always-centered stereo audio with a variable angle (spatial spread) instead.
 - **4D block models**. Kind of. Chooses different 3D models based on camera's current location inside the slice.
 
-## Alternative mouse look keybind
+## Second crosshair & Alternative mouse look keybind
 
 Entities have a full **4D orientation** described by 4 angles (2 in addition to vanilla's yaw and pitch):
 - A 3rd **look** angle, a "second pitch", which tilts the horizontal facing toward ana/kata, similar to the regular pitch which tilts up/down.
