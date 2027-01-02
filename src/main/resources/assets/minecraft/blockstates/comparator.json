@@ -1,0 +1,372 @@
+{
+  "variants": {
+    "facing=east,mode=compare,powered=false": {
+      "model": "minecraft:block/comparator",
+      "w": {
+        "7;9": "minecraft:block/comparator",
+        "6;10": "mc4d:block/comparator/comparator_side_1",
+        "5;11": "mc4d:block/comparator/comparator_side_2",
+        "4;12": "mc4d:block/comparator/comparator_side_3",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 270
+    },
+    "facing=east,mode=compare,powered=true": {
+      "model": "minecraft:block/comparator_on",
+      "w": {
+        "7;9": "minecraft:block/comparator_on",
+        "6.5;9.5": "mc4d:block/comparator/comparator_on_side_1_rear_glow",
+        "6;10": "mc4d:block/comparator/comparator_on_side_1_glow",
+        "5;11": "mc4d:block/comparator/comparator_on_side_2",
+        "4;12": "mc4d:block/comparator/comparator_on_side_3",
+        "3.5;12.5": "mc4d:block/comparator/comparator_side_4_glow",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 270
+    },
+    "facing=east,mode=subtract,powered=false": {
+      "model": "minecraft:block/comparator_subtract",
+      "w": {
+        "7;9": "minecraft:block/comparator_subtract",
+        "6.5;9.5": "mc4d:block/comparator/comparator_side_1_front_glow",
+        "6;10": "mc4d:block/comparator/comparator_side_1",
+        "5;11": "mc4d:block/comparator/comparator_side_2",
+        "4;12": "mc4d:block/comparator/comparator_side_3",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 270
+    },
+    "facing=east,mode=subtract,powered=true": {
+      "model": "minecraft:block/comparator_on_subtract",
+      "w": {
+        "7;9": "minecraft:block/comparator_on_subtract",
+        "6.5;9.5": "mc4d:block/comparator/comparator_on_side_1_rear_glow_front_glow",
+        "6;10": "mc4d:block/comparator/comparator_on_side_1_glow",
+        "5;11": "mc4d:block/comparator/comparator_on_side_2",
+        "4;12": "mc4d:block/comparator/comparator_on_side_3",
+        "3.5;12.5": "mc4d:block/comparator/comparator_side_4_glow",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 270
+    },
+    "facing=north,mode=compare,powered=false": {
+      "model": "minecraft:block/comparator",
+      "w": {
+        "7;9": "minecraft:block/comparator",
+        "6;10": "mc4d:block/comparator/comparator_side_1",
+        "5;11": "mc4d:block/comparator/comparator_side_2",
+        "4;12": "mc4d:block/comparator/comparator_side_3",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 180
+    },
+    "facing=north,mode=compare,powered=true": {
+      "model": "minecraft:block/comparator_on",
+      "w": {
+        "7;9": "minecraft:block/comparator_on",
+        "6.5;9.5": "mc4d:block/comparator/comparator_on_side_1_rear_glow",
+        "6;10": "mc4d:block/comparator/comparator_on_side_1_glow",
+        "5;11": "mc4d:block/comparator/comparator_on_side_2",
+        "4;12": "mc4d:block/comparator/comparator_on_side_3",
+        "3.5;12.5": "mc4d:block/comparator/comparator_side_4_glow",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 180
+    },
+    "facing=north,mode=subtract,powered=false": {
+      "model": "minecraft:block/comparator_subtract",
+      "w": {
+        "7;9": "minecraft:block/comparator_subtract",
+        "6.5;9.5": "mc4d:block/comparator/comparator_side_1_front_glow",
+        "6;10": "mc4d:block/comparator/comparator_side_1",
+        "5;11": "mc4d:block/comparator/comparator_side_2",
+        "4;12": "mc4d:block/comparator/comparator_side_3",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 180
+    },
+    "facing=north,mode=subtract,powered=true": {
+      "model": "minecraft:block/comparator_on_subtract",
+      "w": {
+        "7;9": "minecraft:block/comparator_on_subtract",
+        "6.5;9.5": "mc4d:block/comparator/comparator_on_side_1_rear_glow_front_glow",
+        "6;10": "mc4d:block/comparator/comparator_on_side_1_glow",
+        "5;11": "mc4d:block/comparator/comparator_on_side_2",
+        "4;12": "mc4d:block/comparator/comparator_on_side_3",
+        "3.5;12.5": "mc4d:block/comparator/comparator_side_4_glow",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 180
+    },
+    "facing=south,mode=compare,powered=false": {
+      "model": "minecraft:block/comparator",
+      "w": {
+        "7;9": "minecraft:block/comparator",
+        "6;10": "mc4d:block/comparator/comparator_side_1",
+        "5;11": "mc4d:block/comparator/comparator_side_2",
+        "4;12": "mc4d:block/comparator/comparator_side_3",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      }
+    },
+    "facing=south,mode=compare,powered=true": {
+      "model": "minecraft:block/comparator_on",
+      "w": {
+        "7;9": "minecraft:block/comparator_on",
+        "6.5;9.5": "mc4d:block/comparator/comparator_on_side_1_rear_glow",
+        "6;10": "mc4d:block/comparator/comparator_on_side_1_glow",
+        "5;11": "mc4d:block/comparator/comparator_on_side_2",
+        "4;12": "mc4d:block/comparator/comparator_on_side_3",
+        "3.5;12.5": "mc4d:block/comparator/comparator_side_4_glow",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      }
+    },
+    "facing=south,mode=subtract,powered=false": {
+      "model": "minecraft:block/comparator_subtract",
+      "w": {
+        "7;9": "minecraft:block/comparator_subtract",
+        "6.5;9.5": "mc4d:block/comparator/comparator_side_1_front_glow",
+        "6;10": "mc4d:block/comparator/comparator_side_1",
+        "5;11": "mc4d:block/comparator/comparator_side_2",
+        "4;12": "mc4d:block/comparator/comparator_side_3",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      }
+    },
+    "facing=south,mode=subtract,powered=true": {
+      "model": "minecraft:block/comparator_on_subtract",
+      "w": {
+        "7;9": "minecraft:block/comparator_on_subtract",
+        "6.5;9.5": "mc4d:block/comparator/comparator_on_side_1_rear_glow_front_glow",
+        "6;10": "mc4d:block/comparator/comparator_on_side_1_glow",
+        "5;11": "mc4d:block/comparator/comparator_on_side_2",
+        "4;12": "mc4d:block/comparator/comparator_on_side_3",
+        "3.5;12.5": "mc4d:block/comparator/comparator_side_4_glow",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      }
+    },
+    "facing=west,mode=compare,powered=false": {
+      "model": "minecraft:block/comparator",
+      "w": {
+        "7;9": "minecraft:block/comparator",
+        "6;10": "mc4d:block/comparator/comparator_side_1",
+        "5;11": "mc4d:block/comparator/comparator_side_2",
+        "4;12": "mc4d:block/comparator/comparator_side_3",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 90
+    },
+    "facing=west,mode=compare,powered=true": {
+      "model": "minecraft:block/comparator_on",
+      "w": {
+        "7;9": "minecraft:block/comparator_on",
+        "6.5;9.5": "mc4d:block/comparator/comparator_on_side_1_rear_glow",
+        "6;10": "mc4d:block/comparator/comparator_on_side_1_glow",
+        "5;11": "mc4d:block/comparator/comparator_on_side_2",
+        "4;12": "mc4d:block/comparator/comparator_on_side_3",
+        "3.5;12.5": "mc4d:block/comparator/comparator_side_4_glow",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 90
+    },
+    "facing=west,mode=subtract,powered=false": {
+      "model": "minecraft:block/comparator_subtract",
+      "w": {
+        "7;9": "minecraft:block/comparator_subtract",
+        "6.5;9.5": "mc4d:block/comparator/comparator_side_1_front_glow",
+        "6;10": "mc4d:block/comparator/comparator_side_1",
+        "5;11": "mc4d:block/comparator/comparator_side_2",
+        "4;12": "mc4d:block/comparator/comparator_side_3",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 90
+    },
+    "facing=west,mode=subtract,powered=true": {
+      "model": "minecraft:block/comparator_on_subtract",
+      "w": {
+        "7;9": "minecraft:block/comparator_on_subtract",
+        "6.5;9.5": "mc4d:block/comparator/comparator_on_side_1_rear_glow_front_glow",
+        "6;10": "mc4d:block/comparator/comparator_on_side_1_glow",
+        "5;11": "mc4d:block/comparator/comparator_on_side_2",
+        "4;12": "mc4d:block/comparator/comparator_on_side_3",
+        "3.5;12.5": "mc4d:block/comparator/comparator_side_4_glow",
+        "3;13": "mc4d:block/comparator/comparator_side_4",
+        "0;16": "mc4d:block/comparator/comparator_side_0"
+      },
+      "y": 90
+    },
+    "facing=ana,mode=compare,powered=false": {
+      "model": "mc4d:block/comparator/comparator_along_w_8_rear",
+      "w": {
+        "0;2": "mc4d:block/comparator/comparator_along_w_0",
+        "2;4": "mc4d:block/comparator/comparator_along_w_0_front",
+        "4;5": "mc4d:block/comparator/comparator_along_w_1",
+        "5;6": "mc4d:block/comparator/comparator_along_w_2",
+        "6;7": "mc4d:block/comparator/comparator_along_w_3",
+        "7;8": "mc4d:block/comparator/comparator_along_w_4",
+        "8;9": "mc4d:block/comparator/comparator_along_w_5",
+        "9;10": "mc4d:block/comparator/comparator_along_w_6",
+        "10;11": "mc4d:block/comparator/comparator_along_w_7",
+        "11;12": "mc4d:block/comparator/comparator_along_w_8_rear",
+        "12;13": "mc4d:block/comparator/comparator_along_w_9_rear",
+        "13;14": "mc4d:block/comparator/comparator_along_w_10",
+        "14;16": "mc4d:block/comparator/comparator_along_w_0"
+      }
+    },
+    "facing=ana,mode=compare,powered=true": {
+      "model": "mc4d:block/comparator/comparator_on_along_w_8_rear",
+      "w": {
+        "0;2": "mc4d:block/comparator/comparator_along_w_0",
+        "2;4": "mc4d:block/comparator/comparator_along_w_0_front",
+        "4;5": "mc4d:block/comparator/comparator_along_w_1",
+        "5;6": "mc4d:block/comparator/comparator_along_w_2",
+        "6;7": "mc4d:block/comparator/comparator_along_w_3",
+        "7;8": "mc4d:block/comparator/comparator_on_along_w_4",
+        "8;9": "mc4d:block/comparator/comparator_on_along_w_5",
+        "9;10": "mc4d:block/comparator/comparator_on_along_w_6",
+        "10;10.5": "mc4d:block/comparator/comparator_on_along_w_7",
+        "10.5;11": "mc4d:block/comparator/comparator_on_along_w_7_rear_glow",
+        "11;12": "mc4d:block/comparator/comparator_on_along_w_8_rear",
+        "12;13": "mc4d:block/comparator/comparator_on_along_w_9_rear",
+        "13;13.5": "mc4d:block/comparator/comparator_on_along_w_10_rear_glow",
+        "13.5;14": "mc4d:block/comparator/comparator_along_w_10",
+        "14;16": "mc4d:block/comparator/comparator_along_w_0"
+      }
+    },
+    "facing=ana,mode=subtract,powered=false": {
+      "model": "mc4d:block/comparator/comparator_along_w_8_rear",
+      "w": {
+        "0;1.5": "mc4d:block/comparator/comparator_along_w_0",
+        "1.5;2": "mc4d:block/comparator/comparator_along_w_0_front_glow",
+        "2;4": "mc4d:block/comparator/comparator_along_w_0_front_lit",
+        "4;4.5": "mc4d:block/comparator/comparator_along_w_1_front_glow",
+        "4.5;5": "mc4d:block/comparator/comparator_along_w_1",
+        "5;6": "mc4d:block/comparator/comparator_along_w_2",
+        "6;7": "mc4d:block/comparator/comparator_along_w_3",
+        "7;8": "mc4d:block/comparator/comparator_along_w_4",
+        "8;9": "mc4d:block/comparator/comparator_along_w_5",
+        "9;10": "mc4d:block/comparator/comparator_along_w_6",
+        "10;11": "mc4d:block/comparator/comparator_along_w_7",
+        "11;12": "mc4d:block/comparator/comparator_along_w_8_rear",
+        "12;13": "mc4d:block/comparator/comparator_along_w_9_rear",
+        "13;14": "mc4d:block/comparator/comparator_along_w_10",
+        "14;16": "mc4d:block/comparator/comparator_along_w_0"
+      }
+    },
+    "facing=ana,mode=subtract,powered=true": {
+      "model": "mc4d:block/comparator/comparator_on_along_w_8_rear",
+      "w": {
+        "0;1.5": "mc4d:block/comparator/comparator_along_w_0",
+        "1.5;2": "mc4d:block/comparator/comparator_along_w_0_front_glow",
+        "2;4": "mc4d:block/comparator/comparator_along_w_0_front_lit",
+        "4;4.5": "mc4d:block/comparator/comparator_along_w_1_front_glow",
+        "4.5;5": "mc4d:block/comparator/comparator_along_w_1",
+        "5;6": "mc4d:block/comparator/comparator_along_w_2",
+        "6;7": "mc4d:block/comparator/comparator_along_w_3",
+        "7;8": "mc4d:block/comparator/comparator_on_along_w_4",
+        "8;9": "mc4d:block/comparator/comparator_on_along_w_5",
+        "9;10": "mc4d:block/comparator/comparator_on_along_w_6",
+        "10;10.5": "mc4d:block/comparator/comparator_on_along_w_7",
+        "10.5;11": "mc4d:block/comparator/comparator_on_along_w_7_rear_glow",
+        "11;12": "mc4d:block/comparator/comparator_on_along_w_8_rear",
+        "12;13": "mc4d:block/comparator/comparator_on_along_w_9_rear",
+        "13;13.5": "mc4d:block/comparator/comparator_on_along_w_10_rear_glow",
+        "13.5;14": "mc4d:block/comparator/comparator_along_w_10",
+        "14;16": "mc4d:block/comparator/comparator_along_w_0"
+      }
+    },
+    "facing=kata,mode=compare,powered=false": {
+      "model": "mc4d:block/comparator/comparator_along_w_8_rear",
+      "w": {
+        "14;16": "mc4d:block/comparator/comparator_along_w_0",
+        "12;14": "mc4d:block/comparator/comparator_along_w_0_front",
+        "11;12": "mc4d:block/comparator/comparator_along_w_1",
+        "10;11": "mc4d:block/comparator/comparator_along_w_2",
+        "9;10": "mc4d:block/comparator/comparator_along_w_3",
+        "8;9": "mc4d:block/comparator/comparator_along_w_4",
+        "7;8": "mc4d:block/comparator/comparator_along_w_5",
+        "6;7": "mc4d:block/comparator/comparator_along_w_6",
+        "5;6": "mc4d:block/comparator/comparator_along_w_7",
+        "4;5": "mc4d:block/comparator/comparator_along_w_8_rear",
+        "3;4": "mc4d:block/comparator/comparator_along_w_9_rear",
+        "2;3": "mc4d:block/comparator/comparator_along_w_10",
+        "0;2": "mc4d:block/comparator/comparator_along_w_0"
+      }
+    },
+    "facing=kata,mode=compare,powered=true": {
+      "model": "mc4d:block/comparator/comparator_on_along_w_8_rear",
+      "w": {
+        "14;16": "mc4d:block/comparator/comparator_along_w_0",
+        "12;14": "mc4d:block/comparator/comparator_along_w_0_front",
+        "11;12": "mc4d:block/comparator/comparator_along_w_1",
+        "10;11": "mc4d:block/comparator/comparator_along_w_2",
+        "9;10": "mc4d:block/comparator/comparator_along_w_3",
+        "8;9": "mc4d:block/comparator/comparator_on_along_w_4",
+        "7;8": "mc4d:block/comparator/comparator_on_along_w_5",
+        "6;7": "mc4d:block/comparator/comparator_on_along_w_6",
+        "5.5;6": "mc4d:block/comparator/comparator_on_along_w_7",
+        "5;5.5": "mc4d:block/comparator/comparator_on_along_w_7_rear_glow",
+        "4;5": "mc4d:block/comparator/comparator_on_along_w_8_rear",
+        "3;4": "mc4d:block/comparator/comparator_on_along_w_9_rear",
+        "2.5;3": "mc4d:block/comparator/comparator_on_along_w_10_rear_glow",
+        "2;2.5": "mc4d:block/comparator/comparator_along_w_10",
+        "0;2": "mc4d:block/comparator/comparator_along_w_0"
+      }
+    },
+    "facing=kata,mode=subtract,powered=false": {
+      "model": "mc4d:block/comparator/comparator_along_w_8_rear",
+      "w": {
+        "14.5;16": "mc4d:block/comparator/comparator_along_w_0",
+        "14;14.5": "mc4d:block/comparator/comparator_along_w_0_front_glow",
+        "12;14": "mc4d:block/comparator/comparator_along_w_0_front_lit",
+        "11.5;12": "mc4d:block/comparator/comparator_along_w_1_front_glow",
+        "11;11.5": "mc4d:block/comparator/comparator_along_w_1",
+        "10;11": "mc4d:block/comparator/comparator_along_w_2",
+        "9;10": "mc4d:block/comparator/comparator_along_w_3",
+        "8;9": "mc4d:block/comparator/comparator_along_w_4",
+        "7;8": "mc4d:block/comparator/comparator_along_w_5",
+        "6;7": "mc4d:block/comparator/comparator_along_w_6",
+        "5;6": "mc4d:block/comparator/comparator_along_w_7",
+        "4;5": "mc4d:block/comparator/comparator_along_w_8_rear",
+        "3;4": "mc4d:block/comparator/comparator_along_w_9_rear",
+        "2;3": "mc4d:block/comparator/comparator_along_w_10",
+        "0;2": "mc4d:block/comparator/comparator_along_w_0"
+      }
+    },
+    "facing=kata,mode=subtract,powered=true": {
+      "model": "mc4d:block/comparator/comparator_on_along_w_8_rear",
+      "w": {
+        "14.5;16": "mc4d:block/comparator/comparator_along_w_0",
+        "14;14.5": "mc4d:block/comparator/comparator_along_w_0_front_glow",
+        "12;14": "mc4d:block/comparator/comparator_along_w_0_front_lit",
+        "11.5;12": "mc4d:block/comparator/comparator_along_w_1_front_glow",
+        "11;11.5": "mc4d:block/comparator/comparator_along_w_1",
+        "10;11": "mc4d:block/comparator/comparator_along_w_2",
+        "9;10": "mc4d:block/comparator/comparator_along_w_3",
+        "8;9": "mc4d:block/comparator/comparator_on_along_w_4",
+        "7;8": "mc4d:block/comparator/comparator_on_along_w_5",
+        "6;7": "mc4d:block/comparator/comparator_on_along_w_6",
+        "5.5;6": "mc4d:block/comparator/comparator_on_along_w_7",
+        "5;5.5": "mc4d:block/comparator/comparator_on_along_w_7_rear_glow",
+        "4;5": "mc4d:block/comparator/comparator_on_along_w_8_rear",
+        "3;4": "mc4d:block/comparator/comparator_on_along_w_9_rear",
+        "2.5;3": "mc4d:block/comparator/comparator_on_along_w_10_rear_glow",
+        "2;2.5": "mc4d:block/comparator/comparator_along_w_10",
+        "0;2": "mc4d:block/comparator/comparator_along_w_0"
+      }
+    }
+  }
+}

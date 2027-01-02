@@ -1,0 +1,1444 @@
+{
+  "variants": {
+    "delay=1,facing=east,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_1tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=1,facing=east,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_1tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=1,facing=east,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_1tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_1tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_1tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_1tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_1tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_1tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=1,facing=east,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_1tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_1tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_1tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_1tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_1tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_1tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=1,facing=north,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_1tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=1,facing=north,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_1tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=1,facing=north,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_1tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_1tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_1tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_1tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_1tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_1tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=1,facing=north,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_1tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_1tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_1tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_1tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_1tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_1tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=1,facing=south,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_1tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=1,facing=south,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_1tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=1,facing=south,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_1tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_1tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_1tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_1tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_1tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_1tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=1,facing=south,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_1tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_1tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_1tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_1tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_1tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_1tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=1,facing=west,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_1tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=1,facing=west,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_1tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=1,facing=west,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_1tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_1tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_1tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_1tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_1tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_1tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=1,facing=west,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_1tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_1tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_1tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_1tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_1tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_1tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_1tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_1tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=1,facing=ana,locked=false,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_3_torch",
+      "w": {
+        "0;2": "mc4d:block/repeater/repeater_along_w_0",
+        "2;4": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "4;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_along_w_3_torch",
+        "7;8": "mc4d:block/repeater/repeater_along_w_4_torch",
+        "8;9": "mc4d:block/repeater/repeater_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=1,facing=ana,locked=false,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_3_torch",
+      "w": {
+        "0;1.5": "mc4d:block/repeater/repeater_along_w_0",
+        "1.5;2": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "2;4": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "4;4.5": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "4.5;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;5.5": "mc4d:block/repeater/repeater_along_w_2",
+        "5.5;6": "mc4d:block/repeater/repeater_on_along_w_2_glow",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_3_torch",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_4_torch",
+        "8;8.5": "mc4d:block/repeater/repeater_on_along_w_5_glow",
+        "8.5;9": "mc4d:block/repeater/repeater_on_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_on_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_on_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_on_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_on_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=1,facing=ana,locked=true,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_3_lock",
+      "w": {
+        "0;2": "mc4d:block/repeater/repeater_along_w_0",
+        "2;4": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "4;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_along_w_3_lock",
+        "7;8": "mc4d:block/repeater/repeater_along_w_4_lock",
+        "8;9": "mc4d:block/repeater/repeater_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=1,facing=ana,locked=true,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_3_lock",
+      "w": {
+        "0;1.5": "mc4d:block/repeater/repeater_along_w_0",
+        "1.5;2": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "2;4": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "4;4.5": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "4.5;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_3_lock",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_4_lock",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_on_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_on_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_on_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_on_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=1,facing=kata,locked=false,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_3_torch",
+      "w": {
+        "14;16": "mc4d:block/repeater/repeater_along_w_0",
+        "12;14": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "11;12": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_along_w_3_torch",
+        "8;9": "mc4d:block/repeater/repeater_along_w_4_torch",
+        "7;8": "mc4d:block/repeater/repeater_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=1,facing=kata,locked=false,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_3_torch",
+      "w": {
+        "14.5;16": "mc4d:block/repeater/repeater_along_w_0",
+        "14;14.5": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "12;14": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "11.5;12": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "11;11.5": "mc4d:block/repeater/repeater_along_w_1",
+        "10.5;11": "mc4d:block/repeater/repeater_along_w_2",
+        "10;10.5": "mc4d:block/repeater/repeater_on_along_w_2_glow",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_3_torch",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_4_torch",
+        "7.5;8": "mc4d:block/repeater/repeater_on_along_w_5_glow",
+        "7;7.5": "mc4d:block/repeater/repeater_on_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_on_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_on_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_on_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_on_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=1,facing=kata,locked=true,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_3_lock",
+      "w": {
+        "14;16": "mc4d:block/repeater/repeater_along_w_0",
+        "12;14": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "11;12": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_along_w_3_lock",
+        "8;9": "mc4d:block/repeater/repeater_along_w_4_lock",
+        "7;8": "mc4d:block/repeater/repeater_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=1,facing=kata,locked=true,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_3_lock",
+      "w": {
+        "14.5;16": "mc4d:block/repeater/repeater_along_w_0",
+        "14;14.5": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "12;14": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "11.5;12": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "11;11.5": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_3_lock",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_4_lock",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_on_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_on_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_on_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_on_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=2,facing=east,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_2tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=2,facing=east,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_2tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=2,facing=east,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_2tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_2tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_2tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_2tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_2tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_2tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=2,facing=east,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_2tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_2tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_2tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_2tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_2tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_2tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=2,facing=north,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_2tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=2,facing=north,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_2tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=2,facing=north,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_2tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_2tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_2tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_2tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_2tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_2tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=2,facing=north,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_2tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_2tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_2tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_2tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_2tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_2tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=2,facing=south,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_2tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=2,facing=south,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_2tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=2,facing=south,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_2tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_2tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_2tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_2tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_2tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_2tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=2,facing=south,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_2tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_2tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_2tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_2tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_2tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_2tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=2,facing=west,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_2tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=2,facing=west,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_2tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=2,facing=west,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_2tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_2tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_2tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_2tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_2tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_2tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=2,facing=west,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_2tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_2tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_2tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_2tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_2tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_2tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_2tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_2tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=2,facing=ana,locked=false,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_5_torch",
+      "w": {
+        "0;2": "mc4d:block/repeater/repeater_along_w_0",
+        "2;4": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "4;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_along_w_5_torch",
+        "9;10": "mc4d:block/repeater/repeater_along_w_6_torch",
+        "10;11": "mc4d:block/repeater/repeater_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=2,facing=ana,locked=false,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_5_torch",
+      "w": {
+        "0;1.5": "mc4d:block/repeater/repeater_along_w_0",
+        "1.5;2": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "2;4": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "4;4.5": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "4.5;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_3",
+        "7;7.5": "mc4d:block/repeater/repeater_on_along_w_4",
+        "7.5;8": "mc4d:block/repeater/repeater_on_along_w_4_glow",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_5_torch",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_6_torch",
+        "10;10.5": "mc4d:block/repeater/repeater_on_along_w_7_glow",
+        "10.5;11": "mc4d:block/repeater/repeater_on_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_on_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_on_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_on_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=2,facing=ana,locked=true,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_5_lock",
+      "w": {
+        "0;2": "mc4d:block/repeater/repeater_along_w_0",
+        "2;4": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "4;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_along_w_5_lock",
+        "9;10": "mc4d:block/repeater/repeater_along_w_6_lock",
+        "10;11": "mc4d:block/repeater/repeater_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=2,facing=ana,locked=true,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_5_lock",
+      "w": {
+        "0;1.5": "mc4d:block/repeater/repeater_along_w_0",
+        "1.5;2": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "2;4": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "4;4.5": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "4.5;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_5_lock",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_6_lock",
+        "10;11": "mc4d:block/repeater/repeater_on_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_on_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_on_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_on_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=2,facing=kata,locked=false,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_5_torch",
+      "w": {
+        "14;16": "mc4d:block/repeater/repeater_along_w_0",
+        "12;14": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "11;12": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_along_w_5_torch",
+        "6;7": "mc4d:block/repeater/repeater_along_w_6_torch",
+        "5;6": "mc4d:block/repeater/repeater_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=2,facing=kata,locked=false,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_5_torch",
+      "w": {
+        "14.5;16": "mc4d:block/repeater/repeater_along_w_0",
+        "14;14.5": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "12;14": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "11.5;12": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "11;11.5": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_3",
+        "8.5;9": "mc4d:block/repeater/repeater_on_along_w_4",
+        "8;8.5": "mc4d:block/repeater/repeater_on_along_w_4_glow",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_5_torch",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_6_torch",
+        "5.5;6": "mc4d:block/repeater/repeater_on_along_w_7_glow",
+        "5;5.5": "mc4d:block/repeater/repeater_on_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_on_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_on_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_on_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=2,facing=kata,locked=true,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_5_lock",
+      "w": {
+        "14;16": "mc4d:block/repeater/repeater_along_w_0",
+        "12;14": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "11;12": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_along_w_5_lock",
+        "6;7": "mc4d:block/repeater/repeater_along_w_6_lock",
+        "5;6": "mc4d:block/repeater/repeater_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=2,facing=kata,locked=true,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_5_lock",
+      "w": {
+        "14.5;16": "mc4d:block/repeater/repeater_along_w_0",
+        "14;14.5": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "12;14": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "11.5;12": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "11;11.5": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_5_lock",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_6_lock",
+        "5;6": "mc4d:block/repeater/repeater_on_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_on_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_on_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_on_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=3,facing=east,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_3tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=3,facing=east,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_3tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=3,facing=east,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_3tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_3tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_3tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_3tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_3tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_3tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=3,facing=east,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_3tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_3tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_3tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_3tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_3tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_3tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=3,facing=north,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_3tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=3,facing=north,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_3tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=3,facing=north,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_3tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_3tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_3tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_3tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_3tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_3tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=3,facing=north,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_3tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_3tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_3tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_3tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_3tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_3tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=3,facing=south,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_3tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=3,facing=south,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_3tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=3,facing=south,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_3tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_3tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_3tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_3tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_3tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_3tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=3,facing=south,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_3tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_3tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_3tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_3tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_3tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_3tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=3,facing=west,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_3tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=3,facing=west,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_3tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=3,facing=west,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_3tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_3tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_3tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_3tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_3tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_3tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=3,facing=west,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_3tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_3tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_3tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_3tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_3tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_3tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_3tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_3tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=3,facing=ana,locked=false,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_7_torch",
+      "w": {
+        "0;2": "mc4d:block/repeater/repeater_along_w_0",
+        "2;4": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "4;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_along_w_7_torch",
+        "11;12": "mc4d:block/repeater/repeater_along_w_8_torch",
+        "12;13": "mc4d:block/repeater/repeater_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=3,facing=ana,locked=false,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_7_torch",
+      "w": {
+        "0;1.5": "mc4d:block/repeater/repeater_along_w_0",
+        "1.5;2": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "2;4": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "4;4.5": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "4.5;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_5",
+        "9;9.5": "mc4d:block/repeater/repeater_on_along_w_6",
+        "9.5;10": "mc4d:block/repeater/repeater_on_along_w_6_glow",
+        "10;11": "mc4d:block/repeater/repeater_on_along_w_7_torch",
+        "11;12": "mc4d:block/repeater/repeater_on_along_w_8_torch",
+        "12;12.5": "mc4d:block/repeater/repeater_on_along_w_9_glow",
+        "12.5;13": "mc4d:block/repeater/repeater_on_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_on_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=3,facing=ana,locked=true,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_7_lock",
+      "w": {
+        "0;2": "mc4d:block/repeater/repeater_along_w_0",
+        "2;4": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "4;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_along_w_7_lock",
+        "11;12": "mc4d:block/repeater/repeater_along_w_8_lock",
+        "12;13": "mc4d:block/repeater/repeater_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=3,facing=ana,locked=true,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_7_lock",
+      "w": {
+        "0;1.5": "mc4d:block/repeater/repeater_along_w_0",
+        "1.5;2": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "2;4": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "4;4.5": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "4.5;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_on_along_w_7_lock",
+        "11;12": "mc4d:block/repeater/repeater_on_along_w_8_lock",
+        "12;13": "mc4d:block/repeater/repeater_on_along_w_9",
+        "13;14": "mc4d:block/repeater/repeater_on_along_w_10",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=3,facing=kata,locked=false,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_7_torch",
+      "w": {
+        "14;16": "mc4d:block/repeater/repeater_along_w_0",
+        "12;14": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "11;12": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_along_w_7_torch",
+        "4;5": "mc4d:block/repeater/repeater_along_w_8_torch",
+        "3;4": "mc4d:block/repeater/repeater_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=3,facing=kata,locked=false,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_7_torch",
+      "w": {
+        "14.5;16": "mc4d:block/repeater/repeater_along_w_0",
+        "14;14.5": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "12;14": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "11.5;12": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "11;11.5": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_5",
+        "6.5;7": "mc4d:block/repeater/repeater_on_along_w_6",
+        "6;6.5": "mc4d:block/repeater/repeater_on_along_w_6_glow",
+        "5;6": "mc4d:block/repeater/repeater_on_along_w_7_torch",
+        "4;5": "mc4d:block/repeater/repeater_on_along_w_8_torch",
+        "3.5;4": "mc4d:block/repeater/repeater_on_along_w_9_glow",
+        "3;3.5": "mc4d:block/repeater/repeater_on_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_on_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=3,facing=kata,locked=true,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_7_lock",
+      "w": {
+        "14;16": "mc4d:block/repeater/repeater_along_w_0",
+        "12;14": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "11;12": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_along_w_7_lock",
+        "4;5": "mc4d:block/repeater/repeater_along_w_8_lock",
+        "3;4": "mc4d:block/repeater/repeater_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=3,facing=kata,locked=true,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_7_lock",
+      "w": {
+        "14.5;16": "mc4d:block/repeater/repeater_along_w_0",
+        "14;14.5": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "12;14": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "11.5;12": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "11;11.5": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_on_along_w_7_lock",
+        "4;5": "mc4d:block/repeater/repeater_on_along_w_8_lock",
+        "3;4": "mc4d:block/repeater/repeater_on_along_w_9",
+        "2;3": "mc4d:block/repeater/repeater_on_along_w_10",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=4,facing=east,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_4tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=4,facing=east,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_4tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=4,facing=east,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_4tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_4tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_4tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_4tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_4tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_4tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=4,facing=east,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_4tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_4tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_4tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_4tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_4tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_4tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 270
+    },
+    "delay=4,facing=north,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_4tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=4,facing=north,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_4tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=4,facing=north,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_4tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_4tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_4tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_4tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_4tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_4tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=4,facing=north,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_4tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_4tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_4tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_4tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_4tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_4tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 180
+    },
+    "delay=4,facing=south,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_4tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=4,facing=south,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_4tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=4,facing=south,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_4tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_4tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_4tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_4tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_4tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_4tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=4,facing=south,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_4tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_4tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_4tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_4tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_4tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_4tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      }
+    },
+    "delay=4,facing=west,locked=false,powered=false": {
+      "model": "minecraft:block/repeater_4tick",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=4,facing=west,locked=false,powered=true": {
+      "model": "minecraft:block/repeater_4tick_on",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_on",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1",
+        "5;11": "mc4d:block/repeater/repeater_side_2",
+        "4;12": "mc4d:block/repeater/repeater_side_3",
+        "3;13": "mc4d:block/repeater/repeater_side_4",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=4,facing=west,locked=true,powered=false": {
+      "model": "minecraft:block/repeater_4tick_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_locked",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_4tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_4tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_4tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_4tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_4tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=4,facing=west,locked=true,powered=true": {
+      "model": "minecraft:block/repeater_4tick_on_locked",
+      "w": {
+        "7;9": "minecraft:block/repeater_4tick_on_locked",
+        "6.5;9.5": "mc4d:block/repeater/repeater_side_1_glow_locked_4tick",
+        "6;10": "mc4d:block/repeater/repeater_side_1_locked_4tick",
+        "5;11": "mc4d:block/repeater/repeater_side_2_locked_4tick",
+        "4;12": "mc4d:block/repeater/repeater_side_3_locked_4tick",
+        "3;13": "mc4d:block/repeater/repeater_side_4_locked_4tick",
+        "2;14": "mc4d:block/repeater/repeater_side_0_locked_4tick",
+        "0;16": "mc4d:block/repeater/repeater_side_0"
+      },
+      "y": 90
+    },
+    "delay=4,facing=ana,locked=false,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_9_torch",
+      "w": {
+        "0;2": "mc4d:block/repeater/repeater_along_w_0",
+        "2;4": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "4;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_along_w_9_torch",
+        "13;14": "mc4d:block/repeater/repeater_along_w_10_torch",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=4,facing=ana,locked=false,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_9_torch",
+      "w": {
+        "0;1.5": "mc4d:block/repeater/repeater_along_w_0",
+        "1.5;2": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "2;4": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "4;4.5": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "4.5;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_on_along_w_7",
+        "11;11.5": "mc4d:block/repeater/repeater_on_along_w_8",
+        "11.5;12": "mc4d:block/repeater/repeater_on_along_w_8_glow",
+        "12;13": "mc4d:block/repeater/repeater_on_along_w_9_torch",
+        "13;14": "mc4d:block/repeater/repeater_on_along_w_10_torch",
+        "14;14.5": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "14.5;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=4,facing=ana,locked=true,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_9_lock",
+      "w": {
+        "0;2": "mc4d:block/repeater/repeater_along_w_0",
+        "2;4": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "4;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_along_w_9_lock",
+        "13;14": "mc4d:block/repeater/repeater_along_w_10_lock",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=4,facing=ana,locked=true,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_9_lock",
+      "w": {
+        "0;1.5": "mc4d:block/repeater/repeater_along_w_0",
+        "1.5;2": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "2;4": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "4;4.5": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "4.5;5": "mc4d:block/repeater/repeater_along_w_1",
+        "5;6": "mc4d:block/repeater/repeater_along_w_2",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_3",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_4",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_5",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_6",
+        "10;11": "mc4d:block/repeater/repeater_on_along_w_7",
+        "11;12": "mc4d:block/repeater/repeater_on_along_w_8",
+        "12;13": "mc4d:block/repeater/repeater_on_along_w_9_lock",
+        "13;14": "mc4d:block/repeater/repeater_on_along_w_10_lock",
+        "14;16": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=4,facing=kata,locked=false,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_9_torch",
+      "w": {
+        "14;16": "mc4d:block/repeater/repeater_along_w_0",
+        "12;14": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "11;12": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_along_w_9_torch",
+        "2;3": "mc4d:block/repeater/repeater_along_w_10_torch",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=4,facing=kata,locked=false,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_9_torch",
+      "w": {
+        "14.5;16": "mc4d:block/repeater/repeater_along_w_0",
+        "14;14.5": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "12;14": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "11.5;12": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "11;11.5": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_on_along_w_7",
+        "4.5;5": "mc4d:block/repeater/repeater_on_along_w_8",
+        "4;4.5": "mc4d:block/repeater/repeater_on_along_w_8_glow",
+        "3;4": "mc4d:block/repeater/repeater_on_along_w_9_torch",
+        "2;3": "mc4d:block/repeater/repeater_on_along_w_10_torch",
+        "1.5;2": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "0;1.5": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=4,facing=kata,locked=true,powered=false": {
+      "model": "mc4d:block/repeater/repeater_along_w_9_lock",
+      "w": {
+        "14;16": "mc4d:block/repeater/repeater_along_w_0",
+        "12;14": "mc4d:block/repeater/repeater_along_w_0_torch",
+        "11;12": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_along_w_9_lock",
+        "2;3": "mc4d:block/repeater/repeater_along_w_10_lock",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    },
+    "delay=4,facing=kata,locked=true,powered=true": {
+      "model": "mc4d:block/repeater/repeater_on_along_w_9_lock",
+      "w": {
+        "14.5;16": "mc4d:block/repeater/repeater_along_w_0",
+        "14;14.5": "mc4d:block/repeater/repeater_on_along_w_0_glow",
+        "12;14": "mc4d:block/repeater/repeater_on_along_w_0_torch",
+        "11.5;12": "mc4d:block/repeater/repeater_on_along_w_1_glow",
+        "11;11.5": "mc4d:block/repeater/repeater_along_w_1",
+        "10;11": "mc4d:block/repeater/repeater_along_w_2",
+        "9;10": "mc4d:block/repeater/repeater_on_along_w_3",
+        "8;9": "mc4d:block/repeater/repeater_on_along_w_4",
+        "7;8": "mc4d:block/repeater/repeater_on_along_w_5",
+        "6;7": "mc4d:block/repeater/repeater_on_along_w_6",
+        "5;6": "mc4d:block/repeater/repeater_on_along_w_7",
+        "4;5": "mc4d:block/repeater/repeater_on_along_w_8",
+        "3;4": "mc4d:block/repeater/repeater_on_along_w_9_lock",
+        "2;3": "mc4d:block/repeater/repeater_on_along_w_10_lock",
+        "0;2": "mc4d:block/repeater/repeater_along_w_0"
+      }
+    }
+  }
+}
